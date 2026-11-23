@@ -12,7 +12,13 @@ import {
   InferenceError,
   ServiceUnavailableError,
 } from '../bridge/index.js';
-import { IntentType, IntentResult, ResponseSource, ProcessingStage, DiagnosticEvent } from './intent-types.js';
+import {
+  IntentType,
+  IntentResult,
+  ResponseSource,
+  ProcessingStage,
+  DiagnosticEvent,
+} from './intent-types.js';
 import { intentClassifier } from './intent-classifier.js';
 import { responseValidator, ValidationResult } from './response-validator.js';
 
@@ -45,7 +51,7 @@ export interface ProcessMessageResult {
 
 /**
  * Brain Orchestrator
- * 
+ *
  * Coordinates the flow from user message to AI response:
  * 1. Receive user message
  * 2. Classify intent
@@ -73,10 +79,7 @@ export class BrainOrchestrator {
   /**
    * Process user message and generate response
    */
-  async processMessage(
-    conversationId: string,
-    userMessage: string
-  ): Promise<ProcessMessageResult> {
+  async processMessage(conversationId: string, userMessage: string): Promise<ProcessMessageResult> {
     const requestId = crypto.randomUUID();
     const diagnostics: ProcessingStage[] = [];
 
@@ -86,11 +89,11 @@ export class BrainOrchestrator {
         name: 'Input Validation',
         status: 'running',
       });
-      
+
       if (!userMessage || userMessage.trim().length === 0) {
         throw new InferenceError('Message cannot be empty');
       }
-      
+
       diagnostics[diagnostics.length - 1]!.status = 'success';
 
       // Stage 2: Intent classification
@@ -98,9 +101,9 @@ export class BrainOrchestrator {
         name: 'Intent Classification',
         status: 'running',
       });
-      
+
       const intent = intentClassifier.classify(userMessage);
-      
+
       diagnostics[diagnostics.length - 1]!.status = 'success';
       diagnostics[diagnostics.length - 1]!.durationMs = 1;
 
@@ -109,9 +112,9 @@ export class BrainOrchestrator {
         name: 'Context Loading',
         status: 'running',
       });
-      
+
       const context = this.getOrCreateContext(conversationId);
-      
+
       diagnostics[diagnostics.length - 1]!.status = 'success';
 
       // Stage 4: Memory operation
@@ -119,9 +122,9 @@ export class BrainOrchestrator {
         name: 'Memory Operation',
         status: 'running',
       });
-      
+
       this.handleMemory(context, intent, userMessage);
-      
+
       diagnostics[diagnostics.length - 1]!.status = 'success';
 
       // Stage 5: Routing decision
@@ -129,9 +132,9 @@ export class BrainOrchestrator {
         name: 'Routing Decision',
         status: 'running',
       });
-      
+
       const routingDecision = this.makeRoutingDecision(intent, context);
-      
+
       diagnostics[diagnostics.length - 1]!.status = 'success';
       diagnostics[diagnostics.length - 1]!.durationMs = 1;
 
@@ -145,13 +148,13 @@ export class BrainOrchestrator {
           name: 'Deterministic Handler',
           status: 'running',
         });
-        
+
         response = this.handleDeterministicIntent(intent, context);
         responseSource = 'DETERMINISTIC_HANDLER';
-        
+
         diagnostics[diagnostics.length - 1]!.status = 'success';
         diagnostics[diagnostics.length - 1]!.durationMs = 1;
-        
+
         // Skip neural model stage
         diagnostics.push({
           name: 'Neural Model Inference',
@@ -164,7 +167,7 @@ export class BrainOrchestrator {
           name: 'Neural Model Inference',
           status: 'running',
         });
-        
+
         // Add user message to context
         context.messages.push({
           role: 'user',
@@ -190,7 +193,7 @@ export class BrainOrchestrator {
 
         response = inferenceResponse.response;
         responseSource = 'NEURAL_MODEL';
-        
+
         diagnostics[diagnostics.length - 1]!.status = 'success';
         diagnostics[diagnostics.length - 1]!.durationMs = latencyMs;
 
@@ -199,17 +202,20 @@ export class BrainOrchestrator {
           name: 'Response Validation',
           status: 'running',
         });
-        
+
         const validationResult = responseValidator.validate(response, userMessage);
-        
+
         if (!validationResult.isValid) {
           // Use fallback
-          response = responseValidator.generateFallback(validationResult.reason || 'unknown', intent.intent);
+          response = responseValidator.generateFallback(
+            validationResult.reason || 'unknown',
+            intent.intent,
+          );
           responseSource = validationResult.source;
         } else {
           responseSource = validationResult.source;
         }
-        
+
         diagnostics[diagnostics.length - 1]!.status = 'success';
         diagnostics[diagnostics.length - 1]!.durationMs = 1;
       }
@@ -269,7 +275,10 @@ export class BrainOrchestrator {
   /**
    * Make routing decision
    */
-  private makeRoutingDecision(intent: IntentResult, context: ConversationContext): {
+  private makeRoutingDecision(
+    intent: IntentResult,
+    context: ConversationContext,
+  ): {
     useDeterministic: boolean;
     reason: string;
   } {
@@ -307,7 +316,7 @@ export class BrainOrchestrator {
     }
 
     if (intent.intent === 'FAREWELL') {
-      return "Goodbye! Feel free to come back anytime you need assistance.";
+      return 'Goodbye! Feel free to come back anytime you need assistance.';
     }
 
     if (intent.intent === 'IDENTITY_QUESTION') {

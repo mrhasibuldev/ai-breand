@@ -8,17 +8,24 @@ sp_bpe_8k (vocab 8000, sha256 2fcc6a87…).
 ## Unified dataset schema (compatible with ChatSFTDataset)
 
 ```json
-{"sample_id":"conv:bn:0001","lang":"bn","category":"greeting",
- "conversation_id":"conv-0001",
- "messages":[{"role":"user","content":"নমস্কার"},
-             {"role":"assistant","content":"নমস্কার! আমি NexusAI। কীভাবে সাহায্য করব?"}],
- "provenance":{"builder":"build_conv_sft.py","seed":42,"source":"authored+template"}}
+{
+  "sample_id": "conv:bn:0001",
+  "lang": "bn",
+  "category": "greeting",
+  "conversation_id": "conv-0001",
+  "messages": [
+    { "role": "user", "content": "নমস্কার" },
+    { "role": "assistant", "content": "নমস্কার! আমি NexusAI। কীভাবে সাহায্য করব?" }
+  ],
+  "provenance": { "builder": "build_conv_sft.py", "seed": 42, "source": "authored+template" }
+}
 ```
 
 Multi-turn = multiple user/assistant pairs in `messages`. Loss masks to
 assistant tokens + EOS only (already implemented).
 
 ## Core-01 — conversational_sft_v1 (PRIMARY)
+
 - Data: unified conversational set (~2-4k recs target): greetings,
   identity (Hasibul founder — learned from data), thanks, farewell,
   bn/en/banglish small talk, follow-ups, multi-turn (2-4 turns),
@@ -35,6 +42,7 @@ assistant tokens + EOS only (already implemented).
 - Eval: conv benchmark (see strategy doc §eval) + bn/en/banglish subsets.
 
 ## Core-02 — instruction_sft_v1
+
 - Purpose: convert slot-fill specialist into general instruction follower.
 - Data: reasoning_train.jsonl (3,411, format-convert) + conversational
   instruction subset + extraction/QA formats. Question-level split.
@@ -42,6 +50,7 @@ assistant tokens + EOS only (already implemented).
 - Eval: held-out instructions (NOT template skeletons) + conv smoke.
 
 ## Core-03 — math_sft_v1
+
 - Data: procedural arithmetic v2 — add worked-solution format
   ("12 × 8 = 96. Steps: 12×8 = 10×8 + 2×8 = 80+16 = 96."), Bengali
   procedurally generated word problems, gsm8k_cleaned EN subset
@@ -51,6 +60,7 @@ assistant tokens + EOS only (already implemented).
 - Eval: numeric-tolerance exact match + step correctness; unseen operands.
 
 ## Core-04 — knowledge_sft_v1
+
 - Data: expand cards 36 → 300+ across science/geography/history/everyday;
   CRITICAL: add OFF-TOPIC refusal pairs ("What is the capital of France?"
   style unknowns → honest "I don't have verified knowledge of that") in
@@ -59,14 +69,16 @@ assistant tokens + EOS only (already implemented).
 - Eval: seen-fact recall + unseen-fact refusal rate + hallucination audit.
 
 ## Resource estimates (CPU local / Colab T4)
+
 - core01 conv (~3k recs, 3 epochs ≈ 1,100 steps): CPU ~40-60min;
   T4 ~3-5min.
 - core02 (~4k, 2 ep ≈ 1,000 steps, 20M): CPU ~60-90min; T4 ~5min.
 - core03 (~8k, 8 ep ≈ 8,000 steps, 8.8M): CPU ~4-6h; T4 ~15-25min.
 - core04 (~3k recs, 8 ep ≈ 3,000 steps, 33M): CPU ~3-5h; T4 ~20-30min.
-(Estimates ±50%; measured: core02 598 steps ≈ 30min CPU.)
+  (Estimates ±50%; measured: core02 598 steps ≈ 30min CPU.)
 
 ## Training order (recommended)
+
 1. Build unified conversational dataset (blocks everything).
 2. core01 conv-SFT → enables neural-only chat quality.
 3. core04 knowledge-SFT → fixes hallucination/refusal.
@@ -74,6 +86,7 @@ assistant tokens + EOS only (already implemented).
 5. core02 instruction-SFT → re-evaluate conversational fitness.
 
 ## Colab readiness
+
 `docs/notebooks/COLAB_NEXUSAI_FOUR_CORE_SFT.py` exists and is parameterized;
 needs: dataset-dir args for new datasets, Drive checkpoint export,
 preflight hash checks. PREPARED, not run. No external AI anywhere in path.

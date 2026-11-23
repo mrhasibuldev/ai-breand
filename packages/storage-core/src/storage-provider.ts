@@ -24,7 +24,12 @@ export interface StorageProvider {
   /**
    * Upload a file to storage
    */
-  upload(key: string, data: Buffer | Uint8Array | string, contentType: string, options?: UploadOptions): Promise<UploadResult>;
+  upload(
+    key: string,
+    data: Buffer | Uint8Array | string,
+    contentType: string,
+    options?: UploadOptions,
+  ): Promise<UploadResult>;
 
   /**
    * Download a file from storage
@@ -56,7 +61,6 @@ export interface StorageProvider {
    * Note: Some providers may not return all metadata fields (e.g., contentType) in list operations
    */
   list?(prefix?: string, maxKeys?: number): Promise<Partial<ObjectMetadata>[]>;
-
 }
 
 export interface UploadOptions {

@@ -17,9 +17,11 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### A.1 Commercially Eligible Data
 
 **APPROVED (Unrestricted Commercial Use)**:
+
 - GSM8K: 8,792 records, 854,046 words, MIT
 
 **CONDITIONAL (Commercial with Attribution/Share-Alike)**:
+
 - Dolly: 15,011 records, 1,088,210 words, CC BY-SA 3.0
 - Wikipedia: 19 articles, 1,380 words, CC BY-SA 3.0
 
@@ -28,6 +30,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### A.2 Non-Commercial Data
 
 **NON-COMMERCIAL (Not for Commercial Use)**:
+
 - Alpaca: 52,002 records, ~500K words, CC BY-NC 4.0
 
 **Status**: Cannot be used for commercial training
@@ -47,18 +50,21 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### B.1 Quality Status
 
 **GSM8K**: ✅ HIGH QUALITY
+
 - No empty records
 - No missing fields
 - No duplicates
 - Valid UTF-8
 
 **Dolly**: ✅ HIGH QUALITY
+
 - No empty records
 - No missing fields
 - 232 duplicate instructions (1.5%)
 - Valid UTF-8
 
 **Wikipedia**: ✅ HIGH QUALITY
+
 - No empty records
 - No duplicates
 - Valid UTF-8
@@ -66,11 +72,13 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### B.2 License Status
 
 **Commercially Eligible**: ✅ VERIFIED
+
 - GSM8K: MIT (APPROVED)
 - Dolly: CC BY-SA 3.0 (CONDITIONAL)
 - Wikipedia: CC BY-SA 3.0 (CONDITIONAL)
 
 **Non-Commercial**: ❌ NOT ELIGIBLE
+
 - Alpaca: CC BY-NC 4.0
 
 ---
@@ -79,21 +87,21 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 
 ### C.1 Language Distribution
 
-| Language | Words | Percentage |
-|----------|-------|------------|
-| English | ~1,943,567 | 99.8% |
-| Bengali | 439 | 0.02% |
-| Mixed | ~1 | <0.01% |
+| Language | Words      | Percentage |
+| -------- | ---------- | ---------- |
+| English  | ~1,943,567 | 99.8%      |
+| Bengali  | 439        | 0.02%      |
+| Mixed    | ~1         | <0.01%     |
 
 **Status**: ❌ BENGALI SEVERELY UNDERREPRESENTED
 
 ### C.2 Category Distribution
 
-| Category | Records | Words | Source |
-|----------|---------|-------|--------|
-| Reasoning | 8,792 | 854,046 | GSM8K |
-| Instruction Following | 15,011 | 1,088,210 | Dolly |
-| General Knowledge | 19 | 1,380 | Wikipedia |
+| Category              | Records | Words     | Source    |
+| --------------------- | ------- | --------- | --------- |
+| Reasoning             | 8,792   | 854,046   | GSM8K     |
+| Instruction Following | 15,011  | 1,088,210 | Dolly     |
+| General Knowledge     | 19      | 1,380     | Wikipedia |
 
 **Status**: ✅ GOOD COVERAGE (reasoning, instruction, knowledge)
 
@@ -112,6 +120,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### D.2 Compute
 
 **Status**: NOT TESTED
+
 - CPU: Not tested
 - RAM: Not tested
 - Training time: Not estimated
@@ -156,6 +165,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### F.2 Evidence Supporting Verdict
 
 **READY**:
+
 - ✅ Data volume: 1.94M words (approaching 1-5M target)
 - ✅ License verification: Complete
 - ✅ Quality checks: Passed
@@ -165,6 +175,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 - ✅ Disk space: Sufficient
 
 **NOT READY**:
+
 - ❌ Tokenizer: 74-token vocab inadequate for new data
 - ❌ Model: 4.7M parameters trained on 19 samples
 - ❌ Bengali coverage: 0.02% (severely lacking)
@@ -227,6 +238,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### I.1 With Current Setup (Not Recommended)
 
 **If trained on current model/tokenizer**:
+
 - Result: Likely poor quality
 - Reason: 74-token vocab cannot handle new data
 - Reason: Model trained on 19 samples only
@@ -235,6 +247,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### I.2 With Improved Setup (Recommended)
 
 **If trained with SentencePiece tokenizer**:
+
 - Result: Moderate improvement
 - Reason: Better tokenization (10K-50K vocab)
 - Reason: More training data (1.94M words)
@@ -243,6 +256,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 ### I.3 With Full Improvements (Future)
 
 **If trained with larger model**:
+
 - Result: Significant improvement
 - Reason: Larger architecture (if resources permit)
 - Reason: More training data (5M+ words)
@@ -256,6 +270,7 @@ Training readiness assessment completed. Current status: `PARTIALLY_READY`. Suff
 **Training Readiness**: `PARTIALLY_READY`
 
 **Summary**:
+
 - Sufficient data volume for experimental training
 - License verification complete
 - Quality checks passed

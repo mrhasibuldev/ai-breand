@@ -1,7 +1,7 @@
 # STAGE2_ADAPTER_COMPATIBILITY_REPORT
 
 **Date**: 2026-10-29  
-**Purpose**: Report on training adapter compatibility with existing training script  
+**Purpose**: Report on training adapter compatibility with existing training script
 
 ---
 
@@ -46,6 +46,7 @@ The training adapter correctly converts approved v2.0 dataset records to a train
 ### Training Data Format
 
 Each training text is formatted as:
+
 ```
 user: <message 1>
 assistant: <message 2>
@@ -64,17 +65,20 @@ user: <message 3>
 **File**: `packages/ai-core/train_medium_model.py`
 
 **Expected Input** (lines 74-78):
+
 ```python
 with open(data_file, 'r', encoding='utf-8') as f:
     texts = json.load(f)
 ```
 
 **Expected Format**:
+
 ```json
 ["text1", "text2", "text3", ...]
 ```
 
 **Usage** (lines 96-99):
+
 ```python
 train_size = int(len(texts) * 0.8)
 val_size = int(len(texts) * 0.1)
@@ -95,12 +99,14 @@ val_texts = texts[train_size:train_size + val_size]
 ### Test Results
 
 **Training Text Generated**:
+
 ```
 user: Hello
 assistant: Hi there!
 ```
 
 **Format Assessment**:
+
 - Adapter output: JSON object with `training_data` field
 - Training script expects: JSON array of strings
 - **Incompatibility**: Training script cannot directly load adapter output
@@ -167,6 +173,7 @@ Adapter uses fixed random seed: 42
 ### Implementation
 
 Adapter does not modify source dataset:
+
 - Source dataset loaded into memory
 - Source checksum calculated
 - Eligible records filtered
@@ -182,6 +189,7 @@ Adapter does not modify source dataset:
 ### Implementation
 
 Adapter uses standard file write:
+
 ```python
 with open(output_path, 'w', encoding='utf-8') as f:
     f.write(export_json)
@@ -200,11 +208,13 @@ with open(output_path, 'w', encoding='utf-8') as f:
 ### Implementation
 
 Adapter records:
+
 - Excluded record IDs
 - Exclusion reasons
 - Excluded record count
 
 **Example**:
+
 ```json
 {
   "excluded_record_count": 9,

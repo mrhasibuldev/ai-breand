@@ -346,6 +346,7 @@ Users use multiple devices (phone, laptop, desktop). Personal AI should be avail
 ### K.4 Differentiation Strategy
 
 **From Ordinary AI Assistants**:
+
 - Privacy-first (no hidden data collection)
 - User control (explicit consent, full visibility)
 - Independence (no external APIs)
@@ -353,6 +354,7 @@ Users use multiple devices (phone, laptop, desktop). Personal AI should be avail
 - Personalization (deep user understanding)
 
 **From Enterprise AI**:
+
 - Personal focus (not enterprise)
 - Privacy (not surveillance)
 - Affordability (not expensive)

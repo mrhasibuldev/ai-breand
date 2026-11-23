@@ -24,11 +24,11 @@ No higher-level product, safety, age, geography, authentication, provider, reten
 
 ### 2.1 Options considered
 
-| Option | MVP cost | Reliability / recovery | Integrity and security fit | Developer friendliness | Growth and migration fit | Decision |
-| --- | --- | --- | --- | --- | --- | --- |
-| Managed PostgreSQL | Low-to-medium; small managed tiers are available | Mature transactions, backups, replicas, and provider-managed PITR options | Strong PK/FK/CHECK/UNIQUE constraints, transactions, row/column privilege options, and encrypted storage integrations | Excellent SQL ecosystem, migration tooling, testing, and observability | Relational growth plus bounded `jsonb`; broad hosting portability | **Recommended** |
-| Managed MySQL 8.4/InnoDB | Low-to-medium and widely available | Mature replication and backup ecosystem | Strong relational constraints and native JSON; some advanced constraint/index patterns are less portable | Very familiar and well supported | Good scale and migration tooling; portability depends on MySQL-specific behavior | Viable alternative |
-| Managed MongoDB | Low-to-medium for simple document workloads | Replication and backups are mature; multi-document transaction use has trade-offs | Flexible schema and validation, but cross-entity ownership/integrity moves more into application code | Productive for document-first data | Useful for document-heavy future features, but relational lifecycle queries become more complex | Not selected for V1 |
+| Option                   | MVP cost                                         | Reliability / recovery                                                            | Integrity and security fit                                                                                            | Developer friendliness                                                 | Growth and migration fit                                                                        | Decision            |
+| ------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------- |
+| Managed PostgreSQL       | Low-to-medium; small managed tiers are available | Mature transactions, backups, replicas, and provider-managed PITR options         | Strong PK/FK/CHECK/UNIQUE constraints, transactions, row/column privilege options, and encrypted storage integrations | Excellent SQL ecosystem, migration tooling, testing, and observability | Relational growth plus bounded `jsonb`; broad hosting portability                               | **Recommended**     |
+| Managed MySQL 8.4/InnoDB | Low-to-medium and widely available               | Mature replication and backup ecosystem                                           | Strong relational constraints and native JSON; some advanced constraint/index patterns are less portable              | Very familiar and well supported                                       | Good scale and migration tooling; portability depends on MySQL-specific behavior                | Viable alternative  |
+| Managed MongoDB          | Low-to-medium for simple document workloads      | Replication and backups are mature; multi-document transaction use has trade-offs | Flexible schema and validation, but cross-entity ownership/integrity moves more into application code                 | Productive for document-first data                                     | Useful for document-heavy future features, but relational lifecycle queries become more complex | Not selected for V1 |
 
 ### 2.2 Recommendation
 
@@ -128,11 +128,11 @@ The following remain `TBD / Pending Decision` and are intentionally not encoded 
 
 ## 8. Phase 06 document set
 
-| Artifact | Purpose | Status |
-| --- | --- | --- |
-| `06-database-implementation.md` | Technology choice and physical implementation contract | Approved |
-| `06-ddl.md` | PostgreSQL DDL specification | Approved |
-| `06-migration-strategy.md` | Versioning, ordering, safety, rollback, and evolution | Approved |
-| `06-database-validation.md` | Traceability, integrity, privacy, and Phase 06 approval checklist | Approved |
+| Artifact                        | Purpose                                                           | Status   |
+| ------------------------------- | ----------------------------------------------------------------- | -------- |
+| `06-database-implementation.md` | Technology choice and physical implementation contract            | Approved |
+| `06-ddl.md`                     | PostgreSQL DDL specification                                      | Approved |
+| `06-migration-strategy.md`      | Versioning, ordering, safety, rollback, and evolution             | Approved |
+| `06-database-validation.md`     | Traceability, integrity, privacy, and Phase 06 approval checklist | Approved |
 
 **Phase boundary:** Phase 06 ends after these documents are reviewed and explicitly approved. API design (Phase 07) is approved; application code, frontend, and AI implementation remain phase-gated.

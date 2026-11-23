@@ -14,6 +14,7 @@ An independent read-only verification of the Human Review Workflow implementatio
 **Overall Status**: PARTIALLY VERIFIED — REPORTING ERROR FOUND
 
 **Key Findings**:
+
 - ✅ Review CLI is safe and correct
 - ✅ Combined dataset contains correct unique records (80 conversations)
 - ✅ Original source files unchanged
@@ -28,6 +29,7 @@ An independent read-only verification of the Human Review Workflow implementatio
 ## 1. Git Changes Verification
 
 ### Git Status
+
 ```
 M apps/web/app/components/ChatInterface.tsx
 M apps/web/app/components/MainContent.tsx
@@ -42,6 +44,7 @@ M apps/web/app/components/useConversationManager.ts
 ```
 
 ### Git Diff --stat
+
 ```
 apps/web/app/components/ChatInterface.tsx         | 40 +++++++++++++++++++----
 apps/web/app/components/MainContent.tsx           | 13 ++++++--
@@ -52,17 +55,20 @@ apps/web/app/components/useConversationManager.ts |  2 +-
 ### Change Classification
 
 **Previous Chat Diagnostic Investigation**:
+
 - ChatInterface.tsx: ✅ Cleaned up - All DEBUG-SNAPSHOT logs removed
 - useConversationManager.ts: ✅ Cleaned up - All DEBUG logs removed
 - MainContent.tsx: ✅ Profile name fix (from previous work)
 
 **Human Review Workflow**:
+
 - human_review_cli.py: ✅ NEW - Review CLI interface
 - combine_datasets.py: ✅ NEW - Dataset combination script
 - test_review_cli.py: ✅ NEW - Test suite
 - combined_for_review.json: ✅ NEW - Combined dataset
 
 **Other**:
+
 - STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md: ✅ NEW - Implementation report
 - docs/debugging/: ✅ Preserved - Debugging reports from previous work
 
@@ -75,16 +81,19 @@ apps/web/app/components/useConversationManager.ts |  2 +-
 ### Source Dataset Counts
 
 **Pilot Dataset** (`pilot_dataset.json`):
+
 - Metadata claims: 9 conversations ✅
 - Actual conversations: 9 ✅
 - **Status**: Correct
 
 **Expansion Dataset** (`pilot_dataset_expansion_drafts.json`):
+
 - Metadata claims: 91 conversations ❌
 - Actual conversations: 71 ❌
 - **Discrepancy**: 20 conversations missing from actual data
 
 **Combined Dataset** (`combined_for_review.json`):
+
 - Total conversations: 80 ✅ (9 pilot + 71 expansion)
 - **Status**: Correct combination of actual data
 
@@ -95,6 +104,7 @@ apps/web/app/components/useConversationManager.ts |  2 +-
 **Root Cause**: The dataset metadata was likely set before the actual conversations were written, or the array was truncated after metadata was set. This is a **metadata error, not a data loss error**.
 
 **Evidence**:
+
 - Pilot file: 9 conversations, metadata matches ✅
 - Expansion file: 71 conversations, metadata claims 91 ❌
 - Combined file: 80 conversations (9 + 71) ✅
@@ -102,6 +112,7 @@ apps/web/app/components/useConversationManager.ts |  2 +-
 **Verification**: ✅ No source records were excluded. The combined dataset contains all unique records from both source files (9 + 71 = 80).
 
 **Original Source Files**: ✅ Unchanged
+
 - pilot_dataset.json: Modified timestamp 2026-10-29T15:03:24
 - pilot_dataset_expansion_drafts.json: Modified timestamp 2026-10-29T16:00:00
 
@@ -112,6 +123,7 @@ apps/web/app/components/useConversationManager.ts |  2 +-
 ### Implementation Report Claims
 
 The implementation report (`STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md`) states:
+
 - Bengali: 33
 - English: 50
 - Mixed: 17
@@ -122,6 +134,7 @@ The implementation report (`STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md`) states:
 ### Actual Combined Dataset Distribution
 
 **Independent Calculation from `combined_for_review.json`**:
+
 - Bengali: 13
 - English: 50
 - Mixed: 17
@@ -130,16 +143,19 @@ The implementation report (`STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md`) states:
 ### Source Dataset Breakdown
 
 **Pilot** (9 conversations):
+
 - Bengali: 3
 - English: 5
 - Mixed: 1
 
 **Expansion** (71 conversations):
+
 - Bengali: 10
 - English: 45
 - Mixed: 16
 
 **Combined** (9 + 71 = 80):
+
 - Bengali: 3 + 10 = 13 ✅
 - English: 5 + 45 = 50 ✅
 - Mixed: 1 + 16 = 17 ✅
@@ -149,12 +165,14 @@ The implementation report (`STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md`) states:
 **Report Error**: The implementation report incorrectly states Bengali: 33.
 
 **How the Error Occurred**:
+
 - The expansion dataset metadata claims Bengali: 30 (incorrect)
 - The actual expansion dataset has Bengali: 10 (correct)
 - The report appears to have used the incorrect metadata value (30) instead of the actual value (10)
 - The report then incorrectly added pilot Bengali (3) to get 33 instead of the correct 13
 
 **Correct Distribution**:
+
 - Bengali: 13 (not 33)
 - English: 50 (correct)
 - Mixed: 17 (correct)
@@ -171,59 +189,70 @@ The implementation report (`STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md`) states:
 ### Inspection of `human_review_cli.py`
 
 **Approval Requires Explicit Reviewer Action**: ✅
+
 - `approve()` method requires explicit call
 - No automatic approval logic found
 - Quality gates must pass before approval allowed
 
 **No Automatic Approvals**: ✅
+
 - No batch approval logic
 - No auto-approve based on score
 - Approval only via explicit `approve()` call
 
 **Content Hash Verification**: ✅
+
 - `compute_content_hash()` computes SHA256 of conversation JSON
 - Hash stored with each review decision
 - Recomputed on re-review (logic present for integrity checking)
 
 **Reviewer Identity and Timestamp**: ✅
+
 - `reviewer_id` field set to "project-owner" (documented limitation)
 - `review_timestamp` uses ISO 8601 UTC with timezone awareness
 - Both fields required in ReviewDecision dataclass
 
 **Privacy and PII Checks**: ✅
+
 - Quality gate checks `privacy_status`
 - If `privacy_status == 'contains_pii'`, approval blocked
 - "[FAIL] Contains PII - cannot approve"
 
 **Duplicate Check**: ✅
+
 - Quality gate checks `duplicate_check`
 - If `duplicate_check == 'is_duplicate'`, approval blocked
 - "[FAIL] Marked as duplicate - cannot approve"
 
 **License Verification**: ✅
+
 - Quality gate checks `license_status`
 - Only 'project-owned' or 'verified-external' allowed without confirmation
 - Interactive mode allows override with confirmation
 - Non-interactive mode auto-fails
 
 **Bengali/Banglish Marker**: ✅
+
 - Quality gate checks for 'bengali' or 'mixed' language
 - Requires explicit confirmation: "Confirm language review was performed?"
 - Non-interactive mode auto-fails Bengali check
 - **Does not claim native speaker verification** - requires human confirmation
 
 **Source Dataset Modification**: ✅
+
 - Dataset loaded with `open(self.dataset_path, 'r', encoding='utf-8')` (read-only)
 - No write operations to `self.dataset_path` found
 - Only writes to `self.review_output_path`
 - `self.conversations` is in-memory copy, never saved back to source
 
 **Review Decision Overwrite**: ✅
+
 - `self.review_decisions[record_id] = decision` uses record ID as key
 - New decisions overwrite old decisions for same record ID
 - This is correct behavior (update, not duplicate)
 
 **Invalid/Incomplete Records**: ✅
+
 - Quality gate checks required fields: record_id, conversation_id, messages, language, domain
 - Quality gate checks minimum 2 messages (user + assistant)
 - Any failure blocks approval
@@ -235,11 +264,13 @@ The implementation report (`STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md`) states:
 ## 5. Test Execution
 
 ### Test Command
+
 ```bash
 python packages/ai-core/data/test_review_cli.py
 ```
 
 ### Test Output
+
 ```
 Testing Human Review CLI...
 
@@ -284,6 +315,7 @@ All tests passed [OK]
 ```
 
 ### Test Coverage
+
 - Combined dataset existence ✅
 - Dataset structure validation ✅
 - Conversation loading (80 conversations) ✅
@@ -305,11 +337,13 @@ All tests passed [OK]
 ## 6. Diagnostic Logging Cleanup Verification
 
 ### ChatInterface.tsx
+
 **Pattern Check**: `DEBUG` or `SNAPSHOT`
 **Result**: ✅ No matches found
 **Status**: All temporary diagnostic logs removed
 
 ### useConversationManager.ts
+
 **Pattern Check**: `DEBUG` or `SNAPSHOT`
 **Result**: ✅ No matches found
 **Status**: All temporary diagnostic logs removed
@@ -322,20 +356,21 @@ All tests passed [OK]
 
 ### Summary Table
 
-| Component | Status | Notes |
-|-----------|--------|-------|
-| Git Changes | ✅ Verified | All changes accounted for |
-| Dataset Count | ✅ Verified | 80 conversations (9 pilot + 71 expansion) |
-| Source Preservation | ✅ Verified | Original files unchanged |
-| Language Distribution | ❌ Report Error | Report claims 33 Bengali, actual is 13 |
-| Review CLI Safety | ✅ Verified | All safety checks present |
-| Test Execution | ✅ Verified | 11/11 tests passing |
-| Diagnostic Cleanup | ✅ Verified | All temporary logs removed |
-| Production Safety | ✅ Verified | No data modified |
+| Component             | Status          | Notes                                     |
+| --------------------- | --------------- | ----------------------------------------- |
+| Git Changes           | ✅ Verified     | All changes accounted for                 |
+| Dataset Count         | ✅ Verified     | 80 conversations (9 pilot + 71 expansion) |
+| Source Preservation   | ✅ Verified     | Original files unchanged                  |
+| Language Distribution | ❌ Report Error | Report claims 33 Bengali, actual is 13    |
+| Review CLI Safety     | ✅ Verified     | All safety checks present                 |
+| Test Execution        | ✅ Verified     | 11/11 tests passing                       |
+| Diagnostic Cleanup    | ✅ Verified     | All temporary logs removed                |
+| Production Safety     | ✅ Verified     | No data modified                          |
 
 ### Issues Found
 
 **Issue 1: Implementation Report Language Distribution Error**
+
 - **Severity**: Medium (documentation error, not data error)
 - **Description**: Report claims Bengali 33, English 50, Mixed 17 (total 100). Actual dataset has Bengali 13, English 50, Mixed 17 (total 80).
 - **Root Cause**: Report used expansion file's incorrect metadata (Bengali 30) instead of actual data (Bengali 10).
@@ -343,6 +378,7 @@ All tests passed [OK]
 - **Action Required**: Update `STAGE2_HUMAN_REVIEW_WORKFLOW_REPORT.md` with correct statistics.
 
 **Issue 2: Expansion Dataset Metadata Error**
+
 - **Severity**: Low (pre-existing, not introduced by this work)
 - **Description**: Expansion dataset metadata claims 91 conversations, but actual data has 71.
 - **Root Cause**: Pre-existing metadata error in original dataset file.
@@ -354,10 +390,12 @@ All tests passed [OK]
 ## 8. Remaining Risks
 
 ### Low Risk
+
 - **Reviewer Identity**: Uses "project-owner" identifier (documented limitation). For production with multiple reviewers, authentication would be needed.
 - **Bengali/Banglish Review**: Requires manual confirmation of language review. Relies on reviewer honesty and competence.
 
 ### No High Risks
+
 - Dataset integrity is correct ✅
 - Review CLI is safe ✅
 - Original data is preserved ✅
@@ -399,6 +437,7 @@ The reporting error is a documentation issue, not a data integrity issue. The ac
 **PARTIALLY VERIFIED — REPORTING ERROR FOUND**
 
 **Summary**:
+
 - ✅ Review CLI is safe and correct
 - ✅ Combined dataset contains correct 80 conversations
 - ✅ Original source files preserved

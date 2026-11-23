@@ -42,40 +42,47 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 ### ChatInterface.tsx
 
 **SNAPSHOT-1**: Before user message added
+
 - Timestamp
 - Conversation ID
 - Current message count
 - Current message IDs
 
 **SNAPSHOT-2**: Creating user message
+
 - Timestamp
 - Message ID
 - Role
 - Content
 
 **SNAPSHOT-3**: After user message added
+
 - Timestamp
 - Conversation ID
 - Message count after addition
 - Message IDs after addition
 
 **SNAPSHOT-4**: Before API request
+
 - Timestamp
 - Conversation ID
 - User message content
 
 **SNAPSHOT-5**: After API response
+
 - Timestamp
 - Conversation ID
 - Response content (first 50 chars)
 
 **SNAPSHOT-6**: Creating assistant message
+
 - Timestamp
 - Message ID
 - Role
 - Content (first 50 chars)
 
 **SNAPSHOT-7**: After assistant message added
+
 - Timestamp
 - Conversation ID
 - Message count after addition
@@ -84,6 +91,7 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 ### useConversationManager.ts
 
 **ADDMESSAGE-BEFORE**: Before message addition
+
 - Timestamp
 - Conversation ID
 - Message ID
@@ -92,11 +100,13 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 - Current message count
 
 **ADDMESSAGE-STATE-UPDATE**: During state update
+
 - Timestamp
 - Conversation ID
 - Message count before and after
 
 **ADDMESSAGE-AFTER**: After message persisted
+
 - Timestamp
 - Conversation ID
 - Message ID
@@ -105,22 +115,27 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 - Message IDs
 
 **LOADCONVS**: Conversation load trigger
+
 - Timestamp
 - Authentication status
 
 **LOADCONVS-START**: Starting conversation load
+
 - Timestamp
 
 **LOADCONVS-BEFORE-SET**: Before setting conversations
+
 - Timestamp
 - Number of conversations being set
 - Note: All have empty message arrays
 
 **LOADCONVS-RESTORE**: Restoring last active conversation
+
 - Timestamp
 - Conversation ID being restored
 
 **LOADCONVS-RESTORE-WARNING**: Critical warning
+
 - Timestamp
 - Conversation ID
 - Explicit warning that messages are NOT automatically loaded
@@ -132,6 +147,7 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 ### TEST A: First Message Disappearance
 
 **Steps**:
+
 1. Open NexusAI at http://localhost:3000
 2. Open browser DevTools Console
 3. Navigate to Chat
@@ -143,11 +159,13 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 9. Determine whether "Hello" disappears
 
 **Console Output to Capture**:
+
 - All [DEBUG-SNAPSHOT-*] logs
 - All [DEBUG-ADDMESSAGE-*] logs
 - Any [DEBUG-LOADCONVS-*] logs
 
 **Expected Log Sequence** (if bug occurs):
+
 ```
 [DEBUG-SNAPSHOT-1] - Before user message added
 [DEBUG-ADDMESSAGE-BEFORE] - Before message addition
@@ -167,6 +185,7 @@ Temporary diagnostic logging has been added to trace the exact message lifecycle
 
 **Critical Observation Point**:
 If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
+
 - `[DEBUG-LOADCONVS-*]` - Conversation reload
 - State reset to empty message array
 - Conversation ID change
@@ -177,6 +196,7 @@ If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
 ### TEST B: Second Message
 
 **Steps**:
+
 1. After first exchange completes
 2. Type "How are you?"
 3. Click Send
@@ -188,6 +208,7 @@ If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
    - Any message is replaced
 
 **Console Output to Capture**:
+
 - Same log sequence as TEST A
 - Compare message counts before and after
 
@@ -196,6 +217,7 @@ If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
 ### TEST C: Page Refresh
 
 **Steps**:
+
 1. After first exchange completes
 2. Refresh the page (F5 or Ctrl+R)
 3. Watch console logs
@@ -206,6 +228,7 @@ If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
    - Messages are missing after restore
 
 **Expected Behavior** (based on code review):
+
 - `[DEBUG-LOADCONVS]` will appear on mount
 - `[DEBUG-LOADCONVS-RESTORE]` will appear if last active conversation is restored
 - `[DEBUG-LOADCONVS-RESTORE-WARNING]` will explicitly state messages are NOT loaded
@@ -216,11 +239,13 @@ If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
 ### TEST D: Fresh Conversation
 
 **Steps**:
+
 1. Start a fresh conversation (ensure no previous conversation is active)
 2. Send "Hello"
 3. Observe whether first message disappears only in new conversation
 
 **Console Output to Capture**:
+
 - Check if conversation ID is null/undefined before first message
 - Check if new conversation is created
 - Compare with TEST A results
@@ -232,62 +257,82 @@ If the first message disappears, look for logs AFTER SNAPSHOT-7 that indicate:
 Based on console output, classify the result into:
 
 ### A. Frontend React State Replacement
+
 **Evidence**:
+
 - Message count decreases after some operation
 - Message IDs change unexpectedly
 - State update replaces entire message array
 
 ### B. Stale State / Closure Issue
+
 **Evidence**:
+
 - Logs show stale message count in closure
 - Functional state update using old value
 - Timestamps show out-of-order operations
 
 ### C. Conversation ID Mismatch
+
 **Evidence**:
+
 - Conversation ID changes mid-operation
 - Messages added to wrong conversation
 - Multiple conversation IDs in single operation
 
 ### D. Backend Persistence Failure
+
 **Evidence**:
+
 - `[DEBUG-ADDMESSAGE-AFTER]` shows error
 - Backend message ID is null/undefined
 - Persistence error in console
 
 ### E. History Reload Replacing Local State
+
 **Evidence**:
+
 - `[DEBUG-LOADCONVS-*]` appears after message addition
 - Message count drops from N to 0 after load
 - Conversation restored with empty message array
 
 ### F. Conversation Restore/Rehydration Issue
+
 **Evidence**:
+
 - `[DEBUG-LOADCONVS-RESTORE]` appears
 - `[DEBUG-LOADCONVS-RESTORE-WARNING]` appears
 - Messages disappear after restore
 - No automatic message loading triggered
 
 ### G. Message Deduplication/ID Collision
+
 **Evidence**:
+
 - Duplicate message IDs in logs
 - Same ID used for user and assistant message
 - Deduplication logic removes wrong message
 
 ### H. Component Remount/Reset
+
 **Evidence**:
+
 - Component unmount/mount logs
 - State reset to initial values
 - useEffect triggers unexpectedly
 
 ### I. API Response Reconciliation Bug
+
 **Evidence**:
+
 - API response replaces local state
 - Response data overwrites message array
 - Reconciliation logic removes user message
 
 ### J. Cannot Reproduce / Insufficient Runtime Evidence
+
 **Evidence**:
+
 - All logs show correct sequence
 - Message count remains correct throughout
 - No unexpected state changes
@@ -300,27 +345,32 @@ Based on console output, classify the result into:
 The previous audit identified this potential issue:
 
 **Code Path**:
+
 ```
 useConversationManager.ts lines 50-56
 ```
 
 **Issue**:
+
 - `loadConversationsFromBackend` restores last active conversation from localStorage
 - Comment says messages will be loaded separately
 - **BUT**: No automatic trigger to load messages
 - ChatInterface does not call `loadMessagesForConversation`
 
 **Diagnostic Log to Watch**:
+
 ```
 [DEBUG-LOADCONVS-RESTORE-WARNING] - Messages NOT automatically loaded for restored conversation ID: <id>
 ```
 
 **If This Appears**:
+
 - It confirms the conversation restore issue
 - Messages will disappear on page refresh
 - This is NOT the cause of disappearance during initial message flow (unless triggered unexpectedly)
 
 **If This Does Not Appear**:
+
 - Conversation restore is not the cause
 - Look for other diagnostic triggers
 
@@ -331,6 +381,7 @@ useConversationManager.ts lines 50-56
 ### How to Verify
 
 **Using Browser DevTools**:
+
 1. After sending first message and receiving AI response
 2. Open Network tab in DevTools
 3. Look for POST request to `/api/v1/conversations/<id>/messages`
@@ -339,6 +390,7 @@ useConversationManager.ts lines 50-56
 6. Check response contains assistant message with ID
 
 **Using API Directly** (optional):
+
 ```bash
 # After sending a message, retrieve conversation
 curl http://localhost:4000/api/v1/conversations/<conversation-id> \
@@ -346,14 +398,17 @@ curl http://localhost:4000/api/v1/conversations/<conversation-id> \
 ```
 
 **Expected Result**:
+
 - Both user and assistant messages should be present in backend
 - Message IDs should match those in frontend logs
 
 **If Backend Missing Messages**:
+
 - Backend persistence bug
 - Fix required in backend API
 
 **If Backend Has Messages but Frontend Does Not**:
+
 - Frontend state bug
 - History retrieval bug
 - State synchronization bug

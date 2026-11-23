@@ -21,15 +21,16 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 
 **Verified Counts** (from actual files):
 
-| Dataset | Location | Size | Conversations | Status |
-|---------|----------|------|---------------|--------|
-| Pilot Dataset | pilots/b4-b2-p1/pilot_dataset.json | 12.9 KB | 9 | Original human-authored |
-| Expansion Dataset | pilots/b4-b2-p1/pilot_dataset_expansion_drafts.json | 95.1 KB | 71 | Original drafts |
-| Combined for Review | pilots/b4-b2-p1/combined_for_review.json | 109.6 KB | 80 | Combined for review |
-| Training Data v2 | train_v2.json | 149.0 KB | 502 messages | Training data (no conversations) |
-| Conversational Data | conversational_data.json | 5.1 KB | - | Legacy format |
+| Dataset             | Location                                            | Size     | Conversations | Status                           |
+| ------------------- | --------------------------------------------------- | -------- | ------------- | -------------------------------- |
+| Pilot Dataset       | pilots/b4-b2-p1/pilot_dataset.json                  | 12.9 KB  | 9             | Original human-authored          |
+| Expansion Dataset   | pilots/b4-b2-p1/pilot_dataset_expansion_drafts.json | 95.1 KB  | 71            | Original drafts                  |
+| Combined for Review | pilots/b4-b2-p1/combined_for_review.json            | 109.6 KB | 80            | Combined for review              |
+| Training Data v2    | train_v2.json                                       | 149.0 KB | 502 messages  | Training data (no conversations) |
+| Conversational Data | conversational_data.json                            | 5.1 KB   | -             | Legacy format                    |
 
 **Language Distribution (Combined 80 conversations)**:
+
 - Bengali: 13
 - English: 50
 - Mixed: 17
@@ -38,6 +39,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **Dataset Schema**: Version 2.0 defined in `dataset_schema.py`
 
 **Existing Tools**:
+
 - Validation: `dataset_validator.py`
 - Processing: `dataset_processor.py`
 - Review CLI: `human_review_cli.py`
@@ -45,11 +47,13 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 - Training Adapters: `training_adapter.py`, `training_adapter_compatible.py`
 
 **Human Review Status**:
+
 - 80 conversations pending review
 - 0 genuinely human-approved
 - CLI review workflow implemented and tested
 
 **Duplicate and Overlapping Datasets**:
+
 - Multiple legacy datasets (train_final.json, merged_train.json, conversational_data.json)
 - Multiple public dataset versions (v1.0, v1.0_cleaned)
 - No deduplication performed across datasets
@@ -65,12 +69,14 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **Total Required**: ~95,000 examples across all capabilities
 
 **By Language**:
+
 - Bengali: 20,000+ conversations
 - English: 30,000+ conversations
 - Banglish: 10,000+ conversations
 - Code-switching: 5,000+ conversations
 
 **By Domain**:
+
 - General Conversation: 30,000
 - General Knowledge: 10,000
 - Science: 5,000
@@ -82,6 +88,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 - Plus 15 other domains
 
 **By Skill Type**:
+
 - Conversational Understanding: 30,000
 - Instruction Following: 10,000
 - Multi-turn Conversations: 20,000
@@ -92,6 +99,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 - Plus 8 other skill types
 
 **Current vs Required**:
+
 - Current: 80 conversations
 - Required: 95,000 examples
 - Gap: 99.9%
@@ -103,21 +111,25 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 ### Critical Finding: STORAGE CONSTRAINT
 
 **Current Disk Space**:
+
 - **C: Drive**: 2.9 GB free (119 GB total)
 - **D: Drive**: 50 MB free (29.7 GB total) — ESSENTIALLY FULL
 
 **Estimated Storage Requirements**:
+
 - Raw data (95,000 conversations): ~250 MB
 - Processed data: ~700 MB
 - Backups: ~700 MB
 - **Total with backup**: ~1.4 GB
 
 **Growth Over Time**:
+
 - Version 1.0: ~1.4 GB
 - Version 2.0: ~2.8 GB
 - Version 3.0: ~4.2 GB
 
 **Risk Analysis**:
+
 - C: drive has 2.9 GB free
 - Required minimum is 1.4 GB (single version)
 - With growth, will exceed capacity in 2-3 versions
@@ -134,6 +146,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **Reason**: Identifying and downloading public datasets would require storage space that is not available.
 
 **Note**: Once storage is addressed, the following sources should be investigated:
+
 - Hugging Face datasets (with license verification)
 - Bengali language corpora
 - Multilingual conversation datasets
@@ -157,12 +170,14 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **Status**: EXISTING TOOLS REVIEWED
 
 **Existing Tools**:
+
 - `dataset_validator.py`: Schema validation
 - `dataset_processor.py`: Data processing
 - `quality_analyzer.py`: Quality analysis
 - `human_review_cli.py`: Human review workflow
 
 **Current Data Quality**:
+
 - 80 conversations available
 - Schema compliant
 - Metadata mostly correct (expansion metadata has discrepancy)
@@ -177,12 +192,14 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **Status**: WORKFLOW IMPLEMENTED, NOT EXECUTED
 
 **Existing Workflow**:
+
 - CLI-based review workflow implemented
 - Quality gates defined
 - Approval integrity enforced
 - Review decision storage designed
 
 **Current Status**:
+
 - 80 conversations pending review
 - 0 genuinely human-approved
 - Zero records approved during implementation
@@ -194,6 +211,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 ## Files Created or Modified
 
 **Created**:
+
 1. `docs/ai-core/DATA_COLLECTION_MASTER_STRATEGY.md` — Data requirements and strategy
 2. `docs/ai-core/DATA_FOUNDATION_AUDIT_AND_RESOURCE_REPORT.md` — This report
 
@@ -219,7 +237,8 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 
 **Impact**: Cannot download or store required 95,000 examples
 
-**Required Action**: 
+**Required Action**:
+
 1. Acquire external storage (1-2 TB external HDD/SSD)
 2. Or configure cloud storage for datasets
 3. Or implement incremental download-process-delete workflow
@@ -267,36 +286,37 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 
 **Current Status**:
 
-| Language | Required | Current | Status |
-|----------|----------|---------|--------|
-| Bengali | 20,000 | 13 | 0.07% - CRITICAL GAP |
-| English | 30,000 | 50 | 0.17% - CRITICAL GAP |
-| Banglish | 10,000 | 17 | 0.17% - CRITICAL GAP |
-| Code-Switching | 5,000 | 0 | 0% - CRITICAL GAP |
+| Language       | Required | Current | Status               |
+| -------------- | -------- | ------- | -------------------- |
+| Bengali        | 20,000   | 13      | 0.07% - CRITICAL GAP |
+| English        | 30,000   | 50      | 0.17% - CRITICAL GAP |
+| Banglish       | 10,000   | 17      | 0.17% - CRITICAL GAP |
+| Code-Switching | 5,000    | 0       | 0% - CRITICAL GAP    |
 
-| Domain | Required | Current | Status |
-|--------|----------|---------|--------|
-| General Conversation | 30,000 | 80 | 0.27% - CRITICAL GAP |
-| General Knowledge | 10,000 | 0 | 0% - HIGH GAP |
-| Logical Reasoning | 5,000 | 0 | 0% - CRITICAL GAP |
-| Problem-Solving | 5,000 | 0 | 0% - CRITICAL GAP |
-| Mathematics | 3,000 | 0 | 0% - HIGH GAP |
-| Computer Science | 3,000 | 0 | 0% - HIGH GAP |
-| All Other Domains | 34,000 | 0 | 0% - VARIED GAPS |
+| Domain               | Required | Current | Status               |
+| -------------------- | -------- | ------- | -------------------- |
+| General Conversation | 30,000   | 80      | 0.27% - CRITICAL GAP |
+| General Knowledge    | 10,000   | 0       | 0% - HIGH GAP        |
+| Logical Reasoning    | 5,000    | 0       | 0% - CRITICAL GAP    |
+| Problem-Solving      | 5,000    | 0       | 0% - CRITICAL GAP    |
+| Mathematics          | 3,000    | 0       | 0% - HIGH GAP        |
+| Computer Science     | 3,000    | 0       | 0% - HIGH GAP        |
+| All Other Domains    | 34,000   | 0       | 0% - VARIED GAPS     |
 
-| Skill Type | Required | Current | Status |
-|------------|----------|---------|--------|
-| Conversational Understanding | 30,000 | 80 | 0.27% - CRITICAL GAP |
-| Instruction Following | 10,000 | 0 | 0% - CRITICAL GAP |
-| Multi-turn Conversations | 20,000 | 80 | 0.4% - CRITICAL GAP |
-| Step-by-Step Reasoning | 5,000 | 0 | 0% - CRITICAL GAP |
-| All Other Skills | 30,000 | 0 | 0% - VARIED GAPS |
+| Skill Type                   | Required | Current | Status               |
+| ---------------------------- | -------- | ------- | -------------------- |
+| Conversational Understanding | 30,000   | 80      | 0.27% - CRITICAL GAP |
+| Instruction Following        | 10,000   | 0       | 0% - CRITICAL GAP    |
+| Multi-turn Conversations     | 20,000   | 80      | 0.4% - CRITICAL GAP  |
+| Step-by-Step Reasoning       | 5,000    | 0       | 0% - CRITICAL GAP    |
+| All Other Skills             | 30,000   | 0       | 0% - VARIED GAPS     |
 
 ---
 
 ## License and Provenance Status
 
 **Current Datasets**:
+
 - Pilot datasets: PROJECT_OWNED ✅
 - Expansion drafts: PROJECT_OWNED ✅
 - Training data v2: License status unclear ❌
@@ -309,6 +329,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 ## Data Quality Findings
 
 **Current 80 Conversations**:
+
 - Schema compliant ✅
 - Language labeled ✅
 - Domain labeled ✅
@@ -343,10 +364,12 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 ## Storage Capacity and Growth Estimate
 
 **Current Free Space**:
+
 - C: Drive: 2.9 GB
 - D: Drive: 50 MB (essentially full)
 
 **Required for Full Dataset**:
+
 - Single version: 1.4 GB
 - With growth: 4.2 GB (3 versions)
 
@@ -362,6 +385,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 2. `DATA_FOUNDATION_AUDIT_AND_RESOURCE_REPORT.md` — This report
 
 **Not Created** (blocked by storage constraint):
+
 - DATA_SOURCE_AND_LICENSE_REGISTRY.md
 - DATASET_COVERAGE_MATRIX.md
 - DATA_STORAGE_ARCHITECTURE.md
@@ -379,6 +403,7 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **BLOCKED — STORAGE CONSTRAINT**
 
 **Summary**:
+
 - Baseline inventory complete ✅
 - Data requirements defined ✅
 - Storage constraints identified ❌ CRITICAL BLOCKER
@@ -390,12 +415,14 @@ A comprehensive audit of the existing NexusAI dataset foundation was performed. 
 **Critical Blocker**: Insufficient disk space (2.9 GB free vs 1.4 GB minimum required)
 
 **Recommended Immediate Actions**:
+
 1. Acquire external storage (1-2 TB)
 2. Approve current 80 conversations for Phase 1 training
 3. Begin human data collection (4,920 additional conversations)
 4. Execute human review workflow
 
 **Cannot Proceed With**:
+
 - Large-scale public dataset downloads
 - Synthetic data generation at scale
 - Full dataset foundation (95,000 examples)

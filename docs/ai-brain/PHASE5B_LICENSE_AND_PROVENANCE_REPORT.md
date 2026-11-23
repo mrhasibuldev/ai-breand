@@ -16,25 +16,28 @@ All datasets have been verified against their original authoritative sources. GS
 
 ### A.1 Complete License Table
 
-| Dataset | Source | License | License URL | Commercial | Attribution | Share-Alike | Verification Status |
-|---------|--------|---------|-------------|------------|-------------|------------|---------------------|
-| GSM8K | OpenAI GitHub | MIT | https://github.com/openai/grade-school-math | ✅ YES | No | No | ✅ VERIFIED |
-| MATH | Hendrycks GitHub | MIT | https://github.com/hendrycks/math/blob/main/LICENSE | ✅ YES | No | No | ✅ VERIFIED |
-| Dolly | Databricks HuggingFace | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | ✅ YES (conditional) | Yes | Yes | ✅ VERIFIED |
-| Wikipedia | Wikipedia API | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | ✅ YES (conditional) | Yes | Yes | ✅ VERIFIED |
-| Alpaca | Stanford Alpaca | CC BY-NC 4.0 | https://github.com/tatsu-lab/stanford_alpaca/blob/main/DATA_LICENSE | ❌ NO | Yes | No | ✅ VERIFIED |
+| Dataset   | Source                 | License      | License URL                                                         | Commercial           | Attribution | Share-Alike | Verification Status |
+| --------- | ---------------------- | ------------ | ------------------------------------------------------------------- | -------------------- | ----------- | ----------- | ------------------- |
+| GSM8K     | OpenAI GitHub          | MIT          | https://github.com/openai/grade-school-math                         | ✅ YES               | No          | No          | ✅ VERIFIED         |
+| MATH      | Hendrycks GitHub       | MIT          | https://github.com/hendrycks/math/blob/main/LICENSE                 | ✅ YES               | No          | No          | ✅ VERIFIED         |
+| Dolly     | Databricks HuggingFace | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/                     | ✅ YES (conditional) | Yes         | Yes         | ✅ VERIFIED         |
+| Wikipedia | Wikipedia API          | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/                     | ✅ YES (conditional) | Yes         | Yes         | ✅ VERIFIED         |
+| Alpaca    | Stanford Alpaca        | CC BY-NC 4.0 | https://github.com/tatsu-lab/stanford_alpaca/blob/main/DATA_LICENSE | ❌ NO                | Yes         | No          | ✅ VERIFIED         |
 
 ### A.2 Commercial Eligibility Classification
 
 **APPROVED** (Unrestricted Commercial Use):
+
 - GSM8K (MIT)
 - MATH (MIT)
 
 **CONDITIONAL** (Commercial with Attribution/Share-Alike):
+
 - Dolly (CC BY-SA 3.0)
 - Wikipedia (CC BY-SA 3.0)
 
 **NON-COMMERCIAL** (Not for Commercial Use):
+
 - Alpaca (CC BY-NC 4.0)
 
 ---
@@ -47,6 +50,7 @@ All datasets have been verified against their original authoritative sources. GS
 **Repository License**: MIT
 **Dataset License**: MIT
 **Evidence**:
+
 - GitHub repository license file
 - HuggingFace dataset card (license: mit)
 - TensorFlow Datasets catalog (license: mit)
@@ -62,6 +66,7 @@ All datasets have been verified against their original authoritative sources. GS
 **Repository License**: MIT
 **Dataset License**: MIT
 **Evidence**:
+
 - LICENSE file in repository (MIT License text)
 - HuggingFace dataset card (license: mit)
 - ArXiv paper (legal compliance section)
@@ -75,6 +80,7 @@ All datasets have been verified against their original authoritative sources. GS
 **Source**: https://huggingface.co/datasets/databricks/databricks-dolly-15k
 **Dataset License**: CC BY-SA 3.0
 **Evidence**:
+
 - Databricks blog post (explicitly states commercial use allowed)
 - HuggingFace dataset card (license: cc-by-sa-3.0)
 - TensorFlow Datasets catalog (license: cc-by-sa-3.0)
@@ -90,6 +96,7 @@ All datasets have been verified against their original authoritative sources. GS
 **Source**: Wikipedia API
 **License**: CC BY-SA 3.0
 **Evidence**:
+
 - Wikipedia licensing policy
 - Collection manifest (license: CC BY-SA 3.0)
 
@@ -103,6 +110,7 @@ All datasets have been verified against their original authoritative sources. GS
 **Repository License**: Apache 2.0 (code only)
 **Dataset License**: CC BY-NC 4.0
 **Evidence**:
+
 - DATA_LICENSE file (explicitly CC BY-NC 4.0)
 - Datasheet (states dataset should not be used for commercial purposes)
 - Repository README (states dataset is CC BY NC 4.0 for research use only)
@@ -118,6 +126,7 @@ All datasets have been verified against their original authoritative sources. GS
 ### C.1 Collected Datasets
 
 **GSM8K**:
+
 - Download URL: https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/train.jsonl
 - Download URL: https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl
 - Collection Date: 2026-11-03T18:40:27
@@ -125,6 +134,7 @@ All datasets have been verified against their original authoritative sources. GS
 - Manifest: `collected/manifests/gsm8k_manifest.json`
 
 **Dolly**:
+
 - Download URL: https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/main/databricks-dolly-15k.jsonl
 - Collection Date: 2026-11-03T18:40:44
 - SHA-256: Computed
@@ -133,6 +143,7 @@ All datasets have been verified against their original authoritative sources. GS
 ### C.2 Metadata Preserved
 
 For each dataset:
+
 - Source URL
 - License
 - License URL
@@ -151,23 +162,28 @@ For each dataset:
 ### D.1 Approved for Commercial Training
 
 **APPROVED**:
+
 - ✅ GSM8K (MIT, no restrictions)
 
 **CONDITIONAL**:
+
 - ⚠️ Dolly (CC BY-SA 3.0, attribution + share-alike required)
 - ⚠️ Wikipedia (CC BY-SA 3.0, attribution + share-alike required)
 
 **NOT APPROVED**:
+
 - ❌ Alpaca (CC BY-NC 4.0, non-commercial only)
 
 ### D.2 Share-Alike Implications
 
 **CC BY-SA 3.0 Impact**:
+
 - Models trained on CC BY-SA data may need to be released under CC BY-SA 3.0
 - This may conflict with closed-source commercial model licensing
 - Legal review recommended before training closed-source commercial models on Dolly or Wikipedia
 
 **MIT Impact**:
+
 - No share-alike requirements
 - Models can be closed-source commercial
 - Attribution optional but recommended

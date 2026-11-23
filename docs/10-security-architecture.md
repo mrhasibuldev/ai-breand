@@ -75,15 +75,15 @@ Every arrow is a trust transition with authenticated identity, allow-listed prot
 
 ## 4. Control planes
 
-| Plane | Responsibilities | Failure posture |
-| --- | --- | --- |
-| Identity | Registration, verification, session issuance/rotation/revocation, MFA/step-up hooks | Deny protected operations |
-| Authorization | Role, scope, account ownership, lifecycle, consent, break-glass | Deny by default; IDOR-safe response |
-| Data protection | Encryption, field protection, backups, key/secrets management | Stop sensitive writes if keys/policy unavailable |
-| Application/API | Validation, rate limits, CSRF/CORS, output encoding, idempotency | Stable safe error; no partial claim |
-| AI/tool | Context minimization, prompt isolation, tool allow-list, response validation | Fail closed for high-risk/memory/tool paths |
-| Governance | Policy versioning, audit, retention, incident and safety review | Prevent unreviewed privileged/safety release |
-| Detection/recovery | Logs, metrics, alerts, incident response, restore testing | Preserve evidence and contain scope |
+| Plane              | Responsibilities                                                                    | Failure posture                                  |
+| ------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Identity           | Registration, verification, session issuance/rotation/revocation, MFA/step-up hooks | Deny protected operations                        |
+| Authorization      | Role, scope, account ownership, lifecycle, consent, break-glass                     | Deny by default; IDOR-safe response              |
+| Data protection    | Encryption, field protection, backups, key/secrets management                       | Stop sensitive writes if keys/policy unavailable |
+| Application/API    | Validation, rate limits, CSRF/CORS, output encoding, idempotency                    | Stable safe error; no partial claim              |
+| AI/tool            | Context minimization, prompt isolation, tool allow-list, response validation        | Fail closed for high-risk/memory/tool paths      |
+| Governance         | Policy versioning, audit, retention, incident and safety review                     | Prevent unreviewed privileged/safety release     |
+| Detection/recovery | Logs, metrics, alerts, incident response, restore testing                           | Preserve evidence and contain scope              |
 
 ## 5. Network and service security requirements
 
@@ -186,16 +186,16 @@ No provider is selected by this phase.
 
 ## 12. Security control ownership
 
-| Control family | Recommended accountable function | Current status |
-| --- | --- | --- |
-| Identity/authentication | Security + Engineering | Exact provider/MFA policy TBD |
-| Authorization/RBAC | Security + Service owners | Logical matrix defined in Phase 10; staffing/approvers TBD |
-| Privacy/retention | Privacy/Legal + Product | Jurisdiction and periods TBD |
-| Memory lifecycle | Privacy + Data/Platform | Propagation evidence design required |
-| AI/tool security | AI Safety + Security | Provider and evaluation thresholds TBD |
-| Safety governance | Named Safety Owner | Owner is TBD; role recommended |
-| Incident response | Security Incident Commander | Staffing/on-call model TBD |
-| Backup/DR | Platform/Operations | RTO/RPO and recovery authority TBD |
+| Control family          | Recommended accountable function | Current status                                             |
+| ----------------------- | -------------------------------- | ---------------------------------------------------------- |
+| Identity/authentication | Security + Engineering           | Exact provider/MFA policy TBD                              |
+| Authorization/RBAC      | Security + Service owners        | Logical matrix defined in Phase 10; staffing/approvers TBD |
+| Privacy/retention       | Privacy/Legal + Product          | Jurisdiction and periods TBD                               |
+| Memory lifecycle        | Privacy + Data/Platform          | Propagation evidence design required                       |
+| AI/tool security        | AI Safety + Security             | Provider and evaluation thresholds TBD                     |
+| Safety governance       | Named Safety Owner               | Owner is TBD; role recommended                             |
+| Incident response       | Security Incident Commander      | Staffing/on-call model TBD                                 |
+| Backup/DR               | Platform/Operations              | RTO/RPO and recovery authority TBD                         |
 
 ## 13. Phase boundary
 

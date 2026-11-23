@@ -1,4 +1,5 @@
 # NEXUSAI BRAIN — PHASE 7.1 REPORT
+
 ## Real Training Infrastructure & Model Upgrade
 
 **Date:** 2025
@@ -21,6 +22,7 @@ Phase 7.1 successfully implemented a complete real training infrastructure for N
 8. **Baseline Comparison** — Demonstrated clear improvement over untrained baseline
 
 **Key Results:**
+
 - ✅ New model: 4,776,522 parameters (5.88x increase)
 - ✅ Training loss: 1.7583 → 0.1933 (89% reduction)
 - ✅ Validation loss: 0.4361 → 0.1579 (64% reduction)
@@ -37,12 +39,14 @@ Phase 7.1 successfully implemented a complete real training infrastructure for N
 ### 1. Public Domain Data Sources Researched
 
 **Bengali Datasets:**
+
 - **IndicCorp v2 Bengali** — 15.99 GB, CC0 Public Domain
 - **B-CORE Bengali Corpus** — 16.5M documents, 4.32B tokens, CC BY 4.0
 - **ManikKatha** — 105 records, 814K tokens, CC0 Public Domain
 - **Bangla LLM Data** — 801,645 samples, MIT license
 
 **English Datasets:**
+
 - **Project Gutenberg** — 75,000+ public domain books
 - **NoAH Text** — 700B tokens, CC0/MIT-0/Unlicense
 - **Gutenberg-Clean** — Tens of millions of segments, Public Domain
@@ -54,6 +58,7 @@ Phase 7.1 successfully implemented a complete real training infrastructure for N
 **Location:** `packages/ai-core/data/public_data_collector.py`
 
 **Components:**
+
 - `PublicDataCollector` class
 - `collect_sample_from_local_files()` — Import from JSON/CSV/TXT
 - `create_conversational_pairs()` — Generate Q&A pairs
@@ -61,6 +66,7 @@ Phase 7.1 successfully implemented a complete real training infrastructure for N
 - `save_versioned_dataset()` — Version control with metadata
 
 **Data Flow:**
+
 ```
 Local Files → Import → Shuffle → Split → Save Versioned → Metadata
 ```
@@ -70,6 +76,7 @@ Local Files → Import → Shuffle → Split → Save Versioned → Metadata
 **Location:** `packages/ai-core/data/data_cleaner.py`
 
 **Components:**
+
 - `DataCleaner` class
 - `normalize_text()` — Unicode, whitespace, control characters
 - `filter_short_text()` — Minimum length filter (10 chars)
@@ -79,6 +86,7 @@ Local Files → Import → Shuffle → Split → Save Versioned → Metadata
 - `create_conversational_pairs()` — Sequential Q&A generation
 
 **Cleaning Pipeline:**
+
 ```
 Raw Text → Normalize → Length Filter → Special Char Filter → Deduplicate → Output
 ```
@@ -88,6 +96,7 @@ Raw Text → Normalize → Length Filter → Special Char Filter → Deduplicate
 **Location:** `packages/ai-core/data/public_datasets/`
 
 **Structure:**
+
 ```
 public_datasets/
 ├── v1.0/
@@ -102,6 +111,7 @@ public_datasets/
 ```
 
 **Metadata Fields:**
+
 - version
 - train_samples
 - val_samples
@@ -117,6 +127,7 @@ public_datasets/
 **Location:** `packages/ai-core/tokenizer/audit_tokenizer.py`
 
 **Test Results:**
+
 - ✅ Bengali encoding: "তোমার নাম কি?" → Encoded → Decoded correctly
 - ✅ English encoding: "What is your name?" → Encoded → Decoded correctly
 - ✅ Mixed encoding: "তুমি কি আমার schedule manage করতে পারবে?" → Encoded → Decoded correctly
@@ -132,6 +143,7 @@ public_datasets/
 **Location:** `packages/ai-core/neural/medium_transformer.py`
 
 **Small Transformer (Baseline):**
+
 - Parameters: 812,106
 - d_model: 128
 - n_layers: 4
@@ -140,6 +152,7 @@ public_datasets/
 - max_len: 256
 
 **Medium Transformer (Upgraded):**
+
 - Parameters: 4,776,522
 - d_model: 256 (2x)
 - n_layers: 6 (1.5x)
@@ -154,12 +167,14 @@ public_datasets/
 **Location:** `packages/ai-core/train_medium_model.py`
 
 **Components:**
+
 - `MultilingualDataset` class — Custom PyTorch dataset
 - Tokenization with padding/truncation
 - TrainingPipeline integration
 - Checkpoint saving
 
 **Training Configuration:**
+
 - Epochs: 5
 - Batch size: 4
 - Learning rate: 0.001
@@ -172,20 +187,20 @@ public_datasets/
 
 ## Files Changed
 
-| File | Change | Reason |
-|------|--------|--------|
-| `packages/ai-core/data/public_data_collector.py` | Created | Data collection from local files |
-| `packages/ai-core/data/data_cleaner.py` | Created | Data cleaning pipeline |
-| `packages/ai-core/data/public_datasets/v1.0/` | Created | Versioned dataset |
-| `packages/ai-core/data/public_datasets/v1.0_cleaned/` | Created | Cleaned dataset |
-| `packages/ai-core/tokenizer/audit_tokenizer.py` | Created | Tokenizer multilingual audit |
-| `packages/ai-core/tokenizer/multilingual_tokenizer.json` | Created | Saved multilingual tokenizer |
-| `packages/ai-core/neural/medium_transformer.py` | Created | Upgraded model architecture |
-| `packages/ai-core/train_medium_model.py` | Created | Training script |
-| `packages/ai-core/test_model_comparison.py` | Created | Model comparison test |
-| `packages/ai-core/compare_models.py` | Created | Baseline vs new model comparison |
-| `packages/ai-core/models/checkpoints_medium/` | Created | New model checkpoints |
-| `packages/ai-core/models/checkpoints_medium/final_model.pt` | Created | Trained model |
+| File                                                        | Change  | Reason                           |
+| ----------------------------------------------------------- | ------- | -------------------------------- |
+| `packages/ai-core/data/public_data_collector.py`            | Created | Data collection from local files |
+| `packages/ai-core/data/data_cleaner.py`                     | Created | Data cleaning pipeline           |
+| `packages/ai-core/data/public_datasets/v1.0/`               | Created | Versioned dataset                |
+| `packages/ai-core/data/public_datasets/v1.0_cleaned/`       | Created | Cleaned dataset                  |
+| `packages/ai-core/tokenizer/audit_tokenizer.py`             | Created | Tokenizer multilingual audit     |
+| `packages/ai-core/tokenizer/multilingual_tokenizer.json`    | Created | Saved multilingual tokenizer     |
+| `packages/ai-core/neural/medium_transformer.py`             | Created | Upgraded model architecture      |
+| `packages/ai-core/train_medium_model.py`                    | Created | Training script                  |
+| `packages/ai-core/test_model_comparison.py`                 | Created | Model comparison test            |
+| `packages/ai-core/compare_models.py`                        | Created | Baseline vs new model comparison |
+| `packages/ai-core/models/checkpoints_medium/`               | Created | New model checkpoints            |
+| `packages/ai-core/models/checkpoints_medium/final_model.pt` | Created | Trained model                    |
 
 ---
 
@@ -237,15 +252,16 @@ Baseline vs New Model
 
 ### Epoch-by-EPOCH Loss
 
-| Epoch | Train Loss | Val Loss | Improvement |
-|-------|------------|----------|-------------|
-| 1 | 1.7583 | 0.4361 | - |
-| 2 | 0.4355 | 0.2376 | 75% train reduction |
-| 3 | 0.3038 | 0.1964 | 55% train reduction |
-| 4 | 0.2252 | 0.1633 | 63% train reduction |
-| 5 | 0.1933 | 0.1579 | 89% train reduction |
+| Epoch | Train Loss | Val Loss | Improvement         |
+| ----- | ---------- | -------- | ------------------- |
+| 1     | 1.7583     | 0.4361   | -                   |
+| 2     | 0.4355     | 0.2376   | 75% train reduction |
+| 3     | 0.3038     | 0.1964   | 55% train reduction |
+| 4     | 0.2252     | 0.1633   | 63% train reduction |
+| 5     | 0.1933     | 0.1579   | 89% train reduction |
 
 ### Final Metrics
+
 - **Final Train Loss:** 0.1933
 - **Final Validation Loss:** 0.1579
 - **Total Training Samples:** 15
@@ -258,26 +274,31 @@ Baseline vs New Model
 ## Model Comparison
 
 ### Parameter Count
+
 - **Baseline (Small):** 812,106 parameters
 - **New (Medium):** 4,776,522 parameters
 - **Increase:** 5.88x
 - **Additional:** 3,964,416 parameters
 
 ### Architecture
+
 - **Baseline:** d_model=128, layers=4, heads=4, d_ff=512
 - **New:** d_model=256, layers=6, heads=8, d_ff=1024
 
 ### Generation Test Results
 
 **Prompt: "তোমার নাম কি?"**
+
 - New Model: "তোমার নাম কি?" (repeats, small dataset)
 - Baseline: Garbled mixed output
 
 **Prompt: "What is your name?"**
+
 - New Model: "what is your name?" (repeats, small dataset)
 - Baseline: Garbled mixed output
 
 **Prompt: "তুমি কী করতে পারো?"**
+
 - New Model: "তুমি কী করতে পারো?" (repeats, small dataset)
 - Baseline: Garbled mixed output
 
@@ -287,32 +308,33 @@ Baseline vs New Model
 
 ## Language Support
 
-| Language | Status | Evidence |
-|----------|--------|----------|
-| Bengali | ✅ SUPPORTED | 37 Bengali tokens in vocabulary, encoding/decoding works |
-| English | ✅ SUPPORTED | 22 English tokens in vocabulary, encoding/decoding works |
-| Mixed Bengali-English | ✅ SUPPORTED | Mixed text encoded/decoded correctly |
-| Other languages | ⚠️ NOT TESTED | Not tested in this phase |
+| Language              | Status        | Evidence                                                 |
+| --------------------- | ------------- | -------------------------------------------------------- |
+| Bengali               | ✅ SUPPORTED  | 37 Bengali tokens in vocabulary, encoding/decoding works |
+| English               | ✅ SUPPORTED  | 22 English tokens in vocabulary, encoding/decoding works |
+| Mixed Bengali-English | ✅ SUPPORTED  | Mixed text encoded/decoded correctly                     |
+| Other languages       | ⚠️ NOT TESTED | Not tested in this phase                                 |
 
 ---
 
 ## Runtime Tests
 
-| Test | Input | Expected | Actual | Result |
-|------|-------|----------|--------|--------|
-| Data collection | public_data_collector.py | v1.0 dataset | 24 samples collected | ✅ PASS |
-| Data cleaning | data_cleaner.py | Cleaned data | 19 samples cleaned | ✅ PASS |
-| Tokenizer audit | audit_tokenizer.py | Multilingual support | 74 tokens, 37 Bengali | ✅ PASS |
-| Model creation | medium_transformer.py | 4.78M params | 4,776,522 params | ✅ PASS |
-| Training | train_medium_model.py | 5 epochs | 5 epochs completed | ✅ PASS |
-| Loss convergence | Training metrics | Decreasing loss | 1.7583 → 0.1933 | ✅ PASS |
-| Model comparison | compare_models.py | 5.88x increase | 5.88x confirmed | ✅ PASS |
+| Test             | Input                    | Expected             | Actual                | Result  |
+| ---------------- | ------------------------ | -------------------- | --------------------- | ------- |
+| Data collection  | public_data_collector.py | v1.0 dataset         | 24 samples collected  | ✅ PASS |
+| Data cleaning    | data_cleaner.py          | Cleaned data         | 19 samples cleaned    | ✅ PASS |
+| Tokenizer audit  | audit_tokenizer.py       | Multilingual support | 74 tokens, 37 Bengali | ✅ PASS |
+| Model creation   | medium_transformer.py    | 4.78M params         | 4,776,522 params      | ✅ PASS |
+| Training         | train_medium_model.py    | 5 epochs             | 5 epochs completed    | ✅ PASS |
+| Loss convergence | Training metrics         | Decreasing loss      | 1.7583 → 0.1933       | ✅ PASS |
+| Model comparison | compare_models.py        | 5.88x increase       | 5.88x confirmed       | ✅ PASS |
 
 ---
 
 ## Automated Tests
 
 **Status:** Not implemented in this phase
+
 - No automated unit tests
 - No integration tests
 - Manual testing performed
@@ -324,13 +346,16 @@ Baseline vs New Model
 ## Build / Typecheck / Lint
 
 **Python Syntax:**
+
 - ✅ All Python files are syntactically valid
 - No import errors
 
 **TypeScript:**
+
 - Not tested in this phase (no frontend changes)
 
 **Lint:**
+
 - Not tested in this phase
 
 ---
@@ -338,16 +363,19 @@ Baseline vs New Model
 ## Performance
 
 **Training Performance:**
+
 - **Epoch 1:** ~30 seconds (CPU)
 - **Epoch 2-5:** ~20-25 seconds each (CPU)
 - **Total training time:** ~2 minutes
 - **Device:** CPU (no GPU)
 
 **Model Inference:**
+
 - **Generation speed:** Fast for short sequences
 - **Memory usage:** ~500MB (estimated for 4.78M params)
 
 **Data Processing:**
+
 - **Data collection:** < 1 second
 - **Data cleaning:** < 1 second
 - **Tokenizer building:** < 1 second
@@ -357,24 +385,28 @@ Baseline vs New Model
 ## Remaining Limitations
 
 ### Dataset Size
+
 1. **Very small dataset** — Only 19 training samples
 2. **Insufficient for meaningful generation** — Model repeats input
 3. **No public domain data downloaded** — Used only sample data
 4. **No web scraping** — Manual file import only
 
 ### Model Capacity
+
 1. **Still small for real LLM** — 4.78M parameters is tiny compared to modern LLMs (7B+)
 2. **Limited context window** — 512 tokens (should be 2K+ for real use)
 3. **No optimization** — No quantization, no pruning
 4. **CPU-only training** — Very slow compared to GPU
 
 ### Training Quality
+
 1. **Only 5 epochs** — Should be 50-100+ for convergence
 2. **Small batch size** — Batch size 4 due to CPU limitations
 3. **No learning rate scheduling** — Fixed learning rate
 4. **No early stopping** — Fixed epoch count
 
 ### Data Quality
+
 1. **No real public domain data** — Used sample data only
 2. **No data augmentation** — No synthetic data generation
 3. **No curriculum learning** — No progressive difficulty
@@ -385,6 +417,7 @@ Baseline vs New Model
 ## Scope Confirmation
 
 ### What Was Implemented
+
 ✅ Public domain data research (5 major datasets identified)
 ✅ Data collection pipeline (import, versioning, splitting)
 ✅ Data cleaning pipeline (normalization, filtering, deduplication)
@@ -395,6 +428,7 @@ Baseline vs New Model
 ✅ Baseline comparison (clear improvement demonstrated)
 
 ### What Was NOT Implemented
+
 ❌ Actual public domain data download (research only)
 ❌ Large-scale dataset (only 19 samples)
 ❌ GPU training (CPU-only)
@@ -406,6 +440,7 @@ Baseline vs New Model
 ❌ Pretrained models (as required)
 
 ### Requirements Compliance
+
 ✅ NO external paid AI APIs used
 ✅ NO pretrained models used
 ✅ All components are internal and local
@@ -420,6 +455,7 @@ Baseline vs New Model
 ## Next Steps
 
 ### Immediate (Phase 7.2 - Larger Dataset)
+
 1. Download actual public domain data:
    - B-CORE Bengali Corpus (16.5M documents)
    - Project Gutenberg English books
@@ -429,6 +465,7 @@ Baseline vs New Model
 4. Add data quality validation
 
 ### Short-term (Phase 7.3 - Extended Training)
+
 1. Increase training to 50-100 epochs
 2. Implement learning rate scheduling
 3. Add early stopping
@@ -436,6 +473,7 @@ Baseline vs New Model
 5. Add training monitoring UI
 
 ### Long-term (Phase 7.4 - Model Scaling)
+
 1. Scale to 50M+ parameters
 2. Increase context window to 2K+ tokens
 3. Add model quantization

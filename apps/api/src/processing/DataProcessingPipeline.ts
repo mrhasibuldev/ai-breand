@@ -77,7 +77,7 @@ const DEFAULT_CONFIG: ProcessingConfig = {
   enableDeduplication: true,
   normalizeWhitespace: true,
   normalizeUnicode: true,
-  stripHTML: true
+  stripHTML: true,
 };
 
 export class DataProcessingPipeline {
@@ -100,7 +100,7 @@ export class DataProcessingPipeline {
       duplicate: 0,
       failed: 0,
       documents: [],
-      errors: []
+      errors: [],
     };
 
     for (const item of items) {
@@ -158,7 +158,9 @@ export class DataProcessingPipeline {
 
     // Step 5: Filtering
     if (qualityScore < this.config.minQualityScore) {
-      return this.createRejectedDocument(item, [`Quality score ${qualityScore} below threshold ${this.config.minQualityScore}`]);
+      return this.createRejectedDocument(item, [
+        `Quality score ${qualityScore} below threshold ${this.config.minQualityScore}`,
+      ]);
     }
 
     // Step 6: Create processed document
@@ -191,8 +193,8 @@ export class DataProcessingPipeline {
       ...(item.httpStatus ? { httpStatus: item.httpStatus } : {}),
       metadata: {
         licenseMetadata: item.licenseMetadata,
-        originalChecksum: item.checksum
-      }
+        originalChecksum: item.checksum,
+      },
     };
   }
 
@@ -224,7 +226,7 @@ export class DataProcessingPipeline {
 
     return {
       valid: reasons.length === 0,
-      reasons
+      reasons,
     };
   }
 
@@ -330,7 +332,7 @@ export class DataProcessingPipeline {
    * Count words
    */
   private countWords(content: string): number {
-    return content.split(/\s+/).filter(w => w.length > 0).length;
+    return content.split(/\s+/).filter((w) => w.length > 0).length;
   }
 
   /**
@@ -380,7 +382,7 @@ export class DataProcessingPipeline {
       qualityStatus: 'rejected',
       qualityReasons: reasons,
       ...(item.httpStatus ? { httpStatus: item.httpStatus } : {}),
-      metadata: {}
+      metadata: {},
     };
   }
 
@@ -412,7 +414,7 @@ export class DataProcessingPipeline {
       qualityStatus: 'duplicate',
       qualityReasons: ['duplicate_content'],
       ...(item.httpStatus ? { httpStatus: item.httpStatus } : {}),
-      metadata: {}
+      metadata: {},
     };
   }
 

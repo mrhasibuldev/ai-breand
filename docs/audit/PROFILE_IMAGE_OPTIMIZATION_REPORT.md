@@ -18,6 +18,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ## Phase 0: Existing Implementation Analysis
 
 ### Current Architecture
+
 - **Frontend**: Next.js 15 / React 19
 - **Backend**: Fastify API with Neon Object Storage
 - **Storage**: Neon Object Storage bucket `upload`
@@ -25,6 +26,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 - **Upload Limit**: 5MB server-side
 
 ### Current Upload Flow
+
 1. User selects file → `ProfileEdit.handleFileSelect`
 2. File validation (size, type)
 3. Direct upload to `/api/storage/avatar`
@@ -32,11 +34,13 @@ Implemented client-side image optimization using the browser's Canvas API to red
 5. Backend updates PostgreSQL with storage path
 
 ### Current Problem
+
 - Large images (3-4 MB) take longer to upload
 - No client-side optimization
 - Full-size images stored regardless of actual need
 
 ### Dependencies
+
 - No existing image processing libraries
 - Using browser Canvas API (no new dependencies required)
 
@@ -47,6 +51,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### New File: apps/web/lib/image-optimizer.ts
 
 **Features**:
+
 - Canvas-based image processing
 - Aspect-ratio-preserving resize
 - Adaptive quality compression
@@ -55,6 +60,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 - Performance metrics tracking
 
 **Optimization Settings**:
+
 - Maximum dimensions: 1600 × 1600 pixels
 - Initial quality: 0.85
 - Output format: WebP
@@ -62,6 +68,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 - Adaptive compression: Reduces quality incrementally if needed
 
 **Algorithm**:
+
 1. Load image using `createImageBitmap`
 2. Calculate new dimensions (maintain aspect ratio)
 3. Draw to Canvas with high-quality smoothing
@@ -76,22 +83,26 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### Implemented Settings
 
 **Resize**:
+
 - Max width: 1600px
 - Max height: 1600px
 - Aspect ratio: Preserved
 - Downsampling: Only when dimensions exceed limits
 
 **Compression**:
+
 - Initial quality: 0.85 (85%)
 - Adaptive: Reduces by 0.05 per iteration if needed
 - Minimum quality: 0.5 (50%)
 - Max iterations: 5
 
 **Format**:
+
 - Primary: WebP (better compression)
 - Fallback: If WebP not supported, uses original format
 
 **Size Targets**:
+
 - Preferred: 300-500 KB
 - Soft maximum: 1 MB
 - Quality priority: Higher than exact size
@@ -103,21 +114,25 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### Fallback Behavior
 
 **If optimization fails**:
+
 - Catches errors gracefully
 - Falls back to original file
 - Logs warning but continues upload
 
 **If optimized ≥ original**:
+
 - Detects size increase
 - Uses original file
 - Prevents unnecessary compression
 
 **If browser**:
+
 - Checks `createImageBitmap` support
 - Skips optimization if not supported
 - Uses original file
 
 **Validation**:
+
 - Validates blob creation
 - Validates file type
 - Never uploads corrupted data
@@ -129,20 +144,24 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### UI Changes in ProfileEdit.tsx
 
 **New States**:
+
 - `isOptimizing`: Separate from `isUploading`
 - `optimizationInfo`: Displays compression savings
 
 **Upload Button States**:
+
 - "Optimizing..." - During compression
 - "Uploading..." - During upload
 - Camera icon - Idle
 
 **Optimization Info Display**:
+
 - Shows size saved in KB
 - Shows percentage reduction
 - Example: "Optimized: Saved 2500 KB (75% reduction)"
 
 **Performance**:
+
 - Asynchronous processing (non-blocking)
 - Canvas runs in main thread but fast for typical images
 - Future: Could move to Web Worker for very large images
@@ -154,6 +173,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### No Backend Changes Required
 
 **Preserved**:
+
 - Existing `/api/storage/avatar` endpoint ✅
 - Existing authentication ✅
 - Existing Neon Object Storage bucket ✅
@@ -161,6 +181,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 - Existing file size validation ✅
 
 **Optimization Location**: Entirely client-side
+
 - Backend receives optimized file
 - Backend validates independently
 - Backend stores in Neon Storage
@@ -175,6 +196,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### Metrics Tracked
 
 **For Each Upload**:
+
 - Original file size (bytes)
 - Optimized file size (bytes)
 - Compression ratio (original / optimized)
@@ -185,16 +207,19 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### Expected Performance
 
 **Small Images (< 100 KB)**:
+
 - Skipped optimization
 - Processing time: ~0ms
 
 **Medium Images (100 KB - 1 MB)**:
+
 - Resize: If > 1600px
 - Compression: 0.85 quality
 - Expected reduction: 40-60%
 - Processing time: 50-200ms
 
 **Large Images (1 MB - 5 MB)**:
+
 - Resize: Likely
 - Compression: Adaptive
 - Expected reduction: 60-80%
@@ -207,18 +232,21 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### Test Cases
 
 **File Sizes**:
+
 - [ ] 500 KB JPEG
 - [ ] 1 MB JPEG
 - [ ] 3-4 MB JPEG
 - [ ] 5-10 MB image
 
 **Formats**:
+
 - [ ] Large PNG with transparency
 - [ ] Large WebP
 - [ ] High-resolution photograph
 - [ ] Already optimized image
 
 **Error Cases**:
+
 - [ ] Unsupported image format
 - [ ] Corrupted image
 - [ ] Image processing failure
@@ -228,12 +256,14 @@ Implemented client-side image optimization using the browser's Canvas API to red
 - [ ] Failed backend upload
 
 **Persistence**:
+
 - [ ] Successful upload and database persistence
 - [ ] Browser refresh after upload
 - [ ] Logout and login
 - [ ] Mobile viewport testing
 
 **Regression**:
+
 - [ ] Desktop profile picture upload
 - [ ] Existing desktop functionality
 
@@ -244,6 +274,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ### Quality Preserved
 
 **Features Maintained**:
+
 - Aspect ratio ✅
 - High-quality smoothing ✅
 - Correct orientation ✅
@@ -251,6 +282,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 - Color accuracy ✅
 
 **Compression Threshold**:
+
 - Stops before visual degradation
 - Minimum quality: 0.5
 - Quality prioritized over exact size
@@ -260,9 +292,11 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ## Files Modified
 
 ### New Files
+
 1. `apps/web/lib/image-optimizer.ts` - Image optimization utility (204 lines)
 
 ### Modified Files
+
 1. `apps/web/lib/avatar-service.ts` - Integrated optimization into upload flow
 2. `apps/web/app/components/ProfileEdit.tsx` - Added optimization UI states and feedback
 
@@ -271,6 +305,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ## Dependencies
 
 **No New Dependencies**: Uses browser Canvas API
+
 - `createImageBitmap` - Browser native API
 - `canvas.toBlob` - Browser native API
 - No npm packages required
@@ -280,6 +315,7 @@ Implemented client-side image optimization using the browser's Canvas API to red
 ## TypeScript Check
 
 **Status**: ✅ Passed
+
 ```bash
 cd apps/web
 pnpm run typecheck
@@ -291,6 +327,7 @@ pnpm run typecheck
 ## Backend Status
 
 **Service**: ✅ Running
+
 - URL: http://127.0.0.1:4000
 - Status: Unchanged
 - No backend modifications required
@@ -309,6 +346,7 @@ pnpm run typecheck
 ## Next Steps
 
 **User Testing Required**:
+
 1. Refresh browser
 2. Test with various image sizes
 3. Verify optimization works

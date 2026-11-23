@@ -1,4 +1,5 @@
 # NEXUSAI - PHASE 10 API SECURITY INVESTIGATION
+
 **Date:** 2026-10-15
 **Status:** ISSUE IDENTIFIED - NOT CURRENTLY ACTIVE
 
@@ -7,6 +8,7 @@
 ## FINDING
 
 ### API Routes Security Issue ⚠️
+
 **Location:** `apps/api/src/routes/profile.ts`, `apps/api/src/routes/conversations.ts`
 **Issue:** API routes use `x-account-id` header as authentication
 **Current Status:** **API SERVER NOT RUNNING**
@@ -26,6 +28,7 @@
    - Frontend uses Supabase directly for all operations
 
 3. **Current Architecture:**
+
    ```
    Frontend → Supabase Direct (ACTIVE)
    Frontend → API → Database (NOT ACTIVE)
@@ -42,6 +45,7 @@
 ## ARCHITECTURE ANALYSIS
 
 ### Actual Current Architecture (Active)
+
 ```
 Frontend (Next.js)
     ↓
@@ -55,6 +59,7 @@ Supabase Storage (avatars, g-media)
 ```
 
 ### Alternative Architecture (Not Active)
+
 ```
 Frontend (Next.js)
     ↓
@@ -72,6 +77,7 @@ Database
 ## RISK ASSESSMENT
 
 ### Current Risk: ✅ LOW
+
 - API server is not running
 - Frontend doesn't use API
 - Frontend uses Supabase directly with proper auth
@@ -79,6 +85,7 @@ Database
 - No security bypass possible in current runtime
 
 ### Future Risk: ⚠️ HIGH
+
 - If API server is started without DATABASE_URL fix
 - If frontend starts using API routes
 - If x-account-id is not replaced with Supabase Auth verification
@@ -89,13 +96,17 @@ Database
 ## RECOMMENDATION
 
 ### Immediate (Current Runtime)
+
 **No action required for current runtime security.**
+
 - Frontend uses Supabase directly ✅
 - Supabase Auth is properly implemented ✅
 - No API route vulnerabilities are exploitable ✅
 
 ### If API is to be Used in Future
+
 **Critical fixes required:**
+
 1. Add valid DATABASE_URL to API environment
 2. Implement Supabase Auth middleware for API routes
 3. Replace x-account-id with verified session token
@@ -103,7 +114,9 @@ Database
 5. Extract actual user ID from session
 
 ### Alternative Approach
+
 **Consider:** Remove API layer entirely
+
 - Frontend already uses Supabase directly
 - API layer is redundant for current needs
 - API adds complexity without security benefit
@@ -114,13 +127,16 @@ Database
 ## FILES INVOLVED
 
 ### API Routes (Not Active)
+
 - `apps/api/src/routes/profile.ts` - x-account-id vulnerability
 - `apps/api/src/routes/conversations.ts` - x-account-id vulnerability
 
 ### Frontend API Client (Not Used)
+
 - `apps/web/lib/api-client.ts` - Exists but not imported
 
 ### Active Implementation
+
 - `apps/web/lib/supabase-client.ts` - Supabase direct access ✅
 - `apps/web/lib/profile-service.ts` - Profile via Supabase ✅
 - `apps/web/lib/avatar-service.ts` - Avatar via Supabase ✅
@@ -130,16 +146,19 @@ Database
 ## CONCLUSION
 
 ### Current Status: ✅ SECURE
+
 - Frontend uses Supabase directly with proper authentication
 - API security issue exists but is not exploitable (API not running)
 - No cross-user access possible in current runtime
 
 ### If API is Needed: ⚠️ FIX REQUIRED
+
 - Implement proper Supabase Auth verification
 - Replace x-account-id with session-based authentication
 - This is a future concern, not a current blocker
 
 ### Recommendation: ✅ KEEP CURRENT ARCHITECTURE
+
 - Continue using Supabase directly from frontend
 - Don't activate API layer without proper auth implementation
 - Simpler, more secure, already working

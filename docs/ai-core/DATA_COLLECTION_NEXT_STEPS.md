@@ -22,6 +22,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Clean up C: drive to maximize free space
 
 **Steps**:
+
 1. Run disk cleanup utility
 2. Remove temporary files
 3. Clear browser cache
@@ -37,6 +38,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Create dataset directory structure
 
 **Steps**:
+
 1. Create `packages/ai-core/data/sources/raw/`
 2. Create `packages/ai-core/data/sources/manifests/`
 3. Create `packages/ai-core/data/normalized/`
@@ -53,12 +55,14 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Verify licenses for high-priority datasets
 
 **Datasets**:
+
 1. helpful_instructions (Apache 2.0) — already clear
 2. Gab100MFinetune (MIT) — already clear
 3. DialoguesEN-22k-Instructional (MIT) — already clear
 4. Universal-Chat-SFT-Dataset (CC BY 4.0) — already clear
 
 **Additional Verification Needed**:
+
 - Check for attribution requirements
 - Check for modification restrictions
 - Check for redistribution restrictions
@@ -75,6 +79,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Download Priority 1 datasets
 
 **Datasets**:
+
 1. helpful_instructions (59 MB)
 2. GSM8K (2.71 MB)
 3. Olympiad Math (43.6 MB)
@@ -84,6 +89,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Total Estimated Size**: ~150-200 MB
 
 **Steps**:
+
 1. Download to `sources/raw/`
 2. Calculate checksums
 3. Store manifests
@@ -96,6 +102,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Convert datasets to NexusAI schema
 
 **Steps**:
+
 1. Inspect source schema
 2. Write conversion script
 3. Convert to NexusAI schema v2.0
@@ -109,6 +116,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Execute human review workflow on existing data
 
 **Steps**:
+
 1. Run `human_review_cli.py`
 2. Review all 80 conversations
 3. Approve, reject, or needs revision
@@ -122,6 +130,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Begin creating 5,000 Bengali conversations
 
 **Steps**:
+
 1. Recruit native Bengali speakers
 2. Provide authoring guidelines
 3. Author 5,000 conversations
@@ -138,6 +147,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Begin creating 2,000 Banglish conversations
 
 **Steps**:
+
 1. Recruit Banglish speakers
 2. Provide authoring guidelines
 3. Author 2,000 conversations
@@ -157,6 +167,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Purchase 1 TB external drive
 
 **Steps**:
+
 1. Research options (1 TB USB 3.0 external HDD/SSD)
 2. Purchase (~$50-100)
 3. Format drive
@@ -170,6 +181,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Verify licenses for Bengali datasets
 
 **Datasets**:
+
 1. B-CORE-bengali-corpus
 2. bnnews
 3. bangla-llm-data
@@ -177,6 +189,7 @@ Based on the data source discovery and storage analysis, this document defines t
 5. BanglaNMT
 
 **Steps**:
+
 1. Review dataset documentation
 2. Check license files
 3. Contact authors if unclear
@@ -190,6 +203,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Download datasets after external storage available
 
 **Datasets**:
+
 1. bnnews (755 MB)
 2. Gab100MFinetune (831 MB)
 3. B-CORE-bengali-corpus (52 GB) — if license verified
@@ -213,6 +227,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Download and process large datasets
 
 **Datasets**:
+
 - B-CORE-bengali-corpus (52 GB)
 - Other large datasets if needed
 
@@ -223,6 +238,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Implement cloud backup for critical data
 
 **Steps**:
+
 1. Select cloud provider
 2. Set up account
 3. Configure backup tool
@@ -236,6 +252,7 @@ Based on the data source discovery and storage analysis, this document defines t
 **Action**: Implement user feedback collection system
 
 **Steps**:
+
 1. Design feedback UI
 2. Implement feedback API
 3. Add consent mechanism
@@ -249,24 +266,28 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Critical Path
 
 ### Week 1
+
 1. Clean up C: drive
 2. Create directory structure
 3. Review current 80 conversations
 4. Begin original data creation (Bengali + Banglish)
 
 ### Week 2-4
+
 1. Download verified small datasets
 2. Convert and validate
 3. Continue original data creation
 4. License verification for medium datasets
 
 ### Month 2-3
+
 1. Acquire external storage
 2. Download medium datasets
 3. Continue original data creation
 4. Implement versioning
 
 ### Month 4-6
+
 1. Download large datasets (if license verified)
 2. Complete original data creation targets
 3. Implement cloud backup
@@ -277,6 +298,7 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Dependencies and Blockers
 
 ### Blockers
+
 1. **Storage Constraint**: Blocks large dataset downloads
    - **Resolution**: External storage required
 
@@ -290,6 +312,7 @@ Based on the data source discovery and storage analysis, this document defines t
    - **Resolution**: Gradual collection, prioritize quality
 
 ### Dependencies
+
 - Directory structure creation depends on storage cleanup
 - Dataset download depends on directory structure
 - Data conversion depends on dataset download
@@ -301,15 +324,19 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Risk Mitigation
 
 ### Risk 1: Storage Constraint Persists
+
 **Mitigation**: Proceed with original data creation (small footprint), defer large datasets
 
 ### Risk 2: License Verification Fails
+
 **Mitigation**: Primary reliance on original data creation
 
 ### Risk 3: Insufficient Native Speakers
+
 **Mitigation**: Gradual collection, extend timeline if needed
 
 ### Risk 4: Budget Not Approved for External Storage
+
 **Mitigation**: Use Option A (current storage) as fallback, accept limitations
 
 ---
@@ -317,6 +344,7 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Success Criteria
 
 ### Phase 1 (1 month)
+
 - ✅ Directory structure created
 - ✅ Current 80 conversations reviewed
 - ✅ 1,000 original Bengali conversations created
@@ -324,6 +352,7 @@ Based on the data source discovery and storage analysis, this document defines t
 - ✅ 3 verified datasets downloaded
 
 ### Phase 2 (3 months)
+
 - ✅ External storage acquired
 - ✅ 5,000 original Bengali conversations created
 - ✅ 2,000 original Banglish conversations created
@@ -331,6 +360,7 @@ Based on the data source discovery and storage analysis, this document defines t
 - ✅ 10 verified datasets downloaded
 
 ### Phase 3 (6 months)
+
 - ✅ 20,000 total conversations created/downloaded
 - ✅ All datasets reviewed and approved
 - ✅ Versioning implemented
@@ -341,17 +371,20 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Resource Requirements
 
 ### Time
+
 - Phase 1: 40 hours (cleanup, structure, review, creation)
 - Phase 2: 80 hours (storage, downloads, creation)
 - Phase 3: 120 hours (large datasets, backup, analysis)
 
 ### Personnel
+
 - 1 Data Engineer (full-time)
 - 1 Native Bengali Speaker (part-time)
 - 1 Native Banglish Speaker (part-time)
 - 1 Reviewer (part-time)
 
 ### Budget
+
 - External storage: $50-100
 - Cloud backup: $0-10/month (optional)
 - Data creation compensation: TBD
@@ -361,6 +394,7 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Monitoring and Reporting
 
 ### Weekly Reports
+
 - Storage usage
 - Dataset downloads
 - Original data creation progress
@@ -368,6 +402,7 @@ Based on the data source discovery and storage analysis, this document defines t
 - Blockers and issues
 
 ### Monthly Reports
+
 - Total dataset size
 - Language distribution
 - Domain coverage
@@ -379,16 +414,19 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Decision Points
 
 ### Decision 1: External Storage Purchase
+
 **When**: Week 2-4
 **Decision Point**: Proceed with 1 TB external drive?
 **Options**: Yes, No, Wait
 
 ### Decision 2: Bengali Dataset License
+
 **When**: Month 2
 **Decision Point**: Use B-CORE-bengali-corpus if license verified?
 **Options**: Yes, No, Partial
 
 ### Decision 3: Cloud Backup
+
 **When**: Month 4-6
 **Decision Point**: Implement cloud backup?
 **Options**: Yes, No, Later
@@ -398,18 +436,21 @@ Based on the data source discovery and storage analysis, this document defines t
 ## Next Steps Summary
 
 **This Week**:
+
 1. Clean up C: drive
 2. Create directory structure
 3. Review current 80 conversations
 4. Begin original data creation
 
 **This Month**:
+
 1. Download verified small datasets
 2. Convert and validate
 3. Continue original data creation
 4. License verification
 
 **Next 3 Months**:
+
 1. Acquire external storage
 2. Download medium datasets
 3. Complete Phase 1 targets

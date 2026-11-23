@@ -11,6 +11,7 @@
 Comprehensive global data source research completed. Critical hardware constraint identified: only 2.8 GB free disk space on C drive. This severely limits large-scale data collection. Registry focuses on small, high-quality datasets (10-100 MB range) that are commercially licensed and feasible within current constraints.
 
 **Key Findings**:
+
 - Large corpora (IndicCorp, Project Gutenberg, Dolma) are 15-275 GB - NOT feasible
 - Small reasoning datasets (GSM8K, MATH) are 10-50 MB - FEASIBLE
 - Instruction datasets (Dolly, Alpaca) are 50-200 MB - FEASIBLE
@@ -25,11 +26,13 @@ Comprehensive global data source research completed. Critical hardware constrain
 ### A.1 Disk Space
 
 **C Drive**:
+
 - Total: 119 GB
 - Free: 2.8 GB
 - Available for data: ~2 GB (safety margin)
 
 **D Drive**:
+
 - Total: 29.7 GB
 - Free: 50 MB (critically low, unusable)
 
@@ -434,6 +437,7 @@ Comprehensive global data source research completed. Critical hardware constrain
 ### J.1 Immediate (Feasible within 2 GB space)
 
 **Rank 1 - MUST COLLECT**:
+
 1. GSM8K (17 MB) - Mathematical reasoning
 2. MATH (50 MB) - Advanced mathematical reasoning
 3. Dolly (50 MB) - Instruction following
@@ -442,11 +446,7 @@ Comprehensive global data source research completed. Critical hardware constrain
 
 **Total Estimated**: ~122 MB
 
-**Rank 2 - SHOULD COLLECT**:
-6. Selected Project Gutenberg books (20-50 books, ~20 MB)
-7. Python Documentation (~50 MB)
-8. MDN Web Docs (~100 MB)
-9. BanglaNLP datasets (~10 MB)
+**Rank 2 - SHOULD COLLECT**: 6. Selected Project Gutenberg books (20-50 books, ~20 MB) 7. Python Documentation (~50 MB) 8. MDN Web Docs (~100 MB) 9. BanglaNLP datasets (~10 MB)
 
 **Total Estimated**: ~180 MB
 
@@ -455,6 +455,7 @@ Comprehensive global data source research completed. Critical hardware constrain
 ### J.2 Future (Requires Storage Expansion)
 
 **Rank 3 - EXCELLENT BUT BLOCKED**:
+
 1. AI4Bharat IndicCorp Bengali (15.99 GB) - BLOCKED by disk space
 2. AI4Bharat IndicCorp English (20+ GB) - BLOCKED by disk space
 3. Project Gutenberg full corpus (26.2 GB) - BLOCKED by disk space
@@ -497,6 +498,7 @@ Comprehensive global data source research completed. Critical hardware constrain
 ### L.1 Immediate Collection (Phase 4)
 
 **Priority 1 - Collect Now**:
+
 1. GSM8K (17 MB)
 2. MATH (50 MB)
 3. Dolly (50 MB)
@@ -508,6 +510,7 @@ Comprehensive global data source research completed. Critical hardware constrain
 ### L.2 Storage Planning
 
 **Requirement**: To collect large corpora (IndicCorp, Project Gutenberg, Dolma), need:
+
 - External drive (1-2 TB)
 - Cloud storage (1-2 TB)
 - Alternative: Stream processing without full download

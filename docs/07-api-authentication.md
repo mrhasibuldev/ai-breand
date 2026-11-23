@@ -57,11 +57,11 @@ The browser cannot submit or override `account_id`, `roles`, `assurance`, `email
 
 ## 4. Transport options and recommendation status
 
-| Option | Strengths | Trade-off | Status |
-| --- | --- | --- | --- |
-| Secure session cookie | Natural for the responsive web MVP; HttpOnly prevents script token reads; server can revoke session metadata | Requires CSRF protection and careful same-site/origin policy | Recommended transport candidate; final baseline TBD |
-| Bearer access token | Convenient for future mobile/integration clients; stateless edge validation possible | Token theft/revocation and browser storage risks; refresh design required | Supported abstraction; not selected |
-| External identity redirect | Delegates credential/MFA assurance to provider | Residency, provider retention, account-linking, and recovery dependencies | Provider choice TBD |
+| Option                     | Strengths                                                                                                    | Trade-off                                                                 | Status                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| Secure session cookie      | Natural for the responsive web MVP; HttpOnly prevents script token reads; server can revoke session metadata | Requires CSRF protection and careful same-site/origin policy              | Recommended transport candidate; final baseline TBD |
+| Bearer access token        | Convenient for future mobile/integration clients; stateless edge validation possible                         | Token theft/revocation and browser storage risks; refresh design required | Supported abstraction; not selected                 |
+| External identity redirect | Delegates credential/MFA assurance to provider                                                               | Residency, provider retention, account-linking, and recovery dependencies | Provider choice TBD                                 |
 
 The API contract accepts the final approved transport without changing `/api/v1` resource paths. Raw credentials and raw session/refresh tokens are never logged or stored by NexusAI.
 
@@ -179,14 +179,14 @@ The API reserves an authentication assurance hook without enabling a specific MF
 
 ## 10. Role and authorization handoff
 
-| Principal class | Intended routes | Default data scope |
-| --- | --- | --- |
-| Guest | `/guest/*` | Ephemeral demo only |
-| User | `/me/*`, own auth/session routes | Own `account_id` |
-| Support | `/support/*` | Narrow approved support scope, no private content by default |
-| Admin | Privileged support/operations routes | Explicit role matrix; not unrestricted by default |
-| Worker | `/internal/v1/*` callbacks/jobs | Specific job scope and service identity |
-| Provider adapter | Egress from AI/notification boundary | Per-request minimized payload only |
+| Principal class  | Intended routes                      | Default data scope                                           |
+| ---------------- | ------------------------------------ | ------------------------------------------------------------ |
+| Guest            | `/guest/*`                           | Ephemeral demo only                                          |
+| User             | `/me/*`, own auth/session routes     | Own `account_id`                                             |
+| Support          | `/support/*`                         | Narrow approved support scope, no private content by default |
+| Admin            | Privileged support/operations routes | Explicit role matrix; not unrestricted by default            |
+| Worker           | `/internal/v1/*` callbacks/jobs      | Specific job scope and service identity                      |
+| Provider adapter | Egress from AI/notification boundary | Per-request minimized payload only                           |
 
 The exact admin/support role matrix, break-glass approval, operator expiry, and audit requirements remain `TBD / Pending Decision`. A role claim alone never grants full chat or memory access.
 

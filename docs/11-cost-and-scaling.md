@@ -15,26 +15,26 @@ Founder approval is required for budget, target geography, provider contracts, u
 
 ## 2. Cost categories
 
-| Category | Main driver | Cost-control lever |
-| --- | --- | --- |
-| Web hosting/edge | Requests, bandwidth, build minutes | Static/public caching, bounded traffic, managed deployment |
-| API/worker compute | Concurrent requests, AI jobs, reminders, lifecycle jobs | Autoscaling limits, async work, efficient queries |
-| PostgreSQL | Instance size, storage, IOPS, backups/PITR, connections | Right-size, pool connections, index review, retention limits |
-| AI inference | Input/output tokens, model class, retries, safety evaluations | Context minimization, routing, quotas, caching safe non-sensitive work |
-| Object storage | Export volume, retention, downloads, backup copies | Short expiry, encrypted private objects, no raw payload duplication |
-| Queue/cache | Job volume and distributed state | PostgreSQL queue first; add Redis/managed queue only at trigger |
-| Observability | Log/trace/event volume and retention | Redaction, sampling, coarse metrics, bounded retention |
-| Identity/security | MAU, MFA, verification, fraud controls | Managed provider tier and abuse limits; vendor review |
-| Notifications | In-app baseline; future email/push/SMS delivery | Keep external channels off until separately approved |
-| CI/CD | Runner minutes, artifact storage, security scans | Cache safe build layers, retain bounded evidence |
-| Support/operations | On-call, security review, legal/privacy, incidents | Clear scope and automation without weakening controls |
+| Category           | Main driver                                                   | Cost-control lever                                                     |
+| ------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Web hosting/edge   | Requests, bandwidth, build minutes                            | Static/public caching, bounded traffic, managed deployment             |
+| API/worker compute | Concurrent requests, AI jobs, reminders, lifecycle jobs       | Autoscaling limits, async work, efficient queries                      |
+| PostgreSQL         | Instance size, storage, IOPS, backups/PITR, connections       | Right-size, pool connections, index review, retention limits           |
+| AI inference       | Input/output tokens, model class, retries, safety evaluations | Context minimization, routing, quotas, caching safe non-sensitive work |
+| Object storage     | Export volume, retention, downloads, backup copies            | Short expiry, encrypted private objects, no raw payload duplication    |
+| Queue/cache        | Job volume and distributed state                              | PostgreSQL queue first; add Redis/managed queue only at trigger        |
+| Observability      | Log/trace/event volume and retention                          | Redaction, sampling, coarse metrics, bounded retention                 |
+| Identity/security  | MAU, MFA, verification, fraud controls                        | Managed provider tier and abuse limits; vendor review                  |
+| Notifications      | In-app baseline; future email/push/SMS delivery               | Keep external channels off until separately approved                   |
+| CI/CD              | Runner minutes, artifact storage, security scans              | Cache safe build layers, retain bounded evidence                       |
+| Support/operations | On-call, security review, legal/privacy, incidents            | Clear scope and automation without weakening controls                  |
 
 ## 3. Planning envelopes
 
-| Stage | Illustrative workload assumptions | Planning envelope | Main uncertainty |
-| --- | --- | --- | --- |
-| Low-usage MVP | Hundreds of registered users, low concurrent chat, in-app reminders, one region, no vector DB, small synthetic staging | **US$150–800/month** | AI tokens, managed DB minimum tier, identity/observability pricing |
-| Early beta | ~1K–10K registered users, daily active subset, moderate chat and lifecycle jobs, staging/security testing | **US$800–4,000/month** | AI model mix, backup/observability retention, provider tiers and support |
+| Stage              | Illustrative workload assumptions                                                                                                      | Planning envelope          | Main uncertainty                                                               |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------ |
+| Low-usage MVP      | Hundreds of registered users, low concurrent chat, in-app reminders, one region, no vector DB, small synthetic staging                 | **US$150–800/month**       | AI tokens, managed DB minimum tier, identity/observability pricing             |
+| Early beta         | ~1K–10K registered users, daily active subset, moderate chat and lifecycle jobs, staging/security testing                              | **US$800–4,000/month**     | AI model mix, backup/observability retention, provider tiers and support       |
 | Growth preparation | ~10K–100K registered users, multi-instance API/worker, stronger queue/cache, semantic retrieval evaluation, higher support/reliability | **US$4,000–25,000+/month** | AI volume/quality, regional redundancy, egress, people and compliance evidence |
 
 These are budget envelopes for planning conversations, not a commitment or a provider price claim. Recalculate with actual tokens/request, active users, retention, region, quotas and vendor contracts before launch.

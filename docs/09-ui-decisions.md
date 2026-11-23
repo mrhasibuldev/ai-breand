@@ -22,19 +22,19 @@ The Phase 09 documents translate those contracts into user experience. They do n
 
 ## 2. Confirmed UX decisions
 
-| ID | Decision | Status | Rationale |
-| --- | --- | --- | --- |
-| UX-01 | MVP is a responsive web-first wellness companion | Confirmed | Matches approved product and architecture |
-| UX-02 | Guest demo is basic, ephemeral, non-sensitive, and account-optional | Confirmed | Preserves trust and guest isolation |
-| UX-03 | Authenticated navigation prioritizes Home, AI Companion, Plans, Goals, Progress, Reminders, Memory, Settings | Confirmed | Covers MVP jobs without Life OS complexity |
-| UX-04 | Home prioritizes today’s next tasks/check-in over dense metrics | Confirmed | Supports daily value and simplicity |
-| UX-05 | AI suggestions, plan proposals, and memory candidates are visually distinct from confirmed state | Confirmed | Prevents accidental side effects and hidden learning |
-| UX-06 | Memory and privacy controls are first-class and easy to find | Confirmed | Matches consent/revocation requirements |
-| UX-07 | Safety modes are calm, explicit, and non-clinical | Confirmed | Supports wellness boundary without panic or diagnosis claims |
-| UX-08 | In-app reminders are the MVP baseline; other channels remain TBD | Confirmed | Matches approved PRD/API boundary |
-| UX-09 | WCAG 2.2 AA is a design target, not a certification claim | Confirmed | Provides an actionable accessibility bar without inventing compliance |
-| UX-10 | No CSS framework, frontend framework, or brand palette is locked in Phase 09 | Confirmed | Keeps implementation choice separate from UX architecture |
-| UX-11 | Voice, native mobile, external integrations, and Life OS areas are future | Confirmed | Prevents future vision from contaminating MVP navigation |
+| ID    | Decision                                                                                                     | Status    | Rationale                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------- |
+| UX-01 | MVP is a responsive web-first wellness companion                                                             | Confirmed | Matches approved product and architecture                             |
+| UX-02 | Guest demo is basic, ephemeral, non-sensitive, and account-optional                                          | Confirmed | Preserves trust and guest isolation                                   |
+| UX-03 | Authenticated navigation prioritizes Home, AI Companion, Plans, Goals, Progress, Reminders, Memory, Settings | Confirmed | Covers MVP jobs without Life OS complexity                            |
+| UX-04 | Home prioritizes today’s next tasks/check-in over dense metrics                                              | Confirmed | Supports daily value and simplicity                                   |
+| UX-05 | AI suggestions, plan proposals, and memory candidates are visually distinct from confirmed state             | Confirmed | Prevents accidental side effects and hidden learning                  |
+| UX-06 | Memory and privacy controls are first-class and easy to find                                                 | Confirmed | Matches consent/revocation requirements                               |
+| UX-07 | Safety modes are calm, explicit, and non-clinical                                                            | Confirmed | Supports wellness boundary without panic or diagnosis claims          |
+| UX-08 | In-app reminders are the MVP baseline; other channels remain TBD                                             | Confirmed | Matches approved PRD/API boundary                                     |
+| UX-09 | WCAG 2.2 AA is a design target, not a certification claim                                                    | Confirmed | Provides an actionable accessibility bar without inventing compliance |
+| UX-10 | No CSS framework, frontend framework, or brand palette is locked in Phase 09                                 | Confirmed | Keeps implementation choice separate from UX architecture             |
+| UX-11 | Voice, native mobile, external integrations, and Life OS areas are future                                    | Confirmed | Prevents future vision from contaminating MVP navigation              |
 
 ## 3. Usability and simplicity review
 
@@ -95,19 +95,19 @@ No missing MVP screen action or unapproved API endpoint was identified. Client-o
 
 ## 10. Findings and UX risk register
 
-| Finding | Severity | Treatment |
-| --- | --- | --- |
-| Safety escalation copy, jurisdiction, policy owner, and emergency guidance are unresolved | Critical for public launch | Obtain policy/legal/safety approval before enabling escalation UX |
-| Provider retention/training and memory deletion propagation are not yet evidenced | High | Keep privacy language conservative; do not promise purge or show sensitive provider-bound details |
-| Authentication/MFA and support role matrix are unresolved | High | Design re-auth/session/admin states behind approved policy; no privileged UX assumption |
-| Users may mistake AI proposals or progress trends for confirmed/clinical facts | High | Persistent labels, confirmation steps, neutral language, safety review, usability testing |
-| Memory controls may be hard to understand in real use | High | Test candidate explanation, clear/revoke scope, lifecycle status, and no-dark-pattern behavior |
-| Reminder fatigue or shame may reduce trust | Medium | Quiet hours, pause/snooze, neutral copy, frequency caps, opt-out; recurrence/channel TBD |
-| Contextual privacy disclosure may be missed in chat | Medium | Keep concise cue visible and link to Memory/Privacy; test comprehension |
-| API idempotency/runtime states may be difficult to express clearly | Medium | Standard pending/retry/conflict patterns and contract tests |
-| Charts/visual progress may imply medical measurement | Medium | Use neutral aggregates, text alternatives, and avoid clinical visual conventions |
-| Localization and text expansion may disrupt calm layouts | Low | Test launch locale and translations before broad release |
-| Dark mode and brand palette are not finalized | Low | Validate semantic tokens and contrast after visual direction approval |
+| Finding                                                                                   | Severity                   | Treatment                                                                                         |
+| ----------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Safety escalation copy, jurisdiction, policy owner, and emergency guidance are unresolved | Critical for public launch | Obtain policy/legal/safety approval before enabling escalation UX                                 |
+| Provider retention/training and memory deletion propagation are not yet evidenced         | High                       | Keep privacy language conservative; do not promise purge or show sensitive provider-bound details |
+| Authentication/MFA and support role matrix are unresolved                                 | High                       | Design re-auth/session/admin states behind approved policy; no privileged UX assumption           |
+| Users may mistake AI proposals or progress trends for confirmed/clinical facts            | High                       | Persistent labels, confirmation steps, neutral language, safety review, usability testing         |
+| Memory controls may be hard to understand in real use                                     | High                       | Test candidate explanation, clear/revoke scope, lifecycle status, and no-dark-pattern behavior    |
+| Reminder fatigue or shame may reduce trust                                                | Medium                     | Quiet hours, pause/snooze, neutral copy, frequency caps, opt-out; recurrence/channel TBD          |
+| Contextual privacy disclosure may be missed in chat                                       | Medium                     | Keep concise cue visible and link to Memory/Privacy; test comprehension                           |
+| API idempotency/runtime states may be difficult to express clearly                        | Medium                     | Standard pending/retry/conflict patterns and contract tests                                       |
+| Charts/visual progress may imply medical measurement                                      | Medium                     | Use neutral aggregates, text alternatives, and avoid clinical visual conventions                  |
+| Localization and text expansion may disrupt calm layouts                                  | Low                        | Test launch locale and translations before broad release                                          |
+| Dark mode and brand palette are not finalized                                             | Low                        | Validate semantic tokens and contrast after visual direction approval                             |
 
 No finding requires changing the approved database, API, or AI domain model.
 

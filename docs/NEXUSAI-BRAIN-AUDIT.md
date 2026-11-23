@@ -14,6 +14,7 @@
 NexusAI বর্তমানে একটি **TypeScript-based software framework** যেখানে AI-এর জন্য ভালো ডিজাইন করা contracts এবং interfaces আছে, কিন্তু **কোনো actual AI implementation নেই**।
 
 **মূল প্যাকেজ স্ট্রাকচার:**
+
 ```
 packages/
   ai-core/           - AI core interfaces and partial implementations
@@ -31,24 +32,25 @@ apps/
 
 ### ১.২ বর্তমান AI Core মডিউল স্ট্যাটাস
 
-| মডিউল | ফাইল | স্ট্যাটাস | বিস্তারিত |
-|--------|------|---------|-----------|
-| Model Registry | `model-registry/index.ts` | ✅ IMPLEMENTED | ModelVersioning interface সম্পূর্ণ implement করা আছে |
-| Model Router | `model-router/index.ts` | ✅ IMPLEMENTED | Capability-based routing সম্পূর্ণ implement করা আছে |
-| Inference Runtime | `inference/index.ts` | 🟡 PARTIAL | Base class আছে, CPU runtime আছে কিন্তু placeholder responses |
-| Model Adapter | `model-adapter/index.ts` | 🟡 PARTIAL | Base class আছে, local adapter আছে কিন্তু placeholder responses |
-| Orchestrator | `orchestrator/index.ts` | ✅ IMPLEMENTED | Basic orchestration pipeline আছে |
-| Context Manager | `context/index.ts` | ❌ INTERFACE ONLY | শুধু interface, implementation নেই |
-| Memory System | `memory/index.ts` | ❌ INTERFACE ONLY | শুধু interface, implementation নেই |
-| Tool System | `tools/index.ts` | ❌ INTERFACE ONLY | শুধু interface, implementation নেই |
-| Safety Layer | `safety/index.ts` | ✅ IMPLEMENTED | Rule-based safety validation আছে |
-| Evaluation | `evaluation/index.ts` | ❌ INTERFACE ONLY | শুধু interface, implementation নেই |
+| মডিউল             | ফাইল                      | স্ট্যাটাস         | বিস্তারিত                                                      |
+| ----------------- | ------------------------- | ----------------- | -------------------------------------------------------------- |
+| Model Registry    | `model-registry/index.ts` | ✅ IMPLEMENTED    | ModelVersioning interface সম্পূর্ণ implement করা আছে           |
+| Model Router      | `model-router/index.ts`   | ✅ IMPLEMENTED    | Capability-based routing সম্পূর্ণ implement করা আছে            |
+| Inference Runtime | `inference/index.ts`      | 🟡 PARTIAL        | Base class আছে, CPU runtime আছে কিন্তু placeholder responses   |
+| Model Adapter     | `model-adapter/index.ts`  | 🟡 PARTIAL        | Base class আছে, local adapter আছে কিন্তু placeholder responses |
+| Orchestrator      | `orchestrator/index.ts`   | ✅ IMPLEMENTED    | Basic orchestration pipeline আছে                               |
+| Context Manager   | `context/index.ts`        | ❌ INTERFACE ONLY | শুধু interface, implementation নেই                             |
+| Memory System     | `memory/index.ts`         | ❌ INTERFACE ONLY | শুধু interface, implementation নেই                             |
+| Tool System       | `tools/index.ts`          | ❌ INTERFACE ONLY | শুধু interface, implementation নেই                             |
+| Safety Layer      | `safety/index.ts`         | ✅ IMPLEMENTED    | Rule-based safety validation আছে                               |
+| Evaluation        | `evaluation/index.ts`     | ❌ INTERFACE ONLY | শুধু interface, implementation নেই                             |
 
 ### ১.৩ External AI Dependencies Audit
 
 **অনুসন্ধান করা হয়েছে:** OpenAI, Anthropic Claude, Google Gemini, Groq, OpenRouter, Replicate, Pollinations AI, Hugging Face inference
 
 **ফলাফল:**
+
 - ✅ **ZERO external AI SDK imports**
 - ✅ **ZERO API key usage**
 - ✅ **ZERO actual AI API calls**
@@ -62,23 +64,25 @@ apps/
 
 ### ২.১ বর্তমান Hardware স্পেসিফিকেশন
 
-| কম্পোনেন্ট | মান | মূল্যায়ন |
-|------------|-----|-----------|
-| CPU | 4 cores (মডেল unspecified) | ⚠️ সীমিত কিন্তু development-এর জন্য যথেষ্ট |
-| RAM | 8GB total, 1GB free | ⚠️ খুব সীমিত, 16GB+ প্রয়োজন |
-| GPU | Intel HD Graphics 4400 (integrated) | ❌ ML-এর জন্য অপ্রযোজ্য |
-| OS | Windows 10 | ✅ কাজ করবে |
-| Node.js | v24.15.0 | ✅ আপডেটেড |
-| Python | 3.14.6 | ✅ আপডেটেড |
+| কম্পোনেন্ট | মান                                 | মূল্যায়ন                                  |
+| ---------- | ----------------------------------- | ------------------------------------------ |
+| CPU        | 4 cores (মডেল unspecified)          | ⚠️ সীমিত কিন্তু development-এর জন্য যথেষ্ট |
+| RAM        | 8GB total, 1GB free                 | ⚠️ খুব সীমিত, 16GB+ প্রয়োজন               |
+| GPU        | Intel HD Graphics 4400 (integrated) | ❌ ML-এর জন্য অপ্রযোজ্য                    |
+| OS         | Windows 10                          | ✅ কাজ করবে                                |
+| Node.js    | v24.15.0                            | ✅ আপডেটেড                                 |
+| Python     | 3.14.6                              | ✅ আপডেটেড                                 |
 
 ### ২.২ Hardware সীমাবদ্ধতা
 
 **সমস্যা:**
+
 1. **GPU নেই:** Intel integrated GPU ML training বা inference-এর জন্য কাজ করবে না
 2. **RAM সীমিত:** 8GB মাত্র, 16GB+ প্রয়োজন হবে
 3. **CPU cores কম:** 4 cores, multi-threaded training-এর জন্য কম
 
 **প্রভাব:**
+
 - ❌ GPU-based training সম্ভব নই
 - ❌ Large model training সম্ভব নই
 - ⚠️ CPU-only small model training সম্ভব (খুব ধীরে)
@@ -145,12 +149,14 @@ apps/
 **অবস্থা:** 🟡 PLACEHOLDER ONLY
 
 **CPUInferenceRuntime:**
+
 - ✅ Infrastructure আছে
 - ✅ Model loading interface আছে
 - ❌ Actual model execution নেই
 - ❌ এখন rule-based deterministic responses দিচ্ছে
 
 **LocalModelAdapter:**
+
 - ✅ Interface আছে
 - ❌ Actual model inference নেই
 - ❌ Rule-based responses (hello, how are you, etc.)
@@ -165,6 +171,7 @@ apps/
 **টেকনোলজি:** Next.js 15, React 19
 
 **AI Integration:**
+
 - ❌ কোনো backend AI endpoint call নেই
 - ❌ কোনো real model integration নেই
 - ✅ Simple UI components আছে (Chat interface placeholder)
@@ -174,6 +181,7 @@ apps/
 **টেকনোলজি:** Fastify, TypeScript
 
 **AI Integration:**
+
 - ❌ কোনো AI endpoint নেই
 - ❌ কোনো model service নেই
 - ❌ কোনো AI orchestrator integration নেই
@@ -183,6 +191,7 @@ apps/
 **বর্তমান:** Process-local in-memory SliceStore
 
 **স্ট্যাটাস:**
+
 - ✅ Development-এর জন্য কাজ করে
 - ❌ Production-এর জন্য প্রস্তুত নয়
 - ❌ Data loss on restart
@@ -195,6 +204,7 @@ apps/
 ### ৫.১ নিজস্ব Neural Network (সবচেয়ে গুরুত্বপূর্ণ)
 
 **প্রয়োজনীয় কম্পোনেন্ট:**
+
 - [ ] Token embedding layer
 - [ ] Positional encoding
 - [ ] Multi-head self-attention
@@ -212,6 +222,7 @@ apps/
 ### ৫.২ Tokenizer
 
 **প্রয়োজনীয় কম্পোনেন্ট:**
+
 - [ ] Text-to-token encoding
 - [ ] Token-to-text decoding
 - [ ] Vocabulary building
@@ -225,6 +236,7 @@ apps/
 ### ৫.৩ Training Pipeline
 
 **প্রয়োজনীয় কম্পোনেন্ট:**
+
 - [ ] Dataset loader
 - [ ] Data cleaning
 - [ ] Data deduplication
@@ -244,6 +256,7 @@ apps/
 ### ৫.৪ Training Data
 
 **প্রয়োজনীয়:**
+
 - [ ] Raw dataset collection
 - [ ] Data validation
 - [ ] Data cleaning
@@ -256,6 +269,7 @@ apps/
 ### ৫.৫ Inference Engine
 
 **প্রয়োজনীয় কম্পোনেন্ট:**
+
 - [ ] Model checkpoint loading
 - [ ] Tokenization
 - [ ] Autoregressive generation
@@ -275,12 +289,14 @@ apps/
 ### ৬.১ বর্তমান Dependencies
 
 **AI-related packages:**
+
 - `@nexusai/ai-core` - Internal contracts only
 - `@nexusai/memory-core` - Internal contracts only
 - `@nexusai/safety-core` - Rule-based safety
 - `@nexusai/policy` - Policy definitions
 
 **No ML/Neural Network libraries:**
+
 - ❌ No PyTorch
 - ❌ No TensorFlow
 - ❌ No ONNX Runtime
@@ -291,12 +307,14 @@ apps/
 ### ৬.২ নিরাপদ Dependencies যোগ করা যাবে
 
 **Numerical computing libraries (অনুমোদিত):**
+
 - ✅ PyTorch (CPU version) - neural network computation
 - ✅ NumPy - numerical operations
 - ✅ ONNX Runtime - model inference
 - ✅ Standard math libraries
 
 **নিষিদ্ধ (যদি pretrained model সরবরাহ করে):**
+
 - ❌ Hugging Face transformers (যদি pretrained model download করে)
 - ❌ OpenAI SDK
 - ❌ অন্য কোনো external AI inference SDK
@@ -307,17 +325,18 @@ apps/
 
 ### ৭.১ Technical Risks
 
-| রিস্ক | মাত্রা | প্রভাব | ব্যবস্থা |
-|------|--------|--------|---------|
-| GPU নেই | HIGH | HIGH | CPU-only models, ছোট architecture |
-| RAM সীমিত | HIGH | MEDIUM | Small models, efficient implementation |
-| কোনো ML expertise নেই | MEDIUM | HIGH | Incremental learning, documentation |
-| Training data নেই | HIGH | HIGH | Start with synthetic data, collect real data |
-| Python/TypeScript integration | MEDIUM | MEDIUM | Use Python for ML, bridge with API |
+| রিস্ক                         | মাত্রা | প্রভাব | ব্যবস্থা                                     |
+| ----------------------------- | ------ | ------ | -------------------------------------------- |
+| GPU নেই                       | HIGH   | HIGH   | CPU-only models, ছোট architecture            |
+| RAM সীমিত                     | HIGH   | MEDIUM | Small models, efficient implementation       |
+| কোনো ML expertise নেই         | MEDIUM | HIGH   | Incremental learning, documentation          |
+| Training data নেই             | HIGH   | HIGH   | Start with synthetic data, collect real data |
+| Python/TypeScript integration | MEDIUM | MEDIUM | Use Python for ML, bridge with API           |
 
 ### ৭.২ বাস্তবসম্মততা Assessment
 
 **বর্তমান hardware-এ সম্ভব:**
+
 - ✅ CPU-only small neural network training (খুব ধীরে)
 - ✅ CPU-only inference (ছোট models)
 - ❌ GPU-based training
@@ -334,6 +353,7 @@ apps/
 ### ৮.১ বর্তমানে কী আছে
 
 ✅ **Architecture & Contracts:**
+
 - Well-designed TypeScript interfaces
 - Provider-neutral model abstraction
 - Safety layer interfaces
@@ -341,12 +361,14 @@ apps/
 - Tool system interfaces
 
 ✅ **Infrastructure:**
+
 - Model registry (metadata management)
 - Model router (capability-based routing)
 - Basic orchestrator
 - Rule-based safety validation
 
 ✅ **Application:**
+
 - Working frontend (Next.js)
 - Working backend (Fastify)
 - Basic user interface
@@ -354,6 +376,7 @@ apps/
 ### ৮.২ বর্তমানে কী নেই
 
 ❌ **Actual AI:**
+
 - No neural network
 - No tokenizer
 - No training pipeline
@@ -362,12 +385,14 @@ apps/
 - No real AI responses
 
 ❌ **ML Infrastructure:**
+
 - No PyTorch/TensorFlow
 - No numerical computing libraries
 - No GPU support
 - No training infrastructure
 
 ❌ **Data:**
+
 - No training data
 - No datasets
 - No model weights
@@ -381,6 +406,7 @@ apps/
 **প্রধান লক্ষ্য:** CPU-only ছোট neural network তৈরি করা এবং random initialization থেকে train করা
 
 **Completion Criteria:**
+
 1. ✅ নিজস্ব tokenizer implementation
 2. ✅ ছোট Transformer neural network (random init)
 3. ✅ Training pipeline (data → train → checkpoint)
@@ -398,6 +424,7 @@ apps/
 **Numerical:** NumPy
 
 **কেন Python?**
+
 - PyTorch Python API is mature
 - Better ML ecosystem
 - TypeScript/JavaScript ML libraries are immature
@@ -448,6 +475,7 @@ packages/ai-core/
 **Architecture:** Small decoder-only Transformer
 
 **Hyperparameters (CPU-friendly):**
+
 - Vocabulary size: 1,000 - 5,000 tokens
 - Embedding dimension: 64 - 128
 - Number of layers: 2 - 4
@@ -457,6 +485,7 @@ packages/ai-core/
 - Total parameters: ~50K - 200K
 
 **কেন এত ছোট?**
+
 - CPU-only training
 - 8GB RAM constraint
 - প্রথম experimental milestone
@@ -467,6 +496,7 @@ packages/ai-core/
 **Initial approach:** Controlled synthetic dataset
 
 **Dataset composition:**
+
 - Simple sentences
 - Question-answer pairs
 - Basic conversations
@@ -481,6 +511,7 @@ packages/ai-core/
 ### ৯.৭ Phase 1 Training Specification
 
 **Training parameters:**
+
 - Batch size: 8 - 16 (RAM constraint)
 - Learning rate: 0.001 - 0.0001
 - Optimizer: Adam
@@ -489,6 +520,7 @@ packages/ai-core/
 - Checkpoint frequency: Every epoch
 
 **Expected outcome:**
+
 - Training loss should decrease
 - Validation loss should decrease
 - Model should generate somewhat coherent text
@@ -512,6 +544,7 @@ packages/ai-core/
 **লক্ষ্য:** বড় model, better training, real dataset
 
 **প্রয়োজন:**
+
 - GPU infrastructure
 - Larger dataset
 - Better architecture
@@ -522,6 +555,7 @@ packages/ai-core/
 **লক্ষ্য:** Conversational AI capability
 
 **প্রয়োজন:**
+
 - Instruction tuning
 - Conversation dataset
 - Reasoning capabilities
@@ -531,6 +565,7 @@ packages/ai-core/
 **লক্ষ্য:** Memory, tools, multimodal, etc.
 
 **প্রয়োজন:**
+
 - GPU infrastructure
 - Vector database
 - Advanced ML techniques
@@ -553,11 +588,13 @@ packages/ai-core/
 ### ১১.২ Hardware Recommendations
 
 **Minimum for Phase 1:**
+
 - CPU: Current (4 cores) - OK
 - RAM: Upgrade to 16GB - HIGHLY RECOMMENDED
 - GPU: Not required for Phase 1
 
 **For Phase 2+:**
+
 - GPU: NVIDIA GPU with 8GB+ VRAM - REQUIRED
 - RAM: 32GB+ - RECOMMENDED
 - Storage: 200GB+ for datasets
@@ -587,6 +624,7 @@ packages/ai-core/
 ### ১২.১ বর্তমান অবস্থা
 
 **Strengths:**
+
 - ✅ Excellent TypeScript architecture
 - ✅ Provider-neutral design
 - ✅ Zero external AI dependencies
@@ -594,6 +632,7 @@ packages/ai-core/
 - ✅ Good foundation
 
 **Weaknesses:**
+
 - ❌ Zero actual AI implementation
 - ❌ No neural network
 - ❌ No tokenizer
@@ -604,23 +643,27 @@ packages/ai-core/
 ### ১২.২ Feasibility
 
 **Phase 1 (CPU-only small model):** ✅ FEASIBLE
+
 - Can be done with current hardware
 - Will demonstrate real training
 - Will prove concept works
 
 **Phase 2+ (Better models):** ⚠️ REQUIRES INVESTMENT
+
 - GPU infrastructure required
 - More RAM required
 - More expertise required
 
 ### ১২.৩ সত্য কথা
 
-**বর্তমানে NexusAI-এর কোনো real AI নেই।** 
+**বর্তমানে NexusAI-এর কোনো real AI নেই।**
+
 - Architecture আছে, implementation নেই
 - Interfaces আছে, actual AI নেই
 - Framework আছে, trained model নেই
 
 **কিন্তু এটি একটি ভালো শুরু।**
+
 - Clean architecture
 - No dependencies to remove
 - Clear path forward

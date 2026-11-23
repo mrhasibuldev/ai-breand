@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Status**: COMPLETE (Infrastructure Only)  
-**Scope**: Dataset collection foundation, validation, and export tooling  
+**Scope**: Dataset collection foundation, validation, and export tooling
 
 ---
 
@@ -13,15 +13,16 @@
 **Remote**: https://github.com/mrhasibuldev/ai-breand.git (origin)
 
 **Pre-existing Modifications** (preserved exactly):
+
 - M cookies.txt
 - M packages/ai-core/compare_models.py
-- M packages/ai-core/evaluation/__pycache__/evaluator.cpython-314.pyc
+- M packages/ai-core/evaluation/**pycache**/evaluator.cpython-314.pyc
 - M packages/ai-core/evaluation/evaluator.py
-- M packages/ai-core/ml-service/__pycache__/main.cpython-314.pyc
+- M packages/ai-core/ml-service/**pycache**/main.cpython-314.pyc
 - M packages/ai-core/ml-service/main.py
-- M packages/ai-core/neural/__init__.py
-- M packages/ai-core/neural/__pycache__/__init__.cpython-314.pyc
-- M packages/ai-core/neural/__pycache__/medium_transformer.cpython-314.pyc
+- M packages/ai-core/neural/**init**.py
+- M packages/ai-core/neural/**pycache**/**init**.cpython-314.pyc
+- M packages/ai-core/neural/**pycache**/medium_transformer.cpython-314.pyc
 - M packages/ai-core/neural/medium_transformer.py (Phase 1C import fix)
 - M packages/ai-core/neural/test_transformer.py
 - D packages/ai-core/neural/transformer.py (Phase 1C rename)
@@ -31,7 +32,7 @@
 - M packages/ai-core/scripts/verify_model_inference.py
 - M packages/ai-core/scripts/verify_phase1.py
 - M packages/ai-core/test_model_comparison.py
-- M packages/ai-core/tokenizer/__pycache__/tokenizer.cpython-314.pyc
+- M packages/ai-core/tokenizer/**pycache**/tokenizer.cpython-314.pyc
 - ?? PHASE_1C_FINAL_VERIFICATION_REPORT.md
 - ?? PHASE_1C_IMPORT_FIX_REPORT.md
 - ?? PHASE_1C_INTEGRITY_CHECK_REPORT.md
@@ -42,7 +43,7 @@
 - ?? packages/ai-core/TRAINING_SCRIPTS.md
 - ?? packages/ai-core/TYPESCRIPT_ARCHITECTURE.md
 - ?? packages/ai-core/models/production/
-- ?? packages/ai-core/neural/__pycache__/small_transformer.cpython-314.pyc
+- ?? packages/ai-core/neural/**pycache**/small_transformer.cpython-314.pyc
 - ?? packages/ai-core/neural/small_transformer.py
 
 ---
@@ -50,6 +51,7 @@
 ## 2. Disk and Resource Status
 
 **Disk Space**:
+
 - Total: 127.98 GB
 - Used: ~123.72 GB
 - Free: ~4.26 GB
@@ -69,12 +71,14 @@
 **Schema Version**: v2.0 (based on Stage B4-B1 design)
 
 **Components**:
+
 - `Dataset`: Complete dataset with metadata, statistics, conversations
 - `ConversationRecord`: Single conversation with comprehensive metadata
 - `Message`: Individual message in a conversation
 - Enums: `Language`, `Domain`, `SourceType`, `ReviewStatus`, `LicenseStatus`, `PrivacyStatus`, `Split`
 
 **Key Features**:
+
 - Versioned schema (schema_version, dataset_version)
 - Full provenance tracking (source_type, source_reference, creator, created_at)
 - License status tracking (project-owned, verified-external, unverified)
@@ -88,12 +92,14 @@
 - Automatic statistics calculation
 
 **Supported Languages**:
+
 - Bengali (primary focus)
 - English
 - Mixed (code-switching)
 - Unknown
 
 **Supported Domains**:
+
 - Conversation
 - Knowledge
 - Reasoning
@@ -121,6 +127,7 @@
 7. **Export**: Export only approved records to versioned JSON
 
 **Implemented Functions**:
+
 - `create_dataset()`: Create new empty dataset
 - `add_record()`: Add record with validation
 - `approve_record()`: Approve record for training
@@ -132,6 +139,7 @@
 - `block_unverified_records()`: Block records with unverified licenses
 
 **Workflow Summary**:
+
 ```
 Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Export
 ```
@@ -143,6 +151,7 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 **File**: `packages/ai-core/data/dataset_validator.py`
 
 **Privacy Checks**:
+
 - Email address pattern detection
 - Phone number pattern detection (US and Bangladesh formats)
 - Credit card pattern detection
@@ -150,6 +159,7 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 - Automatic blocking of `contains_pii` records
 
 **Provenance Checks**:
+
 - Source type validation (original_human, original_synthetic, imported, converted)
 - License status validation (project-owned, verified-external, unverified)
 - Automatic blocking of `unverified` license records
@@ -157,12 +167,14 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 - Non-commercial license blocking (policy level, not automated)
 
 **PII Detection Patterns**:
+
 - Email: `\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b`
 - Phone: `\b\d{3}[-.]?\d{3}[-.]?\d{4}\b`
 - Bangladesh Phone: `\b\+?880\d{10}\b`
 - Credit Card: `\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b`
 
 **License Policy**:
+
 - `project-owned`: Automatically approved for use
 - `verified-external`: Must have permissive license (CC-BY, Apache-2.0, MIT)
 - `unverified`: BLOCKED from training
@@ -175,29 +187,34 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 **File**: `packages/ai-core/data/dataset_validator.py`
 
 **Schema Validation**:
+
 - Required field presence (15 required fields)
 - Field type validation (string, int, float, list, enum)
 - Enum value validation (language, domain, source_type, review_status, license_status, privacy_status, split)
 - Quality score range validation (0.0-1.0)
 
 **Quality Validation**:
+
 - Empty message detection
 - Malformed conversation detection (wrong role sequence, missing turn indices)
 - Conversation flow validation (user-assistant-user pattern)
 - Minimum message count (at least 2 for dialogue)
 
 **Language Validation**:
+
 - Unicode-based language detection (Bengali U+0980-U+09FF, Latin script)
 - Language label mismatch detection (annotated vs detected)
 - Default to "mixed" if uncertain
 
 **Duplicate Detection**:
+
 - Exact duplicate detection using MD5 hash of message content
 - Near-duplicate detection framework (Jaccard similarity threshold > 0.9)
 - Conversation-level duplicate detection
 - Automatic rejection of duplicates
 
 **Validation Results**:
+
 - Three severity levels: error, warning, info
 - Detailed error messages with field identification
 - ValidationResult object with is_valid flag and errors list
@@ -209,6 +226,7 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 **File**: `packages/ai-core/data/dataset_processor.py`
 
 **Split Generation**:
+
 - Deterministic splitting with fixed random seed (default: 42)
 - Conversation-level splitting (all messages from same conversation stay together)
 - No conversation appears in multiple splits
@@ -217,12 +235,14 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 - Integrity validation to verify no leakage
 
 **Split Integrity Validation**:
+
 - Verifies no conversation appears in multiple splits
 - Validates split distribution matches ratios
 - Validates language distribution across splits
 - Validates domain distribution across splits
 
 **Export Behavior**:
+
 - Approved-only export (only review_status="approved")
 - Unverified license blocking before export
 - PII blocking before export
@@ -233,6 +253,7 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 - Includes metadata, statistics, and conversations
 
 **Export Safety**:
+
 - Checks if file exists before writing
 - Requires explicit overwrite_protection=False to overwrite
 - Validates dataset before export
@@ -309,10 +330,12 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 ### Test Coverage
 
 **Schema Tests** (2/2 passing):
+
 - test_schema_valid_record: Valid record creation and serialization
 - test_schema_dataset: Dataset creation, statistics, serialization
 
 **Validator Tests** (5/5 passing):
+
 - test_validator_valid_record: Validator accepts valid records
 - test_validator_empty_messages: Validator rejects empty messages
 - test_validator_unverified_license: Validator blocks unverified license
@@ -320,6 +343,7 @@ Draft → Validate → Privacy Check → Quality Score → Approve/Reject → Ex
 - test_validator_duplicate_detection: Validator detects duplicate conversations
 
 **Processor Tests** (9/9 passing):
+
 - test_processor_add_record: Processor adds valid records
 - test_processor_reject_invalid_record: Processor rejects invalid records
 - test_processor_approve_reject: Approval/rejection workflow
@@ -367,6 +391,7 @@ All existing datasets remain BLOCKED due to unverified licensing:
 ### Conversion Path
 
 Existing datasets can be converted to schema v2.0 format IF:
+
 1. License is verified as permissive (CC-BY, Apache-2.0, MIT)
 2. License permits commercial use
 3. License permits redistribution or project-internal use
@@ -383,16 +408,19 @@ Existing datasets can be converted to schema v2.0 format IF:
 **Composition**: Bengali-first (~50%), English (~30%), mixed (~20%)  
 **Domains**: Conversation, knowledge, reasoning, health_wellness
 
-**Actual Status**: 
+**Actual Status**:
+
 - Infrastructure: COMPLETE
 - Real pilot data: NOT COLLECTED
 
-**Reason**: 
+**Reason**:
+
 - No original human examples supplied or authorized
 - No automated data collection implemented
 - Test fixtures created but clearly labeled as TEST ONLY
 
-**Recommendation**: 
+**Recommendation**:
+
 - Use implemented tooling to collect original examples
 - Follow the documented workflow (Draft → Review → Quality Score → Privacy Check → Approve → Export)
 - Prioritize Bengali examples
@@ -473,6 +501,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 ```
 
 **Summary**:
+
 - No files modified (only new files created)
 - All pre-existing modifications preserved
 - No commits made
@@ -484,6 +513,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 ## 14. Confirmations
 
 ### What Was Done
+
 - ✅ Dataset schema v2.0 implemented
 - ✅ Validation tooling implemented
 - ✅ Privacy and provenance safeguards implemented
@@ -494,6 +524,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 - ✅ Documentation created
 
 ### What Was NOT Done
+
 - ❌ No model training
 - ❌ No tokenizer migration
 - ❌ No external dataset collection
@@ -504,6 +535,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 - ❌ No commits or pushes
 
 ### What Was Preserved
+
 - ✅ Production model checkpoint unchanged
 - ✅ current.json unchanged
 - ✅ Model architecture unchanged
@@ -521,6 +553,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 **Recommendation**: Collect Original Pilot Dataset
 
 **Rationale**:
+
 - Infrastructure is complete and tested
 - Tooling is ready for data collection
 - ~100 high-quality original conversations needed for pilot
@@ -528,6 +561,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 - Manual authoring and review workflow documented
 
 **Suggested Process**:
+
 1. Draft ~50 Bengali conversations across domains (conversation, knowledge, reasoning, health_wellness)
 2. Draft ~30 English conversations
 3. Draft ~20 mixed-language conversations
@@ -541,6 +575,7 @@ Existing datasets can be converted to schema v2.0 format IF:
 **Alternative**: License Verification for Existing Datasets
 
 If collecting original data is not feasible:
+
 1. Select one existing dataset (e.g., train_v2.json)
 2. Investigate source and licensing
 3. Contact original author if possible
@@ -549,6 +584,7 @@ If collecting original data is not feasible:
 6. If not verified, collect original data
 
 **NOT Recommended**:
+
 - Do not train model with current 74-token vocabulary
 - Do not use unverified existing datasets
 - Do not use non-commercial licensed datasets

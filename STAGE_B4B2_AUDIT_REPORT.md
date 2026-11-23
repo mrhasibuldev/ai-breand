@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Purpose**: Non-destructive code audit of dataset collection tooling  
-**Scope**: Verify implementation claims against actual source code  
+**Scope**: Verify implementation claims against actual source code
 
 ---
 
@@ -13,6 +13,7 @@
 **Remote**: https://github.com/mrhasibuldev/ai-breand.git (origin)
 
 **Initial Git Status** (unchanged from Stage B4-B2):
+
 ```
  M cookies.txt
  M packages/ai-core/compare_models.py
@@ -108,18 +109,22 @@
 ## 3. Actual Implementation vs Previous Claims
 
 ### Claim: Schema Validation Implemented
+
 **Status**: VERIFIED ✅
 
 **Evidence**:
+
 - `_validate_required_fields()` checks 15 required fields
 - `_validate_field_types()` validates string, int, float, list types
 - `_validate_enum_values()` validates all enum values (language, domain, source_type, review_status, license_status, privacy_status, split)
 - Quality score range validation (0.0-1.0)
 
 ### Claim: Privacy Checks Implemented
+
 **Status**: VERIFIED ✅
 
 **Evidence**:
+
 - Email pattern: `\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b`
 - Phone pattern: `\b\d{3}[-.]?\d{3}[-.]?\d{4}\b`
 - Bangladesh phone pattern: `\b\+?880\d{10}\b`
@@ -131,9 +136,11 @@
 **Limitation**: No API key, access token, or password patterns detected. Only basic PII patterns.
 
 ### Claim: Provenance Blocking Implemented
+
 **Status**: VERIFIED ✅
 
 **Evidence**:
+
 - `_validate_provenance()` checks license_status
 - `license_status=unverified` generates error and blocks record
 - `source_type=imported` requires `license_status=verified-external`
@@ -142,9 +149,11 @@
 **Audit Test Result**: Export successfully blocked unverified license record (validation failed before export).
 
 ### Claim: Duplicate Detection Implemented
+
 **Status**: VERIFIED ✅
 
 **Evidence**:
+
 - `_check_duplicates()` uses MD5 hash of message content
 - Exact duplicate detection implemented
 - Duplicate generates error and blocks record
@@ -152,9 +161,11 @@
 **Limitation**: No near-duplicate detection with Jaccard similarity implemented (only framework mentioned in documentation, not in code).
 
 ### Claim: Deterministic Splitting Implemented
+
 **Status**: VERIFIED ✅
 
 **Evidence**:
+
 - Fixed random seed (default: 42)
 - Conversation-level splitting (groups by conversation_id)
 - `random.shuffle()` on conversation IDs
@@ -164,9 +175,11 @@
 **Audit Test Result**: Split generation works correctly with fixed seed.
 
 ### Claim: Approved-Only Export Implemented
+
 **Status**: VERIFIED ✅
 
 **Evidence**:
+
 - `export_approved()` filters by `review_status == "approved"`
 - Pending and rejected records excluded from export
 - Validation runs before export
@@ -174,6 +187,7 @@
 - Dry-run mode available
 
 **Audit Test Results**:
+
 - ✅ Pending records not exported
 - ✅ Rejected records not exported
 - ✅ Unverified license records blocked by validation before export
@@ -185,21 +199,25 @@
 ### Boundary Verification
 
 **Test 1: Unverified License Status**
+
 - Record with `license_status=unverified` and `review_status=approved`
 - **Result**: Export blocked by validation (error before export)
 - **Status**: SAFE ✅
 
 **Test 2: Pending Review Status**
+
 - Record with `review_status=pending`
 - **Result**: Not included in export (filtered out)
 - **Status**: SAFE ✅
 
 **Test 3: Rejected Review Status**
+
 - Record with `review_status=rejected`
 - **Result**: Not included in export (filtered out)
 - **Status**: SAFE ✅
 
 **Test 4: block_unverified_records Function**
+
 - Approved record with unverified license
 - **Result**: Changed to pending status with note
 - **Status**: SAFE ✅
@@ -207,6 +225,7 @@
 ### Additional Boundary Checks
 
 **Malformed Input Handling**:
+
 - Schema validation rejects records with missing required fields
 - Field type validation rejects invalid types
 - Enum validation rejects invalid enum values
@@ -214,6 +233,7 @@
 - Conversation flow validation (warning only, not blocking)
 
 **Destination Collision Protection**:
+
 - `overwrite_protection=True` prevents overwriting existing files
 - Default is TRUE (safe)
 - Must explicitly set `overwrite_protection=False` to overwrite
@@ -234,6 +254,7 @@
 ### Privacy Detection Patterns
 
 **Implemented**:
+
 - ✅ Email addresses (warning)
 - ✅ Phone numbers (US format, warning)
 - ✅ Bangladesh phone numbers (warning)
@@ -241,6 +262,7 @@
 - ✅ Privacy status field validation (error if contains_pii)
 
 **NOT Implemented**:
+
 - ❌ API keys (e.g., `sk-`, `Bearer`, `Authorization:`)
 - ❌ Access tokens (e.g., JWT patterns)
 - ❌ Passwords (e.g., "password:", "pwd:")
@@ -254,6 +276,7 @@
 ### Provenance Checks
 
 **Implemented**:
+
 - ✅ Source type validation (original_human, original_synthetic, imported, converted)
 - ✅ License status validation (project-owned, verified-external, unverified)
 - ✅ Imported data requires verified-external license
@@ -261,6 +284,7 @@
 - ✅ Non-commercial license blocking (policy level, not automated)
 
 **NOT Implemented**:
+
 - ❌ Non-commercial license regex detection (would require parsing license text)
 - ❌ Human review requirement enforcement (only documented, not enforced in code)
 
@@ -273,6 +297,7 @@
 ### Exact Duplicate Detection
 
 **Implementation**:
+
 - MD5 hash of message content
 - Hash comparison across all conversations
 - Error on exact duplicate
@@ -294,10 +319,12 @@
 ### Split Integrity
 
 **Determinism**:
+
 - ✅ Fixed random seed (default: 42)
 - ✅ Reproducible splits across runs
 
 **Conversation-Level Splitting**:
+
 - ✅ Groups by conversation_id
 - ✅ All messages from same conversation stay together
 - ✅ No conversation appears in multiple splits (overlap check)
@@ -305,6 +332,7 @@
 **Audit Test Result**: ✅ PASS - Split generation works correctly
 
 **Split Manifest**:
+
 - Dataset version: Included in metadata
 - Seed: Fixed (42), but not recorded in split manifest
 - Counts: Calculated in statistics
@@ -319,6 +347,7 @@
 **Test Collection**: 16 tests
 
 **Results**:
+
 - Passed: 16/16
 - Failed: 0/16
 - Skipped: 0
@@ -326,12 +355,14 @@
 ### Test Coverage Analysis
 
 **Covers Critical Approval/Export Boundary**:
+
 - ✅ test_processor_export_approved_only: Verifies only approved records exported
 - ✅ test_processor_export_dry_run: Verifies dry-run mode
 - ✅ test_processor_export_overwrite_protection: Verifies overwrite protection
 - ✅ test_processor_block_unverified: Verifies unverified blocking function
 
 **Does NOT Cover**:
+
 - ❌ API key/token/password detection (not implemented)
 - ❌ Near-duplicate detection (not implemented)
 - ❌ License text parsing (not implemented)
@@ -342,6 +373,7 @@
 **Command**: Custom audit test (audit_test_export_boundary.py)
 
 **Tests Run**:
+
 1. Export blocks unverified license: ✅ PASS
 2. Export blocks pending status: ✅ PASS
 3. Export blocks rejected status: ✅ PASS
@@ -354,18 +386,22 @@
 ## 8. Issues Classified
 
 ### Critical
+
 None
 
 ### High
+
 None
 
 ### Medium
+
 1. **Near-duplicate detection not implemented**: Only exact duplicate detection exists. Near-duplicates could enter dataset.
    - **Impact**: Medium - could inflate dataset with similar examples
    - **Mitigation**: Manual review can catch near-duplicates
    - **Recommendation**: Not blocking for small pilot, implement before large-scale collection
 
 ### Low
+
 1. **Export lacks explicit license_status filtering**: `export_approved()` filters by review_status only, relies on validator for license blocking
    - **Impact**: Low - validator provides protection
    - **Mitigation**: Defense-in-depth would be better
@@ -387,6 +423,7 @@ None
    - **Recommendation**: Not blocking for pilot
 
 ### None
+
 - Schema validation: Comprehensive
 - Quality validation: Comprehensive
 - Privacy validation: Adequate for pilot
@@ -412,20 +449,24 @@ None
 **Disk Space**: ~4.26 GB free (sufficient for small datasets)
 
 **Production Artifacts**:
+
 - ✅ Checkpoint unchanged
 - ✅ current.json unchanged
 - ✅ Tokenizer unchanged
 - ✅ Model architecture unchanged
 
 **Existing Datasets**:
+
 - ✅ No existing dataset files modified
 - ✅ All existing datasets remain BLOCKED (unverified licensing)
 
 **Frontend/API**:
+
 - ✅ Frontend unchanged
 - ✅ API contract unchanged
 
 **Pre-existing Modifications**:
+
 - ✅ All pre-existing modifications preserved
 - ✅ cookies.txt protected (not inspected or modified)
 
@@ -467,6 +508,7 @@ None
 The implementation is fundamentally sound for a small controlled pilot dataset (~100 conversations):
 
 **Strengths**:
+
 - Schema validation is comprehensive
 - Approval/export boundary is safe (pending/rejected/unverified blocked)
 - Exact duplicate detection works
@@ -476,6 +518,7 @@ The implementation is fundamentally sound for a small controlled pilot dataset (
 - All pre-existing work preserved
 
 **Limitations**:
+
 - Near-duplicate detection not implemented (manual review required)
 - PII detection limited to basic patterns (manual review required)
 - Export lacks explicit license_status filtering (validator provides protection)

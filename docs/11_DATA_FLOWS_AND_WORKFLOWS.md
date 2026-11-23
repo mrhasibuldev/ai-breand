@@ -36,6 +36,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - Email normalized to lowercase
 - Password hashed with bcrypt
 - Session token stored as hash in database
@@ -73,6 +74,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - Generic error message prevents email enumeration
 - Account status checked (must be 'active')
 - New session created on each login
@@ -105,6 +107,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - No authentication required
 - Conversations stored in browser memory (Map)
 - No database persistence
@@ -148,6 +151,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - Conversation created if none exists
 - User message persisted before AI call
 - AI response persisted after AI call
@@ -185,6 +189,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - Avatar stored in localStorage (dev only)
 - Profile data stored in database
 - Avatar not synchronized across devices
@@ -220,6 +225,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - Conversations ordered by started_at DESC
 - Pagination (10 items at a time)
 - Relative time formatting
@@ -251,6 +257,7 @@ sequenceDiagram
 ```
 
 **Key Points**:
+
 - Session marked as revoked in database
 - Cookie cleared on client
 - AuthContext updated
@@ -370,17 +377,20 @@ Network Failure → Frontend shows error
 ### Frontend State
 
 **AuthContext**:
+
 - user: User object or null
 - isAuthenticated: Boolean
 - initialized: Boolean
 
 **ChatInterface**:
+
 - inputValue: Current input
 - isTyping: AI typing state
 - activeRequestId: Current request ID
 - guestConversations: Map of guest conversations
 
 **Page (page.tsx)**:
+
 - activeNav: Current navigation
 - profileName: User's display name
 - profileEmail: User's email
@@ -389,10 +399,12 @@ Network Failure → Frontend shows error
 ### Backend State
 
 **Request State**:
+
 - request.accountId: Set by auth middleware
 - request.id: Unique request ID
 
 **Database State**:
+
 - nexus.accounts: User accounts
 - nexus.auth_sessions: Active sessions
 - nexus.conversations: Conversations

@@ -13,13 +13,13 @@ Every environment has isolated credentials, databases (where appropriate), polic
 
 ## 2. Environment matrix
 
-| Environment | Purpose | Data | Providers | Deployment/access |
-| --- | --- | --- | --- | --- |
-| Local | Individual development and fast tests | Generated synthetic fixtures; disposable database | Mock identity/AI/notification by default | Developer workstation; no production credentials |
-| CI | Deterministic checks per change | Seeded synthetic fixtures; ephemeral services | Contract mocks or isolated test accounts | Ephemeral runner; short-lived credentials |
-| Development | Shared integration and exploratory testing | Synthetic only; resettable | Sandbox identity/AI/storage where available | Restricted team access; observable |
-| Staging/security | Release candidate, DAST, AI red-team, restore and lifecycle tests | Synthetic or irreversibly anonymized | Provider sandbox/approved low-risk account | MFA, named testers, audited |
-| Production | Real user service | Production data under approved policy | Approved providers/region only | Least-privilege operations; break-glass controls |
+| Environment      | Purpose                                                           | Data                                              | Providers                                   | Deployment/access                                |
+| ---------------- | ----------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------- | ------------------------------------------------ |
+| Local            | Individual development and fast tests                             | Generated synthetic fixtures; disposable database | Mock identity/AI/notification by default    | Developer workstation; no production credentials |
+| CI               | Deterministic checks per change                                   | Seeded synthetic fixtures; ephemeral services     | Contract mocks or isolated test accounts    | Ephemeral runner; short-lived credentials        |
+| Development      | Shared integration and exploratory testing                        | Synthetic only; resettable                        | Sandbox identity/AI/storage where available | Restricted team access; observable               |
+| Staging/security | Release candidate, DAST, AI red-team, restore and lifecycle tests | Synthetic or irreversibly anonymized              | Provider sandbox/approved low-risk account  | MFA, named testers, audited                      |
+| Production       | Real user service                                                 | Production data under approved policy             | Approved providers/region only              | Least-privilege operations; break-glass controls |
 
 A separate pre-production environment is added only when development and staging have materially different risk or scale requirements.
 
@@ -57,13 +57,13 @@ No step should require production access, real user data, real provider secrets 
 
 ## 5. Configuration separation
 
-| Configuration class | Examples | Storage rule |
-| --- | --- | --- |
-| Safe checked-in defaults | Port, route prefix, mock mode, feature-flag defaults | Version-controlled; no secrets |
-| Environment variables | Database URL reference, public origin, non-secret limits, deployment metadata | Injected per environment; validated at startup |
-| Secrets | Identity credentials, AI keys, storage credentials, signing/KMS references | Secret manager or local secure store; never Git/client/logs |
-| Policy artifacts | Safety, consent, retention, model routing, prompt/template versions | Reviewed, versioned, environment-approved |
-| User/account state | Profiles, goals, memory, consent, lifecycle | Isolated database; never copied to lower environments |
+| Configuration class      | Examples                                                                      | Storage rule                                                |
+| ------------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Safe checked-in defaults | Port, route prefix, mock mode, feature-flag defaults                          | Version-controlled; no secrets                              |
+| Environment variables    | Database URL reference, public origin, non-secret limits, deployment metadata | Injected per environment; validated at startup              |
+| Secrets                  | Identity credentials, AI keys, storage credentials, signing/KMS references    | Secret manager or local secure store; never Git/client/logs |
+| Policy artifacts         | Safety, consent, retention, model routing, prompt/template versions           | Reviewed, versioned, environment-approved                   |
+| User/account state       | Profiles, goals, memory, consent, lifecycle                                   | Isolated database; never copied to lower environments       |
 
 Startup should fail closed when required secrets or policy versions are missing. Non-essential observability features may degrade only if security evidence is not lost.
 

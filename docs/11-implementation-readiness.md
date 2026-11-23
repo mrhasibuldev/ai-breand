@@ -28,38 +28,38 @@ Phase 11 may refine implementation choices but cannot silently change product sc
 
 ## 3. Product-to-technology traceability
 
-| Approved requirement | Implementation response | Result |
-| --- | --- | --- |
-| Web-first guest and authenticated journey | Next.js responsive web; public pages and authenticated client flows call REST API | Pass |
-| Accessibility and SEO/public safety boundary | React/Next.js rendering strategy, shared accessible UI package, persistent wellness disclaimer | Pass; implementation tests pending |
-| 21-entity relational model | Managed PostgreSQL; Drizzle/SQL data-access boundary; Phase 06 DDL remains source | Pass |
-| 77 REST operations | Shared versioned contract schemas; Fastify routes implement only approved operations | Pass; runtime contract tests pending |
-| Authentication, MFA readiness, revocation | Managed identity adapter; secure cookie sessions; step-up hooks | Architecture pass; provider/MFA TBD |
-| Goals/plans/tasks/routines/check-ins/progress | Wellness module in modular monolith with ownership-scoped transactions | Pass |
-| AI chat and planning | IntelligenceEngine/ModelGateway adapter and asynchronous worker jobs | Pass; provider/model TBD |
-| Consent-based Minimal Memory | Policy package + memory module + lifecycle jobs; off by default | Pass; propagation SLA TBD |
-| Safety modes and non-diagnostic boundary | Deterministic policy module around model calls and UI labels | Pass; owner/thresholds TBD |
-| In-app reminders | Reminder module + PostgreSQL-backed jobs; external channels disabled by default | Pass; recurrence/details TBD |
-| Export/delete/revoke | Lifecycle worker + private object storage + reconciliation evidence | Pass; retention/provider/backup TBD |
-| Admin/support least privilege | Projection-only support module and break-glass flow | Pass; role matrix/approvers TBD |
-| Security-first platform | Redacted telemetry, secrets/KMS, isolated environments, gated CI/CD | Pass; vendors/region TBD |
-| Future proprietary NexusAI Brain | Provider-neutral ModelGateway and versioned routing/policy | Pass |
+| Approved requirement                          | Implementation response                                                                        | Result                               |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Web-first guest and authenticated journey     | Next.js responsive web; public pages and authenticated client flows call REST API              | Pass                                 |
+| Accessibility and SEO/public safety boundary  | React/Next.js rendering strategy, shared accessible UI package, persistent wellness disclaimer | Pass; implementation tests pending   |
+| 21-entity relational model                    | Managed PostgreSQL; Drizzle/SQL data-access boundary; Phase 06 DDL remains source              | Pass                                 |
+| 77 REST operations                            | Shared versioned contract schemas; Fastify routes implement only approved operations           | Pass; runtime contract tests pending |
+| Authentication, MFA readiness, revocation     | Managed identity adapter; secure cookie sessions; step-up hooks                                | Architecture pass; provider/MFA TBD  |
+| Goals/plans/tasks/routines/check-ins/progress | Wellness module in modular monolith with ownership-scoped transactions                         | Pass                                 |
+| AI chat and planning                          | IntelligenceEngine/ModelGateway adapter and asynchronous worker jobs                           | Pass; provider/model TBD             |
+| Consent-based Minimal Memory                  | Policy package + memory module + lifecycle jobs; off by default                                | Pass; propagation SLA TBD            |
+| Safety modes and non-diagnostic boundary      | Deterministic policy module around model calls and UI labels                                   | Pass; owner/thresholds TBD           |
+| In-app reminders                              | Reminder module + PostgreSQL-backed jobs; external channels disabled by default                | Pass; recurrence/details TBD         |
+| Export/delete/revoke                          | Lifecycle worker + private object storage + reconciliation evidence                            | Pass; retention/provider/backup TBD  |
+| Admin/support least privilege                 | Projection-only support module and break-glass flow                                            | Pass; role matrix/approvers TBD      |
+| Security-first platform                       | Redacted telemetry, secrets/KMS, isolated environments, gated CI/CD                            | Pass; vendors/region TBD             |
+| Future proprietary NexusAI Brain              | Provider-neutral ModelGateway and versioned routing/policy                                     | Pass                                 |
 
 ## 4. Technology decision summary
 
-| Decision | Preferred recommendation | Alternatives retained | Founder-sensitive? |
-| --- | --- | --- | --- |
-| Frontend | Next.js App Router + React + TypeScript | React SPA | No, but approval required |
-| Backend | Node.js LTS + TypeScript + Fastify | Python/FastAPI | No, but approval required |
-| Topology | Modular monolith + separate worker | Microservices, serverless, hybrid | No, but approval required |
-| Data access | Drizzle + reviewed SQL | Prisma, Kysely/node-postgres | No, but approval required |
-| Auth | Managed OIDC-capable provider adapter | Self-managed/framework auth | **Yes; High blocker** |
-| Session | Secure HttpOnly SameSite browser cookie | Bearer tokens | **Yes; policy TBD** |
-| Queue/cache | PostgreSQL jobs; no Redis initially | Managed queue/Redis at trigger | No, scale-dependent |
-| AI | Commercial hosted through ModelGateway | Hosted open, self-hosted, hybrid | **Yes; High blocker** |
-| Retrieval | PostgreSQL structured first | pgvector, external vector DB | No, revisit by evidence |
-| Cloud | Single-cloud managed; AWS-light reference | GCP/Azure/simple managed | **Yes; geography/cost TBD** |
-| Repository | TypeScript monorepo | Multi-repo | No, but approval required |
+| Decision    | Preferred recommendation                  | Alternatives retained             | Founder-sensitive?          |
+| ----------- | ----------------------------------------- | --------------------------------- | --------------------------- |
+| Frontend    | Next.js App Router + React + TypeScript   | React SPA                         | No, but approval required   |
+| Backend     | Node.js LTS + TypeScript + Fastify        | Python/FastAPI                    | No, but approval required   |
+| Topology    | Modular monolith + separate worker        | Microservices, serverless, hybrid | No, but approval required   |
+| Data access | Drizzle + reviewed SQL                    | Prisma, Kysely/node-postgres      | No, but approval required   |
+| Auth        | Managed OIDC-capable provider adapter     | Self-managed/framework auth       | **Yes; High blocker**       |
+| Session     | Secure HttpOnly SameSite browser cookie   | Bearer tokens                     | **Yes; policy TBD**         |
+| Queue/cache | PostgreSQL jobs; no Redis initially       | Managed queue/Redis at trigger    | No, scale-dependent         |
+| AI          | Commercial hosted through ModelGateway    | Hosted open, self-hosted, hybrid  | **Yes; High blocker**       |
+| Retrieval   | PostgreSQL structured first               | pgvector, external vector DB      | No, revisit by evidence     |
+| Cloud       | Single-cloud managed; AWS-light reference | GCP/Azure/simple managed          | **Yes; geography/cost TBD** |
+| Repository  | TypeScript monorepo                       | Multi-repo                        | No, but approval required   |
 
 ## 5. Phase 11 findings
 

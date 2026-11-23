@@ -1,7 +1,9 @@
 # NexusAI Run5 SFT Training Pipeline Audit
+
 Date: 2026-11-17 · READ-ONLY · no training executed
 
 ## Components verified
+
 - `core01/pretraining_driver.py`: resume, AdamW, LambdaLR, grad-accum,
   AMP/bf16, checkpoint save, best-val selection, interruption recovery — VERIFIED (Run4 used it)
 - `core01/training.py`: micro-batch loop, grad scaling, clip — VERIFIED
@@ -12,6 +14,7 @@ Date: 2026-11-17 · READ-ONLY · no training executed
   masking+loss+NaN-guard preflight — syntax PASS, Colab run NOT VERIFIED
 
 ## SFT correctness findings
+
 - serialization `[BOS]user:…[EOS]assistant:…[EOS]` deterministic ✓
 - response-only masking: prompt/user/BOS/pad → -100; assistant content+EOS supervised ✓
 - multi-turn: both assistant turns supervised ✓
@@ -23,12 +26,14 @@ Date: 2026-11-17 · READ-ONLY · no training executed
 - NaN guard: batch_has_supervision — all-masked batches skipped ✓
 
 ## Risks identified
+
 - catastrofic forgetting: low LR 2e-5 + 3 epochs on 93 samples — moderate
 - immediate-EOS persistence: SFT data has explicit assistant turns → should fix
 - overfitting: 93 train samples tiny → keep epochs ≤3, monitor val
 - Bengali degradation: bn=29 train — watch bn val loss
 
 ## Not verified
+
 - Colab GPU preflight run (pending user)
 - actual training step (prohibited)
 - GPU memory measured (estimated only)

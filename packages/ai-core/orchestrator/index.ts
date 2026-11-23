@@ -80,6 +80,12 @@ export const aiOrchestrator = new NexusAIOrchestrator();
 // Brain Orchestrator for chat interface
 export { BrainOrchestrator, brainOrchestrator } from './brain-orchestrator.js';
 export type { ConversationMessage, ConversationContext } from './brain-orchestrator.js';
-export type { IntentType, IntentResult, ResponseSource, ProcessingStage, DiagnosticEvent } from './intent-types.js';
+export type {
+  IntentType,
+  IntentResult,
+  ResponseSource,
+  ProcessingStage,
+  DiagnosticEvent,
+} from './intent-types.js';
 export { intentClassifier } from './intent-classifier.js';
 export { responseValidator } from './response-validator.js';

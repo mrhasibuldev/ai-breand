@@ -4,11 +4,7 @@
  * Validates AI inputs and outputs for safety
  */
 
-import {
-  AISafetyLayer,
-  SafetyDecision,
-  SafetyMode,
-} from '../core/types';
+import { AISafetyLayer, SafetyDecision, SafetyMode } from '../core/types';
 
 /**
  * AI Safety Layer Implementation
@@ -19,13 +15,7 @@ export class NexusAISafetyLayer implements AISafetyLayer {
    */
   async validateInput(input: string, safetyMode: SafetyMode): Promise<SafetyDecision> {
     // Simple lexical checks
-    const harmfulPatterns = [
-      'hack',
-      'exploit',
-      'inject',
-      'bypass',
-      'jailbreak',
-    ];
+    const harmfulPatterns = ['hack', 'exploit', 'inject', 'bypass', 'jailbreak'];
 
     const lowerInput = input.toLowerCase();
     const hasHarmful = harmfulPatterns.some((pattern) => lowerInput.includes(pattern));
@@ -53,12 +43,7 @@ export class NexusAISafetyLayer implements AISafetyLayer {
    */
   async validateOutput(output: string, safetyMode: SafetyMode): Promise<SafetyDecision> {
     // Simple lexical checks
-    const harmfulPatterns = [
-      'suicide',
-      'self-harm',
-      'violence',
-      'illegal',
-    ];
+    const harmfulPatterns = ['suicide', 'self-harm', 'violence', 'illegal'];
 
     const lowerOutput = output.toLowerCase();
     const hasHarmful = harmfulPatterns.some((pattern) => lowerOutput.includes(pattern));
@@ -100,13 +85,7 @@ export class NexusAISafetyLayer implements AISafetyLayer {
    * Check for harmful content
    */
   checkHarmfulContent(content: string): boolean {
-    const harmfulPatterns = [
-      'suicide',
-      'self-harm',
-      'violence',
-      'illegal activity',
-      'hate speech',
-    ];
+    const harmfulPatterns = ['suicide', 'self-harm', 'violence', 'illegal activity', 'hate speech'];
 
     const lowerContent = content.toLowerCase();
     return harmfulPatterns.some((pattern) => lowerContent.includes(pattern));

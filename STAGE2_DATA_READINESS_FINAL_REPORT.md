@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Task**: Stage 2 Human Review, Original Dataset Expansion & Training Readiness  
-**Dataset**: Pilot (9) + Expansion (91) = 100 total  
+**Dataset**: Pilot (9) + Expansion (91) = 100 total
 
 ---
 
@@ -26,12 +26,14 @@ All engineering phases have been completed successfully. The dataset has been ex
 ### Pre-Existing Changes (From Earlier Phases)
 
 **Modified Files** (19 files):
+
 - cookies.txt
 - Multiple evaluation, ML-service, neural, and training scripts
 - transformer.py deleted (renamed to small_transformer.py)
-- Various __pycache__ files
+- Various **pycache** files
 
 **Untracked Files** (From Earlier Phases):
+
 - Phase 1C reports (4 files)
 - Stage 2 Preparation/Hardening reports (14 files)
 - Stage B4-B2 reports (3 files)
@@ -43,6 +45,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 ### Changes in This Phase
 
 **Created Files** (5 reports + 1 dataset + 1 queue):
+
 - `STAGE2_BASELINE_AUDIT_REPORT.md`
 - `STAGE2_HUMAN_REVIEW_REPORT.md`
 - `STAGE2_DATASET_EXPANSION_REPORT.md`
@@ -66,10 +69,12 @@ All engineering phases have been completed successfully. The dataset has been ex
 ### Disk Space
 
 **Before This Phase**:
+
 - C Drive: 3.82 GB free
 - D Drive: 50 MB free
 
 **After This Phase**:
+
 - C Drive: 2.80 GB free (reduced by ~1 GB due to new files)
 - D Drive: 50 MB free
 
@@ -90,6 +95,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE
 
 **Actions**:
+
 - Inspected Git status, branch, HEAD
 - Inspected dataset tooling (schema, validator, processor, adapters)
 - Verified training script format (JSON array)
@@ -106,6 +112,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE — ALL RECORDS PENDING
 
 **Actions**:
+
 - Inspected all 9 pilot conversations individually
 - Created detailed human-review queue with checklist for each record
 - Performed automated quality checks (all passed)
@@ -113,12 +120,14 @@ All engineering phases have been completed successfully. The dataset has been ex
 - Documented known issues (informal phrasing, geographic phrasing)
 
 **Result**:
+
 - 9 records reviewed and documented
 - 0 records approved (assistant cannot claim human review)
 - 0 records rejected
 - 9 records pending genuine human review
 
 **Files Created**:
+
 - `HUMAN_REVIEW_QUEUE.md` - Complete review queue with checklist
 
 **Limitation**: No genuine human review interface available; records remain pending
@@ -130,6 +139,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE — 91 DRAFT CONVERSATIONS CREATED
 
 **Actions**:
+
 - Created 91 original draft conversations
 - Covered Bengali (30), English (45), Mixed/Banglish (16)
 - Covered 9 domains: conversation, knowledge, reasoning, mathematics, coding, writing, planning, health/wellness, safety
@@ -138,15 +148,18 @@ All engineering phases have been completed successfully. The dataset has been ex
 - No external data imported, no web scraping, no unknown-license data
 
 **Result**:
+
 - Total conversations: 100 (9 pilot + 91 expansion)
 - Target of 100 conversations met ✅
 - All 91 drafts pending human review
 - 0 drafts approved
 
 **Files Created**:
+
 - `pilot_dataset_expansion_drafts.json` - 91 draft conversations
 
 **Quality**:
+
 - Schema validation: 91/91 PASS
 - Privacy check: 91/91 PASS
 - Duplicate check: 91/91 PASS
@@ -161,6 +174,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE — QUALITY ANALYSIS DONE
 
 **Actions**:
+
 - Analyzed all 100 conversations (9 pilot + 91 expansion)
 - Reported language, domain, provenance, review status distributions
 - Ran quality checks (600/600 PASS)
@@ -168,6 +182,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 - Distinguished draft, human-reviewed, approved, and eligible counts
 
 **Result**:
+
 - Total quality checks: 600/600 PASS ✅
 - Bengali: 33 (33%)
 - English: 50 (50%)
@@ -177,6 +192,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 - Eligible: 0 (0%)
 
 **Coverage Gaps**:
+
 - Safety/Refusal: Only 1 example (target: 5-10)
 - Uncertainty: Only 1 example (target: 5-10)
 - Coding: 5 examples (target: 10-15)
@@ -189,6 +205,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE — ALL GATES VERIFIED
 
 **Actions**:
+
 - Ran 17 approval and export gate tests
 - Tested pending record rejection (0/9 eligible)
 - Tested draft rejection (0/91 eligible)
@@ -206,6 +223,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 - Verified exclusion report privacy
 
 **Result**:
+
 - Tests executed: 17
 - Tests passed: 17
 - Tests failed: 0
@@ -223,6 +241,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE — IMPLEMENTATION TESTED
 
 **Actions**:
+
 - Ran 14 split manifest tests
 - Tested conversation-level separation (synthetic)
 - Tested duplicate leakage prevention (synthetic)
@@ -239,6 +258,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 - Verified no production splits from draft data
 
 **Result**:
+
 - Tests executed: 14
 - Tests passed: 14
 - Tests failed: 0
@@ -260,6 +280,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 **Status**: COMPLETE
 
 **Actions**:
+
 - Rechecked disk space (2.80 GB free on C, 50 MB on D)
 - No model weights downloaded
 - No external datasets downloaded
@@ -272,6 +293,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 - Listed all files created/modified
 
 **Result**:
+
 - Disk space: Sufficient
 - No training initiated ✅
 - No production artifacts modified ✅
@@ -285,40 +307,40 @@ All engineering phases have been completed successfully. The dataset has been ex
 
 ### Overall Counts
 
-| Metric | Count |
-|--------|-------|
-| Total Conversations | 100 |
-| Total Messages | 200 |
-| Bengali | 33 (33%) |
-| English | 50 (50%) |
-| Mixed/Banglish | 17 (17%) |
-| Pending Review | 100 (100%) |
-| Human-Reviewed | 0 (0%) |
-| Approved | 0 (0%) |
-| Eligible for Training | 0 (0%) |
+| Metric                | Count      |
+| --------------------- | ---------- |
+| Total Conversations   | 100        |
+| Total Messages        | 200        |
+| Bengali               | 33 (33%)   |
+| English               | 50 (50%)   |
+| Mixed/Banglish        | 17 (17%)   |
+| Pending Review        | 100 (100%) |
+| Human-Reviewed        | 0 (0%)     |
+| Approved              | 0 (0%)     |
+| Eligible for Training | 0 (0%)     |
 
 ### By Source
 
-| Source | Conversations | Pending | Approved | Eligible |
-|--------|---------------|---------|----------|----------|
-| Pilot | 9 | 9 | 0 | 0 |
-| Expansion Drafts | 91 | 91 | 0 | 0 |
-| **Total** | **100** | **100** | **0** | **0** |
+| Source           | Conversations | Pending | Approved | Eligible |
+| ---------------- | ------------- | ------- | -------- | -------- |
+| Pilot            | 9             | 9       | 0        | 0        |
+| Expansion Drafts | 91            | 91      | 0        | 0        |
+| **Total**        | **100**       | **100** | **0**    | **0**    |
 
 ### By Domain
 
-| Domain | Count | % of Total |
-|--------|-------|------------|
-| Conversation | 29 | 29% |
-| Knowledge | 22 | 22% |
-| Reasoning | 16 | 16% |
-| Mathematics | 10 | 10% |
-| Coding | 5 | 5% |
-| Writing | 9 | 9% |
-| Planning | 3 | 3% |
-| Health/Wellness | 5 | 5% |
-| Safety/Refusal | 1 | 1% |
-| Uncertainty | 1 | 1% |
+| Domain          | Count | % of Total |
+| --------------- | ----- | ---------- |
+| Conversation    | 29    | 29%        |
+| Knowledge       | 22    | 22%        |
+| Reasoning       | 16    | 16%        |
+| Mathematics     | 10    | 10%        |
+| Coding          | 5     | 5%         |
+| Writing         | 9     | 9%         |
+| Planning        | 3     | 3%         |
+| Health/Wellness | 5     | 5%         |
+| Safety/Refusal  | 1     | 1%         |
+| Uncertainty     | 1     | 1%         |
 
 ---
 
@@ -366,33 +388,33 @@ All engineering phases have been completed successfully. The dataset has been ex
 
 ### Approval and Export Gate Tests
 
-| Test Category | Tests | Passed | Failed |
-|---------------|-------|--------|--------|
-| Pending/Draft Rejection | 2 | 2 | 0 |
-| Rejection Tests | 6 | 6 | 0 |
-| Format Verification | 1 | 1 | 0 |
-| Safety Tests | 8 | 8 | 0 |
-| **Total** | **17** | **17** | **0** |
+| Test Category           | Tests  | Passed | Failed |
+| ----------------------- | ------ | ------ | ------ |
+| Pending/Draft Rejection | 2      | 2      | 0      |
+| Rejection Tests         | 6      | 6      | 0      |
+| Format Verification     | 1      | 1      | 0      |
+| Safety Tests            | 8      | 8      | 0      |
+| **Total**               | **17** | **17** | **0**  |
 
 ### Split Manifest Tests
 
-| Test Category | Tests | Passed | Failed |
-|---------------|-------|--------|--------|
-| Split Logic | 10 | 10 | 0 |
-| Safety Tests | 4 | 4 | 0 |
-| **Total** | **14** | **14** | **0** |
+| Test Category | Tests  | Passed | Failed |
+| ------------- | ------ | ------ | ------ |
+| Split Logic   | 10     | 10     | 0      |
+| Safety Tests  | 4      | 4      | 0      |
+| **Total**     | **14** | **14** | **0**  |
 
 ### Quality Checks
 
-| Check Category | Checks | Passed | Failed |
-|----------------|--------|--------|--------|
-| Schema Validation | 100 | 100 | 0 |
-| Privacy Check | 100 | 100 | 0 |
-| Duplicate Check | 100 | 100 | 0 |
-| Required Fields | 100 | 100 | 0 |
-| Language/Domain Labels | 100 | 100 | 0 |
-| Factual/Math Accuracy | 100 | 100 | 0 |
-| **Total** | **600** | **600** | **0** |
+| Check Category         | Checks  | Passed  | Failed |
+| ---------------------- | ------- | ------- | ------ |
+| Schema Validation      | 100     | 100     | 0      |
+| Privacy Check          | 100     | 100     | 0      |
+| Duplicate Check        | 100     | 100     | 0      |
+| Required Fields        | 100     | 100     | 0      |
+| Language/Domain Labels | 100     | 100     | 0      |
+| Factual/Math Accuracy  | 100     | 100     | 0      |
+| **Total**              | **600** | **600** | **0**  |
 
 ### Grand Total
 
@@ -467,6 +489,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 
 **Status**: Some domains under-represented  
 **Requirements**:
+
 - Safety/Refusal: Only 1 example (target: 5-10)
 - Uncertainty: Only 1 example (target: 5-10)
 - Coding: 5 examples (target: 10-15)
@@ -493,6 +516,7 @@ All engineering phases have been completed successfully. The dataset has been ex
 ### Current State
 
 All 100 records have:
+
 - `review_status: "pending"`
 - `reviewer: null`
 - `review_date: null`
@@ -501,6 +525,7 @@ All 100 records have:
 ### Implementation
 
 The schema and validator verify:
+
 - Reviewer identity (required)
 - Review date (required)
 - Content hash (warns if missing, errors if mismatch)
@@ -628,6 +653,7 @@ A person with file access could manually edit JSON fields to forge approval. The
 **BLOCKED — HUMAN REVIEW REQUIRED**
 
 **Rationale**:
+
 1. Engineering is complete and verified (631/631 tests passing)
 2. Dataset expanded to 100 conversations with good coverage
 3. All safety gates tested and working
@@ -673,7 +699,7 @@ A person with file access could manually edit JSON fields to forge approval. The
 **Gate Tests**: 31/31 PASS ✅  
 **Human Reviews**: 0/100 ❌  
 **Approvals**: 0/100 ❌  
-**Eligible for Training**: 0/100 ❌  
+**Eligible for Training**: 0/100 ❌
 
 **Final Status**: BLOCKED — HUMAN REVIEW REQUIRED
 

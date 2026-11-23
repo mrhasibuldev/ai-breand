@@ -3,7 +3,12 @@
  * Integrates data processing with collection engine and database persistence
  */
 
-import { DataProcessingPipeline, ProcessedDocument, ProcessingResult, RawCollectionItem } from './DataProcessingPipeline.js';
+import {
+  DataProcessingPipeline,
+  ProcessedDocument,
+  ProcessingResult,
+  RawCollectionItem,
+} from './DataProcessingPipeline.js';
 import { readDatabaseConfig, createDatabaseClient } from '@nexusai/database-core';
 
 export class ProcessingService {
@@ -65,8 +70,8 @@ export class ProcessingService {
           doc.charCount,
           doc.author || null,
           doc.publicationDate ? new Date(doc.publicationDate) : null,
-          'active'
-        ]
+          'active',
+        ],
       );
     } catch (error) {
       console.error(`Failed to persist document ${doc.id}:`, error);
@@ -89,7 +94,7 @@ export class ProcessingService {
        WHERE source_id IN (
          SELECT source_id FROM nexus.collection_jobs WHERE id = $1
        )`,
-      [jobId]
+      [jobId],
     );
 
     return result.rows[0];

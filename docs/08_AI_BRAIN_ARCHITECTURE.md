@@ -76,6 +76,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 **Authentication**: Optional (guest mode supported)
 
 **Request Body**:
+
 ```json
 {
   "message": "Hello, AI!",
@@ -91,11 +92,13 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 ```
 
 **Validation**:
+
 - message: Required, non-empty string
 - conversationId: Optional UUID
 - context: Optional array of previous messages
 
 **Response (200 OK)**:
+
 ```json
 {
   "response": "AI response text",
@@ -105,12 +108,14 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 ```
 
 **Error Responses**:
+
 - 400: Message required
 - 502: AI service unavailable
 - 504: AI service timeout
 - 500: Backend error
 
 **Implementation Details**:
+
 - Forwards request to AI_SERVICE_URL/orchestrate
 - Timeout: 10 seconds
 - Passes user_id if authenticated (null for guests)
@@ -118,6 +123,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 - Uses AbortController for request cancellation
 
 **AI Service Request**:
+
 ```json
 {
   "message": "Hello, AI!",
@@ -138,6 +144,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 **Authentication**: Not required
 
 **Response (200 OK)**:
+
 ```json
 {
   "status": "healthy",
@@ -146,6 +153,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 ```
 
 **Error Responses**:
+
 - 503: AI service unreachable
 
 ---
@@ -157,6 +165,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 **File**: `apps/web/app/components/ChatInterface.tsx`
 
 **Features**:
+
 - Sends messages to backend AI endpoint
 - Displays AI responses
 - Handles errors with Bangla messages
@@ -166,6 +175,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 - Typing indicator
 
 **Guest Mode Flow**:
+
 1. User types message
 2. Frontend stores in memory (guest conversation)
 3. Frontend calls POST /api/v1/ai/chat
@@ -176,6 +186,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 8. No database persistence
 
 **Authenticated Mode Flow**:
+
 1. User types message
 2. Frontend creates conversation (if new)
 3. Frontend persists user message to database
@@ -186,6 +197,7 @@ AI_SERVICE_URL=http://127.0.0.1:8000
 8. Frontend displays response
 
 **Error Handling**:
+
 - AI service unavailable: "দুঃখিত, AI সার্ভিসটি বর্তমানে উপলব্ধ নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 - AI service timeout: "দুঃখিত, AI সার্ভিসটি সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 - Backend server error: "দুঃখিত, সার্ভারে একটি ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
@@ -200,6 +212,7 @@ The external AI service must implement the following interface:
 #### POST /orchestrate
 
 **Request**:
+
 ```json
 {
   "message": "string",
@@ -216,6 +229,7 @@ The external AI service must implement the following interface:
 ```
 
 **Response**:
+
 ```json
 {
   "response": "string",
@@ -227,6 +241,7 @@ The external AI service must implement the following interface:
 #### GET /health
 
 **Response**:
+
 ```json
 {
   "status": "healthy"
@@ -259,6 +274,7 @@ Since the AI service is external, the following assumptions are made:
 **Purpose**: AI service integration abstractions (not currently used)
 
 **Structure**:
+
 ```
 packages/ai-core/
 ├── bridge/                     # AI service bridge
@@ -335,6 +351,7 @@ sequenceDiagram
 **File**: `apps/api/src/routes/ai.ts`
 
 **Error Types**:
+
 - AbortError: Request timeout (504)
 - NetworkError: AI service unavailable (502)
 - Other errors: Backend error (500)
@@ -346,6 +363,7 @@ sequenceDiagram
 **File**: `apps/web/app/components/ChatInterface.tsx`
 
 **Error Types**:
+
 - 502: AI service unavailable
 - 504: AI service timeout
 - 500: Backend server error
@@ -412,6 +430,7 @@ sequenceDiagram
 ### cURL Testing
 
 **AI Chat**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/ai/chat \
   -H "Content-Type: application/json" \
@@ -420,6 +439,7 @@ curl -X POST http://localhost:4000/api/v1/ai/chat \
 ```
 
 **AI Health**:
+
 ```bash
 curl -X GET http://localhost:4000/api/v1/ai/health
 ```

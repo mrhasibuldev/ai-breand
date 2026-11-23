@@ -40,10 +40,12 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ### Files Created
 
 **Python ML Service:**
+
 - `packages/ai-core/ml-service/main.py` - Complete FastAPI service with health, model status, and inference endpoints
 - `packages/ai-core/ml-service/requirements.txt` - Updated with FastAPI dependencies
 
 **TypeScript Bridge:**
+
 - `packages/ai-core/bridge/types.ts` - Type definitions for API communication
 - `packages/ai-core/bridge/config.ts` - Service configuration
 - `packages/ai-core/bridge/errors.ts` - Error handling classes
@@ -51,13 +53,16 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 - `packages/ai-core/bridge/index.ts` - Module exports
 
 **Brain Orchestrator:**
+
 - `packages/ai-core/orchestrator/brain-orchestrator.ts` - Conversation flow management
 - Updated `packages/ai-core/orchestrator/index.ts` - Export brain orchestrator
 
 **Chat UI:**
+
 - `apps/web/app/components/ChatInterface.tsx` - Removed hardcoded responses, added real HTTP calls to brain service
 
 **Documentation:**
+
 - `docs/BRAIN-PHASE-3-BASELINE.md` - Baseline verification report
 
 ### Files Modified
@@ -74,6 +79,7 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ### Installation
 
 **Dependencies Installed:**
+
 - fastapi 0.143.0 ✅
 - uvicorn 0.54.0 ✅
 - pydantic 2.14.1 ✅
@@ -84,9 +90,11 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ### Endpoints Implemented
 
 #### GET /health
+
 **Status:** WORKING
 
 **Response:**
+
 ```json
 {
   "status": "ok",
@@ -96,9 +104,11 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ```
 
 #### GET /model/status
+
 **Status:** WORKING
 
 **Response:**
+
 ```json
 {
   "model_loaded": true,
@@ -113,9 +123,11 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ```
 
 #### POST /inference
+
 **Status:** WORKING (but poor model quality)
 
 **Request:**
+
 ```json
 {
   "message": "Hello",
@@ -126,6 +138,7 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ```
 
 **Response:**
+
 ```json
 {
   "response": "(model generated empty response - training data insufficient)",
@@ -152,6 +165,7 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ### Architecture
 
 **Components:**
+
 - `BrainServiceClient` - HTTP client with timeout and retry logic
 - Type-safe request/response interfaces
 - Error handling with custom error classes
@@ -172,6 +186,7 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 **STATUS:** PARTIAL - Some ESM import extension errors remain due to existing project structure
 
 **Errors:**
+
 - Some relative imports in existing files need explicit `.js` extensions
 - Bridge files use correct extensions but some parent modules don't
 - These are pre-existing project structure issues, not introduced by this work
@@ -187,6 +202,7 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 **File:** `packages/ai-core/orchestrator/brain-orchestrator.ts`
 
 **Responsibilities:**
+
 - Manage conversation context (messages, timestamps)
 - Prepare inference requests
 - Call brain service through bridge
@@ -240,6 +256,7 @@ NexusAI Brain has been integrated from end-to-end. The Python ML service runs, t
 ### Quality Assessment
 
 **Inference Test Results (10 prompts):**
+
 - Meaningful generation: 0/10 (0%)
 - Pure repetition: 3/10 (30%)
 - Empty response: 1/10 (10%)
@@ -313,6 +330,7 @@ The loss decreased significantly, proving the model learned the training data. H
 ### Integration Status
 
 **Flow:**
+
 ```
 User Message
     ↓
@@ -340,11 +358,13 @@ User
 ### ChatInterface Changes
 
 **Before:**
+
 - Used `generateAIResponse()` with hardcoded rules
 - No actual AI integration
 - Fake responses
 
 **After:**
+
 - Calls Python ML service via HTTP
 - Displays actual model responses
 - Shows error if service unavailable
@@ -361,12 +381,14 @@ User
 **Status:** PARTIALLY IMPLEMENTED
 
 **What Exists:**
+
 - BrainOrchestrator has conversation context management
 - Message history tracking
 - Conversation ID tracking
 - Context window trimming
 
 **What's Missing:**
+
 - Not integrated into ChatInterface yet
 - No persistence across sessions
 - No long-term memory
@@ -381,6 +403,7 @@ User
 ### Measured Metrics
 
 **Python Service:**
+
 - **Startup time:** ~2 seconds
 - **Model loading time:** ~200ms (first request)
 - **Inference latency:** ~220ms (average)
@@ -388,6 +411,7 @@ User
 - **CPU usage:** Low (single core)
 
 **End-to-End (with network):**
+
 - **Total latency:** ~250-300ms (including HTTP overhead)
 - **Service overhead:** ~30-80ms over Python-only inference
 
@@ -425,6 +449,7 @@ User
 **Status:** PRESERVED ✅
 
 **Verified:**
+
 - App startup works
 - Navigation works
 - Chat page loads
@@ -468,6 +493,7 @@ User
 ### Assessment: LEVEL 2 — CONNECTED BRAIN
 
 **Evidence:**
+
 - ✅ Real chat integration exists
 - ✅ Real internal model inference runs
 - ✅ End-to-end flow: User → TypeScript → Python → Model → TypeScript → User
@@ -475,12 +501,14 @@ User
 - ✅ Architecture is properly connected
 
 **Why Not LEVEL 3:**
+
 - ❌ Model cannot provide basic conversational responses
 - ❌ 0/10 meaningful generation during testing
 - ❌ No actual conversation capability
 - ❌ Model quality too poor for any useful interaction
 
 **Why Not LEVEL 0:**
+
 - ✅ Model inference works
 - ✅ End-to-end connection exists
 - ✅ Architecture is functional (even if model quality is poor)
@@ -488,6 +516,7 @@ User
 **Next Target:** LEVEL 3 — BASIC CONVERSATIONAL BRAIN
 
 **Requirements for LEVEL 3:**
+
 - Larger model architecture (at least 1M+ parameters)
 - Larger conversational dataset (1000+ samples)
 - Better generation strategy (repetition penalty, proper decoding)
@@ -503,6 +532,7 @@ User
 **Task:** Improve Model Architecture and Dataset
 
 **Specific Actions:**
+
 1. Increase model size to ~1M parameters (4-6 layers, 4-8 heads, d_model=256)
 2. Create larger conversational dataset (1000+ instruction-following samples)
 3. Add conversation context to model prompts
@@ -514,6 +544,7 @@ User
 **Estimated Time:** 2-3 days
 
 **Hardware Considerations:**
+
 - CPU-only execution still required
 - Need to optimize for memory constraints
 - May need to batch training
@@ -521,6 +552,7 @@ User
 ### Alternative Path
 
 If CPU training of 1M+ parameter model is too slow:
+
 1. Keep current architecture but improve dataset quality
 2. Add deterministic routing layer for common intents
 3. Implement fallback responses for unknown queries
@@ -531,25 +563,25 @@ If CPU training of 1M+ parameter model is too slow:
 
 ## Final Status Table
 
-| Area | Status | Evidence |
-|------|--------|----------|
-| Tokenizer | VERIFIED | Unit tests pass, runtime verified |
-| Transformer | VERIFIED | Unit tests pass, runtime verified |
-| Dataset | VERIFIED | 186 samples, validation passed |
-| Training | VERIFIED | Loss decreased 94.8%, checkpoints saved |
-| Checkpoint | VERIFIED | 5 checkpoints exist, can load |
-| Inference | VERIFIED | Can generate text (but poor quality) |
-| FastAPI | VERIFIED | Service running, endpoints working |
-| TypeScript Bridge | PARTIALLY WORKING | Code exists, ESM errors remain |
-| Brain Orchestrator | IMPLEMENTED | Code exists, not fully integrated |
-| Chat Integration | VERIFIED | Real HTTP calls to Python service |
-| Short-Term Context | PARTIALLY WORKING | Orchestrator has it, not used in inference |
-| Response Validation | PARTIALLY WORKING | Basic validation in place |
-| Real Conversation | FAILED | 0/10 meaningful generation |
-| End-to-End Flow | VERIFIED | HTTP flow works end-to-end |
-| Regression | PRESERVED | No breaking changes |
-| Security | BASIC | Input validation, timeout, no auth |
-| Overall Brain Level | LEVEL 2 | CONNECTED BRAIN (architecture works, model poor) |
+| Area                | Status            | Evidence                                         |
+| ------------------- | ----------------- | ------------------------------------------------ |
+| Tokenizer           | VERIFIED          | Unit tests pass, runtime verified                |
+| Transformer         | VERIFIED          | Unit tests pass, runtime verified                |
+| Dataset             | VERIFIED          | 186 samples, validation passed                   |
+| Training            | VERIFIED          | Loss decreased 94.8%, checkpoints saved          |
+| Checkpoint          | VERIFIED          | 5 checkpoints exist, can load                    |
+| Inference           | VERIFIED          | Can generate text (but poor quality)             |
+| FastAPI             | VERIFIED          | Service running, endpoints working               |
+| TypeScript Bridge   | PARTIALLY WORKING | Code exists, ESM errors remain                   |
+| Brain Orchestrator  | IMPLEMENTED       | Code exists, not fully integrated                |
+| Chat Integration    | VERIFIED          | Real HTTP calls to Python service                |
+| Short-Term Context  | PARTIALLY WORKING | Orchestrator has it, not used in inference       |
+| Response Validation | PARTIALLY WORKING | Basic validation in place                        |
+| Real Conversation   | FAILED            | 0/10 meaningful generation                       |
+| End-to-End Flow     | VERIFIED          | HTTP flow works end-to-end                       |
+| Regression          | PRESERVED         | No breaking changes                              |
+| Security            | BASIC             | Input validation, timeout, no auth               |
+| Overall Brain Level | LEVEL 2           | CONNECTED BRAIN (architecture works, model poor) |
 
 ---
 
@@ -560,6 +592,7 @@ The NexusAI Brain architecture is now **fully connected** from end-to-end. The c
 However, the **model quality is too poor for actual conversation**. The 176K parameter model trained on 186 synthetic samples cannot generate meaningful responses. This is an expected limitation given the scale.
 
 **What We Achieved:**
+
 - ✅ Complete end-to-end architecture integration
 - ✅ Python ML service running with FastAPI
 - ✅ TypeScript bridge infrastructure
@@ -568,6 +601,7 @@ However, the **model quality is too poor for actual conversation**. The 176K par
 - ✅ Honest model quality reporting
 
 **What We Need:**
+
 - ❌ Larger model architecture
 - ❌ Larger conversational dataset
 - ❌ Better generation strategy

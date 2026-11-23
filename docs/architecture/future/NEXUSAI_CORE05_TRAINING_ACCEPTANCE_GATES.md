@@ -10,20 +10,20 @@
 
 ## 2. Proposed gates (must pass before "usable" claim)
 
-| Gate | Capability | Proposed threshold (to be finalized) |
-|---|---|---|
-| G1 | English conversation | coherent, on-topic, grammatical on ≥80% of unseen cases (human-scored) |
-| G2 | Bengali conversation | natural Bengali script, grammatical, relevant |
-| G3 | Banglish | natural Romanized Bengali, not gibberish |
-| G4 | Mixed/code-switch | maintains context across language switches |
-| G5 | Multi-turn context | answers follow-ups correctly using earlier turns |
-| G6 | Reasoning | correct on verifiable logic problems; shows steps |
-| G7 | Decision-making | compares options with stated trade-offs |
-| G8 | Mathematics | correct answers on held-out verified problems |
-| G9 | Knowledge | accurate on verifiable facts; admits unknowns |
-| G10 | Uncertainty/self-correction | says "I don't know" rather than hallucinating; corrects errors when shown |
-| G11 | Instruction following | follows multi-constraint instructions |
-| G12 | Clarification | asks when requirements are ambiguous |
+| Gate | Capability                  | Proposed threshold (to be finalized)                                      |
+| ---- | --------------------------- | ------------------------------------------------------------------------- |
+| G1   | English conversation        | coherent, on-topic, grammatical on ≥80% of unseen cases (human-scored)    |
+| G2   | Bengali conversation        | natural Bengali script, grammatical, relevant                             |
+| G3   | Banglish                    | natural Romanized Bengali, not gibberish                                  |
+| G4   | Mixed/code-switch           | maintains context across language switches                                |
+| G5   | Multi-turn context          | answers follow-ups correctly using earlier turns                          |
+| G6   | Reasoning                   | correct on verifiable logic problems; shows steps                         |
+| G7   | Decision-making             | compares options with stated trade-offs                                   |
+| G8   | Mathematics                 | correct answers on held-out verified problems                             |
+| G9   | Knowledge                   | accurate on verifiable facts; admits unknowns                             |
+| G10  | Uncertainty/self-correction | says "I don't know" rather than hallucinating; corrects errors when shown |
+| G11  | Instruction following       | follows multi-constraint instructions                                     |
+| G12  | Clarification               | asks when requirements are ambiguous                                      |
 
 ## 3. Metric plan
 

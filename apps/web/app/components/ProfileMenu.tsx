@@ -9,7 +9,7 @@
  * - Logout
  */
 
-import { Settings, LogOut } from 'lucide-react';
+import { Settings, LogOut, Code } from 'lucide-react';
 
 interface ProfileMenuProps {
   /** Profile name */
@@ -24,6 +24,8 @@ interface ProfileMenuProps {
   onClose: () => void;
   /** Callback when Settings is clicked */
   onSettings: () => void;
+  /** Callback when Developer is clicked */
+  onDeveloper?: () => void;
   /** Callback when Logout is clicked */
   onLogout: () => void;
   /** Menu position coordinates */
@@ -37,6 +39,7 @@ export default function ProfileMenu({
   isOpen,
   onClose,
   onSettings,
+  onDeveloper,
   onLogout,
   position = { top: 0, left: 0 },
 }: ProfileMenuProps) {
@@ -81,6 +84,19 @@ export default function ProfileMenu({
             <Settings size={18} />
             <span>Settings</span>
           </button>
+
+          {onDeveloper && (
+            <button
+              className="profile-menu-item"
+              onClick={() => {
+                onDeveloper();
+                onClose();
+              }}
+            >
+              <Code size={18} />
+              <span>Developer</span>
+            </button>
+          )}
 
           <div className="profile-menu-divider" />
 

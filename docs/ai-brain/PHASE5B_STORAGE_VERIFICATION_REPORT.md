@@ -19,12 +19,14 @@ Neon database and Object Storage verification was not executed in this phase due
 **Status**: ✅ CONFIGURED
 
 **Evidence**:
+
 - `.env` file contains `DATABASE_URL`
 - Database provider: PostgreSQL
 - Schema exists: `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 - Dataset registry tables exist (from previous audits)
 
 **Configuration**:
+
 - Pool size: 20
 - Connection string: Available (not exposed)
 - Migrations: Complete
@@ -34,6 +36,7 @@ Neon database and Object Storage verification was not executed in this phase due
 **Status**: ✅ CONFIGURED
 
 **Evidence**:
+
 - `.env` file contains object storage credentials
 - Endpoint: Neon S3-compatible
 - AWS access key and secret available
@@ -41,6 +44,7 @@ Neon database and Object Storage verification was not executed in this phase due
 - Bucket: Configured
 
 **Configuration**:
+
 - Storage abstraction exists: `packages/storage-core/`
 - Compatible with S3 API
 
@@ -53,6 +57,7 @@ Neon database and Object Storage verification was not executed in this phase due
 **Status**: ❌ NOT EXECUTED
 
 **Reasoning**:
+
 - Session scope constraint
 - No database writes performed
 - No table modifications performed
@@ -65,6 +70,7 @@ Neon database and Object Storage verification was not executed in this phase due
 **Status**: ❌ NOT EXECUTED
 
 **Reasoning**:
+
 - Session scope constraint
 - No uploads performed
 - No downloads performed
@@ -79,6 +85,7 @@ Neon database and Object Storage verification was not executed in this phase due
 ### C.1 Directory Structure
 
 **Created**:
+
 - `packages/ai-core/data/collected/raw/` - Original raw datasets
 - `packages/ai-core/data/collected/cleaned/` - Cleaned datasets (empty)
 - `packages/ai-core/data/collected/approved/` - Approved datasets (empty)
@@ -87,11 +94,13 @@ Neon database and Object Storage verification was not executed in this phase due
 ### C.2 Files Stored
 
 **Raw Datasets**:
+
 - `raw/gsm8k/gsm8k_train.jsonl` (4.17 MB)
 - `raw/gsm8k/gsm8k_test.jsonl` (0.75 MB)
 - `raw/dolly/dolly-15k.jsonl` (12.48 MB)
 
 **Manifests**:
+
 - `manifests/gsm8k_manifest.json`
 - `manifests/dolly_manifest.json`
 - `manifests/collection_summary.json`

@@ -36,6 +36,7 @@ if (!data) {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Backend receives multipart file via Fastify
 - File is parsed from request.body
 
@@ -61,6 +62,7 @@ if (supportsImageOptimization()) {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Client-side optimization using Canvas API
 - Converts to WebP format
 - Falls back to original if optimization fails
@@ -82,6 +84,7 @@ const key = `avatars/${userId}/${timestamp}.${fileExtension}`;
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Timestamp generated using `Date.now()` (milliseconds since epoch)
 - Key format: `avatars/{userId}/{timestamp}.{ext}`
 - Example: `avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp`
@@ -114,6 +117,7 @@ AWS_BUCKET=upload
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Bucket name: `upload`
 - Not "avatars" (that's a key prefix)
 - `forcePathStyle: true` for Neon Object Storage
@@ -151,6 +155,7 @@ async upload(key: string, data: Buffer | Uint8Array | string, contentType: strin
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Uses AWS SDK PutObjectCommand
 - Bucket: `upload`
 - Key: `avatars/{userId}/{timestamp}.{ext}`
@@ -175,6 +180,7 @@ return {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Returns success: true
 - Returns key (full S3 key including prefix)
 - Returns metadata with timestamp as STRING
@@ -191,7 +197,7 @@ if (db) {
       `UPDATE nexus.user_profiles
        SET avatar_storage_path = $1
        WHERE account_id = $2`,
-      [result.key, userId]
+      [result.key, userId],
     );
     console.log('[Storage] Avatar storage path updated in user profile:', result.key);
   } catch (dbError) {
@@ -202,6 +208,7 @@ if (db) {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Database updated AFTER S3 upload
 - Database stores result.key (full S3 key)
 - Non-blocking error handling (continues even if DB fails)
@@ -210,6 +217,7 @@ if (db) {
 ### 1.8 Database Update Sequencing
 
 **Analysis**:
+
 - Database update occurs AFTER S3 upload completes
 - If S3 upload fails, exception is thrown BEFORE database update
 - Database should only be updated if S3 upload succeeds
@@ -226,27 +234,32 @@ if (db) {
 **File**: `apps/api/src/routes/storage.ts` (lines 145-183)
 
 ```typescript
-fastify.get('/api/storage/avatar/:userId/:timestamp', { preHandler: authMiddleware }, async (request, reply) => {
-  const requestUserId = request.accountId;
-  const { userId, timestamp } = request.params as { userId: string; timestamp: string };
+fastify.get(
+  '/api/storage/avatar/:userId/:timestamp',
+  { preHandler: authMiddleware },
+  async (request, reply) => {
+    const requestUserId = request.accountId;
+    const { userId, timestamp } = request.params as { userId: string; timestamp: string };
 
-  // Authentication and ownership checks...
+    // Authentication and ownership checks...
 
-  try {
-    const ext = (request.query as { ext?: string }).ext || 'jpg';
-    const buffer = await storageService.downloadAvatar(userId, parseInt(timestamp), ext);
+    try {
+      const ext = (request.query as { ext?: string }).ext || 'jpg';
+      const buffer = await storageService.downloadAvatar(userId, parseInt(timestamp), ext);
 
-    // Content-Type mapping...
-    reply.type(contentTypeMap[ext.toLowerCase()] || 'image/jpeg');
-    return reply.send(buffer);
-  } catch (error) {
-    console.error('Avatar download failed:', errorMessage);
-    return reply.status(404).send({ error: 'Avatar not found' });
-  }
-});
+      // Content-Type mapping...
+      reply.type(contentTypeMap[ext.toLowerCase()] || 'image/jpeg');
+      return reply.send(buffer);
+    } catch (error) {
+      console.error('Avatar download failed:', errorMessage);
+      return reply.status(404).send({ error: 'Avatar not found' });
+    }
+  },
+);
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Endpoint: GET /api/storage/avatar/:userId/:timestamp
 - Timestamp from URL params is STRING
 - Timestamp converted to integer: `parseInt(timestamp)`
@@ -289,6 +302,7 @@ export async function loadAvatar(userId: string): Promise<string | null> {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Frontend queries database for avatar_storage_path
 - Parses storage path to extract timestamp and extension
 - Constructs download URL with extracted timestamp
@@ -315,6 +329,7 @@ async download(key: string): Promise<Buffer> {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Uses same bucket as upload: `upload`
 - Uses same S3Provider instance
 - Configuration shared between upload and download
@@ -331,6 +346,7 @@ async downloadAvatar(userId: string, timestamp: number, fileExtension: string): 
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Key format: `avatars/{userId}/{timestamp}.{ext}`
 - Timestamp is NUMBER (converted from string by parseInt)
 - Extension is STRING
@@ -368,6 +384,7 @@ async download(key: string): Promise<Buffer> {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Uses AWS SDK GetObjectCommand
 - Bucket: `upload`
 - Key: `avatars/{userId}/{timestamp}.{ext}`
@@ -380,17 +397,18 @@ async download(key: string): Promise<Buffer> {
 
 ```typescript
 const contentTypeMap: Record<string, string> = {
-  'jpg': 'image/jpeg',
-  'jpeg': 'image/jpeg',
-  'png': 'image/png',
-  'webp': 'image/webp',
-  'gif': 'image/gif',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  gif: 'image/gif',
 };
 reply.type(contentTypeMap[ext.toLowerCase()] || 'image/jpeg');
 return reply.send(buffer);
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Content-Type mapped correctly from extension
 - Previously fixed (commit 9b14484)
 - Response streamed as buffer
@@ -402,11 +420,13 @@ return reply.send(buffer);
 ### 3.1 Observed Path Analysis
 
 **Observed in Server Logs**:
+
 ```
 avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp
 ```
 
 **Analysis**:
+
 - ✅ `avatars` is a KEY PREFIX, not the bucket name
 - ✅ Bucket name is `upload` (from .env)
 - ✅ Full S3 object key: `avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp`
@@ -417,6 +437,7 @@ avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp
 ### 3.2 Upload Key vs Download Key Comparison
 
 **Upload Key Generation**:
+
 ```typescript
 // apps/api/src/routes/storage.ts line 104
 const timestamp = Date.now();
@@ -425,6 +446,7 @@ const key = `avatars/${userId}/${timestamp}.${fileExtension}`;
 ```
 
 **Download Key Generation**:
+
 ```typescript
 // apps/api/src/routes/storage.ts line 166
 const buffer = await storageService.downloadAvatar(userId, parseInt(timestamp), ext);
@@ -433,6 +455,7 @@ const key = `avatars/${userId}/${timestamp}.${fileExtension}`;
 ```
 
 **Comparison**:
+
 - Upload timestamp: `Date.now()` (number, milliseconds)
 - Download timestamp: `parseInt(timestamp)` (number, milliseconds from URL param)
 - Both use same key format: `avatars/{userId}/{timestamp}.{ext}`
@@ -444,6 +467,7 @@ const key = `avatars/${userId}/${timestamp}.${fileExtension}`;
 **Critical Finding**:
 
 **Upload Response** (`apps/api/src/routes/storage.ts` lines 127-130):
+
 ```typescript
 metadata: {
   ...result.metadata,
@@ -453,11 +477,13 @@ metadata: {
 ```
 
 **Frontend URL Construction** (`apps/web/lib/avatar-service.ts` line 94):
+
 ```typescript
 const publicUrl = `${API_BASE_URL}/api/storage/avatar/${userId}/${result.metadata.timestamp}?ext=${result.metadata.ext}`;
 ```
 
 **Frontend Load Avatar** (`apps/web/lib/avatar-service.ts` lines 132-144):
+
 ```typescript
 const parts = avatarStoragePath.split('/');
 const timestampWithExt = parts[parts.length - 1];
@@ -470,6 +496,7 @@ if (timestamp && ext) {
 ```
 
 **Analysis**:
+
 - ✅ Upload returns timestamp in metadata as STRING
 - ✅ Frontend uses metadata.timestamp for immediate display URL
 - ✅ On refresh, frontend parses avatar_storage_path from database
@@ -496,6 +523,7 @@ AWS_BUCKET=upload
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - Endpoint: Present
 - Access Key ID: Present
 - Secret Access Key: Present
@@ -530,6 +558,7 @@ export function createS3ProviderFromEnv(): S3Provider {
 ```
 
 **Evidence**: ✅ CONFIRMED
+
 - All required environment variables present
 - Configuration loaded correctly
 - forcePathStyle: true (correct for Neon Object Storage)
@@ -539,6 +568,7 @@ export function createS3ProviderFromEnv(): S3Provider {
 **Configuration**: `forcePathStyle: true`
 
 **Evidence**: ✅ CONFIRMED
+
 - Path-style required for Neon Object Storage
 - Correct for non-AWS S3-compatible endpoints
 - Upload and download share same configuration
@@ -546,6 +576,7 @@ export function createS3ProviderFromEnv(): S3Provider {
 ### 4.4 Upload vs Download Client Configuration
 
 **Analysis**:
+
 - Both upload and download use same S3Provider instance
 - Same bucket, same endpoint, same credentials
 - No fallback configuration detected
@@ -571,7 +602,7 @@ if (db) {
       `UPDATE nexus.user_profiles
        SET avatar_storage_path = $1
        WHERE account_id = $2`,
-      [result.key, userId]
+      [result.key, userId],
     );
     console.log('[Storage] Avatar storage path updated in user profile:', result.key);
   } catch (dbError) {
@@ -593,6 +624,7 @@ return {
 ```
 
 **Analysis**:
+
 - Database update occurs AFTER S3 upload
 - If S3 upload fails, exception is thrown at line 105
 - Database update code never executes if S3 upload fails
@@ -606,6 +638,7 @@ return {
 **Answer**: NO - Based on code structure
 
 **Evidence**:
+
 - S3 upload is not wrapped in try-catch that would allow continuation
 - If S3 upload throws, execution stops at line 105
 - Database update code (lines 108-121) never executes
@@ -620,12 +653,14 @@ return {
 ### 6.1 Server Log Evidence
 
 **Observed Logs**:
+
 ```
 [Storage] Avatar storage path updated in user profile: avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp
 Avatar download failed: S3 download failed: The specified key does not exist.
 ```
 
 **Analysis**:
+
 - ✅ Database update succeeded (log confirms)
 - ✅ S3 upload likely succeeded (database update only occurs after S3 upload)
 - ❌ S3 download failed with "The specified key does not exist"
@@ -634,6 +669,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 ### 6.2 Direct S3 Object Inspection
 
 **Status**: BLOCKED
+
 - No direct S3 listing performed
 - No AWS CLI access
 - Cannot verify if object actually exists in bucket
@@ -652,16 +688,19 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 **Detailed Analysis**:
 
 **Upload Timestamp**:
+
 - Generated in backend: `Date.now()` (line 104 in storage.ts)
 - Value: Milliseconds since epoch (e.g., 1793896280435)
 - Stored in database as part of key: `avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp`
 
 **Download Timestamp - Immediate Display**:
+
 - Backend returns timestamp in metadata: `timestamp: timestamp.toString()` (line 129)
 - Frontend constructs URL: `/api/storage/avatar/${userId}/${result.metadata.timestamp}?ext=${result.metadata.ext}` (avatar-service.ts line 94)
 - This should work correctly
 
 **Download Timestamp - After Refresh**:
+
 - Frontend queries database for avatar_storage_path
 - Database returns: `avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp`
 - Frontend parses: `parts = avatarStoragePath.split('/')`
@@ -670,6 +709,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 - Constructs URL: `/api/storage/avatar/${userId}/${timestamp}?ext=${ext}`
 
 **Potential Issue**:
+
 - If avatar_storage_path format is different than expected, parsing fails
 - If database stores different value than result.key, mismatch occurs
 - If there's any character encoding or URL encoding issue, mismatch occurs
@@ -677,26 +717,31 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 ### 7.2 Alternative Explanations
 
 **Alternative 1**: S3 upload failing silently
+
 - **Likelihood**: LOW
 - **Evidence**: S3Provider.upload throws error on failure (line 102)
 - Database update would not occur if upload failed
 
 **Alternative 2**: Bucket name incorrect
+
 - **Likelihood**: LOW
 - **Evidence**: .env shows `AWS_BUCKET=upload`, code uses this value
 - Upload and download use same bucket
 
 **Alternative 3**: Object key mismatch due to encoding
+
 - **Likelihood**: MEDIUM
 - **Evidence**: Keys appear to be alphanumeric, no special characters
 - URL encoding could introduce issues
 
 **Alternative 4**: Neon Object Storage permissions
+
 - **Likelihood**: MEDIUM
 - **Evidence**: Download failure could be due to insufficient permissions
 - Upload might succeed with different permissions than download
 
 **Alternative 5**: Presigned URL issue
+
 - **Likelihood**: LOW
 - **Evidence**: Backend uses direct S3 download, not presigned URLs
 - Frontend URL points to backend, not directly to S3
@@ -706,6 +751,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 **CONFIRMED ROOT CAUSE**: The observed server log shows "Avatar download failed: S3 download failed: The specified key does not exist."
 
 **Most Likely Explanation**:
+
 1. S3 upload is succeeding (database updates confirm this)
 2. S3 object is being stored with the correct key
 3. Download is using a different key (timestamp mismatch)
@@ -715,6 +761,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
    - Character encoding or URL encoding issue
 
 **Verification Required**:
+
 - Add detailed logging to show exact keys used for upload and download
 - Compare upload key vs download key in logs
 - Verify avatar_storage_path in database matches upload key
@@ -728,6 +775,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 **File**: `apps/api/src/routes/storage.ts`
 
 **Add logging**:
+
 ```typescript
 // Before upload
 console.log('[Storage] Uploading avatar with timestamp:', timestamp);
@@ -736,7 +784,14 @@ console.log('[Storage] Uploading avatar with timestamp:', timestamp);
 console.log('[Storage] Upload successful, key:', result.key);
 
 // Before download
-console.log('[Storage] Downloading avatar with userId:', userId, 'timestamp:', timestamp, 'ext:', ext);
+console.log(
+  '[Storage] Downloading avatar with userId:',
+  userId,
+  'timestamp:',
+  timestamp,
+  'ext:',
+  ext,
+);
 console.log('[Storage] Constructed key:', `avatars/${userId}/${timestamp}.${ext}`);
 ```
 
@@ -762,15 +817,20 @@ console.log('[Storage] Constructed key:', `avatars/${userId}/${timestamp}.${ext}
 **Purpose**: Download avatar using full storage path instead of timestamp parsing
 
 **Implementation**:
-```typescript
-fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async (request, reply) => {
-  const userId = request.accountId;
-  const { path } = request.query as { path?: string };
 
-  // Validate path starts with avatars/{userId}/
-  // Call storageService.download(path)
-  // Return buffer
-});
+```typescript
+fastify.get(
+  '/api/storage/avatar/by-path',
+  { preHandler: authMiddleware },
+  async (request, reply) => {
+    const userId = request.accountId;
+    const { path } = request.query as { path?: string };
+
+    // Validate path starts with avatars/{userId}/
+    // Call storageService.download(path)
+    // Return buffer
+  },
+);
 ```
 
 **Benefit**: Eliminates timestamp parsing entirely
@@ -784,6 +844,7 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 **Affected Users**: All users who uploaded avatars during the bug period
 
 **Risk**: HIGH
+
 - Avatars uploaded but cannot be downloaded
 - Database has correct storage paths
 - S3 objects may or may not exist
@@ -792,6 +853,7 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 ### 9.2 Data Loss Risk
 
 **Risk**: MEDIUM
+
 - If S3 uploads succeeded but keys mismatch, objects exist but are inaccessible
 - If S3 uploads failed silently, no data was stored
 - Database contains references to non-existent objects
@@ -799,10 +861,12 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 ### 9.3 Recovery Strategy
 
 **If Upload Succeeded**:
+
 - Fix download key generation
 - Existing avatars will become accessible
 
 **If Upload Failed**:
+
 - Users must re-upload avatars
 - Database should be cleaned of invalid references
 
@@ -811,10 +875,12 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 ## Phase 10 — Verification Steps After Approved Fix
 
 ### 10.1 Add Diagnostic Logging
+
 - Verify upload key matches download key in logs
 - Confirm timestamp values are identical
 
 ### 10.2 Test Upload and Download
+
 - Upload test avatar
 - Verify immediate display
 - Refresh browser
@@ -822,11 +888,13 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 - Verify download succeeds
 
 ### 10.3 Database Verification
+
 - Query database for avatar_storage_path
 - Verify format matches expected
 - Verify key can be used for download
 
 ### 10.4 S3 Verification (if possible)
+
 - List objects in bucket
 - Verify avatar objects exist
 - Verify key format matches
@@ -835,18 +903,18 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 
 ## Final Findings Summary
 
-| Finding | Classification | Evidence |
-|---------|---------------|----------|
-| Upload flow correct | CONFIRMED | Source code inspection |
-| Download flow correct | CONFIRMED | Source code inspection |
-| Key generation format consistent | CONFIRMED | Source code inspection |
-| Bucket configuration correct | CONFIRMED | Environment variable inspection |
-| Database update sequenced correctly | CONFIRMED | Source code inspection |
-| S3 upload likely succeeds | LIKELY | Database updates succeed |
-| S3 download fails | CONFIRMED | Server logs |
-| Root cause: Timestamp mismatch | LIKELY | Analysis of URL construction |
-| Alternative: S3 permissions issue | POSSIBLE | Insufficient evidence |
-| Alternative: S3 upload silent failure | LOW | Code throws on failure |
+| Finding                               | Classification | Evidence                        |
+| ------------------------------------- | -------------- | ------------------------------- |
+| Upload flow correct                   | CONFIRMED      | Source code inspection          |
+| Download flow correct                 | CONFIRMED      | Source code inspection          |
+| Key generation format consistent      | CONFIRMED      | Source code inspection          |
+| Bucket configuration correct          | CONFIRMED      | Environment variable inspection |
+| Database update sequenced correctly   | CONFIRMED      | Source code inspection          |
+| S3 upload likely succeeds             | LIKELY         | Database updates succeed        |
+| S3 download fails                     | CONFIRMED      | Server logs                     |
+| Root cause: Timestamp mismatch        | LIKELY         | Analysis of URL construction    |
+| Alternative: S3 permissions issue     | POSSIBLE       | Insufficient evidence           |
+| Alternative: S3 upload silent failure | LOW            | Code throws on failure          |
 
 ---
 
@@ -857,6 +925,7 @@ fastify.get('/api/storage/avatar/by-path', { preHandler: authMiddleware }, async
 **CONFIRMED ROOT CAUSE**: S3 download fails with "The specified key does not exist" due to timestamp mismatch between upload and download key generation.
 
 **RECOMMENDED ACTION**:
+
 1. Add diagnostic logging to compare upload and download keys
 2. Fix frontend URL construction or add backend download-by-path endpoint
 3. Test upload/download cycle thoroughly

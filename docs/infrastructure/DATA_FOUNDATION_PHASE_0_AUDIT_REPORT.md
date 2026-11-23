@@ -12,6 +12,7 @@
 This audit examined the entire NexusAI codebase to assess the current state of the data foundation, identify gaps, and plan necessary implementations. The existing infrastructure is SUBSTANTIALLY COMPLETE but has critical integration gaps between the storage layer, database schema, and AI training pipeline.
 
 **Key Findings**:
+
 - ✅ Neon PostgreSQL client is well-implemented with connection pooling and transactions
 - ✅ Migration system is functional with proper version tracking
 - ✅ Database schema includes comprehensive tables for knowledge management
@@ -30,6 +31,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **Status**: ✅ ARCHITECTURE PRESERVED
 
 **Verified Components**:
+
 - ✅ Monorepo structure intact
 - ✅ Next.js frontend unchanged
 - ✅ Fastify backend unchanged
@@ -56,6 +58,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **File**: `packages/database-core/src/postgres-client.ts`
 
 **Features**:
+
 - ✅ Connection pooling with configurable pool size (default 20)
 - ✅ Connection timeout: 10s (increased for Neon)
 - ✅ Idle timeout: 30s
@@ -68,6 +71,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **File**: `packages/database-core/src/migration-runner.ts`
 
 **Features**:
+
 - ✅ Versioned migrations
 - ✅ Migration status tracking
 - ✅ Transactional migration application
@@ -79,6 +83,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **File**: `packages/database-core/migrations/`
 
 **Existing Tables** (15+):
+
 1. `nexus.accounts` — User accounts
 2. `nexus.auth_sessions` — Session management
 3. `nexus.user_profiles` — User profiles with avatar_storage_path
@@ -97,6 +102,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 16. `nexus.knowledge_gaps` — Knowledge gap tracking
 
 **Constraints**:
+
 - ✅ Foreign keys on all relational tables
 - ✅ Unique constraints where appropriate
 - ✅ Check constraints for status fields
@@ -116,6 +122,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **Package**: `@nexusai/storage-core`
 
 **Components**:
+
 1. **StorageProvider Interface** — Provider-independent operations
 2. **S3Provider** — AWS SDK v3 S3 client with `forcePathStyle: true`
 3. **DatasetStorageService** — High-level dataset/avatar operations
@@ -123,6 +130,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ### Configuration
 
 **Environment Variables**:
+
 - `AWS_ENDPOINT_URL_S3` — Neon S3 endpoint
 - `AWS_ACCESS_KEY_ID` — S3 access key
 - `AWS_SECRET_ACCESS_KEY` — S3 secret key
@@ -134,6 +142,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **File**: `apps/api/src/routes/storage.ts`
 
 **Endpoints**:
+
 - ✅ `GET /api/storage/health` — Health check
 - ✅ `POST /api/storage/avatar` — Avatar upload (authenticated)
 - ✅ `GET /api/storage/avatar/:userId/:timestamp` — Avatar download (PUBLIC)
@@ -144,6 +153,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 - ✅ `DELETE /api/storage/dataset/:datasetId/:version` — Dataset delete (authenticated)
 
 **Object Key Structure**:
+
 - Avatars: `avatars/{userId}/{timestamp}.{ext}`
 - Datasets: `datasets/{userId}/{datasetId}/versions/{version}.{format}`
 
@@ -154,18 +164,21 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ## Persistent Data Inventory
 
 ### User Data
+
 - ✅ Accounts: `nexus.accounts`
 - ✅ Profiles: `nexus.user_profiles`
 - ✅ Preferences: `nexus.notification_preferences`
 - ⚠️ Settings: No dedicated settings table (may use user_profiles or library_items)
 
 ### Authentication
+
 - ✅ Sessions: `nexus.auth_sessions`
 - ✅ Session expiry: expires_at field
 - ✅ Session revocation: revoked_at field
 - ❌ Authentication history: No dedicated audit table
 
 ### Conversations
+
 - ✅ Conversation records: `nexus.conversations`
 - ✅ Messages: `nexus.messages`
 - ✅ Message metadata: content_status, deleted_at
@@ -173,6 +186,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 - ⚠️ Conversation history: Tables exist but no verified API endpoints
 
 ### User Memory
+
 - ✅ Memory records: `nexus.memory_records`
 - ✅ Memory categories: category field
 - ✅ Memory sources: source_message_id foreign key
@@ -183,6 +197,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 - ⚠️ Memory persistence: No verified API endpoints
 
 ### General Knowledge
+
 - ✅ Knowledge sources: `nexus.knowledge_sources` (includes 'dataset' type)
 - ✅ Documents: `nexus.documents`
 - ✅ Document chunks: `nexus.document_chunks`
@@ -192,6 +207,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 - ⚠️ Knowledge metadata: No dedicated retrieval tracking table
 
 ### Files
+
 - ✅ File metadata: `nexus.file_metadata`
 - ✅ Storage references: storage_key field
 - ✅ Ownership: account_id foreign key
@@ -209,16 +225,19 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ### Existing Schema
 
 **Tables**:
+
 - `nexus.knowledge_sources` — Can store dataset metadata
 - `nexus.documents` — Can store dataset documents
 - `nexus.document_chunks` — Can store dataset chunks
 
 **Fields Available**:
+
 - knowledge_sources: id, source_type (includes 'dataset'), source_url, source_name, license, copyright_notice, metadata (jsonb), status
 - documents: id, source_id, content_hash, title, content, language, trust_level, quality_score, information_lifetime, word_count, char_count, status, version
 - ingestion_runs: id, run_type, source, documents_inserted, documents_skipped, documents_updated, documents_failed, chunks_created, started_at, completed_at, status, error_message, metadata
 
 **Missing Components**:
+
 - ❌ No dedicated dataset-specific table (knowledge_sources is general-purpose)
 - ❌ No dataset approval workflow tracking
 - ❌ No training eligibility flag
@@ -240,6 +259,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **File**: `packages/ai-core/knowledge/pipeline/ingestion_pipeline.py`
 
 **Components**:
+
 - ✅ Ingestion pipeline exists
 - ✅ Data cleaner exists
 - ✅ Chunker exists
@@ -260,6 +280,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **Table**: `nexus.memory_records`
 
 **Fields**:
+
 - id, account_id, consent_record_id, source_message_id, category, purpose, value, status, created_at, updated_at, deleted_at
 
 **Categories**: name, age_band, wellness_goal, preference, daily_habit, plan_preference, custom
@@ -277,6 +298,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ### Existing Retrieval System
 
 **Files**:
+
 - `packages/ai-core/knowledge/store/simple_retrieval.py`
 - `packages/ai-core/knowledge/rag_system.py`
 
@@ -295,6 +317,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **File**: `packages/ai-core/training/pipeline.py`
 
 **Current Behavior**:
+
 - Loads datasets from local JSON files via `load_json_dataset()`
 - No connection to backend storage
 - No dataset approval check
@@ -309,9 +332,11 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ## Security Results
 
 ### Cookie Security
+
 **Status**: ✅ VERIFIED (Already Implemented)
 
 **Configuration** (apps/api/src/routes/auth.ts):
+
 - httpOnly: true
 - secure: process.env.NODE_ENV === 'production'
 - sameSite: 'lax'
@@ -319,9 +344,11 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 - maxAge: 7 days
 
 ### CSRF Protection
+
 **Status**: ❌ NOT IMPLEMENTED
 
 **Missing On**:
+
 - POST /api/v1/auth/register
 - POST /api/v1/auth/login
 - POST /api/v1/auth/logout
@@ -331,9 +358,11 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 - DELETE /api/storage/dataset/:datasetId/:version
 
 ### Dataset Ownership
+
 **Status**: ✅ CODE-LEVEL VERIFIED
 
 **Implementation**:
+
 - Dataset keys include userId: `datasets/{userId}/{datasetId}/versions/{version}.{format}`
 - All dataset operations require authentication
 - Avatar delete explicitly checks userId match
@@ -341,6 +370,7 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 **Runtime Verification**: ❌ NOT TESTED
 
 ### Cross-User Authorization
+
 **Status**: ❌ NOT TESTED
 
 ---
@@ -362,18 +392,21 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ## Remaining Blockers
 
 ### Critical
+
 1. **Dataset Registry API**: No endpoints for dataset registration, listing, approval, training eligibility
 2. **Training Integration**: Training pipeline disconnected from backend storage and dataset registry
 3. **CSRF Protection**: Missing on all authenticated mutation endpoints
 4. **Dataset Approval Workflow**: No mechanism to mark datasets as training-eligible
 
 ### High Priority
+
 5. **Avatar Download Policy**: Public access needs clarification or authentication
 6. **Memory API Endpoints**: No verified endpoints for memory CRUD
 7. **Knowledge Retrieval API**: No backend integration for retrieval
 8. **Ingestion API**: No backend endpoint to trigger ingestion
 
 ### Medium Priority
+
 9. **Checksum Verification**: No checksum field in file_metadata table
 10. **Training Metadata Persistence**: No database table for training runs/metrics
 11. **Dataset Version Management**: No dedicated version tracking
@@ -384,27 +417,32 @@ This audit examined the entire NexusAI codebase to assess the current state of t
 ## Next Phase Recommendations
 
 ### Phase 1: Critical Security (Immediate)
+
 1. Implement CSRF protection for authenticated mutation endpoints
 2. Resolve avatar download policy (public vs authenticated)
 
 ### Phase 2: Dataset Registry API (High Priority)
+
 1. Create dataset registration endpoint
 2. Create dataset listing endpoint
 3. Create dataset approval workflow
 4. Create training eligibility endpoint
 
 ### Phase 3: Training Integration (High Priority)
+
 1. Add backend storage download to training pipeline
 2. Add dataset approval check before training
 3. Add checksum verification
 4. Add training metadata persistence
 
 ### Phase 4: Memory & Knowledge (Medium Priority)
+
 1. Implement memory API endpoints
 2. Implement knowledge retrieval API endpoints
 3. Integrate ingestion pipeline with backend
 
 ### Phase 5: Verification (Required)
+
 1. Runtime testing of all new endpoints
 2. Two-user authorization testing
 3. End-to-end training integration test

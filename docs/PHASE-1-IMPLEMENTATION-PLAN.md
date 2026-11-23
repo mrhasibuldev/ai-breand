@@ -18,6 +18,7 @@ Phase 1-এর লক্ষ্য হলো **একটি ছোট CPU-only ne
 ## Phase 1 Completion Criteria
 
 ✅ **MUST HAVE:**
+
 1. নিজস্ব tokenizer implementation (encode/decode working)
 2. ছোট Transformer neural network (random init, forward pass working)
 3. Training pipeline (data loading, forward pass, loss, backprop)
@@ -28,6 +29,7 @@ Phase 1-এর লক্ষ্য হলো **একটি ছোট CPU-only ne
 8. Integration test (full pipeline: train → save → load → infer)
 
 🚫 **NOT REQUIRED:**
+
 - Human-level conversation quality
 - Large model
 - GPU support
@@ -103,6 +105,7 @@ packages/ai-core/
 **Type:** Byte-level or simple word-level tokenizer
 
 **Features:**
+
 - Text → tokens encoding
 - Tokens → text decoding
 - Vocabulary size: 1,000 - 5,000
@@ -111,6 +114,7 @@ packages/ai-core/
 - Save/load vocabulary
 
 **Implementation:**
+
 ```python
 class SimpleTokenizer:
     def encode(self, text: str) -> List[int]
@@ -125,6 +129,7 @@ class SimpleTokenizer:
 **Architecture:** Small decoder-only Transformer
 
 **Hyperparameters:**
+
 ```
 Vocabulary size: 1,000 - 5,000
 Embedding dimension: 64 - 128
@@ -138,6 +143,7 @@ Total parameters: ~50K - 200K
 ```
 
 **Layers:**
+
 1. Token embedding
 2. Positional encoding
 3. N × Transformer blocks:
@@ -149,6 +155,7 @@ Total parameters: ~50K - 200K
 5. Softmax
 
 **Implementation:**
+
 ```python
 class SmallTransformer(nn.Module):
     def __init__(self, vocab_size, d_model, n_layers, n_heads, d_ff, max_len)
@@ -158,6 +165,7 @@ class SmallTransformer(nn.Module):
 ### 2.3 Training Pipeline Specification
 
 **Components:**
+
 1. Dataset loader
 2. Batch collation
 3. Forward pass
@@ -170,6 +178,7 @@ class SmallTransformer(nn.Module):
 10. Metrics logging
 
 **Training parameters:**
+
 ```
 Batch size: 8 - 16
 Learning rate: 0.001 (with decay)
@@ -182,6 +191,7 @@ Checkpoint frequency: Every epoch
 ```
 
 **Implementation:**
+
 ```python
 class TrainingPipeline:
     def __init__(self, model, tokenizer, config)
@@ -193,6 +203,7 @@ class TrainingPipeline:
 ### 2.4 Inference Specification
 
 **Components:**
+
 1. Checkpoint loading
 2. Tokenization
 3. Autoregressive generation
@@ -201,6 +212,7 @@ class TrainingPipeline:
 6. Output decoding
 
 **Generation parameters:**
+
 ```
 Max tokens: 100
 Temperature: 0.7 - 1.0
@@ -210,6 +222,7 @@ Stop sequences: ["<EOS>"]
 ```
 
 **Implementation:**
+
 ```python
 class TextGenerator:
     def __init__(self, model, tokenizer)
@@ -222,6 +235,7 @@ class TextGenerator:
 **Type:** Controlled synthetic dataset
 
 **Composition:**
+
 - Simple sentences: 200 examples
 - Question-answer pairs: 200 examples
 - Basic conversations: 100 examples
@@ -229,6 +243,7 @@ class TextGenerator:
 - **Total: 600 - 1,000 examples**
 
 **Format (JSON):**
+
 ```json
 [
   {
@@ -243,8 +258,8 @@ class TextGenerator:
   {
     "type": "conversation",
     "messages": [
-      {"role": "user", "content": "Hello"},
-      {"role": "assistant", "content": "Hi there!"}
+      { "role": "user", "content": "Hello" },
+      { "role": "assistant", "content": "Hi there!" }
     ]
   }
 ]
@@ -267,17 +282,20 @@ class TextGenerator:
 1.6 Setup data and models directories
 
 **Dependencies:**
+
 ```bash
 pip install torch numpy fastapi uvicorn
 ```
 
 **Deliverables:**
+
 - `packages/ai-core/ml-service/` directory structure
 - `requirements.txt` for Python dependencies
 - Basic FastAPI server skeleton
 - TypeScript client stub
 
 **Completion criteria:**
+
 - ✅ Python service starts successfully
 - ✅ TypeScript can call Python service
 - ✅ Health check endpoint works
@@ -295,18 +313,21 @@ pip install torch numpy fastapi uvicorn
 2.6 Test on synthetic data
 
 **Files:**
+
 - `packages/ai-core/tokenizer/tokenizer.py`
 - `packages/ai-core/tokenizer/vocab.py`
 - `packages/ai-core/tokenizer/special_tokens.py`
 - `tests/tokenizer/test_tokenizer.py`
 
 **Tests:**
+
 - Encode/decode roundtrip
 - Unknown token handling
 - Special token handling
 - Save/load consistency
 
 **Completion criteria:**
+
 - ✅ All unit tests passing
 - ✅ Can encode and decode text correctly
 - ✅ Vocabulary saves and loads correctly
@@ -326,6 +347,7 @@ pip install torch numpy fastapi uvicorn
 3.8 Test forward pass
 
 **Files:**
+
 - `packages/ai-core/neural/embedding.py`
 - `packages/ai-core/neural/attention.py`
 - `packages/ai-core/neural/ffn.py`
@@ -333,12 +355,14 @@ pip install torch numpy fastapi uvicorn
 - `tests/neural/test_transformer.py`
 
 **Tests:**
+
 - Forward pass with dummy input
 - Output shape correctness
 - Parameter count verification
 - Gradient flow check
 
 **Completion criteria:**
+
 - ✅ All unit tests passing
 - ✅ Forward pass works without errors
 - ✅ Output shapes correct
@@ -359,6 +383,7 @@ pip install torch numpy fastapi uvicorn
 4.8 Write unit tests
 
 **Files:**
+
 - `packages/ai-core/training/dataset.py`
 - `packages/ai-core/training/pipeline.py`
 - `packages/ai-core/training/loss.py`
@@ -366,6 +391,7 @@ pip install torch numpy fastapi uvicorn
 - `tests/training/test_pipeline.py`
 
 **Tests:**
+
 - Dataset loading
 - Batch creation
 - Loss calculation
@@ -373,6 +399,7 @@ pip install torch numpy fastapi uvicorn
 - Checkpoint save/load
 
 **Completion criteria:**
+
 - ✅ All unit tests passing
 - ✅ Can load dataset
 - ✅ Can run single training step
@@ -390,16 +417,19 @@ pip install torch numpy fastapi uvicorn
 5.5 Verify data quality
 
 **Files:**
+
 - `packages/ai-core/data/synthetic/train.json`
 - `packages/ai-core/data/synthetic/validation.json`
 - `scripts/generate_synthetic_data.py`
 
 **Dataset composition:**
+
 - 600-1,000 total examples
 - 80% train, 20% validation
 - Marked as synthetic
 
 **Completion criteria:**
+
 - ✅ Dataset files created
 - ✅ Data format correct
 - ✅ No obvious errors
@@ -417,17 +447,20 @@ pip install torch numpy fastapi uvicorn
 6.6 Test with trained model
 
 **Files:**
+
 - `packages/ai-core/inference/generator.py`
 - `packages/ai-core/inference/sampling.py`
 - `tests/inference/test_generator.py`
 
 **Tests:**
+
 - Generation with dummy model
 - Sampling strategies
 - Stop sequence handling
 - Temperature effects
 
 **Completion criteria:**
+
 - ✅ All unit tests passing
 - ✅ Can generate text
 - ✅ Sampling works correctly
@@ -447,11 +480,13 @@ pip install torch numpy fastapi uvicorn
 7.8 Performance testing
 
 **Files:**
+
 - `tests/integration/test_full_pipeline.py`
 - `scripts/run_training.py`
 - `scripts/run_inference.py`
 
 **Integration test:**
+
 1. Load synthetic dataset
 2. Initialize model (random)
 3. Train for 1-2 epochs
@@ -462,6 +497,7 @@ pip install torch numpy fastapi uvicorn
 8. Verify output is not garbage
 
 **Completion criteria:**
+
 - ✅ Integration test passes
 - ✅ Training loss decreases
 - ✅ Checkpoint saves and loads
@@ -481,12 +517,14 @@ pip install torch numpy fastapi uvicorn
 8.6 Integrate with orchestrator
 
 **Files:**
+
 - `packages/ai-core/bridge/index.ts`
 - `packages/ai-core/bridge/client.ts`
 - `packages/ai-core/bridge/MLServiceClient.ts`
 - `tests/bridge/test_client.ts`
 
 **API Endpoints:**
+
 - `POST /api/tokenize` - Tokenize text
 - `POST /api/detokenize` - Detokenize tokens
 - `POST /api/train` - Start training
@@ -495,6 +533,7 @@ pip install torch numpy fastapi uvicorn
 - `GET /api/model/status` - Model status
 
 **Completion criteria:**
+
 - ✅ TypeScript can call Python service
 - ✅ All endpoints work
 - ✅ Error handling works
@@ -512,6 +551,7 @@ pip install torch numpy fastapi uvicorn
 9.5 Write troubleshooting guide
 
 **Files:**
+
 - `docs/TOKENIZER.md`
 - `docs/NEURAL-NETWORK.md`
 - `docs/TRAINING-PIPELINE.md`
@@ -519,6 +559,7 @@ pip install torch numpy fastapi uvicorn
 - `docs/ML-SERVICE-API.md`
 
 **Completion criteria:**
+
 - ✅ All documentation complete
 - ✅ Examples work
 - ✅ Clear instructions
@@ -537,6 +578,7 @@ pip install torch numpy fastapi uvicorn
 10.7 Final polish
 
 **Completion criteria:**
+
 - ✅ All tests passing
 - ✅ Full pipeline works end-to-end
 - ✅ No critical bugs
@@ -574,24 +616,28 @@ pydantic>=2.0.0
 ### Unit Tests
 
 **Tokenizer:**
+
 - Encode/decode roundtrip
 - Vocabulary management
 - Special tokens
 - Save/load
 
 **Neural Network:**
+
 - Forward pass
 - Output shapes
 - Parameter count
 - Gradient flow
 
 **Training:**
+
 - Dataset loading
 - Loss calculation
 - Training step
 - Checkpoint save/load
 
 **Inference:**
+
 - Generation
 - Sampling
 - Stop sequences
@@ -599,6 +645,7 @@ pydantic>=2.0.0
 ### Integration Tests
 
 **Full Pipeline:**
+
 1. Initialize model
 2. Load dataset
 3. Train for 1 epoch
@@ -646,6 +693,7 @@ pydantic>=2.0.0
 **Impact:** MEDIUM
 
 **Mitigation:**
+
 - Use smaller model (reduce parameters)
 - Reduce batch size
 - Use gradient accumulation
@@ -657,6 +705,7 @@ pydantic>=2.0.0
 **Impact:** MEDIUM
 
 **Mitigation:**
+
 - Use smaller dataset
 - Reduce number of epochs
 - Optimize data loading
@@ -668,6 +717,7 @@ pydantic>=2.0.0
 **Impact:** HIGH
 
 **Mitigation:**
+
 - Verify gradients flow
 - Check learning rate
 - Simpler architecture
@@ -680,6 +730,7 @@ pydantic>=2.0.0
 **Impact:** MEDIUM
 
 **Mitigation:**
+
 - Simple HTTP API
 - Clear error messages
 - Comprehensive logging
@@ -689,11 +740,11 @@ pydantic>=2.0.0
 
 ## Phase 1 Timeline
 
-| Week | Tasks | Deliverables |
-|------|-------|--------------|
-| Week 1 | Setup, Tokenizer, Neural Network | Working tokenizer, working model |
-| Week 2 | Training Pipeline, Dataset | Training pipeline, synthetic data |
-| Week 3 | Inference, Integration | Working inference, integration tests |
+| Week   | Tasks                               | Deliverables                         |
+| ------ | ----------------------------------- | ------------------------------------ |
+| Week 1 | Setup, Tokenizer, Neural Network    | Working tokenizer, working model     |
+| Week 2 | Training Pipeline, Dataset          | Training pipeline, synthetic data    |
+| Week 3 | Inference, Integration              | Working inference, integration tests |
 | Week 4 | Bridge, Documentation, Verification | Full pipeline working, documentation |
 
 **Total:** 4 weeks (18 working days)
@@ -703,12 +754,14 @@ pydantic>=2.0.0
 ## Phase 1 Hardware Requirements
 
 **Minimum:**
+
 - CPU: 4 cores (current)
 - RAM: 8GB (current) - upgrade to 16GB recommended
 - Storage: 10GB free
 - GPU: Not required
 
 **Recommended:**
+
 - CPU: 4+ cores
 - RAM: 16GB
 - Storage: 20GB free
@@ -754,6 +807,7 @@ pydantic>=2.0.0
 ## Phase 1 Exit Criteria
 
 **MUST:**
+
 - ✅ Full training pipeline works (data → train → checkpoint)
 - ✅ Checkpoint loading works
 - ✅ Inference generates text
@@ -762,12 +816,14 @@ pydantic>=2.0.0
 - ✅ Documentation complete
 
 **SHOULD:**
+
 - ✅ Training loss decreases
 - ✅ Generation is somewhat coherent
 - ✅ Performance acceptable
 - ✅ Code is clean
 
 **NICE TO HAVE:**
+
 - ✅ Better generation quality
 - ✅ Faster training
 - ✅ More examples
@@ -777,6 +833,7 @@ pydantic>=2.0.0
 ## Next Steps After Phase 1
 
 **If Phase 1 Successful:**
+
 1. Review results
 2. Plan Phase 2 (better architecture, GPU support)
 3. Consider GPU investment
@@ -784,12 +841,14 @@ pydantic>=2.0.0
 5. Improve model architecture
 
 **If Phase 1 Partially Successful:**
+
 1. Identify bottlenecks
 2. Fix issues
 3. Extend Phase 1
 4. Re-evaluate timeline
 
 **If Phase 1 Fails:**
+
 1. Analyze failure
 2. Identify root cause
 3. Reassess feasibility

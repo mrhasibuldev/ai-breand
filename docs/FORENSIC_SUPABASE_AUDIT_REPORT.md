@@ -13,6 +13,7 @@
 ### Status: ✅ VERIFIED BY CODE INSPECTION
 
 **Environment Variables (.env):**
+
 - ✅ **DATABASE_URL**: SET (98 chars)
   - Hostname: `db.qzfynpuvbybqgqmbaccu.supabase.co`
   - Port: 5432
@@ -31,6 +32,7 @@
   - **STATUS**: REDACTED (not exposed in this report)
 
 **URL Verification:**
+
 - ✅ Supabase URL matches DATABASE_URL project (same ref: `qzfynpuvbybqgqmbaccu`)
 - ✅ Both point to the same Supabase project
 
@@ -40,12 +42,13 @@
 
 ### Status: ✅ VERIFIED BY RUNTIME TEST
 
-| Hostname | DNS Status | IP Address | Test Method |
-|----------|-----------|-----------|-------------|
-| `db.qzfynpuvbybqgqmbaccu.supabase.co` (PostgreSQL) | ❌ FAIL | N/A | Python socket.gethostbyname |
-| `qzfynpuvbybqgqmbaccu.supabase.co` (API) | ✅ PASS | 104.18.38.10 | Python socket.gethostbyname |
+| Hostname                                           | DNS Status | IP Address   | Test Method                 |
+| -------------------------------------------------- | ---------- | ------------ | --------------------------- |
+| `db.qzfynpuvbybqgqmbaccu.supabase.co` (PostgreSQL) | ❌ FAIL    | N/A          | Python socket.gethostbyname |
+| `qzfynpuvbybqgqmbaccu.supabase.co` (API)           | ✅ PASS    | 104.18.38.10 | Python socket.gethostbyname |
 
 **Analysis:**
+
 - Direct PostgreSQL hostname (`db.*`) cannot be resolved
 - Supabase API hostname resolves to Cloudflare IP
 - Root cause: DNS configuration or network restriction for `db.*` subdomain
@@ -56,13 +59,14 @@
 
 ### Status: ✅ VERIFIED BY RUNTIME TEST
 
-| Endpoint | Hostname | Port | TCP Status | Test Method |
-|---------|----------|------|-----------|-------------|
-| PostgreSQL Direct | `db.qzfynpuvbybqgqmbaccu.supabase.co` | 5432 | ❌ FAIL | Python socket (DNS blocked) |
-| Supabase API | `qzfynpuvbybqgqmbaccu.supabase.co` | 443 | ✅ PASS | Python socket |
-| PostgreSQL Standard | `qzfynpuvbybqqmbaccu.supabase.co` | 5432 | ❌ FAIL | Python socket (connection refused) |
+| Endpoint            | Hostname                              | Port | TCP Status | Test Method                        |
+| ------------------- | ------------------------------------- | ---- | ---------- | ---------------------------------- |
+| PostgreSQL Direct   | `db.qzfynpuvbybqgqmbaccu.supabase.co` | 5432 | ❌ FAIL    | Python socket (DNS blocked)        |
+| Supabase API        | `qzfynpuvbybqgqmbaccu.supabase.co`    | 443  | ✅ PASS    | Python socket                      |
+| PostgreSQL Standard | `qzfynpuvbybqqmbaccu.supabase.co`     | 5432 | ❌ FAIL    | Python socket (connection refused) |
 
 **Analysis:**
+
 - Direct PostgreSQL: Blocked by DNS (cannot even attempt)
 - Supabase HTTPS API: Fully accessible on port 443
 - PostgreSQL on standard hostname: Port 5432 not open on API endpoint
@@ -73,11 +77,12 @@
 
 ### Status: ✅ VERIFIED BY RUNTIME TEST
 
-| Test | Endpoint | HTTP Status | Result | Test Method |
-|------|----------|------------|--------|-------------|
-| Auth API | `https://qzfynpuvbybqgqmbaccu.supabase.co/auth/v1/user` | 401 | ✅ PASS | Python urllib |
+| Test     | Endpoint                                                | HTTP Status | Result  | Test Method   |
+| -------- | ------------------------------------------------------- | ----------- | ------- | ------------- |
+| Auth API | `https://qzfynpuvbybqgqmbaccu.supabase.co/auth/v1/user` | 401         | ✅ PASS | Python urllib |
 
 **Analysis:**
+
 - Supabase HTTPS API: Fully accessible
 - Authentication endpoint: Working (401 is expected without valid session)
 - SSL/TLS: Working correctly
@@ -93,15 +98,16 @@
 
 **Test Results:**
 
-| Test | Status | Details | Test Method |
-|------|--------|---------|-------------|
-| Client Initialization | ✅ PASS | Client object created successfully | Node.js @supabase/supabase-js |
-| Auth Session Check | ✅ PASS | Session: NONE (expected for unauthenticated) | Node.js supabase.auth.getSession() |
-| Public Schema Query | ❌ FAIL | Table not found in public schema | Node.js supabase.from() |
-| Nexus Schema Query | ❌ FAIL | "Invalid schema: nexus" | Node.js supabase.from() with schema option |
-| Schema Discovery | ❌ FAIL | Tables not accessible via anon key | Node.js various query attempts |
+| Test                  | Status  | Details                                      | Test Method                                |
+| --------------------- | ------- | -------------------------------------------- | ------------------------------------------ |
+| Client Initialization | ✅ PASS | Client object created successfully           | Node.js @supabase/supabase-js              |
+| Auth Session Check    | ✅ PASS | Session: NONE (expected for unauthenticated) | Node.js supabase.auth.getSession()         |
+| Public Schema Query   | ❌ FAIL | Table not found in public schema             | Node.js supabase.from()                    |
+| Nexus Schema Query    | ❌ FAIL | "Invalid schema: nexus"                      | Node.js supabase.from() with schema option |
+| Schema Discovery      | ❌ FAIL | Tables not accessible via anon key           | Node.js various query attempts             |
 
 **Analysis:**
+
 - ✅ Supabase JS client: Initializes successfully
 - ✅ Supabase Auth: Working (session check passes)
 - ❌ Database access: Not accessible with anon key
@@ -111,6 +117,7 @@
 **Root Cause:** The nexus schema and its tables require authentication. The anon key cannot access them directly. This is expected behavior - Supabase enforces security by requiring authenticated sessions for custom schemas.
 
 **Implication:** For chat persistence, we MUST:
+
 1. Use Supabase Auth to authenticate users
 2. Use authenticated sessions to access nexus schema
 3. RLS will then allow access based on auth.uid()
@@ -122,6 +129,7 @@
 ### Status: ✅ VERIFIED BY CODE INSPECTION
 
 **Frontend Authentication:**
+
 - ✅ `AuthContext.tsx`: EXISTS
   - Has getCurrentUser function
   - Likely uses Supabase Auth
@@ -130,11 +138,13 @@
   - Uses Supabase Auth
 
 **Backend Authentication:**
+
 - ✅ `API app.ts`: EXISTS
   - Uses DevAuthService (mock)
   - Not connected to Supabase Auth
 
 **Current Architecture:**
+
 ```
 Frontend: Supabase Auth (real user sessions)
 Backend: DevAuthService (mock identity)
@@ -149,11 +159,13 @@ Backend: DevAuthService (mock identity)
 ### Status: ⚠️ PARTIAL (TESTED WITHOUT AUTHENTICATION)
 
 **Test Results (Unauthenticated):**
+
 - ❌ conversations table: Not accessible (invalid schema nexus)
 - ❌ messages table: Not accessible (invalid schema nexus)
 - ❌ user_profiles table: Not accessible (not in public schema)
 
 **Analysis:**
+
 - All tables are in the `nexus` schema
 - Nexus schema is not accessible to anon key
 - This is expected - RLS and schema security require authentication
@@ -168,6 +180,7 @@ Backend: DevAuthService (mock identity)
 ### Status: ❌ BLOCKED BY DNS
 
 **Result:**
+
 - ❌ DNS Resolution: FAILED ([Errno 11001] getaddrinfo failed)
 - ❌ TCP Connection: NOT TESTED (DNS blocked it)
 - ❌ PostgreSQL Connection: NOT TESTED (DNS blocked it)
@@ -185,6 +198,7 @@ Backend: DevAuthService (mock identity)
 ## STATE B: Direct PostgreSQL fails, but Supabase HTTPS/API + JS client works (with authentication)
 
 **Evidence:**
+
 1. ❌ Direct PostgreSQL DNS: FAILED
 2. ✅ Supabase API DNS: PASS
 3. ❌ Direct PostgreSQL TCP: FAILED (DNS blocked)
@@ -200,6 +214,7 @@ Backend: DevAuthService (mock identity)
 ## EXACT BLOCKERS
 
 ### Blocker 1: Direct PostgreSQL DNS
+
 - **Issue**: `db.qzfynpuvbybqgqmbaccu.supabase.co` cannot be resolved
 - **Impact**: Cannot use direct PostgreSQL connections
 - **Workaround**: Use Supabase API (working)
@@ -207,6 +222,7 @@ Backend: DevAuthService (mock identity)
 - **Status**: RESOLVED (workaround available)
 
 ### Blocker 2: Nexus Schema Access
+
 - **Issue**: Nexus schema not accessible with anon key
 - **Impact**: Cannot query tables without authentication
 - **Workaround**: Use Supabase Auth to authenticate users
@@ -214,6 +230,7 @@ Backend: DevAuthService (mock identity)
 - **Status**: EXPECTED (security feature, not a bug)
 
 ### Blocker 3: Backend Auth Mock
+
 - **Issue**: Backend uses DevAuthService (mock), doesn't verify Supabase JWT
 - **Impact**: Backend cannot securely identify users
 - **Workaround**: Frontend-only approach (backend not needed for chat)
@@ -227,6 +244,7 @@ Backend: DevAuthService (mock identity)
 ### Implementation: Frontend-Only Supabase Chat Persistence with Authentication
 
 **Architecture:**
+
 ```
 User logs in via AuthModal
   ↓
@@ -240,20 +258,24 @@ Chat persistence works
 ```
 
 **Files to Create:**
+
 1. `apps/web/lib/conversation-service.ts` - Supabase conversation operations (authenticated)
 2. `apps/web/lib/message-service.ts` - Supabase message operations (authenticated)
 
 **Files to Modify:**
+
 1. `apps/web/app/components/useConversationManager.ts` - Replace in-memory with Supabase
 2. `apps/web/app/components/ChatInterface.tsx` - Use new persistence
 
 **Implementation Requirements:**
+
 1. Use Supabase Auth to ensure user is authenticated before querying
 2. Use authenticated Supabase client to access nexus schema
 3. RLS will automatically enforce user isolation
 4. No backend changes required
 
 **Key Points:**
+
 - ✅ Supabase API is accessible
 - ✅ Supabase Auth is working
 - ✅ Nexus schema exists (from migrations)
@@ -266,41 +288,44 @@ Chat persistence works
 
 ## VERIFICATION STATUS SUMMARY
 
-| Component | Verification Method | Status |
-|----------|-------------------|--------|
-| DATABASE_URL format | Code inspection | ✅ VERIFIED |
-| NEXT_PUBLIC_SUPABASE_URL | Code inspection | ✅ VERIFIED |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | Code inspection | ✅ VERIFIED |
-| Direct PostgreSQL DNS | Runtime test | ❌ FAILED |
-| Supabase API DNS | Runtime test | ✅ PASS |
-| Direct PostgreSQL TCP | Runtime test | ❌ FAILED |
-| Supabase API TCP | Runtime test | ✅ PASS |
-| Supabase HTTPS | Runtime test | ✅ PASS |
-| Supabase JS client initialization | Runtime test | ✅ PASS |
-| Supabase Auth session | Runtime test | ✅ PASS |
-| Nexus schema (unauthenticated) | Runtime test | ❌ EXPECTED (requires auth) |
-| Tables (unauthenticated) | Runtime test | ❌ EXPECTED (requires auth) |
-| Chat schema (migrations) | Code inspection | ✅ VERIFIED |
-| RLS policies (migrations) | Code inspection | ✅ VERIFIED |
-| Auth architecture | Code inspection | ✅ VERIFIED |
+| Component                         | Verification Method | Status                      |
+| --------------------------------- | ------------------- | --------------------------- |
+| DATABASE_URL format               | Code inspection     | ✅ VERIFIED                 |
+| NEXT_PUBLIC_SUPABASE_URL          | Code inspection     | ✅ VERIFIED                 |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY     | Code inspection     | ✅ VERIFIED                 |
+| Direct PostgreSQL DNS             | Runtime test        | ❌ FAILED                   |
+| Supabase API DNS                  | Runtime test        | ✅ PASS                     |
+| Direct PostgreSQL TCP             | Runtime test        | ❌ FAILED                   |
+| Supabase API TCP                  | Runtime test        | ✅ PASS                     |
+| Supabase HTTPS                    | Runtime test        | ✅ PASS                     |
+| Supabase JS client initialization | Runtime test        | ✅ PASS                     |
+| Supabase Auth session             | Runtime test        | ✅ PASS                     |
+| Nexus schema (unauthenticated)    | Runtime test        | ❌ EXPECTED (requires auth) |
+| Tables (unauthenticated)          | Runtime test        | ❌ EXPECTED (requires auth) |
+| Chat schema (migrations)          | Code inspection     | ✅ VERIFIED                 |
+| RLS policies (migrations)         | Code inspection     | ✅ VERIFIED                 |
+| Auth architecture                 | Code inspection     | ✅ VERIFIED                 |
 
 ---
 
 ## REMAINING PROBLEMS
 
 ### Problem 1: Direct PostgreSQL Blocked
+
 - **Status**: BLOCKED by DNS
 - **Impact**: Cannot use direct PostgreSQL connections
 - **Solution**: Use Supabase API (already working)
 - **Priority**: RESOLVED (workaround available)
 
 ### Problem 2: Nexus Schema Requires Authentication
+
 - **Status**: EXPECTED (security feature)
 - **Impact**: Tables not accessible without auth
 - **Solution**: Use Supabase Auth (already available)
 - **Priority**: NOT A PROBLEM (correct security posture)
 
 ### Problem 3: Backend Auth Mock
+
 - **Status**: Backend uses DevAuthService
 - **Impact**: Backend cannot verify Supabase users
 - **Solution**: Not needed for frontend-only approach
@@ -313,6 +338,7 @@ Chat persistence works
 **Proceed with FRONTEND-ONLY SUPABASE CHAT PERSISTENCE WITH AUTHENTICATION**
 
 **Architecture:**
+
 ```
 Frontend (React)
   ↓
@@ -330,6 +356,7 @@ RLS (auth.uid() for user isolation)
 ```
 
 **Why This Works:**
+
 1. ✅ Supabase API is accessible (tested and confirmed)
 2. ✅ Supabase Auth is available (AuthContext, AuthModal exist)
 3. ✅ Nexus schema exists (from migrations)
@@ -340,6 +367,7 @@ RLS (auth.uid() for user isolation)
 8. ✅ Works immediately (no network fixes required)
 
 **DO NOT:**
+
 - ❌ Try to fix DNS for direct PostgreSQL (waste of time, API works)
 - ❌ Use localStorage as persistence (not production-ready)
 - ❌ Create hybrid architecture (unnecessary complexity)
@@ -347,6 +375,7 @@ RLS (auth.uid() for user isolation)
 - ❌ Disable RLS or nexus schema security (security risk)
 
 **DO:**
+
 - ✅ Use Supabase Auth to authenticate users
 - ✅ Use authenticated Supabase client to access nexus schema
 - ✅ Implement conversation-service.ts and message-service.ts

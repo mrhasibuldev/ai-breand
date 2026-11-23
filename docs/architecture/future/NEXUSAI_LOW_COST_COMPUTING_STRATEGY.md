@@ -15,6 +15,7 @@ Develop NexusAI using only free resources and local hardware. No mandatory cloud
 ### A.2 Local Hardware Utilization
 
 **CPU Training**:
+
 - Use existing CPU (4+ cores)
 - Training time: 40-60 hours for NEXUSAI-MEDIUM (9M params)
 - Cost: $0
@@ -22,6 +23,7 @@ Develop NexusAI using only free resources and local hardware. No mandatory cloud
 - Cons: Slow, limited model size
 
 **CPU Inference**:
+
 - Use existing CPU
 - Inference latency: 200-500ms
 - Cost: $0
@@ -31,12 +33,14 @@ Develop NexusAI using only free resources and local hardware. No mandatory cloud
 ### A.3 Model Optimization
 
 **Quantization**:
+
 - Reduce model precision (32-bit → 8-bit)
 - Memory savings: 4x
 - Speed improvement: 2-3x
 - Quality impact: Minimal for inference
 
 **Model Selection**:
+
 - Use smaller models on CPU
 - Use larger models only if GPU available
 - Automatic resource detection
@@ -44,32 +48,39 @@ Develop NexusAI using only free resources and local hardware. No mandatory cloud
 ### A.4 Free Development Tools
 
 **Code Editors**:
+
 - Visual Studio Code (free)
 
 **Version Control**:
+
 - Git (free)
 - GitHub (free for public repos)
 
 **Package Managers**:
+
 - pnpm (free)
 - pip (free)
 
 **ML Frameworks**:
+
 - PyTorch (free)
 - SentencePiece (free)
 
 **Databases**:
+
 - PostgreSQL (free)
 - Neon PostgreSQL (free tier available)
 
 ### A.5 Free GPU Options
 
 **Google Colab**:
+
 - Free GPU access (limited hours)
 - Pros: Free, easy to use
 - Cons: Limited time, requires internet, data leaves local
 
 **Kaggle Kernels**:
+
 - Free GPU access (limited hours)
 - Pros: Free, persistent storage
 - Cons: Limited time, requires internet
@@ -79,12 +90,14 @@ Develop NexusAI using only free resources and local hardware. No mandatory cloud
 ### A.6 Estimated Costs
 
 **Phase 0-2 (AI Foundation)**:
+
 - Development tools: $0
 - Infrastructure: $0 (local CPU)
 - Storage: $0 (local storage)
 - **Total: $0**
 
 **Phase 3-4 (Memory + Reasoning)**:
+
 - Development tools: $0
 - Infrastructure: $0 (local CPU)
 - Storage: $0 (local storage)
@@ -92,6 +105,7 @@ Develop NexusAI using only free resources and local hardware. No mandatory cloud
 - **Total: $0**
 
 **Phase 5-8 (Full Platform)**:
+
 - Development tools: $0
 - Infrastructure: $0 (local CPU, optional GPU)
 - Storage: $0 (local storage)
@@ -109,33 +123,39 @@ Use cloud GPU and paid services when resources allow, to improve training speed 
 ### B.2 Cloud GPU Training
 
 **Options**:
+
 - **Google Cloud Platform**: $0.50-2.00/hour for T4 GPU
 - **AWS**: $0.50-3.00/hour for T4 GPU
 - **RunPod**: $0.20-0.50/hour for consumer GPUs
 - **Vast.ai**: $0.10-0.30/hour for spot instances
 
 **Benefits**:
+
 - Training time: 10-20 hours (vs 40-60 hours on CPU)
 - Can train larger models (50-100M params)
 - Better iteration speed
 
 **Costs**:
+
 - NEXUSAI-MEDIUM training: $5-20 (10-20 hours)
 - NEXUSAI-LARGE training: $50-200 (50-100 hours)
 
 ### B.3 Cloud Services
 
 **Vector Database**:
+
 - Pinecone: $20-70/month
 - Weaviate Cloud: $30-100/month
 - pgvector (local): $0
 
 **Storage**:
+
 - AWS S3: $0.023/GB/month
 - Google Cloud Storage: $0.026/GB/month
 - Local storage: $0
 
 **Hosting**:
+
 - Vercel: Free tier available
 - Railway: $5-20/month
 - DigitalOcean: $5-20/month
@@ -143,18 +163,21 @@ Use cloud GPU and paid services when resources allow, to improve training speed 
 ### B.4 Budget Scenarios
 
 **Scenario 1: Minimum-Cost** ($0/month)
+
 - Local CPU training
 - Local storage
 - Local vector DB (pgvector)
 - Local hosting
 
 **Scenario 2: Balanced** ($50-100/month)
+
 - Cloud GPU for training (occasional)
 - Local storage and inference
 - Local vector DB
 - Free hosting
 
 **Scenario 3: Enhanced** ($200-500/month)
+
 - Cloud GPU for training (regular)
 - Cloud vector DB
 - Cloud storage
@@ -167,11 +190,13 @@ Use cloud GPU and paid services when resources allow, to improve training speed 
 ### C.1 Checkpoint Management
 
 **Local Storage**:
+
 - Store checkpoints locally
 - Automatic versioning
 - Backup to external drive periodically
 
 **Cloud Storage** (optional):
+
 - Upload checkpoints to cloud
 - Enable training on different machines
 - Provide backup
@@ -179,11 +204,13 @@ Use cloud GPU and paid services when resources allow, to improve training speed 
 ### C.2 Training Resumption
 
 **Local Resumption**:
+
 - Save training state (epoch, optimizer, RNG)
 - Resume from checkpoint
 - No data loss
 
 **Cloud Resumption** (optional):
+
 - Upload checkpoint to cloud
 - Download on different machine
 - Resume training seamlessly
@@ -242,6 +269,7 @@ class Quantizer:
 ### E.1 Multi-GPU Training
 
 **Requirements**:
+
 - Multiple GPUs
 - PyTorch Distributed Data Parallel (DDP)
 - Faster training for large models
@@ -253,6 +281,7 @@ class Quantizer:
 ### E.2 Multi-Machine Training
 
 **Requirements**:
+
 - Multiple machines
 - Network setup
 - PyTorch Distributed
@@ -268,6 +297,7 @@ class Quantizer:
 ### F.1 Immediate (Phase 0-2)
 
 **Use Strategy A (Minimum-Cost)**:
+
 - Local CPU training
 - Local storage
 - Local vector DB (pgvector)
@@ -279,6 +309,7 @@ class Quantizer:
 ### F.2 Short-Term (Phase 3-4)
 
 **Continue Strategy A**:
+
 - Local CPU training (quantized models)
 - Local storage
 - Local vector DB
@@ -289,6 +320,7 @@ class Quantizer:
 ### F.3 Mid-Term (Phase 5-6)
 
 **Consider Strategy B (Balanced)**:
+
 - Cloud GPU for training (if budget allows)
 - Local inference
 - Local storage
@@ -299,6 +331,7 @@ class Quantizer:
 ### F.4 Long-Term (Phase 7-8)
 
 **Evaluate Strategy B (Enhanced)**:
+
 - Cloud GPU for regular training
 - Cloud vector DB (if needed)
 - Cloud storage (if needed)

@@ -1,7 +1,7 @@
 # STAGE2_SPLIT_VALIDATION_REPORT
 
 **Date**: 2026-10-29  
-**Purpose**: Report on train/validation/test split generation and validation  
+**Purpose**: Report on train/validation/test split generation and validation
 
 ---
 
@@ -22,6 +22,7 @@ Deterministic train/validation/test splitting cannot be performed because there 
 **Method**: `generate_splits(dataset, train_ratio, val_ratio, test_ratio)`
 
 **Features**:
+
 - Fixed random seed (default: 42)
 - Conversation-level splitting (all messages from same conversation stay together)
 - Only approved records are split
@@ -29,6 +30,7 @@ Deterministic train/validation/test splitting cannot be performed because there 
 - Overlap verification
 
 **Default Ratios**:
+
 - Train: 80%
 - Validation: 10%
 - Test: 10%
@@ -38,6 +40,7 @@ Deterministic train/validation/test splitting cannot be performed because there 
 **Method**: `validate_split_integrity(dataset)`
 
 **Checks**:
+
 - No conversation appears in multiple splits
 - Split distribution validation
 
@@ -54,6 +57,7 @@ Deterministic train/validation/test splitting cannot be performed because there 
 ### Current Split Distribution
 
 **From Dataset Statistics**:
+
 - Train: 0
 - Validation: 0
 - Test: 0
@@ -82,11 +86,13 @@ Deterministic train/validation/test splitting cannot be performed because there 
 ### Implementation
 
 **Conversation-Level Splitting**: Implemented
+
 - Groups by `conversation_id`
 - Shuffles conversation IDs with fixed seed
 - Assigns entire conversation to one split
 
 **Overlap Check**: Implemented
+
 - Verifies no conversation appears in multiple splits
 - Returns error if overlap detected
 
@@ -117,6 +123,7 @@ Deterministic train/validation/test splitting cannot be performed because there 
 ### Required Information
 
 A split manifest should include:
+
 - Dataset version and checksum
 - Random seed used
 - Split ratios used
@@ -144,11 +151,13 @@ A split manifest should include:
 ### Split Limitations
 
 With 9 conversations:
+
 - Train (80%): ~7 conversations
 - Validation (10%): ~1 conversation
 - Test (10%): ~1 conversation
 
 **Issues**:
+
 - Validation set too small for meaningful validation
 - Test set too small for reliable evaluation
 - Insufficient for domain-stratified splitting

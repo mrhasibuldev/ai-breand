@@ -5,7 +5,7 @@
  */
 
 const API_BASE = process.env.NEXT_PUBLIC_API_ORIGIN || 'http://localhost:4000';
-const REQUEST_TIMEOUT = 10000; // 10 seconds
+const REQUEST_TIMEOUT = 30000; // 30 seconds (Neon cloud DB round-trip can be slower than local)
 
 export interface UserProfile {
   id: string;
@@ -37,7 +37,11 @@ export interface UpdateProfileInput {
 /**
  * Fetch with timeout
  */
-async function fetchWithTimeout(url: string, options: RequestInit = {}, timeout = REQUEST_TIMEOUT): Promise<Response> {
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit = {},
+  timeout = REQUEST_TIMEOUT,
+): Promise<Response> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
 
@@ -53,6 +57,10 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeout 
     if (error instanceof Error && error.name === 'AbortError') {
       throw new Error('Request timeout');
     }
+    // Don't log network errors for expected 401s (unauthenticated state)
+    if (!(error instanceof Error && error.message.includes('NetworkError'))) {
+      console.error('[backend-profile] Request failed:', error);
+    }
     throw error;
   }
 }
@@ -61,21 +69,25 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeout 
  * Get current user's profile
  */
 export async function getProfile(): Promise<UserProfile | null> {
-  const response = await fetchWithTimeout(`${API_BASE}/api/v1/profile`, {
-    method: 'GET',
-    credentials: 'include',
-  });
+  try {
+    const response = await fetchWithTimeout(`${API_BASE}/api/v1/profile`, {
+      method: 'GET',
+      credentials: 'include',
+    });
 
-  if (response.status === 404) {
-    return null; // Profile not found
+    if (response.status === 404 || response.status === 401 || response.status === 403) {
+      return null; // Profile not found or not authenticated
+    }
+
+    if (!response.ok) {
+      return null; // Silently handle other errors
+    }
+
+    return response.json();
+  } catch {
+    // Silently handle network errors
+    return null;
   }
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error || 'Failed to get profile');
-  }
-
-  return response.json();
 }
 
 /**

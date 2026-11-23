@@ -38,11 +38,11 @@ Language distribution verified from actual cleaned records. Bengali severely und
 
 ### A.4 Overall Distribution (All Datasets)
 
-| Language | Records | Words | Percentage |
-|----------|---------|-------|------------|
-| English | 23,584 | ~1,942,235 | 99.8% |
-| Bengali | 5 | 439 | 0.02% |
-| Mixed | 1 | ~1 | <0.01% |
+| Language | Records | Words      | Percentage |
+| -------- | ------- | ---------- | ---------- |
+| English  | 23,584  | ~1,942,235 | 99.8%      |
+| Bengali  | 5       | 439        | 0.02%      |
+| Mixed    | 1       | ~1         | <0.01%     |
 
 ---
 
@@ -53,6 +53,7 @@ Language distribution verified from actual cleaned records. Bengali severely und
 **Gap**: Severely lacking Bengali training data
 
 **Blockers**:
+
 - AI4Bharat IndicCorp (15.99 GB) blocked by disk space (3.21 GB free)
 - Limited Bengali data available in small datasets
 - Bengali Wikipedia API collection limited by rate limits
@@ -62,11 +63,13 @@ Language distribution verified from actual cleaned records. Bengali severely und
 ## C. CLASSIFICATION METHODOLOGY
 
 **Method**: Unicode range detection
+
 - Bengali: U+0980 to U+09FF
 - Latin/English: A-Z, a-z
 - Mixed: Both Bengali and Latin characters detected
 
 **Limitations**:
+
 - Simple Unicode range detection may not capture all Bengali text
 - Does not distinguish Banglish (Bengali in Latin script) from English
 - Does not detect other languages

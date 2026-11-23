@@ -1,11 +1,13 @@
 # NexusAI Knowledge Base Guide
 
 ## Overview
+
 NexusAI এর নলেজ বেসে সাধারণ জ্ঞানের ডেটা সফলভাবে যোগ করা হয়েছে। এখন আপনার AI বিভিন্ন বিষয়ের উত্তর দিতে সক্ষম।
 
 ## Current Knowledge Base
 
 ### Topics Covered:
+
 1. **Science** - বিজ্ঞানের সংজ্ঞা ও শাখাসমূহ
 2. **Mathematics** - গণিতের মৌলিক ধারণা
 3. **Computer Science** - কম্পিউটার বিজ্ঞানের অধ্যয়ন
@@ -20,6 +22,7 @@ NexusAI এর নলেজ বেসে সাধারণ জ্ঞানে�
 ## Sample Questions Your AI Can Answer
 
 ### Science & Mathematics
+
 - "What is science?"
 - "Tell me about the branches of science"
 - "What is mathematics?"
@@ -28,12 +31,14 @@ NexusAI এর নলেজ বেসে সাধারণ জ্ঞানে�
 - "Tell me about biology"
 
 ### Computer Science
+
 - "What is computer science?"
 - "Explain programming language theory"
 - "What are algorithms and data structures?"
 - "Tell me about computer architecture"
 
 ### Social Sciences
+
 - "What is economics?"
 - "Explain microeconomics vs macroeconomics"
 - "What is history?"
@@ -42,6 +47,7 @@ NexusAI এর নলেজ বেসে সাধারণ জ্ঞানে�
 - "What are philosophical questions?"
 
 ### Geography
+
 - "What is geography?"
 - "What is physical geography?"
 - "What is human geography?"
@@ -49,6 +55,7 @@ NexusAI এর নলেজ বেসে সাধারণ জ্ঞানে�
 ## How to Add More Data
 
 ### Method 1: Direct Text Ingestion
+
 ফাইল `packages/ai-core/knowledge/raw/ingest_sample_data.py` এ নতুন ডেটা যোগ করুন:
 
 ```python
@@ -65,12 +72,14 @@ NexusAI এর নলেজ বেসে সাধারণ জ্ঞানে�
 ```
 
 তারপর রান করুন:
+
 ```bash
 cd packages/ai-core/knowledge/raw
 python ingest_sample_data.py
 ```
 
 ### Method 2: File Upload
+
 আপনার কাছে যদি ফাইল থাকে:
 
 ```python
@@ -85,6 +94,7 @@ result = await pipeline.ingest_from_file(
 ```
 
 ### Method 3: Web Scraping
+
 Wikipedia বা অন্য ওয়েবসাইট থেকে ডেটা স্ক্র্যাপ করতে:
 
 ```bash
@@ -97,6 +107,7 @@ python simple_web_scraper.py
 ## Testing the Knowledge Base
 
 টেস্ট করতে রান করুন:
+
 ```bash
 cd packages/ai-core/knowledge/raw
 python test_knowledge.py
@@ -139,6 +150,7 @@ python test_knowledge.py
 ## Support
 
 যেকোনো সমস্যা হলে চেক করুন:
+
 - ডেটা সঠিকভাবে ইনজেস্ট হয়েছে কিনা
 - ফাইল পাথ সঠিক কিনা
 - Python dependencies ইনস্টল আছে কিনা

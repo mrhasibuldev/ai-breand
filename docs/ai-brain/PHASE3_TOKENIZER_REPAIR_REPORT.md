@@ -11,13 +11,14 @@
 The BPE tokenizer has been repaired to preserve whitespace during encode/decode round-trip. However, one test case fails due to the small test vocabulary size (55 tokens), not the whitespace preservation logic itself. With a production-scale vocabulary (30K-50K tokens), this issue would likely be resolved.
 
 **Results**:
+
 - ✅ Bengali: "আমার নাম NexusAI" → round-trip PASSED
 - ✅ Bengali: "আমি একটি AI Brain তৈরি করছি।" → round-trip PASSED
 - ✅ English: "My name is NexusAI." → round-trip PASSED
 - ✅ English: "I am building an AI Brain." → round-trip PASSED
 - ✅ English: "Hello, how are you?" → round-trip PASSED
-- ✅ Multiple spaces: "Hello  world" → round-trip PASSED
-- ✅ Leading/trailing spaces: "  Hello world  " → round-trip PASSED
+- ✅ Multiple spaces: "Hello world" → round-trip PASSED
+- ✅ Leading/trailing spaces: " Hello world " → round-trip PASSED
 - ✅ Empty string: "" → round-trip PASSED
 - ❌ Mixed: "বাংলা এবং English mixed sentence" → "বাংলা এবং English mixed sentenAIe" (vocab size limitation)
 
@@ -49,28 +50,29 @@ The BPE tokenizer has been repaired to preserve whitespace during encode/decode 
 
 ### B.1 Round-Trip Tests
 
-| Input | Output | Status |
-|-------|--------|--------|
-| আমার নাম NexusAI | আমার নাম NexusAI | ✅ PASS |
-| আমি একটি AI Brain তৈরি করছি। | আমি একটি AI Brain তৈরি করছি। | ✅ PASS |
-| My name is NexusAI. | My name is NexusAI. | ✅ PASS |
-| I am building an AI Brain. | I am building an AI Brain. | ✅ PASS |
-| Hello, how are you? | Hello, how are you? | ✅ PASS |
+| Input                            | Output                            | Status  |
+| -------------------------------- | --------------------------------- | ------- |
+| আমার নাম NexusAI                 | আমার নাম NexusAI                  | ✅ PASS |
+| আমি একটি AI Brain তৈরি করছি।     | আমি একটি AI Brain তৈরি করছি।      | ✅ PASS |
+| My name is NexusAI.              | My name is NexusAI.               | ✅ PASS |
+| I am building an AI Brain.       | I am building an AI Brain.        | ✅ PASS |
+| Hello, how are you?              | Hello, how are you?               | ✅ PASS |
 | বাংলা এবং English mixed sentence | বাংলা এবং English mixed sentenAIe | ❌ FAIL |
 
 ### B.2 Special Cases
 
-| Test | Input | Output | Status |
-|------|-------|--------|--------|
-| Multiple spaces | Hello  world | Hello  world | ✅ PASS |
-| Leading/trailing spaces |   Hello world   |   Hello world   | ✅ PASS |
-| Empty string |  |  | ✅ PASS |
+| Test                    | Input       | Output      | Status  |
+| ----------------------- | ----------- | ----------- | ------- |
+| Multiple spaces         | Hello world | Hello world | ✅ PASS |
+| Leading/trailing spaces | Hello world | Hello world | ✅ PASS |
+| Empty string            |             |             | ✅ PASS |
 
 ### B.3 Failure Analysis
 
 **Failed Test**: "বাংলা এবং English mixed sentence" → "বাংলা এবং English mixed sentenAIe"
 
 **Root Cause**: Small test vocabulary size (55 tokens)
+
 - The word "sentence" got partially merged with "English" during BPE training
 - "English" + "sentence" → "Englishsen" + "tence" + "AIe" (partial merge due to vocab limit)
 - This is a vocabulary size limitation, not a whitespace preservation bug
@@ -82,6 +84,7 @@ The BPE tokenizer has been repaired to preserve whitespace during encode/decode 
 ## C. VOCABULARY SIZE EVALUATION
 
 ### C.1 Test Configuration
+
 - Test vocab size: 100
 - Actual vocab size achieved: 55 (due to small training dataset of 6 texts)
 
@@ -90,6 +93,7 @@ The BPE tokenizer has been repaired to preserve whitespace during encode/decode 
 **Current Recommendation**: Do not arbitrarily select 30K-50K vocabulary size
 
 **Next Step**: Train tokenizer on actual collected data (not 6 samples) and evaluate:
+
 - Vocabulary sizes: 10K, 20K, 30K, 50K
 - Measure unknown token rate on representative samples
 - Measure character-to-token ratio
@@ -109,6 +113,7 @@ The BPE tokenizer has been repaired to preserve whitespace during encode/decode 
 ## E. PRODUCTION SAFETY
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer (SimpleTokenizer with 74 tokens) - UNCHANGED
 - ✅ Production model (MediumTransformer) - UNCHANGED
 - ✅ Production checkpoint - UNCHANGED
@@ -116,6 +121,7 @@ The BPE tokenizer has been repaired to preserve whitespace during encode/decode 
 - ✅ Frontend - UNCHANGED
 
 **Experimental Artifacts**:
+
 - BPE tokenizer v1.1.0 (isolated in tokenizer directory)
 - Not integrated into production
 - Not used in ML service
@@ -128,6 +134,7 @@ The BPE tokenizer has been repaired to preserve whitespace during encode/decode 
 **Immediate**: Proceed to Workstream B (Data Collection) to gather real Bengali and English text for large-scale tokenizer training.
 
 **After Data Collection**:
+
 1. Train BPE tokenizer on collected data with vocab sizes 10K, 20K, 30K, 50K
 2. Evaluate unknown token rate and character-to-token ratio
 3. Select optimal vocabulary size based on actual metrics

@@ -1,11 +1,16 @@
 /**
  * Database Migration Script
- * 
+ *
  * This script runs database migrations against the configured database.
  * Usage: node run-migrations.js
  */
 
-import { readDatabaseConfig, createDatabaseClient, MigrationRunner, loadMigrations } from './dist/index.js';
+import {
+  readDatabaseConfig,
+  createDatabaseClient,
+  MigrationRunner,
+  loadMigrations,
+} from './dist/index.js';
 
 async function main() {
   console.log('[Migration Script] Starting database migration...');

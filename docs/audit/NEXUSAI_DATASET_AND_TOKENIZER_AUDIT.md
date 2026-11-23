@@ -9,6 +9,7 @@
 ## A. EXECUTIVE SUMMARY
 
 **Dataset Status**: ⚠️ REQUIRES CLEANING
+
 - Total samples: 1,449
 - Duplicates: 0
 - Empty samples: 0
@@ -16,6 +17,7 @@
 - Average length: 91.5 characters
 
 **Tokenizer Status**: ✅ FUNCTIONAL
+
 - Type: SentencePiece BPE 8K
 - Vocabulary size: 8,000
 - Bengali support: ✅ EXCELLENT (0% unknown tokens)
@@ -34,6 +36,7 @@
 **Source**: `packages/ai-core/data/experimental/phase10/datasets/train.json`
 
 **Basic Statistics**:
+
 - Total samples: 1,449
 - Duplicate samples: 0 ✅
 - Empty samples: 0 ✅
@@ -42,12 +45,14 @@
 - Max length: 563 characters
 
 **Language Distribution**:
+
 - Bengali: 591 samples (40.8%)
 - English: 796 samples (54.9%)
 - Mixed Bengali-English: 17 samples (1.2%)
 - Math content: 415 samples (28.6%)
 
 **Token Statistics**:
+
 - Total tokens: 32,013
 - Unique tokens: 5,679
 - Average tokens per sample: 22.1
@@ -55,6 +60,7 @@
 ### B.2 Data Quality Assessment
 
 **Quality Metrics**:
+
 - Duplicates: ✅ None
 - Empty samples: ✅ None
 - Invalid text: ✅ None detected
@@ -65,6 +71,7 @@
 **Sample Analysis**:
 
 **Sample 1 (Bengali Conversational)**:
+
 ```
 Text: তুমি কীভাবে বিশ্রাম নাও? আমি গান শুনে এবং বই পড়ে বিশ্রাম নেই। তুমি?
 Tokens: [54, 219, 3844, 5904, 7870, 110, 846, 4564, 82, 817...]
@@ -72,6 +79,7 @@ Quality: ✅ Good conversational Bengali
 ```
 
 **Sample 2 (English/Math)**:
+
 ```
 Text: After her pen collection doubles in the third week, Alex will have 2*8 = <<2*8=16>>16 pens.
 Tokens: [1873, 406, 34, 38, 3217, 2504, 927, 57, 13, 1598...]
@@ -83,11 +91,13 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Finding**: 28.6% of samples contain mathematical symbols (=, +, -, *, /, <, >, <<, >>)
 
 **Impact Assessment**:
+
 - **Hypothesis**: Math content may cause model to generate mathematical symbols in conversational output
 - **Evidence**: Current model generates gibberish with math symbols (<<, =, $)
 - **Controlled Experiment Required**: Train two models (with and without math) to establish causality
 
 **Recommendation**: DO NOT AUTOMATICALLY REMOVE MATH CONTENT
+
 - Perform controlled experiment first
 - If math content is proven harmful, remove
 - If math content is neutral or beneficial, keep
@@ -95,11 +105,13 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### B.4 Dataset Diversity
 
 **Current Diversity**:
+
 - Conversational: ~60%
 - Arithmetic: ~28%
 - Factual: ~12%
 
 **Recommendation**: Increase conversational diversity
+
 - Add more question-answer pairs
 - Add multi-turn conversations
 - Add context-aware responses
@@ -110,6 +122,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Status**: ⚠️ NOT VERIFIED
 
 **Files Checked**:
+
 - `train.json`: 1,449 samples
 - `val.json`: Exists but not analyzed
 
@@ -125,6 +138,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Path**: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 **Vocabulary Size**: 8,000
 **Special Tokens**:
+
 - `<pad>`: ID 0
 - `<unk>`: ID 1
 - `<s>`: ID 2 (BOS)
@@ -139,6 +153,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Unknown Token Rate**: 0% ✅
 
 **Assessment**: EXCELLENT
+
 - Bengali words properly tokenized
 - Correct round-trip encoding/decoding
 - No unknown tokens
@@ -152,6 +167,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Unknown Token Rate**: 0% ✅
 
 **Assessment**: EXCELLENT
+
 - English words properly tokenized
 - Punctuation handled correctly
 - No unknown tokens
@@ -164,6 +180,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Decoded**: My name is NexusAI এবং আমি বাংলায় কথা বলতে পারি ✅
 
 **Assessment**: GOOD
+
 - Mixed Bengali-English properly handled
 - Note: "NexusAI" is fragmented into subword tokens (N, ex, us, A, I)
 - This is expected for OOV (out-of-vocabulary) words
@@ -178,6 +195,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Unknown Token Rate**: 0% ✅
 
 **Assessment**: EXCELLENT
+
 - Numbers properly tokenized
 - Mathematical operators properly tokenized
 - Correct round-trip encoding/decoding
@@ -185,6 +203,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### C.6 Vocabulary Coverage
 
 **Test Results**:
+
 - আমার নাম কি: 0/3 unknown tokens (0.0%)
 - What is your name?: 0/5 unknown tokens (0.0%)
 - আমি ভালো আছি: 0/4 unknown tokens (0.0%)
@@ -192,6 +211,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 - 2 * 8 = 16: 0/5 unknown tokens (0.0%)
 
 **Assessment**: EXCELLENT
+
 - 0% unknown token rate for all test cases
 - Vocabulary covers common Bengali and English words
 - Vocabulary covers numbers and math symbols
@@ -199,6 +219,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### C.7 Token Fragmentation
 
 **Observation**: Some words are fragmented into subword tokens
+
 - Example: "NexusAI" → ['▁N', 'ex', 'us', 'A', 'I']
 - This is expected for BPE tokenization
 - Fragmentation is not a problem for language modeling
@@ -206,12 +227,14 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### C.8 Encode/Decode Correctness
 
 **Test Results**: All tests passed ✅
+
 - Bengali: Correct round-trip
 - English: Correct round-trip
 - Mixed: Correct round-trip
 - Math: Correct round-trip
 
 **Assessment**: EXCELLENT
+
 - No data loss during encoding/decoding
 - No character corruption
 - UTF-8 handling correct
@@ -249,6 +272,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 **Variant B**: Train with math content removed
 
 **Metrics**:
+
 - Validation loss
 - Human evaluation of conversational quality
 - Gibberish detection rate
@@ -257,6 +281,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### E.3 Recommendation
 
 **DO NOT REMOVE MATH CONTENT YET**
+
 - Perform controlled experiment first
 - Establish causality before removing data
 - If math is harmful, remove
@@ -324,12 +349,14 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### H.1 Dataset Status
 
 **Strengths**:
+
 - No duplicates ✅
 - No empty samples ✅
 - Good Bengali/English balance ✅
 - Proper Unicode encoding ✅
 
 **Weaknesses**:
+
 - 28.6% math content (needs controlled experiment)
 - Small dataset size (1,449 samples)
 - Limited conversational format
@@ -340,6 +367,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### H.2 Tokenizer Status
 
 **Strengths**:
+
 - Excellent Bengali support (0% unknown tokens)
 - Excellent English support (0% unknown tokens)
 - Good mixed language support
@@ -347,6 +375,7 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 - Perfect encode/decode correctness
 
 **Weaknesses**:
+
 - None significant
 
 **Overall**: ✅ EXCELLENT - NO CHANGES REQUIRED
@@ -354,16 +383,19 @@ Quality: ⚠️ Arithmetic problem (not conversational)
 ### H.3 Recommendations
 
 **Priority 1 (High)**:
+
 1. Verify train/validation split for leakage
 2. Increase dataset size to 10,000+ samples
 3. Perform controlled experiment on math content
 
 **Priority 2 (Medium)**:
+
 1. Improve conversational format (multi-turn)
 2. Balance Bengali/English to 50/50
 3. Add more conversational diversity
 
 **Priority 3 (Low)**:
+
 1. Consider increasing vocabulary size to 16,000
 2. Add conversation turn markers
 

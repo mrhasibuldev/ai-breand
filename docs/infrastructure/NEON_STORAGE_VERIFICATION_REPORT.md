@@ -19,12 +19,14 @@ The Neon Object Storage integration has been successfully verified at the storag
 ### Storage Layer Components ✅ VERIFIED
 
 **StorageProvider Interface** (`packages/storage-core/src/storage-provider.ts`):
+
 - Provider-independent storage operations
 - Upload, download, metadata, delete, exists, list
 - Presigned URL support
 - Error handling with StorageException
 
 **S3Provider** (`packages/storage-core/src/s3-provider.ts`):
+
 - S3-compatible adapter for Neon
 - `forcePathStyle: true` (required for Neon)
 - Environment variable configuration
@@ -32,12 +34,14 @@ The Neon Object Storage integration has been successfully verified at the storag
 - Metadata retrieval
 
 **DatasetStorageService** (`packages/storage-core/src/dataset-storage-service.ts`):
+
 - High-level dataset storage operations
 - Avatar storage operations
 - Safe object key generation
 - File validation
 
 **Storage API Routes** (`apps/api/src/routes/storage.ts`):
+
 - Health check endpoint
 - Avatar upload/download/delete
 - Dataset upload/download/delete/metadata
@@ -62,18 +66,19 @@ The Neon Object Storage integration has been successfully verified at the storag
 
 ### Environment Variable Status
 
-| Variable | Status | Source |
-|----------|--------|--------|
-| `AWS_ENDPOINT_URL_S3` | ✅ PRESENT | .env |
-| `AWS_REGION` | ✅ PRESENT | .env |
-| `AWS_ACCESS_KEY_ID` | ✅ PRESENT | .env |
-| `AWS_SECRET_ACCESS_KEY` | ✅ PRESENT | .env |
-| `AWS_BUCKET` | ✅ PRESENT | .env |
-| `DATABASE_URL` | ✅ PRESENT | .env |
+| Variable                | Status     | Source |
+| ----------------------- | ---------- | ------ |
+| `AWS_ENDPOINT_URL_S3`   | ✅ PRESENT | .env   |
+| `AWS_REGION`            | ✅ PRESENT | .env   |
+| `AWS_ACCESS_KEY_ID`     | ✅ PRESENT | .env   |
+| `AWS_SECRET_ACCESS_KEY` | ✅ PRESENT | .env   |
+| `AWS_BUCKET`            | ✅ PRESENT | .env   |
+| `DATABASE_URL`          | ✅ PRESENT | .env   |
 
 ### Verification Method
 
 The API server (`apps/api/src/server.ts`) loads .env using:
+
 ```typescript
 dotenv.config({ path: path.join(projectRoot, '.env') });
 ```
@@ -249,11 +254,13 @@ Deleting test object...
 **Problem**: API server exits immediately after starting
 
 **Investigation**:
+
 - Top-level await in `server.ts` caused warning but not fatal
 - Server starts, registers routes, then exits
 - Possible issue: port binding or async handling
 
 **Attempted Fix**:
+
 - Wrapped server startup in async function
 - Rebuilt: ✅ SUCCESS
 - Server still exits immediately after startup
@@ -269,6 +276,7 @@ Deleting test object...
 ### Current Authentication Architecture
 
 **Existing Authentication**:
+
 - `apps/api/src/foundation.ts` — FoundationHttpError, requireInternalActor
 - `apps/api/src/routes/auth.ts` — Authentication routes
 - Session-based authentication with HTTP-only cookies
@@ -280,6 +288,7 @@ Deleting test object...
 **Current Status**: ⚠️ PLACEHOLDER
 
 **Code in `apps/api/src/routes/storage.ts`**:
+
 ```typescript
 // TODO: Add authentication middleware
 const userId = (request as any).userId; // Will come from auth middleware
@@ -292,6 +301,7 @@ if (!userId) {
 ### Ownership Enforcement
 
 **Avatar Delete**:
+
 ```typescript
 // User can only delete their own avatars
 if (requestUserId !== userId) {
@@ -315,6 +325,7 @@ if (requestUserId !== userId) {
 ### Existing Database Tables
 
 **File Metadata Table** (`nexus.file_metadata`):
+
 - ✅ EXISTS
 - Columns: id, account_id, storage_provider, storage_key, mime_type, size_bytes, file_name, created_at, deleted_at
 - Storage provider check: IN ('supabase', 's3', 'local')
@@ -325,6 +336,7 @@ if (requestUserId !== userId) {
 **Status**: ❌ MISSING
 
 **Required Tables** (not created):
+
 - `datasets`
 - `dataset_sources`
 - `dataset_versions`
@@ -345,6 +357,7 @@ Dataset metadata storage in database is NOT REQUIRED for this phase. The storage
 **Location**: `apps/web/lib/avatar-service.ts`
 
 **Current Implementation**: localStorage (development only)
+
 - Key: `nexusai_avatar_{userId}`
 - Format: Data URLs (base64)
 - Size limit: 5MB
@@ -355,6 +368,7 @@ Dataset metadata storage in database is NOT REQUIRED for this phase. The storage
 **Status**: ❌ NOT INTEGRATED
 
 **Required Changes**:
+
 1. Update `apps/web/lib/avatar-service.ts` to call backend API
 2. Remove localStorage dependency
 3. Add error handling
@@ -369,12 +383,14 @@ Dataset metadata storage in database is NOT REQUIRED for this phase. The storage
 ### TypeScript Compilation
 
 **Storage Core Package**: ✅ PASSED
+
 ```bash
 cd packages/storage-core
 pnpm build
 ```
 
 **API Package**: ✅ PASSED
+
 ```bash
 cd apps/api
 pnpm build
@@ -383,6 +399,7 @@ pnpm build
 ### Root Build
 
 **pnpm install**: ✅ SUCCESS
+
 - All dependencies installed
 - No conflicts
 
@@ -423,6 +440,7 @@ Untracked files:
 ### Secret Verification
 
 ✅ **NO SECRETS STAGED**
+
 - `.env` not in git status (correctly ignored)
 - `.env.example` contains only variable names
 - No credentials in code
@@ -431,6 +449,7 @@ Untracked files:
 ### Safety Checks
 
 ✅ **PASSED**
+
 - No secrets committed
 - No destructive migrations created
 - No real user data modified
@@ -445,98 +464,110 @@ Untracked files:
 
 ### Storage Layer Tests
 
-| Test | Status | Evidence |
-|------|--------|----------|
-| Environment Loading | ✅ VERIFIED | All env vars present |
-| S3 Connection | ✅ VERIFIED | Provider initialized successfully |
-| Bucket Access | ✅ VERIFIED | Upload to "upload" bucket succeeded |
-| Temporary Upload | ✅ VERIFIED | 62 bytes uploaded, ETag received |
-| Temporary Download | ✅ VERIFIED | 62 bytes downloaded |
-| Content Integrity | ✅ VERIFIED | Content matches exactly |
-| Object Metadata | ✅ VERIFIED | All metadata fields retrieved |
-| Temporary Delete | ✅ VERIFIED | Object deleted, no longer exists |
+| Test                | Status      | Evidence                            |
+| ------------------- | ----------- | ----------------------------------- |
+| Environment Loading | ✅ VERIFIED | All env vars present                |
+| S3 Connection       | ✅ VERIFIED | Provider initialized successfully   |
+| Bucket Access       | ✅ VERIFIED | Upload to "upload" bucket succeeded |
+| Temporary Upload    | ✅ VERIFIED | 62 bytes uploaded, ETag received    |
+| Temporary Download  | ✅ VERIFIED | 62 bytes downloaded                 |
+| Content Integrity   | ✅ VERIFIED | Content matches exactly             |
+| Object Metadata     | ✅ VERIFIED | All metadata fields retrieved       |
+| Temporary Delete    | ✅ VERIFIED | Object deleted, no longer exists    |
 
 ### API Tests
 
-| Test | Status | Blocker |
-|------|--------|---------|
+| Test                    | Status        | Blocker              |
+| ----------------------- | ------------- | -------------------- |
 | Storage Health Endpoint | ❌ NOT TESTED | Server startup issue |
-| Upload Endpoint | ❌ NOT TESTED | Server startup issue |
-| Download Endpoint | ❌ NOT TESTED | Server startup issue |
-| Metadata Endpoint | ❌ NOT TESTED | Server startup issue |
-| Delete Endpoint | ❌ NOT TESTED | Server startup issue |
+| Upload Endpoint         | ❌ NOT TESTED | Server startup issue |
+| Download Endpoint       | ❌ NOT TESTED | Server startup issue |
+| Metadata Endpoint       | ❌ NOT TESTED | Server startup issue |
+| Delete Endpoint         | ❌ NOT TESTED | Server startup issue |
 
 ### Security Tests
 
-| Test | Status | Notes |
-|------|--------|-------|
-| Credentials not in frontend | ✅ VERIFIED | Credentials only in backend .env |
-| Credentials not logged | ✅ VERIFIED | No logging of secrets |
-| Credentials not committed | ✅ VERIFIED | .env in .gitignore |
-| Path traversal prevention | ✅ VERIFIED | Key sanitization implemented |
-| File type validation | ✅ VERIFIED | MIME type and extension checks |
-| File size validation | ✅ VERIFIED | 5MB avatars, 100MB datasets |
-| Unauthorized deletion prevention | ⚠️ PARTIAL | Auth placeholder implemented |
+| Test                             | Status      | Notes                            |
+| -------------------------------- | ----------- | -------------------------------- |
+| Credentials not in frontend      | ✅ VERIFIED | Credentials only in backend .env |
+| Credentials not logged           | ✅ VERIFIED | No logging of secrets            |
+| Credentials not committed        | ✅ VERIFIED | .env in .gitignore               |
+| Path traversal prevention        | ✅ VERIFIED | Key sanitization implemented     |
+| File type validation             | ✅ VERIFIED | MIME type and extension checks   |
+| File size validation             | ✅ VERIFIED | 5MB avatars, 100MB datasets      |
+| Unauthorized deletion prevention | ⚠️ PARTIAL  | Auth placeholder implemented     |
 
 ---
 
 ## Evidence-Based Final Status
 
 **Neon Storage Connection**: ✅ VERIFIED
+
 - S3 client initialized successfully
 - Authentication succeeded
 - Bucket "upload" accessible
 - Read/write permissions working
 
 **Temporary Upload**: ✅ VERIFIED
+
 - Upload to `verification/1793607522751/nexusai-storage-verification.txt` succeeded
 - 62 bytes uploaded
 - ETag received: "787afb6b4ccc627e776406cd4fee8ed6"
 
 **Temporary Download**: ✅ VERIFIED
+
 - Download succeeded
 - 62 bytes downloaded
 - Size matches original
 
 **Content Integrity**: ✅ VERIFIED
+
 - Content matches exactly
 - No corruption detected
 
 **Temporary Delete**: ✅ VERIFIED
+
 - Delete succeeded
 - Object no longer exists
 - No other objects affected
 
 **API Endpoints**: ❌ NOT VERIFIED
+
 - Server startup issue prevents testing
 - All endpoints defined but not tested
 - Blocker: API server exits immediately after startup
 
 **Authentication**: ⚠️ PARTIALLY IMPLEMENTED
+
 - Auth placeholder in code
 - Not integrated with actual auth system
 - Ownership checks ready for integration
 
 **Security**: ✅ VERIFIED
+
 - Credentials secure
 - Path traversal prevented
 - File validation implemented
 - No secrets exposed
 
 **Database Dataset Registry**: ❌ NOT REQUIRED
+
 - Storage layer works independently
 - Database integration not needed for this phase
 
 **Frontend Avatar Integration**: ❌ LEGACY STORAGE STILL USED
+
 - Frontend still uses localStorage
 - Backend API not yet integrated
 - Migration required in future
 
 **Build**: ✅ PASSED
+
 - TypeScript compilation successful
 - No regressions detected
 
 **Git Safety**: ✅ PASSED
+
 - No secrets staged
 - No destructive changes
 - Test file safely deleted
@@ -554,6 +585,7 @@ The Neon Object Storage integration is **FULLY FUNCTIONAL** at the storage layer
 The API server exits immediately after starting, preventing endpoint testing. This is a separate issue from the storage layer and does not affect the storage functionality itself.
 
 **Possible Causes**:
+
 - Port binding issue
 - Async/await handling
 - Database connection timing

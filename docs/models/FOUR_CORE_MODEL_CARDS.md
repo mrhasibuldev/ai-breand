@@ -1,11 +1,12 @@
 # NexusAI Four-Core Model Cards (SFT v1/v2 — local CPU runs)
 
 Honest status: all three specialists share the Core-01 pre-norm decoder-only
-Transformer *implementation* with independent configs/weights/data/checkpoints.
+Transformer _implementation_ with independent configs/weights/data/checkpoints.
 They are task-specialist SFT models trained from random init on curated datasets.
 NOT distinct architectures. NOT production-ready without quality gates.
 
 ## Core-02 — Reasoning specialist
+
 - Config: d_model=384, layers=8, heads=12, d_ff=1536, max_len=512, vocab=8000
 - Params: 20,347,712
 - Dataset: data/core02_reasoning — 2,650 recs (ordering/comparison/deduction/
@@ -19,6 +20,7 @@ NOT distinct architectures. NOT production-ready without quality gates.
   not novel reasoning. multistep category was 0% even in contaminated eval.
 
 ## Core-03 — Mathematics specialist
+
 - Config: d_model=256, layers=6, heads=8, d_ff=1024, max_len=512, vocab=8000
 - Params: 8,842,560
 - Dataset: data/core03_math — 1,750 recs (arith/algebra/percent/fraction/
@@ -32,6 +34,7 @@ NOT distinct architectures. NOT production-ready without quality gates.
 - Deterministic calculator remains for simple arithmetic (labeled, not neural).
 
 ## Core-04 — Knowledge specialist
+
 - Config: d_model=512, layers=8, heads=8, d_ff=2048, max_len=512, vocab=8000
 - Params: 33,419,072
 - Dataset: data/core04_knowledge — 318 recs from 36 curated static-fact cards
@@ -44,6 +47,7 @@ NOT distinct architectures. NOT production-ready without quality gates.
 - Known limit: narrow curated coverage (~36 topics); not a knowledge engine.
 
 ## Shared infra
+
 - packages/ai-core/nexus_core.py — factory, strict load, chat_generate
 - packages/ai-core/sft_train.py — response-only SFT (assistant tokens + EOS only)
 - packages/ai-core/eval_core.py — held-out evaluator (exact/contains/empty)

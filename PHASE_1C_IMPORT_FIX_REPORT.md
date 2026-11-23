@@ -7,6 +7,7 @@
 **Remote**: https://github.com/mrhasibuldev/ai-breand.git (origin)
 
 **Initial Git Status**:
+
 ```
  M cookies.txt
  M packages/ai-core/compare_models.py
@@ -46,6 +47,7 @@
 ## 2. Confirmed Stale Imports
 
 ### Import 1: Line 55 (in `__init__`)
+
 ```python
 # Before (stale):
 from .transformer import TransformerBlock
@@ -55,6 +57,7 @@ from .small_transformer import TransformerBlock
 ```
 
 ### Import 2: Line 221 (in `compare_models()`)
+
 ```python
 # Before (stale):
 from .transformer import SmallTransformer
@@ -64,6 +67,7 @@ from .small_transformer import SmallTransformer
 ```
 
 ### Verification of Target Module
+
 - ✅ `packages/ai-core/neural/small_transformer.py` exists
 - ✅ `TransformerBlock` class defined in `small_transformer.py` (line 14)
 - ✅ `SmallTransformer` class defined in `small_transformer.py` (line 59)
@@ -76,12 +80,14 @@ from .small_transformer import SmallTransformer
 **File**: `packages/ai-core/neural/medium_transformer.py`
 
 **Change 1** (line 55):
+
 ```diff
 -        from .transformer import TransformerBlock
 +        from .small_transformer import TransformerBlock
 ```
 
 **Change 2** (line 221):
+
 ```diff
 -    from .transformer import SmallTransformer
 +    from .small_transformer import SmallTransformer
@@ -96,30 +102,38 @@ from .small_transformer import SmallTransformer
 ## 4. Import Test Results
 
 ### Test 1: All Imports
+
 ```python
 from neural.small_transformer import TransformerBlock, SmallTransformer
 from neural.medium_transformer import MediumTransformer
 ```
+
 **Result**: ✅ PASS - All imports successful
 
 ### Test 2: MediumTransformer Instantiation
+
 ```python
 model = MediumTransformer(vocab_size=74, d_model=256, n_layers=6, n_heads=8, d_ff=1024, max_len=512)
 ```
+
 **Result**: ✅ PASS - MediumTransformer instantiated successfully  
 **Parameter count**: 4,776,522 (matches current.json)
 
 ### Test 3: Checkpoint Loading
+
 ```python
 model.load_state_dict(ckpt['model_state_dict'])
 ```
+
 **Result**: ✅ PASS - Checkpoint loaded successfully  
 **Parameter count after load**: 4,776,522
 
 ### Test 4: compare_models() Import
+
 ```python
 from neural.medium_transformer import compare_models
 ```
+
 **Result**: ✅ PASS - Import valid (the fixed import in compare_models() is now correct)
 
 ---
@@ -127,6 +141,7 @@ from neural.medium_transformer import compare_models
 ## 5. Checkpoint and Tokenizer Compatibility Results
 
 ### Checkpoint Compatibility
+
 - ✅ Checkpoint file exists: `models/checkpoints_medium/final_model.pt` (19 MB)
 - ✅ Checkpoint loads successfully
 - ✅ Checkpoint architecture matches MediumTransformer
@@ -136,6 +151,7 @@ from neural.medium_transformer import compare_models
 - ✅ Total state dict tensors: 4,907,594 (includes PE buffer)
 
 ### Tokenizer Compatibility
+
 - ✅ SimpleTokenizer loads successfully
 - ✅ Tokenizer vocabulary loaded from checkpoint
 - ✅ Vocabulary size: 74 tokens
@@ -147,9 +163,11 @@ from neural.medium_transformer import compare_models
 ## 6. Runtime Verification Results
 
 ### Test 1: /health Endpoint
+
 **Request**: `GET http://127.0.0.1:8000/health`  
 **HTTP Status**: 200 OK  
 **Response**:
+
 ```json
 {
   "status": "ok",
@@ -157,14 +175,17 @@ from neural.medium_transformer import compare_models
   "model_loaded": false
 }
 ```
+
 **Result**: ✅ PASS - Service healthy (model_loaded=false is expected lazy loading)
 
 ---
 
 ### Test 2: /orchestrate - Bengali (তুমি কে?)
+
 **Request**: `POST http://127.0.0.1:8000/orchestrate` with `{"message": "তুমি কে?"}`  
 **HTTP Status**: 200 OK  
 **Response**:
+
 ```json
 {
   "response": "you you your answer the and bangladesh of of the",
@@ -173,19 +194,20 @@ from neural.medium_transformer import compare_models
   "response_source": "NEURAL_MODEL",
   "language": "unknown",
   "diagnostics": [
-    {"name": "Input Validation", "status": "success"},
-    {"name": "Language Detection", "status": "success"},
-    {"name": "Intent Classification", "status": "success"},
-    {"name": "Deterministic Handler", "status": "skipped", "skipReason": "Neural model selected"},
-    {"name": "RAG Retrieval", "status": "skipped", "skipReason": "RAG not loaded or failed"},
-    {"name": "Neural Model Inference", "status": "success", "duration_ms": 2415.79},
-    {"name": "Response Validation", "status": "success"},
-    {"name": "Final Response Delivered", "status": "success"}
+    { "name": "Input Validation", "status": "success" },
+    { "name": "Language Detection", "status": "success" },
+    { "name": "Intent Classification", "status": "success" },
+    { "name": "Deterministic Handler", "status": "skipped", "skipReason": "Neural model selected" },
+    { "name": "RAG Retrieval", "status": "skipped", "skipReason": "RAG not loaded or failed" },
+    { "name": "Neural Model Inference", "status": "success", "duration_ms": 2415.79 },
+    { "name": "Response Validation", "status": "success" },
+    { "name": "Final Response Delivered", "status": "success" }
   ]
 }
 ```
 
 **Actual Inference Path**:
+
 - ✅ Language detection: `unknown` (Bengali Unicode not detected by simple detector)
 - ✅ Intent classification: `UNKNOWN`
 - ✅ Routing: NEURAL_MODEL selected
@@ -198,9 +220,11 @@ from neural.medium_transformer import compare_models
 ---
 
 ### Test 3: /orchestrate - English (What can you do?)
+
 **Request**: `POST http://127.0.0.1:8000/orchestrate` with `{"message": "What can you do?"}`  
 **HTTP Status**: 200 OK  
 **Response**:
+
 ```json
 {
   "response": "I can help you with conversations, answer questions, and assist with various tasks. However, my current model is still learning, so some responses may be limited.",
@@ -209,18 +233,27 @@ from neural.medium_transformer import compare_models
   "response_source": "DETERMINISTIC_HANDLER",
   "language": "english",
   "diagnostics": [
-    {"name": "Input Validation", "status": "success"},
-    {"name": "Language Detection", "status": "success"},
-    {"name": "Intent Classification", "status": "success"},
-    {"name": "Deterministic Handler", "status": "success", "duration_ms": 1},
-    {"name": "Neural Model Inference", "status": "skipped", "skipReason": "Deterministic handler selected"},
-    {"name": "Response Validation", "status": "skipped", "skipReason": "Deterministic response used"},
-    {"name": "Final Response Delivered", "status": "success"}
+    { "name": "Input Validation", "status": "success" },
+    { "name": "Language Detection", "status": "success" },
+    { "name": "Intent Classification", "status": "success" },
+    { "name": "Deterministic Handler", "status": "success", "duration_ms": 1 },
+    {
+      "name": "Neural Model Inference",
+      "status": "skipped",
+      "skipReason": "Deterministic handler selected"
+    },
+    {
+      "name": "Response Validation",
+      "status": "skipped",
+      "skipReason": "Deterministic response used"
+    },
+    { "name": "Final Response Delivered", "status": "success" }
   ]
 }
 ```
 
 **Actual Inference Path**:
+
 - ✅ Language detection: `english`
 - ✅ Intent classification: `CAPABILITY_QUESTION`
 - ✅ Routing: DETERMINISTIC_HANDLER selected
@@ -233,30 +266,33 @@ from neural.medium_transformer import compare_models
 ---
 
 ### Test 4: /orchestrate - Mixed/Banglish (tumi ki korte paro?)
+
 **Request**: `POST http://127.0.0.1:8000/orchestrate` with `{"message": "tumi ki korte paro?"}`  
 **HTTP Status**: 200 OK  
 **Response**:
+
 ```json
 {
   "response": "you you your answer the and bangladesh of of the",
-  "latency_ms": 2424.80,
+  "latency_ms": 2424.8,
   "intent": "UNKNOWN",
   "response_source": "NEURAL_MODEL",
   "language": "english",
   "diagnostics": [
-    {"name": "Input Validation", "status": "success"},
-    {"name": "Language Detection", "status": "success"},
-    {"name": "Intent Classification", "status": "success"},
-    {"name": "Deterministic Handler", "status": "skipped", "skipReason": "Neural model selected"},
-    {"name": "RAG Retrieval", "status": "skipped", "skipReason": "RAG not loaded or failed"},
-    {"name": "Neural Model Inference", "status": "success", "duration_ms": 2424.80},
-    {"name": "Response Validation", "status": "success"},
-    {"name": "Final Response Delivered", "status": "success"}
+    { "name": "Input Validation", "status": "success" },
+    { "name": "Language Detection", "status": "success" },
+    { "name": "Intent Classification", "status": "success" },
+    { "name": "Deterministic Handler", "status": "skipped", "skipReason": "Neural model selected" },
+    { "name": "RAG Retrieval", "status": "skipped", "skipReason": "RAG not loaded or failed" },
+    { "name": "Neural Model Inference", "status": "success", "duration_ms": 2424.8 },
+    { "name": "Response Validation", "status": "success" },
+    { "name": "Final Response Delivered", "status": "success" }
   ]
 }
 ```
 
 **Actual Inference Path**:
+
 - ✅ Language detection: `english` (Latin characters only)
 - ✅ Intent classification: `UNKNOWN`
 - ✅ Routing: NEURAL_MODEL selected
@@ -271,21 +307,25 @@ from neural.medium_transformer import compare_models
 ## 7. Evidence of Actual Inference Path
 
 ### Neural Model Inference
+
 - ✅ Confirmed for Bengali input (তুমি কে?): 2415ms latency, response_source=NEURAL_MODEL
 - ✅ Confirmed for Banglish input (tumi ki korte paro?): 2424ms latency, response_source=NEURAL_MODEL
 - ✅ Diagnostics show "Neural Model Inference": "success" with actual latency
 - ✅ Deterministic handler skipped with reason "Neural model selected"
 
 ### Deterministic Handler
+
 - ✅ Confirmed for English input (What can you do?): 1ms latency, response_source=DETERMINISTIC_HANDLER
 - ✅ Diagnostics show "Deterministic Handler": "success"
 - ✅ Neural model inference skipped with reason "Deterministic handler selected"
 
 ### Retrieval/RAG
+
 - ❌ Not available (diagnostics show "RAG Retrieval": "skipped", "skipReason": "RAG not loaded or failed")
 - This is pre-existing behavior, not caused by the import fix
 
 ### Response Quality
+
 - ⚠️ Neural model responses are very poor (repetitive, unrelated to input)
 - This is expected due to:
   - 74-token vocabulary (critically small)
@@ -298,6 +338,7 @@ from neural.medium_transformer import compare_models
 ## 8. Remaining Errors or Unverified Behavior
 
 ### No New Errors
+
 - ✅ No import errors
 - ✅ No model loading errors
 - ✅ No checkpoint loading errors
@@ -306,6 +347,7 @@ from neural.medium_transformer import compare_models
 - ✅ No HTTP request errors
 
 ### Pre-existing Limitations (Not Fixed)
+
 - ⚠️ Language detection does not detect Bengali (simple Unicode range detector)
 - ⚠️ Deterministic handler returns Bengali responses for English inputs
 - ⚠️ Neural model quality is very poor (known limitation)
@@ -313,6 +355,7 @@ from neural.medium_transformer import compare_models
 - ⚠️ Simple retrieval not functioning (pre-existing)
 
 ### Unverified
+
 - Full frontend → API → ML service chain (API and ML service verified, frontend not tested)
 - Bengali deterministic handler (language detection sends Bengali to neural model instead)
 - Response validation logic (responses pass validation but are poor quality)
@@ -322,6 +365,7 @@ from neural.medium_transformer import compare_models
 ## 9. Final Git Status
 
 **Git Status**:
+
 ```
  M cookies.txt
  M packages/ai-core/compare_models.py
@@ -356,12 +400,14 @@ from neural.medium_transformer import compare_models
 ```
 
 **Git Diff --stat**:
+
 ```
  packages/ai-core/neural/medium_transformer.py | 4 +---
  1 file changed, 2 insertions(+), 2 deletions(-)
 ```
 
 **Exact Diff of medium_transformer.py**:
+
 ```diff
 diff --git a/packages/ai-core/neural/medium_transformer.py b/packages/ai-core/neural/medium_transformer.py
 index 636b1ee..dea3ffb 100644
@@ -369,7 +415,7 @@ index 636b1ee..dea3ffb 100644
 +++ b/packages/ai-core/neural/medium_transformer.py
 @@ -52,7 +52,7 @@ class MediumTransformer(nn.Module):
          self.positional_encoding = PositionalEncoding(d_model, max_len, dropout)
- 
+
          # Transformer blocks
 -        from .transformer import TransformerBlock
 +        from .small_transformer import TransformerBlock
@@ -378,13 +424,13 @@ index 636b1ee..dea3ffb 100644
              for _ in range(n_layers)
 @@ -218,7 +218,7 @@ def compare_models():
      vocab_size = 1000
-     
+
      # Small model (original)
 -    from .transformer import SmallTransformer
 +    from .small_transformer import SmallTransformer
      small_model = SmallTransformer(vocab_size, d_model=128, n_layers=4, n_heads=4, d_ff=512)
      small_params = small_model.count_parameters()
-     
+
 ```
 
 **Confirmation**: Only the two explicitly authorized import fixes were made. No other changes to model architecture, checkpoint, tokenizer, datasets, or configuration.
@@ -400,7 +446,7 @@ index 636b1ee..dea3ffb 100644
 - ✅ No push made
 - ✅ No staged files
 - ✅ No reset, clean, stash, or restore commands executed
-- ✅ All pre-existing modifications preserved (cookies.txt, evaluator.py, main.py, __pycache__ files, etc.)
+- ✅ All pre-existing modifications preserved (cookies.txt, evaluator.py, main.py, **pycache** files, etc.)
 - ✅ Checkpoint unchanged
 - ✅ Tokenizer unchanged
 - ✅ current.json unchanged
@@ -414,6 +460,7 @@ index 636b1ee..dea3ffb 100644
 **VERIFIED — SAFE TO PROCEED TO B4-B2**
 
 The critical import bug in `medium_transformer.py` has been fixed. The ML service now:
+
 - Starts successfully
 - Loads the production checkpoint
 - Executes MediumTransformer inference for appropriate requests

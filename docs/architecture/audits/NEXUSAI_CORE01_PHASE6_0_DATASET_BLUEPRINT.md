@@ -15,15 +15,15 @@
 
 ## 2. Verified Dataset Sources
 
-| Source | Repo / URL | Structure (verified) | License | Verdict |
-|---|---|---|---|---|
-| **FineWeb sample-10BT** | `huggingface.co/datasets/HuggingFaceFW/fineweb` (config `sample-10BT`) | 15 shards `train/0..14.parquet`, each ~2.147 GB (HEAD-verified shard 0) | ODC-By 1.0 + CC ToS | **PRIMARY** |
-| FineWeb default | same repo, config `default` | thousands of shards under `data/CC-MAIN-*/` | same | not needed |
-| C4 `en` | `allenai/c4` | parquet, 305 GB | ODC-By + CC ToS | backup/supplement |
-| DCLM-baseline-1.0 | `mlfoundations/dclm-baseline-1.0` | ~780k docs parquet | CC-BY-4.0 | supplement (attribution) |
-| English Wikipedia | dumps.wikimedia.org | XML dump | CC BY-SA 3.0/4.0 | supplement (share-alike) |
-| Project Gutenberg | gutenberg.org | ~70k books | public domain | supplement |
-| OpenWebText2 / Books3 / The Pile | — | — | UNVERIFIED/mixed | **EXCLUDED** |
+| Source                           | Repo / URL                                                             | Structure (verified)                                                    | License             | Verdict                  |
+| -------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------- | ------------------------ |
+| **FineWeb sample-10BT**          | `huggingface.co/datasets/HuggingFaceFW/fineweb` (config `sample-10BT`) | 15 shards `train/0..14.parquet`, each ~2.147 GB (HEAD-verified shard 0) | ODC-By 1.0 + CC ToS | **PRIMARY**              |
+| FineWeb default                  | same repo, config `default`                                            | thousands of shards under `data/CC-MAIN-*/`                             | same                | not needed               |
+| C4 `en`                          | `allenai/c4`                                                           | parquet, 305 GB                                                         | ODC-By + CC ToS     | backup/supplement        |
+| DCLM-baseline-1.0                | `mlfoundations/dclm-baseline-1.0`                                      | ~780k docs parquet                                                      | CC-BY-4.0           | supplement (attribution) |
+| English Wikipedia                | dumps.wikimedia.org                                                    | XML dump                                                                | CC BY-SA 3.0/4.0    | supplement (share-alike) |
+| Project Gutenberg                | gutenberg.org                                                          | ~70k books                                                              | public domain       | supplement               |
+| OpenWebText2 / Books3 / The Pile | —                                                                      | —                                                                       | UNVERIFIED/mixed    | **EXCLUDED**             |
 
 FineWeb-Edu (`HuggingFaceFW/fineweb-edu`) exists (1.3T educational tokens, same ODC-By) — optional future supplement, not needed for 100M.
 
@@ -37,6 +37,7 @@ FineWeb-Edu (`HuggingFaceFW/fineweb-edu`) exists (1.3T educational tokens, same 
 ## 4. Exact FineWeb Subset Strategy
 
 **Shard-0 bounded extraction:**
+
 1. Download ONLY `sample-10BT/train/0.parquet` (~2.15 GB) — HF API URL verified resolving (HTTP 200, `application/octet-stream`, Range supported).
 2. Read with `pyarrow.parquet.ParquetFile` → iterate **row groups** (or record batches); FineWeb rows have `text`, `id`, `dump`, `url`, `date`, `file_path`, `language` fields (language already `en`-filtered upstream).
 3. For each document: clean → exact-dedup check → tokenize-count with `sp_bpe_8k` → accumulate; **stop when cumulative tokens ≥ 100,000,000** (plus small overshoot buffer, e.g. +0.5%, to allow val split rounding).
@@ -66,19 +67,19 @@ for doc in parquet_row_groups(shard0):
 
 FineWeb is already heavily filtered upstream (language ID, heuristic filters, MinHash dedup). Our prep adds a **light verification layer** — do NOT re-do what upstream did expensively:
 
-| Stage | Rule | Implementation |
-|---|---|---|
-| Language | English-only | upstream `language='en'` + optional fastText check (skip — adds dep; sample-audit instead) |
-| Empty/malformed | drop empty, non-text, binary-garbage (replacement-char ratio >2%) | regex/char checks |
-| HTML/boilerplate | strip residual tags (`<[^>]+>`), collapse >2 consecutive newlines | regex |
-| Whitespace | NFC normalize, collapse runs of spaces/tabs, strip | `unicodedata` + regex |
-| Length | min 200 chars, max 200k chars (split longer docs at paragraph boundary, don't drop content) | char count |
-| Exact dedup | sha1/sha256 of normalized text → set | streaming hash set (~1M docs → ~100MB RAM ok) |
-| Near-dup | **skip** — FineWeb already MinHash-dedup'd; document this decision | n/a |
-| Spam/low-quality | drop docs with >50% uppercase, >30% digits-only lines, lorem-ipsum markers | heuristics |
-| Split | doc-level seeded shuffle → **1.5% val** (~1.5M tokens), rest train | `random.Random(42)` |
-| Tokenize | `sp_bpe_8k` count above | SentencePiece |
-| Packing compat | emit plain text lines → `PackedTextDataset` consumes directly | existing code |
+| Stage            | Rule                                                                                        | Implementation                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Language         | English-only                                                                                | upstream `language='en'` + optional fastText check (skip — adds dep; sample-audit instead) |
+| Empty/malformed  | drop empty, non-text, binary-garbage (replacement-char ratio >2%)                           | regex/char checks                                                                          |
+| HTML/boilerplate | strip residual tags (`<[^>]+>`), collapse >2 consecutive newlines                           | regex                                                                                      |
+| Whitespace       | NFC normalize, collapse runs of spaces/tabs, strip                                          | `unicodedata` + regex                                                                      |
+| Length           | min 200 chars, max 200k chars (split longer docs at paragraph boundary, don't drop content) | char count                                                                                 |
+| Exact dedup      | sha1/sha256 of normalized text → set                                                        | streaming hash set (~1M docs → ~100MB RAM ok)                                              |
+| Near-dup         | **skip** — FineWeb already MinHash-dedup'd; document this decision                          | n/a                                                                                        |
+| Spam/low-quality | drop docs with >50% uppercase, >30% digits-only lines, lorem-ipsum markers                  | heuristics                                                                                 |
+| Split            | doc-level seeded shuffle → **1.5% val** (~1.5M tokens), rest train                          | `random.Random(42)`                                                                        |
+| Tokenize         | `sp_bpe_8k` count above                                                                     | SentencePiece                                                                              |
+| Packing compat   | emit plain text lines → `PackedTextDataset` consumes directly                               | existing code                                                                              |
 
 No Bengali/Banglish in this corpus — English-only by design.
 
@@ -90,15 +91,15 @@ No Bengali/Banglish in this corpus — English-only by design.
 
 ## 8. Storage Estimates (measured vs estimate)
 
-| Item | Size | Basis |
-|---|---|---|
-| Raw shard 0 parquet | **2,147,292,183 B (~2.0 GiB) MEASURED** (Content-Length) | HF HEAD |
-| Cleaned text corpus | ~350–450 MB | ESTIMATE: 100M tok ÷ ~0.29 tok/char ≈ 345M chars |
-| Token uint16 cache (if used) | 200 MB | 100M × 2B — PackedTextDataset builds its own `.npy` anyway |
-| Train/val text outputs | ~400 MB total | same as cleaned |
-| Provenance manifest | <1 MB | json |
-| Temp/processing | <500 MB | row-group buffers |
-| **Total Kaggle working** | **~3.5 GB peak** | well under any plausible quota |
+| Item                         | Size                                                     | Basis                                                      |
+| ---------------------------- | -------------------------------------------------------- | ---------------------------------------------------------- |
+| Raw shard 0 parquet          | **2,147,292,183 B (~2.0 GiB) MEASURED** (Content-Length) | HF HEAD                                                    |
+| Cleaned text corpus          | ~350–450 MB                                              | ESTIMATE: 100M tok ÷ ~0.29 tok/char ≈ 345M chars           |
+| Token uint16 cache (if used) | 200 MB                                                   | 100M × 2B — PackedTextDataset builds its own `.npy` anyway |
+| Train/val text outputs       | ~400 MB total                                            | same as cleaned                                            |
+| Provenance manifest          | <1 MB                                                    | json                                                       |
+| Temp/processing              | <500 MB                                                  | row-group buffers                                          |
+| **Total Kaggle working**     | **~3.5 GB peak**                                         | well under any plausible quota                             |
 
 **Local C: (~5.6 GB free): NOT recommended** — raw shard alone is 2.1 GB and outputs push past safe margin. **Kaggle CPU it is.** Kaggle working-dir quota: UNVERIFIED — check `df -h /kaggle/working` in-notebook; our need ~3.5 GB is safe under the commonly cited ~20 GB.
 
@@ -106,7 +107,7 @@ No Bengali/Banglish in this corpus — English-only by design.
 
 1. Notebook (CPU-only accelerator — **no GPU quota consumed**): upload `nexusai_core01_kaggle_package.zip` as Input (already built, contains tokenizer+driver+PackedTextDataset).
 2. `pip install pyarrow pandas` (or use preinstalled; verify in-notebook).
-3. Download shard 0 via `huggingface_hub.hf_hub_download(repo_id='HuggingFaceFW/fineweb', filename='data/...'? — NOTE: sample-10BT parquet lives under the auto-converted `refs/convert/parquet` tree; the API URL `.../parquet/sample-10BT/train/0.parquet` resolves directly — use `requests`/`urllib` on that URL or `hf_hub_download` with `repo_type='dataset'` + revision `refs/convert/parquet`)].
+3. Download shard 0 via `huggingface_hub.hf_hub_download(repo_id='HuggingFaceFW/fineweb', filename='data/...'? — NOTE: sample-10BT parquet lives under the auto-converted `refs/convert/parquet`tree; the API URL`.../parquet/sample-10BT/train/0.parquet`resolves directly — use`requests`/`urllib`on that URL or`hf_hub_download`with`repo_type='dataset'`+ revision`refs/convert/parquet`)].
 4. Run prep script → outputs `english_train.txt`, `english_val.txt`, `corpus_manifest.json` in `/kaggle/working/`.
 5. Optionally attach outputs as Kaggle Dataset output for the later GPU run.
 6. GPU session reserved ONLY for the actual pretraining run (separate notebook/session).

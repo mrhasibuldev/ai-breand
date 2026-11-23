@@ -18,33 +18,33 @@ NexusAI Brain has a **working Python ML implementation** (tokenizer, neural netw
 
 ### Python ML Modules (Phase 1)
 
-| Component | Status | Evidence |
-|-----------|--------|----------|
-| Tokenizer | IMPLEMENTED, TESTED, VERIFIED | All unit tests pass, encode/decode works |
-| Neural Network (Transformer) | IMPLEMENTED, TESTED, VERIFIED | All unit tests pass, 176K params |
-| Training Pipeline | IMPLEMENTED, TESTED | Training loop works, loss decreases |
-| Dataset | IMPLEMENTED, VERIFIED | 186 samples (148 train, 38 val) |
-| Checkpoint System | IMPLEMENTED, VERIFIED | 5 checkpoints saved (epoch 1-5) |
-| Inference Engine | IMPLEMENTED, VERIFIED | Can load checkpoint and generate text |
-| Evaluation Suite | IMPLEMENTED, VERIFIED | 10 test categories implemented |
+| Component                    | Status                        | Evidence                                 |
+| ---------------------------- | ----------------------------- | ---------------------------------------- |
+| Tokenizer                    | IMPLEMENTED, TESTED, VERIFIED | All unit tests pass, encode/decode works |
+| Neural Network (Transformer) | IMPLEMENTED, TESTED, VERIFIED | All unit tests pass, 176K params         |
+| Training Pipeline            | IMPLEMENTED, TESTED           | Training loop works, loss decreases      |
+| Dataset                      | IMPLEMENTED, VERIFIED         | 186 samples (148 train, 38 val)          |
+| Checkpoint System            | IMPLEMENTED, VERIFIED         | 5 checkpoints saved (epoch 1-5)          |
+| Inference Engine             | IMPLEMENTED, VERIFIED         | Can load checkpoint and generate text    |
+| Evaluation Suite             | IMPLEMENTED, VERIFIED         | 10 test categories implemented           |
 
 ### TypeScript Application
 
-| Component | Status | Evidence |
-|-----------|--------|----------|
-| Chat Interface | IMPLEMENTED | ChatInterface.tsx exists |
-| Chat Response Generation | HARDCODED | Uses generateAIResponse() function |
-| Python Bridge | NOT IMPLEMENTED | bridge/ directory is EMPTY |
-| ML Service Client | NOT IMPLEMENTED | No TypeScript code to call Python |
+| Component                | Status          | Evidence                           |
+| ------------------------ | --------------- | ---------------------------------- |
+| Chat Interface           | IMPLEMENTED     | ChatInterface.tsx exists           |
+| Chat Response Generation | HARDCODED       | Uses generateAIResponse() function |
+| Python Bridge            | NOT IMPLEMENTED | bridge/ directory is EMPTY         |
+| ML Service Client        | NOT IMPLEMENTED | No TypeScript code to call Python  |
 
 ### Python ML Service
 
-| Component | Status | Evidence |
-|-----------|--------|----------|
-| FastAPI Server Code | IMPLEMENTED | main.py, server.py exist |
-| FastAPI Dependencies | NOT INSTALLED | ModuleNotFoundError: No module named 'fastapi' |
-| Service Runtime | NOT STARTABLE | Cannot start due to missing dependencies |
-| HTTP Endpoints | NOT ACCESSIBLE | Service cannot start |
+| Component            | Status         | Evidence                                       |
+| -------------------- | -------------- | ---------------------------------------------- |
+| FastAPI Server Code  | IMPLEMENTED    | main.py, server.py exist                       |
+| FastAPI Dependencies | NOT INSTALLED  | ModuleNotFoundError: No module named 'fastapi' |
+| Service Runtime      | NOT STARTABLE  | Cannot start due to missing dependencies       |
+| HTTP Endpoints       | NOT ACCESSIBLE | Service cannot start                           |
 
 ---
 
@@ -135,20 +135,21 @@ NexusAI Brain has a **working Python ML implementation** (tokenizer, neural netw
 
 Tested with 10 real prompts:
 
-| Prompt | Generated | Status |
-|--------|-----------|--------|
-| Hello | (empty) | EMPTY RESPONSE |
-| How are you? | how are you? | PURE REPETITION |
-| What is your name? | what is your name? | PURE REPETITION |
-| What can you do? | what can you | SHORTER THAN INPUT |
-| My name is Alex. | is | SHORTER THAN INPUT |
-| What is my name? | what is name? | SHORTER THAN INPUT |
-| Tell me something about Bangladesh. | tell me | SHORTER THAN INPUT |
-| What should I do today? | what i do today? | SHORTER THAN INPUT |
-| I am feeling confused. | i am | SHORTER THAN INPUT |
-| Can you help me? | can you help me? | PURE REPETITION |
+| Prompt                              | Generated          | Status             |
+| ----------------------------------- | ------------------ | ------------------ |
+| Hello                               | (empty)            | EMPTY RESPONSE     |
+| How are you?                        | how are you?       | PURE REPETITION    |
+| What is your name?                  | what is your name? | PURE REPETITION    |
+| What can you do?                    | what can you       | SHORTER THAN INPUT |
+| My name is Alex.                    | is                 | SHORTER THAN INPUT |
+| What is my name?                    | what is name?      | SHORTER THAN INPUT |
+| Tell me something about Bangladesh. | tell me            | SHORTER THAN INPUT |
+| What should I do today?             | what i do today?   | SHORTER THAN INPUT |
+| I am feeling confused.              | i am               | SHORTER THAN INPUT |
+| Can you help me?                    | can you help me?   | PURE REPETITION    |
 
 **Summary:**
+
 - Pure repetition: 3/10 (30%)
 - Empty responses: 1/10 (10%)
 - Shorter than input: 6/10 (60%)
@@ -169,20 +170,21 @@ Tested with 10 real prompts:
 **Implementation:** HARDCODED rule-based responses
 
 **Evidence:**
+
 ```typescript
 const generateAIResponse = (userInput: string): string => {
   const lowerInput = userInput.toLowerCase();
-  
+
   if (lowerInput.includes('hello') || lowerInput.includes('hi')) {
     return 'Hello! I am NexusData, your personal AI assistant. How can I help you today?';
   }
-  
+
   if (lowerInput.includes('how are you')) {
     return 'I am functioning optimally! Thank you for asking. How can I assist you?';
   }
-  
+
   // ... more hardcoded rules
-  
+
   return 'I understand your message. As NexusData, I am continuously learning...';
 };
 ```
@@ -190,6 +192,7 @@ const generateAIResponse = (userInput: string): string => {
 ### Message Flow
 
 **Actual Flow:**
+
 ```
 User Message
     ↓
@@ -203,6 +206,7 @@ Chat UI
 ```
 
 **Expected Flow (NOT IMPLEMENTED):**
+
 ```
 User Message
     ↓
@@ -238,16 +242,19 @@ Chat UI
 **Status:** CANNOT START
 
 **Error:**
+
 ```
 ModuleNotFoundError: No module named 'fastapi'
 ```
 
 **Dependencies Installed:**
+
 - torch (CPU version) ✅
 - numpy ✅
 - psutil ✅
 
 **Dependencies NOT Installed:**
+
 - fastapi ❌
 - uvicorn ❌
 - pydantic ❌
@@ -255,6 +262,7 @@ ModuleNotFoundError: No module named 'fastapi'
 ### Code Exists
 
 Files:
+
 - `ml-service/main.py` - FastAPI application entry point
 - `ml-service/server.py` - Server configuration
 - `ml-service/requirements.txt` - Dependencies list
@@ -278,6 +286,7 @@ Files:
 ### Current Application Integration
 
 **NexusAI Web App:**
+
 - Uses hardcoded responses in ChatInterface.tsx
 - No connection to Python ML service
 - No API calls to model inference
@@ -331,16 +340,17 @@ User
 
 ### Unit Tests
 
-| Test Suite | Status | Result |
-|------------|--------|--------|
-| Tokenizer Tests | PASS | All 5 tests passing |
-| Transformer Tests | PASS | All 7 tests passing |
-| Integration Test | PASS | Full pipeline test passed |
-| Evaluation Suite | PASS | 10 test categories executed |
+| Test Suite        | Status | Result                      |
+| ----------------- | ------ | --------------------------- |
+| Tokenizer Tests   | PASS   | All 5 tests passing         |
+| Transformer Tests | PASS   | All 7 tests passing         |
+| Integration Test  | PASS   | Full pipeline test passed   |
+| Evaluation Suite  | PASS   | 10 test categories executed |
 
 ### Integration Test Results
 
 **Full Pipeline Test (`scripts/run_full_pipeline.py`):**
+
 - Tokenizer: OK
 - Model creation: OK
 - Dataset loading: OK
@@ -363,13 +373,13 @@ User
 
 ### Measured Performance
 
-| Metric | Value | Context |
-|--------|-------|---------|
+| Metric            | Value         | Context                 |
+| ----------------- | ------------- | ----------------------- |
 | Inference Latency | ~57ms average | Python-only, no network |
-| Memory Increase | 0.47 MB | Model loading |
-| Model Size | 2.2 MB | Checkpoint file |
-| Parameters | 176,981 | Model size |
-| Training Time | ~2 minutes | 5 epochs, CPU-only |
+| Memory Increase   | 0.47 MB       | Model loading           |
+| Model Size        | 2.2 MB        | Checkpoint file         |
+| Parameters        | 176,981       | Model size              |
+| Training Time     | ~2 minutes    | 5 epochs, CPU-only      |
 
 ### CPU Usage
 
@@ -417,6 +427,7 @@ None identified at this time.
 **Status:** COMPLETED
 
 **Evidence:**
+
 - evaluation/evaluator.py created
 - evaluation_results.json generated
 - 10 test categories implemented
@@ -429,6 +440,7 @@ None identified at this time.
 **Status:** PARTIALLY COMPLETED
 
 **Evidence:**
+
 - training/validator.py created
 - Dataset validation implemented
 - Checkpoint metadata saving added to checkpoint.py
@@ -441,6 +453,7 @@ None identified at this time.
 **Status:** NOT STARTED
 
 **Evidence:**
+
 - bridge/ directory is empty
 - FastAPI not installed
 - No TypeScript client code
@@ -450,22 +463,22 @@ None identified at this time.
 
 ## 12. Final Status Table
 
-| Area | Status | Evidence |
-|------|--------|----------|
-| Tokenizer | VERIFIED | Unit tests pass, runtime verified |
-| Transformer | VERIFIED | Unit tests pass, runtime verified |
-| Training | VERIFIED | Loss decreased, checkpoints saved |
-| Dataset | VERIFIED | 186 samples, validation passed |
-| Checkpoint | VERIFIED | 5 checkpoints exist, can load |
-| Inference | VERIFIED | Can generate text (but poor quality) |
-| Python ML Service | BROKEN | FastAPI not installed, cannot start |
-| TypeScript Bridge | NOT IMPLEMENTED | Directory empty, no code |
-| Brain Orchestrator | NOT IMPLEMENTED | No orchestrator connected to app |
-| Chatbot | FAKE | Uses hardcoded responses, not model |
-| Real Conversation | NOT WORKING | Model mostly repeats input |
-| Memory | NOT IMPLEMENTED | No memory system in chat |
-| Tests | VERIFIED | Unit and integration tests pass |
-| End-to-End Flow | BROKEN | No TypeScript → Python connection |
+| Area               | Status          | Evidence                             |
+| ------------------ | --------------- | ------------------------------------ |
+| Tokenizer          | VERIFIED        | Unit tests pass, runtime verified    |
+| Transformer        | VERIFIED        | Unit tests pass, runtime verified    |
+| Training           | VERIFIED        | Loss decreased, checkpoints saved    |
+| Dataset            | VERIFIED        | 186 samples, validation passed       |
+| Checkpoint         | VERIFIED        | 5 checkpoints exist, can load        |
+| Inference          | VERIFIED        | Can generate text (but poor quality) |
+| Python ML Service  | BROKEN          | FastAPI not installed, cannot start  |
+| TypeScript Bridge  | NOT IMPLEMENTED | Directory empty, no code             |
+| Brain Orchestrator | NOT IMPLEMENTED | No orchestrator connected to app     |
+| Chatbot            | FAKE            | Uses hardcoded responses, not model  |
+| Real Conversation  | NOT WORKING     | Model mostly repeats input           |
+| Memory             | NOT IMPLEMENTED | No memory system in chat             |
+| Tests              | VERIFIED        | Unit and integration tests pass      |
+| End-to-End Flow    | BROKEN          | No TypeScript → Python connection    |
 
 ---
 
@@ -475,13 +488,15 @@ None identified at this time.
 
 **Priority:** HIGH
 
-**Reason:** 
+**Reason:**
+
 - Python ML implementation is complete and working
 - Model can generate text (even if poor quality)
 - Only missing piece is the connection between app and model
 - Without this, the chatbot remains fake
 
 **Specific Actions:**
+
 1. Install FastAPI, uvicorn, pydantic in Python environment
 2. Implement HTTP endpoints in ml-service (health, model status, inference)
 3. Start Python ML service

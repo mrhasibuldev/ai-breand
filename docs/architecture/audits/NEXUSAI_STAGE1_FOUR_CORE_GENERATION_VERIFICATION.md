@@ -27,25 +27,25 @@ No external AI APIs, no deterministic handlers, no fallback substitution. Genera
 
 ## Strict-loading results
 
-| Model | Registry validate (SHA-256) | Strict load | Missing/Unexpected keys | Params (actual) | Params (expected) | Match |
-|---|---|---|---|---|---|---|
-| nexus-core-01 | PASS | PASS* | 0 / 0 | 8,842,560 | 8,842,560 | YES |
-| nexus-core-02 | PASS | PASS | 0 / 0 | 20,347,712 | 20,347,712 | YES |
-| nexus-core-03 | PASS | PASS | 0 / 0 | 8,842,560 | 8,842,560 | YES |
-| nexus-core-04 | PASS | PASS | 0 / 0 | 33,419,072 | 33,419,072 | YES |
-| nexus-medium | PASS | PASS | 0 / 0 | 2,452,544 | 2,468,928 | **NO (−16,384)** |
+| Model         | Registry validate (SHA-256) | Strict load | Missing/Unexpected keys | Params (actual) | Params (expected) | Match            |
+| ------------- | --------------------------- | ----------- | ----------------------- | --------------- | ----------------- | ---------------- |
+| nexus-core-01 | PASS                        | PASS*       | 0 / 0                   | 8,842,560       | 8,842,560         | YES              |
+| nexus-core-02 | PASS                        | PASS        | 0 / 0                   | 20,347,712      | 20,347,712        | YES              |
+| nexus-core-03 | PASS                        | PASS        | 0 / 0                   | 8,842,560       | 8,842,560         | YES              |
+| nexus-core-04 | PASS                        | PASS        | 0 / 0                   | 33,419,072      | 33,419,072        | YES              |
+| nexus-medium  | PASS                        | PASS        | 0 / 0                   | 2,452,544       | 2,468,928         | **NO (−16,384)** |
 
 \* Core-01 Run3 checkpoint contains numpy-serialized metadata, so `torch.load(weights_only=True)` fails; `weights_only=False` was required for the trusted local checkpoint. State-dict strictness (`strict=True`) still verified: 0 missing, 0 unexpected keys. Checkpoint SHA-256 matches the pinned registry value.
 
 ## Generation results (mechanical)
 
-| Model | Non-empty outputs | Exceptions | Notes |
-|---|---|---|---|
-| nexus-core-01 | 16 / 24 | 0 | 8 EMPTY_OUTPUT (immediate EOS, ~0.02 s) |
-| nexus-core-02 | 24 / 24 | 0 | Near-identical template text for most prompts |
-| nexus-core-03 | 24 / 24 | 0 | Bare numbers for every prompt |
-| nexus-core-04 | 24 / 24 | 0 | Bengali/English KB-style sentences |
-| nexus-medium | 4 / 24 | 0 | Repetitive Bengali fragments / immediate EOS |
+| Model         | Non-empty outputs | Exceptions | Notes                                         |
+| ------------- | ----------------- | ---------- | --------------------------------------------- |
+| nexus-core-01 | 16 / 24           | 0          | 8 EMPTY_OUTPUT (immediate EOS, ~0.02 s)       |
+| nexus-core-02 | 24 / 24           | 0          | Near-identical template text for most prompts |
+| nexus-core-03 | 24 / 24           | 0          | Bare numbers for every prompt                 |
+| nexus-core-04 | 24 / 24           | 0          | Bengali/English KB-style sentences            |
+| nexus-medium  | 4 / 24            | 0          | Repetitive Bengali fragments / immediate EOS  |
 
 Latency (avg per 48-token generation, CPU): core-01 0.44 s, core-02 0.51 s, core-03 0.13 s, core-04 1.18 s, medium 0.02 s (mostly EOS-terminated).
 
@@ -94,13 +94,13 @@ Character: best semantic quality of the four — fluent Bengali/English KB sente
 
 ## Quality assessment (honest)
 
-| Model | Mechanical generation | Semantic quality | Verdict |
-|---|---|---|---|
-| core-01 | PARTIALLY VERIFIED (16/24 non-empty) | Gibberish/word-salad; prompt-insensitive; English-biased | PARTIALLY VERIFIED |
-| core-02 | VERIFIED (24/24 text) | Template collapse; prompt ignored | PARTIALLY VERIFIED |
-| core-03 | VERIFIED (24/24 text) | Number-only outputs; math answer wrong on tested item | PARTIALLY VERIFIED |
-| core-04 | VERIFIED (24/24 text) | Fluent but prompt-insensitive memorization | PARTIALLY VERIFIED |
-| medium | PARTIALLY VERIFIED (4/24) | Repetitive gibberish | PARTIALLY VERIFIED (fallback-only) |
+| Model   | Mechanical generation                | Semantic quality                                         | Verdict                            |
+| ------- | ------------------------------------ | -------------------------------------------------------- | ---------------------------------- |
+| core-01 | PARTIALLY VERIFIED (16/24 non-empty) | Gibberish/word-salad; prompt-insensitive; English-biased | PARTIALLY VERIFIED                 |
+| core-02 | VERIFIED (24/24 text)                | Template collapse; prompt ignored                        | PARTIALLY VERIFIED                 |
+| core-03 | VERIFIED (24/24 text)                | Number-only outputs; math answer wrong on tested item    | PARTIALLY VERIFIED                 |
+| core-04 | VERIFIED (24/24 text)                | Fluent but prompt-insensitive memorization               | PARTIALLY VERIFIED                 |
+| medium  | PARTIALLY VERIFIED (4/24)            | Repetitive gibberish                                     | PARTIALLY VERIFIED (fallback-only) |
 
 **No model demonstrated genuine conversational ability.** All produce neural text from their own weights (provenance verified: `neural_generation_executed` path, no external calls), but none is a working general chatbot. Core-04 is the strongest within its narrow memorized domain; core-03 produces correctly formatted but unreliable math; core-01 is an undertrained base LM awaiting SFT; core-02 is template-bound.
 

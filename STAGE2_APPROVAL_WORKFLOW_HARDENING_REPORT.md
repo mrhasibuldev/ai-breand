@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 1 — Harden Human Approval  
-**Purpose**: Report on hardened approval workflow implementation  
+**Purpose**: Report on hardened approval workflow implementation
 
 ---
 
@@ -21,6 +21,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 **File**: `dataset_schema.py`
 
 **Changes**:
+
 1. Added `content_hash` field to `ConversationRecord` (line 118)
    - Type: `Optional[str]`
    - Purpose: Hash of conversation content at approval time
@@ -36,6 +37,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 **File**: `dataset_processor.py`
 
 **Changes**:
+
 1. Modified `approve_record()` method (lines 46-51)
    - Now computes and stores content hash at approval
    - Automatically sets reviewer, review_date, and content_hash
@@ -46,6 +48,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 **File**: `dataset_validator.py`
 
 **Changes**:
+
 1. Added `_validate_approval_evidence()` method (lines 287-317)
    - Checks that approved records have reviewer
    - Checks that approved records have review_date
@@ -115,6 +118,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 ### Before Hardening
 
 **Issues**:
+
 - Manual approval possible by editing JSON field
 - No reviewer identity required
 - No review timestamp required
@@ -124,6 +128,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 ### After Hardening
 
 **Safeguards**:
+
 - Reviewer identity required (error if missing)
 - Review date required (error if missing)
 - Content hash computed at approval (warning if missing)
@@ -133,6 +138,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 ### Remaining Limitations
 
 **Low Risk**:
+
 - Reviewer identity is a string, not cryptographically verified
 - No chain of custody tracking
 - No approval signature or digital signature
@@ -161,6 +167,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 **Status**: All 9 records have `review_status: APPROVED` (simulated)
 
 **Assessment**: These records would now fail validation because:
+
 - They have reviewer ("pilot-reviewer") but no content_hash
 - The reviewer is simulated, not genuine
 
@@ -197,6 +204,7 @@ The approval workflow has been hardened to prevent manual approval without evide
 **Schema**: Not backward compatible (new `content_hash` field)
 
 **Impact**: Existing datasets without `content_hash` will:
+
 - Still load (field is optional)
 - Fail validation if `review_status: APPROVED` and missing content_hash (warning)
 - Pending records unaffected

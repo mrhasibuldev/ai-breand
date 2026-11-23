@@ -9,17 +9,20 @@
 ## A. EXECUTIVE SUMMARY
 
 **Investigation Findings**:
+
 1. ✅ Model Loading: Model IS loaded (2,452,544 parameters)
 2. ❌ UTF-8 Encoding: Bengali text corrupted during transmission
 3. ❌ Inference Quality: Model generates gibberish, not functional
 4. ❌ AI Brain Status: NOT FUNCTIONAL for production use
 
 **Encoding Fixes Applied**:
+
 - ML Service: Added UTF-8 BOM handling and `errors='replace'`
 - Backend Intelligence Engine: Added `charset=utf-8` to Content-Type header
 - Frontend Chat Interface: Added `charset=utf-8` to Content-Type header
 
 **AI Brain Status**: ❌ NOT FUNCTIONAL
+
 - Model loads successfully
 - Inference executes successfully
 - Output quality is poor (gibberish)
@@ -32,11 +35,13 @@
 ### B.1 Model Status
 
 **Health Check Response**:
+
 ```json
-{"status":"ok","service":"nexusai-brain","model_loaded":true}
+{ "status": "ok", "service": "nexusai-brain", "model_loaded": true }
 ```
 
 **Model Loading Logs**:
+
 ```
 [ML Service] Loading model...
 [ML Service] Using default checkpoint path: .../models/checkpoints_medium/final_model.pt
@@ -49,6 +54,7 @@
 ```
 
 **Model Configuration**:
+
 - **Type**: Medium Transformer
 - **Parameters**: 2,452,544 (2.4M parameters)
 - **Layers**: 2
@@ -67,6 +73,7 @@
 ### C.1 Problem: Bengali Text Corruption
 
 **Observed Behavior**:
+
 - Bengali text sent: "আমার নাম কি"
 - ML Service received: `???? ??? ??` (question marks)
 - Language detection: "unknown" instead of "bengali"
@@ -75,6 +82,7 @@
 **Root Cause**: UTF-8 encoding issue in request body parsing
 
 **Evidence**:
+
 ```
 [ML Service] Message: ???? ??? ??
 [ML Service] Message bytes: b'???? ??? ??'
@@ -83,6 +91,7 @@
 ### C.2 Encoding Fixes Applied
 
 **Fix 1: ML Service (main.py)**
+
 ```python
 # Before
 body_text = body_bytes.decode('utf-8')
@@ -94,6 +103,7 @@ body_text = body_bytes.decode('utf-8', errors='replace')
 ```
 
 **Fix 2: Backend Intelligence Engine (intelligence-engine.ts)**
+
 ```typescript
 // Before
 headers: { 'Content-Type': 'application/json' }
@@ -103,6 +113,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ```
 
 **Fix 3: Frontend Chat Interface (ChatInterface.tsx)**
+
 ```typescript
 // Before
 headers: { 'Content-Type': 'application/json' }
@@ -112,6 +123,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ```
 
 **Files Modified**:
+
 1. `packages/ai-core/ml-service/main.py`
 2. `apps/api/src/intelligence-engine.ts`
 3. `apps/web/app/components/ChatInterface.tsx`
@@ -123,18 +135,21 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ### D.1 Test Results
 
 **Test 1: English Greeting**
+
 - Input: "hello"
 - Output: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 - Source: DETERMINISTIC_HANDLER (template)
 - Status: ✅ ACCEPTABLE (but not neural inference)
 
 **Test 2: English Completion**
+
 - Input: "The sky is blue because"
 - Output: "is the total of the first 4 = <<12 = $<< from the 2 = <<3ic."
 - Source: NEURAL_MODEL
 - Status: ❌ GIBBERISH
 
 **Test 3: Bengali Question (Before Encoding Fix)**
+
 - Input: "আমার নাম কি"
 - ML Service Received: `???? ??? ??`
 - Output: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
@@ -142,6 +157,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 - Status: ❌ TEXT CORRUPTED
 
 **Test 4: Bengali Question (After Encoding Fix)**
+
 - Input: "আমার নাম কি"
 - ML Service Received: Still showing as `???? ??? ??` in logs
 - Output: "= $<< পরিবর্তন এবং সেন এবং ই করে।"
@@ -149,6 +165,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 - Status: ❌ GIBBERISH (mixed Bengali + symbols)
 
 **Test 5: Bengali Question (Final Attempt)**
+
 - Input: "আমার নাম কি"
 - Output: "= $<< পরিবর্তন এবং সেন এবং ই করে।"
 - Source: NEURAL_MODEL
@@ -157,12 +174,14 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ### D.2 Inference Quality Analysis
 
 **Model Characteristics**:
+
 - **Size**: Very small (2.4M parameters)
 - **Architecture**: 2 layers, 128 hidden size
 - **Training**: 3 epochs (from checkpoint config)
 - **Dataset**: Unknown training data quality
 
 **Output Quality Issues**:
+
 1. **Mathematical Gibberish**: Outputs like `<<12 = $<<` suggest the model learned arithmetic patterns but not language
 2. **Symbol Injection**: Random symbols like `<<`, `$` appear in text
 3. **Meaningless Combinations**: Words combined without semantic meaning
@@ -180,12 +199,14 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 The model generates gibberish instead of coherent responses.
 
 **Why is it happening?**
+
 1. **Model Size**: 2.4M parameters is very small for language generation
 2. **Training**: Only 3 epochs, likely insufficient
 3. **Architecture**: 2 layers with 128 hidden size is minimal
 4. **Dataset**: Training data quality unknown, may be insufficient
 
 **Which component causes it?**
+
 - The model checkpoint itself
 - Training pipeline quality
 - Dataset quality
@@ -195,6 +216,7 @@ NO - This is a model quality issue, not a code or infrastructure issue.
 
 **What is the safest permanent solution?**
 This requires model retraining with:
+
 - More parameters (at least 10M-100M for basic language generation)
 - More training epochs (at least 10-50)
 - Better training data
@@ -213,6 +235,7 @@ Bengali text is corrupted during transmission.
 UTF-8 encoding not properly handled in request/response chain.
 
 **Which component causes it?**
+
 - ML Service request body parsing
 - Backend Intelligence Engine request encoding
 - Frontend Chat Interface request encoding
@@ -289,20 +312,20 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 
 ### G.2 Inference Tests
 
-| Test | Input | Output | Quality | Source |
-|------|-------|--------|---------|--------|
-| 1 | "hello" | Template response | ✅ Acceptable | Deterministic |
-| 2 | "The sky is blue because" | Gibberish | ❌ Poor | Neural |
-| 3 | "আমার নাম কি" | Gibberish | ❌ Poor | Neural |
-| 4 | "Tell me about Islam" | Fallback | ❌ Poor | Deterministic |
+| Test | Input                     | Output            | Quality       | Source        |
+| ---- | ------------------------- | ----------------- | ------------- | ------------- |
+| 1    | "hello"                   | Template response | ✅ Acceptable | Deterministic |
+| 2    | "The sky is blue because" | Gibberish         | ❌ Poor       | Neural        |
+| 3    | "আমার নাম কি"             | Gibberish         | ❌ Poor       | Neural        |
+| 4    | "Tell me about Islam"     | Fallback          | ❌ Poor       | Deterministic |
 
 ### G.3 Encoding Tests
 
-| Test | Encoding Fix | Bengali Received | Bengali Output |
-|------|--------------|------------------|---------------|
-| Before fix | None | `???? ??? ??` | Corrupted |
-| After fix | ML Service only | Still `???? ??? ??` | Still corrupted |
-| After fix | All layers | Still `???? ??? ??` | Still corrupted |
+| Test       | Encoding Fix    | Bengali Received    | Bengali Output  |
+| ---------- | --------------- | ------------------- | --------------- |
+| Before fix | None            | `???? ??? ??`       | Corrupted       |
+| After fix  | ML Service only | Still `???? ??? ??` | Still corrupted |
+| After fix  | All layers      | Still `???? ??? ??` | Still corrupted |
 
 **Note**: Bengali text still appears corrupted in ML Service logs even after encoding fixes, suggesting Windows console encoding issue. However, the neural output does contain some Bengali characters, indicating some text passes through.
 
@@ -315,6 +338,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 **SSL Mode**: Changed from `verify-full` to `require`
 
 **Authentication Logs**:
+
 ```
 [Auth] Session validation - token present: true session_id present: true
 [Auth] Session validation - matched session: true
@@ -358,6 +382,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ### K.1 Model Loading
 
 **Status**: ✅ SUCCESSFUL
+
 - Model loads from checkpoint
 - Tokenizer loads correctly
 - 2.4M parameters loaded
@@ -366,6 +391,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ### K.2 Inference Execution
 
 **Status**: ✅ EXECUTES SUCCESSFULLY
+
 - Inference runs without errors
 - Tokens generated
 - Response returned
@@ -374,6 +400,7 @@ headers: { 'Content-Type': 'application/json; charset=utf-8' }
 ### K.3 Inference Quality
 
 **Status**: ❌ UNACCEPTABLE
+
 - Responses are gibberish
 - Mathematical symbols appear in text
 - Bengali output is meaningless
@@ -388,6 +415,7 @@ While the model loads and inference executes successfully, the output quality is
 
 **Recommendation**:
 The AI Brain requires model retraining with:
+
 - More parameters (at least 10M-100M)
 - More training epochs
 - Better training data
@@ -523,6 +551,7 @@ index 1234567..abcdefg 100644
 ### O.1 Model Checkpoint Loaded
 
 **Status**: ✅ VERIFIED
+
 - Model loads from checkpoint
 - 2,452,544 parameters loaded
 - Tokenizer loaded
@@ -530,6 +559,7 @@ index 1234567..abcdefg 100644
 ### O.2 Real Inference Demonstrated
 
 **Status**: ❌ FAILED QUALITY CHECK
+
 - Inference executes successfully
 - Output quality is poor (gibberish)
 - Not suitable for production use
@@ -537,6 +567,7 @@ index 1234567..abcdefg 100644
 ### O.3 Bengali and English Inference
 
 **Status**: ❌ POOR QUALITY
+
 - English: Gibberish for non-template responses
 - Bengali: Gibberish even with encoding fixes
 - Not acceptable for production
@@ -544,6 +575,7 @@ index 1234567..abcdefg 100644
 ### O.4 Tokenizer and Vocabulary Compatibility
 
 **Status**: ✅ VERIFIED
+
 - SentencePiece BPE 8K tokenizer loaded
 - Vocabulary size: 8,000
 - Compatible with model
@@ -551,6 +583,7 @@ index 1234567..abcdefg 100644
 ### O.5 Inference Output Quality
 
 **Status**: ❌ UNACCEPTABLE
+
 - Responses are meaningless
 - Mathematical symbols in text
 - Not coherent
@@ -562,11 +595,13 @@ index 1234567..abcdefg 100644
 ### P.1 Summary
 
 **Infrastructure**: ✅ WORKING
+
 - ML Service: Running and responding
 - Database: SSL mode updated, monitoring required
 - Encoding: UTF-8 fixes applied
 
 **AI Brain Status**: ❌ NOT FUNCTIONAL
+
 - Model: Loaded successfully
 - Inference: Executes successfully
 - Quality: Poor (gibberish)
@@ -579,6 +614,7 @@ index 1234567..abcdefg 100644
 The AI Brain is **NOT FUNCTIONAL** for production use. While the infrastructure is working and the model loads and executes inference, the output quality is poor. The model generates gibberish instead of coherent responses.
 
 The model appears to be a prototype/experimental model that requires significant retraining with:
+
 - More parameters
 - More training epochs
 - Better training data

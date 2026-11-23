@@ -13,16 +13,7 @@
       {
         "sentence": "Hello, how are you?",
         "token_count": 8,
-        "tokens": [
-          "▁He",
-          "ll",
-          "o",
-          ",",
-          "▁how",
-          "▁are",
-          "▁you",
-          "?"
-        ],
+        "tokens": ["▁He", "ll", "o", ",", "▁how", "▁are", "▁you", "?"],
         "unk_count": 0,
         "decoded": "Hello, how are you?",
         "decode_matches": true
@@ -30,15 +21,7 @@
       {
         "sentence": "তুমি কেমন আছো?",
         "token_count": 7,
-        "tokens": [
-          "▁",
-          "তুমি",
-          "▁",
-          "কেমন",
-          "▁",
-          "আছো",
-          "?"
-        ],
+        "tokens": ["▁", "তুমি", "▁", "কেমন", "▁", "আছো", "?"],
         "unk_count": 3,
         "decoded": " ⁇   ⁇   ⁇ ?",
         "decode_matches": false
@@ -46,19 +29,7 @@
       {
         "sentence": "আমি NexusAI তৈরি করছি।",
         "token_count": 11,
-        "tokens": [
-          "▁",
-          "আমি",
-          "▁Ne",
-          "x",
-          "us",
-          "A",
-          "I",
-          "▁",
-          "তৈরি",
-          "▁",
-          "করছি।"
-        ],
+        "tokens": ["▁", "আমি", "▁Ne", "x", "us", "A", "I", "▁", "তৈরি", "▁", "করছি।"],
         "unk_count": 3,
         "decoded": " ⁇  NexusAI  ⁇   ⁇ ",
         "decode_matches": false
@@ -66,19 +37,7 @@
       {
         "sentence": "Hello, তুমি কেমন আছো?",
         "token_count": 11,
-        "tokens": [
-          "▁He",
-          "ll",
-          "o",
-          ",",
-          "▁",
-          "তুমি",
-          "▁",
-          "কেমন",
-          "▁",
-          "আছো",
-          "?"
-        ],
+        "tokens": ["▁He", "ll", "o", ",", "▁", "তুমি", "▁", "কেমন", "▁", "আছো", "?"],
         "unk_count": 3,
         "decoded": "Hello,  ⁇   ⁇   ⁇ ?",
         "decode_matches": false
@@ -86,14 +45,7 @@
       {
         "sentence": "Explain artificial intelligence বাংলায়।",
         "token_count": 6,
-        "tokens": [
-          "▁Expl",
-          "ain",
-          "▁artificial",
-          "▁intelligence",
-          "▁",
-          "বাংলায়।"
-        ],
+        "tokens": ["▁Expl", "ain", "▁artificial", "▁intelligence", "▁", "বাংলায়।"],
         "unk_count": 1,
         "decoded": "Explain artificial intelligence  ⁇ ",
         "decode_matches": false
@@ -101,14 +53,7 @@
       {
         "sentence": "Solve 25 × 4.",
         "token_count": 6,
-        "tokens": [
-          "▁Sol",
-          "ve",
-          "▁25",
-          "▁",
-          "×",
-          "▁4."
-        ],
+        "tokens": ["▁Sol", "ve", "▁25", "▁", "×", "▁4."],
         "unk_count": 1,
         "decoded": "Solve 25  ⁇  4.",
         "decode_matches": false
@@ -116,14 +61,7 @@
       {
         "sentence": "বাংলাদেশের রাজধানী ঢাকা।",
         "token_count": 6,
-        "tokens": [
-          "▁",
-          "বাংলাদেশের",
-          "▁",
-          "রাজধানী",
-          "▁",
-          "ঢাকা।"
-        ],
+        "tokens": ["▁", "বাংলাদেশের", "▁", "রাজধানী", "▁", "ঢাকা।"],
         "unk_count": 3,
         "decoded": " ⁇   ⁇   ⁇ ",
         "decode_matches": false
@@ -131,18 +69,7 @@
       {
         "sentence": "I want to build an advanced AI Brain.",
         "token_count": 10,
-        "tokens": [
-          "▁I",
-          "▁want",
-          "▁to",
-          "▁build",
-          "▁an",
-          "▁advanced",
-          "▁AI",
-          "▁Br",
-          "ain",
-          "."
-        ],
+        "tokens": ["▁I", "▁want", "▁to", "▁build", "▁an", "▁advanced", "▁AI", "▁Br", "ain", "."],
         "unk_count": 0,
         "decoded": "I want to build an advanced AI Brain.",
         "decode_matches": true

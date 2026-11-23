@@ -13,7 +13,12 @@ import {
   ModelMetadata,
   QuantizationLevel,
 } from './index';
-import { AIResponse as ResponseType, AIOperation, FinishReason, SafetyDecision } from '../core/types';
+import {
+  AIResponse as ResponseType,
+  AIOperation,
+  FinishReason,
+  SafetyDecision,
+} from '../core/types';
 
 /**
  * Local Model Adapter Implementation
@@ -165,10 +170,7 @@ export class LocalModelAdapter extends BaseModelAdapter {
 /**
  * Create a local model adapter for testing
  */
-export function createLocalModelAdapter(
-  modelId: string,
-  modelPath: string
-): LocalModelAdapter {
+export function createLocalModelAdapter(modelId: string, modelPath: string): LocalModelAdapter {
   const metadata: ModelMetadata = {
     id: modelId,
     name: modelId,

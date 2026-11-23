@@ -14,13 +14,13 @@ All dataset licenses verified against original authoritative sources. No changes
 
 ## A. LICENSE STATUS
 
-| Dataset | License | Commercial Eligibility | Attribution | Share-Alike | Status |
-|---------|---------|----------------------|-------------|------------|--------|
-| GSM8K | MIT | ✅ APPROVED | No | No | ✅ VERIFIED |
-| MATH | MIT | ✅ APPROVED | No | No | ✅ VERIFIED |
-| Dolly | CC BY-SA 3.0 | ⚠️ CONDITIONAL | Yes | Yes | ✅ VERIFIED |
-| Wikipedia | CC BY-SA 3.0 | ⚠️ CONDITIONAL | Yes | Yes | ✅ VERIFIED |
-| Alpaca | CC BY-NC 4.0 | ❌ NON-COMMERCIAL | Yes | No | ✅ VERIFIED |
+| Dataset   | License      | Commercial Eligibility | Attribution | Share-Alike | Status      |
+| --------- | ------------ | ---------------------- | ----------- | ----------- | ----------- |
+| GSM8K     | MIT          | ✅ APPROVED            | No          | No          | ✅ VERIFIED |
+| MATH      | MIT          | ✅ APPROVED            | No          | No          | ✅ VERIFIED |
+| Dolly     | CC BY-SA 3.0 | ⚠️ CONDITIONAL         | Yes         | Yes         | ✅ VERIFIED |
+| Wikipedia | CC BY-SA 3.0 | ⚠️ CONDITIONAL         | Yes         | Yes         | ✅ VERIFIED |
+| Alpaca    | CC BY-NC 4.0 | ❌ NON-COMMERCIAL      | Yes         | No          | ✅ VERIFIED |
 
 ---
 
@@ -37,14 +37,17 @@ All dataset licenses verified against original authoritative sources. No changes
 ## C. COMMERCIAL ELIGIBILITY
 
 **APPROVED (Unrestricted)**:
+
 - GSM8K (MIT)
 - MATH (MIT) - not collected but license verified
 
 **CONDITIONAL (Attribution + Share-Alike)**:
+
 - Dolly (CC BY-SA 3.0)
 - Wikipedia (CC BY-SA 3.0)
 
 **NON-COMMERCIAL**:
+
 - Alpaca (CC BY-NC 4.0)
 
 ---

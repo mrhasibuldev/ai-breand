@@ -60,17 +60,17 @@ Pass. `.github/workflows/ci.yml` performs frozen install, formatting, lint, type
 
 ## Validation results
 
-| Check | Result |
-|---|---|
-| Dependency install (`pnpm install --ignore-scripts`) | PASS |
-| Scoped formatting | PASS |
-| ESLint | PASS; 3 non-blocking `no-console` warnings |
-| Typecheck (all workspace packages/apps) | PASS |
-| Foundation tests | PASS — 5 tests |
-| Workspace build / Next.js build | PASS |
-| Secret scan | PASS |
-| Architecture guardrails | PASS |
-| `pnpm audit --audit-level=high` | PASS — no high findings; 1 moderate advisory remains |
+| Check                                                | Result                                               |
+| ---------------------------------------------------- | ---------------------------------------------------- |
+| Dependency install (`pnpm install --ignore-scripts`) | PASS                                                 |
+| Scoped formatting                                    | PASS                                                 |
+| ESLint                                               | PASS; 3 non-blocking `no-console` warnings           |
+| Typecheck (all workspace packages/apps)              | PASS                                                 |
+| Foundation tests                                     | PASS — 5 tests                                       |
+| Workspace build / Next.js build                      | PASS                                                 |
+| Secret scan                                          | PASS                                                 |
+| Architecture guardrails                              | PASS                                                 |
+| `pnpm audit --audit-level=high`                      | PASS — no high findings; 1 moderate advisory remains |
 
 ## Findings with severity
 

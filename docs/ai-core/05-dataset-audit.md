@@ -24,6 +24,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Format**: JSON array
 
 **Sample Content**:
+
 ```json
 [
   "ঢাকা কী?",
@@ -49,6 +50,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 ```
 
 **Language Distribution**:
+
 - Bengali: ~10 samples
 - English: ~6 samples
 - Mixed: ~3 samples
@@ -56,6 +58,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Usage**: Configured in `train_medium_model.py` as training dataset
 
 **Training Split** (19 samples):
+
 - Train: 15 samples (80%)
 - Validation: 2 samples (10%)
 - Test: 2 samples (10%)
@@ -77,6 +80,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Format**: JSON array with messages
 
 **Sample Content**:
+
 ```json
 [
   {
@@ -109,11 +113,13 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Usage**: Used by ML service to rebuild tokenizer vocabulary at runtime (line 233 in `main.py`)
 
 **Vocabulary Analysis** (VERIFIED from Python command):
+
 - Total messages: 1004 (502 conversations × 2 messages average)
 - Unique words: 3,463 words
 - Potential vocabulary size: 3,463+ tokens (much larger than current 74)
 
 **Quality Assessment** (Phase 3 Audit):
+
 - Empty messages: 0 (VERIFIED)
 - Duplicate conversations: 0 (VERIFIED)
 - Malformed conversations: 0 (VERIFIED)
@@ -209,6 +215,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Format**: Mixed format - strings and question/answer objects
 
 **Sample Structure**:
+
 - Lines 1-129: Simple strings (similar to synthetic data)
 - Lines 130+: Question/answer objects
 
@@ -229,6 +236,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Format**: Mixed format - strings and question/answer objects
 
 **Sample Structure**:
+
 - Lines 1-129: Simple strings (similar to synthetic data)
 - Lines 130+: Question/answer objects
 
@@ -281,11 +289,13 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Total Tokens**: 74 tokens (70 unique + 4 special tokens)
 
 **Sample Vocabulary** (first 20):
+
 ```
 <PAD>, <UNK>, <BOS>, <EOS>, is, করতে, আমি, পারি।, ঢাকা, নাম, i, can, you, what, the, capital, of, বাংলাদেশ, বাংলায়, কথা, বলতে
 ```
 
 **Characteristics**:
+
 - Mix of English and Bengali words
 - Many words include punctuation attached (e.g., "পারি।", "tasks.")
 - Extremely limited for a language model
@@ -317,12 +327,15 @@ This document provides an inventory of all training datasets in the AI Core, inc
 ### train_cleaned.json
 
 **Bengali Samples**: ~10 (52%)
+
 - Examples: "ঢাকা কী?", "আমার নাম NexusAI।", "কেমন আছ?"
 
 **English Samples**: ~6 (32%)
+
 - Examples: "I can have conversations...", "What is the capital of Bangladesh?"
 
 **Mixed Samples**: ~3 (16%)
+
 - Examples: Bengali sentences with English words
 
 **Assessment**: Reasonable language balance, but total count is too small
@@ -339,7 +352,8 @@ This document provides an inventory of all training datasets in the AI Core, inc
 
 **Problem**: Only 19 samples
 
-**Impact**: 
+**Impact**:
+
 - Cannot support 2000-token vocabulary
 - Model severely undertrained
 - Output quality is incoherent
@@ -353,6 +367,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Problem**: Very limited topic diversity
 
 **Topics Covered**:
+
 - Greetings
 - Identity
 - Capabilities
@@ -360,6 +375,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 - Thanks
 
 **Missing Topics**:
+
 - General knowledge
 - Science
 - History
@@ -409,6 +425,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Training Script**: `train_medium_model.py`
 
 **Preprocessing Steps**:
+
 1. Load JSON file
 2. Extract text strings
 3. Build vocabulary with min_freq=1
@@ -449,6 +466,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Evidence**: Insufficient data for conclusion
 
 **Possible Explanations**:
+
 - Intentional minimal dataset for testing
 - Data collection incomplete
 - Data file truncated accidentally
@@ -481,11 +499,13 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Split Method**: Simple sequential split (lines 109-115 in `train_with_v2.py`)
 
 **Split Distribution**:
+
 - Train: 401 conversations (80%)
 - Validation: 50 conversations (10%)
 - Test: 51 conversations (10%)
 
 **Data Leakage**: VERIFIED NO LEAKAGE
+
 - Train-Val overlap: 0 conversations (VERIFIED)
 - Train-Test overlap: 0 conversations (VERIFIED)
 - Val-Test overlap: 0 conversations (VERIFIED)
@@ -499,6 +519,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Problem**: Inference rebuilds tokenizer from train_v2.json but uses checkpoint vocab size
 
 **Current Inference Flow** (ml-service/main.py lines 228-234):
+
 1. Load checkpoint → extract vocab_size = 74
 2. Initialize tokenizer with vocab_size=74
 3. Build vocabulary from train_v2.json (502 conversations, 3,463 words)
@@ -506,6 +527,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 5. Result: Only top 74 most frequent words included
 
 **Consequence** (VERIFIED):
+
 - Bengali words (41 messages) EXCLUDED from inference tokenizer
 - Long-tail English words EXCLUDED from inference tokenizer
 - Checkpoint was trained on 74-token vocabulary from train_cleaned.json (mostly Bengali/English mix)
@@ -533,6 +555,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 ### train_with_v2.py Configuration Analysis
 
 **Dataset Conversion** (lines 29-40):
+
 - Converts conversations to "role: content" format
 - Example: "user: Hello assistant: Hello! I'm NexusAI..."
 - **Issue**: Flattens conversation structure, loses role information for next-token prediction
@@ -568,6 +591,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Actual Vocab Size**: 74 (due to insufficient data)
 
 **Training Configuration**:
+
 - Epochs: 5
 - Batch size: 4
 - Learning rate: 0.001
@@ -597,6 +621,7 @@ This document provides an inventory of all training datasets in the AI Core, inc
 **Expected Vocab Size**: 3,463+ (based on actual data analysis)
 
 **Training Configuration**:
+
 - Epochs: 3
 - Batch size: 2
 - Learning rate: 0.001
@@ -615,18 +640,18 @@ This document provides an inventory of all training datasets in the AI Core, inc
 
 ## Dataset Summary Table
 
-| Dataset | Path | Samples | Format | Used for Training | Used for Inference | Vocab Potential |
-|---------|------|---------|--------|-------------------|-------------------|-----------------|
-| train_cleaned.json | v1.0_cleaned/ | 19 | Strings | YES (current) | NO | 74 tokens |
-| train_v2.json | data/ | 502 | Conversations | NO (alternative script) | YES (tokenizer rebuild) | 3,463+ tokens |
-| v1.0/train.json | v1.0/ | 19 | Strings | NO | NO | 74 tokens |
-| v1.0/validation.json | v1.0/ | 2 | Strings | NO | NO | UNKNOWN |
-| v1.0/test.json | v1.0/ | 3 | Strings | NO | NO | UNKNOWN |
-| conversational_data.json | data/ | 28 | UNKNOWN | NO | NO | UNKNOWN |
-| merged_train.json | data/ | 167 | Mixed | NO | NO | UNKNOWN |
-| train_final.json | data/ | 223 | Mixed | NO | NO | UNKNOWN |
-| synthetic/train.json | synthetic/ | 148 | Strings | NO | NO | UNKNOWN |
-| conversational_pairs.json | v1.0_cleaned/ | 17 | UNKNOWN | NO | NO | UNKNOWN |
+| Dataset                   | Path          | Samples | Format        | Used for Training       | Used for Inference      | Vocab Potential |
+| ------------------------- | ------------- | ------- | ------------- | ----------------------- | ----------------------- | --------------- |
+| train_cleaned.json        | v1.0_cleaned/ | 19      | Strings       | YES (current)           | NO                      | 74 tokens       |
+| train_v2.json             | data/         | 502     | Conversations | NO (alternative script) | YES (tokenizer rebuild) | 3,463+ tokens   |
+| v1.0/train.json           | v1.0/         | 19      | Strings       | NO                      | NO                      | 74 tokens       |
+| v1.0/validation.json      | v1.0/         | 2       | Strings       | NO                      | NO                      | UNKNOWN         |
+| v1.0/test.json            | v1.0/         | 3       | Strings       | NO                      | NO                      | UNKNOWN         |
+| conversational_data.json  | data/         | 28      | UNKNOWN       | NO                      | NO                      | UNKNOWN         |
+| merged_train.json         | data/         | 167     | Mixed         | NO                      | NO                      | UNKNOWN         |
+| train_final.json          | data/         | 223     | Mixed         | NO                      | NO                      | UNKNOWN         |
+| synthetic/train.json      | synthetic/    | 148     | Strings       | NO                      | NO                      | UNKNOWN         |
+| conversational_pairs.json | v1.0_cleaned/ | 17      | UNKNOWN       | NO                      | NO                      | UNKNOWN         |
 
 ## Recommendations
 

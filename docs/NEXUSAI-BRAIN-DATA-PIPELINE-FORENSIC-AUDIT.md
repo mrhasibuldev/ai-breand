@@ -32,6 +32,7 @@ Users experience poor responses because:
 - **No Context:** No conversation memory or retrieval from knowledge base
 
 The Chat says "not enough data" because:
+
 - File: `packages/ai-core/ml-service/main.py` lines 307, 311, 559, 562, 565, 568
 - Trigger: When neural model output is empty, repeats input, or too short
 - This is a **hardcoded fallback**, not a retrieval failure
@@ -66,6 +67,7 @@ ELSE:
 ```
 
 **Missing:**
+
 - NO knowledge retrieval during chat
 - NO RAG system activation
 - NO autonomous data integration
@@ -77,15 +79,15 @@ ELSE:
 
 ## 4. Data Sources
 
-| Source | File | Status | Connected? | Evidence |
-|---|---|---|---|---|
-| Synthetic Dataset | `data/synthetic/train.json` | EXISTS (186 samples) | YES (used for training) | Verified |
-| Synthetic Validation | `data/synthetic/validation.json` | EXISTS (50 samples) | YES (used for training) | Verified |
-| Public Dataset v1.0 | `data/public_datasets/v1.0/train.json` | EXISTS (20 samples) | NO (not used) | Verified |
-| Public Cleaned Dataset | `data/public_datasets/v1.0_cleaned/` | EXISTS | NO (not used) | Verified |
-| Bengali-English Mixed | `data/public_datasets/bengali_english_mixed.json` | EXISTS | NO (not used) | Verified |
-| User Sample Data | `data/user_data/sample_dataset.json` | EXISTS | NO (not used) | Verified |
-| Autonomous Collection | `data/autonomous/` | DIRECTORY DOES NOT EXIST | N/A | Verified |
+| Source                 | File                                              | Status                   | Connected?              | Evidence |
+| ---------------------- | ------------------------------------------------- | ------------------------ | ----------------------- | -------- |
+| Synthetic Dataset      | `data/synthetic/train.json`                       | EXISTS (186 samples)     | YES (used for training) | Verified |
+| Synthetic Validation   | `data/synthetic/validation.json`                  | EXISTS (50 samples)      | YES (used for training) | Verified |
+| Public Dataset v1.0    | `data/public_datasets/v1.0/train.json`            | EXISTS (20 samples)      | NO (not used)           | Verified |
+| Public Cleaned Dataset | `data/public_datasets/v1.0_cleaned/`              | EXISTS                   | NO (not used)           | Verified |
+| Bengali-English Mixed  | `data/public_datasets/bengali_english_mixed.json` | EXISTS                   | NO (not used)           | Verified |
+| User Sample Data       | `data/user_data/sample_dataset.json`              | EXISTS                   | NO (not used)           | Verified |
+| Autonomous Collection  | `data/autonomous/`                                | DIRECTORY DOES NOT EXIST | N/A                     | Verified |
 
 **Total Training Data:** 186 samples (synthetic) + 50 validation = 236 samples total
 
@@ -95,16 +97,16 @@ ELSE:
 
 ## 5. Data Collection
 
-| Component | File | Status | Actually Connected? | Tested? | Verified? |
-|---|---|---|---|---|---|
-| ETL Pipeline | `data/etl_pipeline.py` | EXISTS (310 lines) | NO | NO | NO |
-| Autonomous Collector | `data/autonomous_collector.py` | EXISTS (441 lines) | NO | NO | NO |
-| Public Data Collector | `data/public_data_collector.py` | EXISTS | NO | NO | NO |
-| Data Cleaner | `data/data_cleaner.py` | EXISTS | NO | NO | NO |
-| Quality Analyzer | `data/quality_analyzer.py` | EXISTS | NO | NO | NO |
-| Pipeline Orchestrator | `data/pipeline_orchestrator.py` | EXISTS (476 lines) | NO | NO | NO |
-| Self-Improving Generator | `data/self_improving_generator.py` | EXISTS (492 lines) | NO | NO | NO |
-| RAG System | `data/rag_system.py` | EXISTS (344 lines) | NO | NO | NO |
+| Component                | File                               | Status             | Actually Connected? | Tested? | Verified? |
+| ------------------------ | ---------------------------------- | ------------------ | ------------------- | ------- | --------- |
+| ETL Pipeline             | `data/etl_pipeline.py`             | EXISTS (310 lines) | NO                  | NO      | NO        |
+| Autonomous Collector     | `data/autonomous_collector.py`     | EXISTS (441 lines) | NO                  | NO      | NO        |
+| Public Data Collector    | `data/public_data_collector.py`    | EXISTS             | NO                  | NO      | NO        |
+| Data Cleaner             | `data/data_cleaner.py`             | EXISTS             | NO                  | NO      | NO        |
+| Quality Analyzer         | `data/quality_analyzer.py`         | EXISTS             | NO                  | NO      | NO        |
+| Pipeline Orchestrator    | `data/pipeline_orchestrator.py`    | EXISTS (476 lines) | NO                  | NO      | NO        |
+| Self-Improving Generator | `data/self_improving_generator.py` | EXISTS (492 lines) | NO                  | NO      | NO        |
+| RAG System               | `data/rag_system.py`               | EXISTS (344 lines) | NO                  | NO      | NO        |
 
 **Finding:** All pipeline code exists but **none are connected to the actual Chat Brain**. They are isolated modules that are never called during chat inference.
 
@@ -112,14 +114,14 @@ ELSE:
 
 ## 6. Data Measurements
 
-| Dataset | Source | Records | Tokens | Size | Used for Training? | Used for Retrieval? |
-|---|---|---:|---:|---:|---|---|
-| train.json | synthetic | 186 | ~2,000 | 5KB | YES | NO |
-| validation.json | synthetic | 50 | ~500 | 1KB | YES | NO |
-| v1.0/train.json | public | 20 | ~200 | 1KB | NO | NO |
-| v1.0_cleaned/ | public | ~40 | ~400 | 2KB | NO | NO |
-| bengali_english_mixed.json | public | ~30 | ~300 | 1KB | NO | NO |
-| sample_dataset.json | user | ~10 | ~100 | 0.5KB | NO | NO |
+| Dataset                    | Source    | Records | Tokens |  Size | Used for Training? | Used for Retrieval? |
+| -------------------------- | --------- | ------: | -----: | ----: | ------------------ | ------------------- |
+| train.json                 | synthetic |     186 | ~2,000 |   5KB | YES                | NO                  |
+| validation.json            | synthetic |      50 |   ~500 |   1KB | YES                | NO                  |
+| v1.0/train.json            | public    |      20 |   ~200 |   1KB | NO                 | NO                  |
+| v1.0_cleaned/              | public    |     ~40 |   ~400 |   2KB | NO                 | NO                  |
+| bengali_english_mixed.json | public    |     ~30 |   ~300 |   1KB | NO                 | NO                  |
+| sample_dataset.json        | user      |     ~10 |   ~100 | 0.5KB | NO                 | NO                  |
 
 **Total Training Samples:** 236  
 **Total Available Samples:** ~336  
@@ -142,6 +144,7 @@ ELSE:
 7. **No Question-Answer Pairs:** Only 15 QA pairs out of 186 samples
 
 **Data is NOT suitable for conversational AI** because:
+
 - Lacks dialogue structure
 - Lacks real-world knowledge
 - Lacks variety
@@ -170,6 +173,7 @@ Loaded by ML Service at startup
 ```
 
 **Missing Connections:**
+
 - ETL pipeline output → NOT connected to training
 - Public datasets → NOT connected to training
 - Autonomous collection → NOT connected to training
@@ -183,28 +187,28 @@ Loaded by ML Service at startup
 
 **Status:** NOT IMPLEMENTED
 
-| Component | Status | Evidence |
-|---|---|---|
-| RAG System | Code exists (`rag_system.py`) | File exists but never imported/loaded |
-| Vector Store | Code exists (in-memory) | Never initialized during chat |
-| Embedding Model | Code exists (SimpleEmbedding) | Never used in inference |
-| Retrieval Function | Code exists (`rag_system.retrieve()`) | Never called in chat flow |
-| Context Injection | Code exists (`rag_system.augment_prompt()`) | Never used |
+| Component          | Status                                      | Evidence                              |
+| ------------------ | ------------------------------------------- | ------------------------------------- |
+| RAG System         | Code exists (`rag_system.py`)               | File exists but never imported/loaded |
+| Vector Store       | Code exists (in-memory)                     | Never initialized during chat         |
+| Embedding Model    | Code exists (SimpleEmbedding)               | Never used in inference               |
+| Retrieval Function | Code exists (`rag_system.retrieve()`)       | Never called in chat flow             |
+| Context Injection  | Code exists (`rag_system.augment_prompt()`) | Never used                            |
 
 **Chat Trace for Knowledge Question:**
 
 User: "What is Bangladesh?"
-  ↓
+↓
 Chat UI → ML Service /orchestrate
-  ↓
+↓
 Intent classification: GENERAL_QUESTION
-  ↓
+↓
 Routes to NEURAL_MODEL
-  ↓
+↓
 SmallTransformer.generate(prompt="What is Bangladesh?")
-  ↓
+↓
 Model fails (poor output)
-  ↓
+↓
 Returns: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 
 **KNOWLEDGE RETRIEVAL: NOT IMPLEMENTED**
@@ -256,6 +260,7 @@ Returns: "দুঃখিত, এই বিষয়টি উত্তর দ�
 **Exact Source:** `packages/ai-core/ml-service/main.py`
 
 **Occurrences:**
+
 - Line 307: Inference endpoint fallback
 - Line 311: Inference endpoint fallback (repetition)
 - Line 559: Orchestrate endpoint fallback (empty)
@@ -264,12 +269,14 @@ Returns: "দুঃখিত, এই বিষয়টি উত্তর দ�
 - Line 568: Orchestrate endpoint fallback (poor quality)
 
 **Trigger Conditions:**
+
 1. Model output is empty string
 2. Model output repeats input exactly
 3. Model output is shorter than 3 characters
 4. Model output is similar to input (overlap detected)
 
 **Why it Triggers:**
+
 - Training data is too small (186 samples)
 - Model has insufficient knowledge
 - Model cannot generate meaningful responses
@@ -332,6 +339,7 @@ Result: FAIL
 ## 13. Root Causes
 
 ### CRITICAL #1: Training Data is Too Small
+
 - **What:** Model trained on only 186 synthetic samples
 - **Where:** `data/synthetic/train.json` only
 - **Why:** Training pipeline hardcoded to use synthetic data
@@ -340,6 +348,7 @@ Result: FAIL
 - **Dependencies:** Data collection pipeline connection
 
 ### CRITICAL #2: No Knowledge Retrieval During Chat
+
 - **What:** RAG system exists but is never loaded or used
 - **Where:** `main.py` line 325-328: RAG check exists but rag_loaded = false
 - **Why:** RAG never initialized, no processed data available
@@ -348,6 +357,7 @@ Result: FAIL
 - **Dependencies:** Processed data, embedding generation
 
 ### CRITICAL #3: Autonomous Pipeline Not Connected
+
 - **What:** ETL/autonomous collectors exist but isolated
 - **Where:** All in `data/` directory, never called by ML service
 - **Why:** ML service doesn't import or use them
@@ -356,6 +366,7 @@ Result: FAIL
 - **Dependencies:** Pipeline orchestration, scheduling
 
 ### CRITICAL #4: Hardcoded Fallback on Model Failure
+
 - **What:** System immediately shows "not enough data" instead of attempting retrieval
 - **Where:** `main.py` lines 559-568
 - **Why:** Designed as safety fallback, but prevents knowledge retrieval attempt
@@ -364,6 +375,7 @@ Result: FAIL
 - **Dependencies:** Knowledge retrieval system
 
 ### HIGH #5: Public Datasets Not Used
+
 - **What:** 100+ samples in public datasets not used for training
 - **Where:** `data/public_datasets/v1.0/` and related
 - **Why:** Training pipeline hardcoded to synthetic data only
@@ -372,6 +384,7 @@ Result: FAIL
 - **Dependencies:** Dataset merging, quality filtering
 
 ### HIGH #6: No Conversation Memory
+
 - **What:** No context maintained across turns
 - **Where:** `main.py` line 58: conversation_contexts exists but not used for retrieval
 - **Why:** Context stored but not passed to model for context-aware generation
@@ -380,6 +393,7 @@ Result: FAIL
 - **Dependencies:** Prompt engineering
 
 ### MEDIUM #7: Model Architecture Too Small
+
 - **What:** d_model=64, n_layers=2, n_heads=2 (very small)
 - **Where:** `main.py` line 150-157
 - **Why:** Designed for testing, not production
@@ -388,6 +402,7 @@ Result: FAIL
 - **Dependencies:** Training time, compute resources
 
 ### MEDIUM #8: No Data Quality Filtering
+
 - **What:** Quality analyzer exists but not used
 - **Where:** `data/quality_analyzer.py`
 - **Why:** Not integrated into training pipeline
@@ -399,32 +414,34 @@ Result: FAIL
 
 ## 14. Missing Components
 
-| Component | Status | Impact |
-|---|---|---|
-| Real Data Collection | MISSING (only synthetic) | CRITICAL |
-| Web Crawling | MISSING | HIGH |
-| Automated Scheduling | MISSING | HIGH |
-| Dataset Versioning | MISSING | MEDIUM |
-| Data Quality Pipeline | CODE EXISTS, NOT INTEGRATED | HIGH |
-| Knowledge Indexing | MISSING | CRITICAL |
-| Vector Database | CODE EXISTS, NOT INTEGRATED | CRITICAL |
-| Retrieval During Chat | MISSING | CRITICAL |
-| Conversation Memory | PARTIAL (stored but not used) | HIGH |
-| Automatic Retraining | MISSING | HIGH |
-| Data-Augmented Training | MISSING | MEDIUM |
-| Real-World Knowledge | MISSING | CRITICAL |
+| Component               | Status                        | Impact   |
+| ----------------------- | ----------------------------- | -------- |
+| Real Data Collection    | MISSING (only synthetic)      | CRITICAL |
+| Web Crawling            | MISSING                       | HIGH     |
+| Automated Scheduling    | MISSING                       | HIGH     |
+| Dataset Versioning      | MISSING                       | MEDIUM   |
+| Data Quality Pipeline   | CODE EXISTS, NOT INTEGRATED   | HIGH     |
+| Knowledge Indexing      | MISSING                       | CRITICAL |
+| Vector Database         | CODE EXISTS, NOT INTEGRATED   | CRITICAL |
+| Retrieval During Chat   | MISSING                       | CRITICAL |
+| Conversation Memory     | PARTIAL (stored but not used) | HIGH     |
+| Automatic Retraining    | MISSING                       | HIGH     |
+| Data-Augmented Training | MISSING                       | MEDIUM   |
+| Real-World Knowledge    | MISSING                       | CRITICAL |
 
 ---
 
 ## 15. Fix Roadmap
 
 ### PHASE A: Connect Existing Data (CRITICAL)
-1. Update training pipeline to use `data/public_datasets/v1.0/` 
+
+1. Update training pipeline to use `data/public_datasets/v1.0/`
 2. Merge synthetic + public datasets
 3. Run quality analyzer to filter bad samples
 4. Retrain model with expanded dataset (~300 samples)
 
 ### PHASE B: Enable Knowledge Retrieval (CRITICAL)
+
 1. Generate embeddings from training data
 2. Initialize RAG system at ML service startup
 3. Load processed data into vector store
@@ -432,6 +449,7 @@ Result: FAIL
 5. Remove hardcoded fallback, use retrieval first
 
 ### PHASE C: Integrate Autonomous Pipeline (HIGH)
+
 1. Import pipeline modules into ML service
 2. Run autonomous collector to generate diverse data
 3. Add quality filtering
@@ -439,24 +457,28 @@ Result: FAIL
 5. Schedule automatic data collection
 
 ### PHASE D: Add Conversation Memory (HIGH)
+
 1. Use stored conversation_contexts
 2. Inject recent history into model input
 3. Implement context window management
 4. Add conversation summary for long threads
 
 ### PHASE E: Model Improvement (MEDIUM)
+
 1. Increase model size (d_model=128, n_layers=4)
 2. Add more training epochs
 3. Implement learning rate scheduling
 4. Add early stopping
 
 ### PHASE F: Data Collection Expansion (MEDIUM)
+
 1. Implement web data collection (safe sources)
 2. Add document import (PDF, TXT)
 3. Create knowledge base update interface
 4. Add data versioning
 
 ### PHASE G: Continuous Learning (LOW)
+
 1. Schedule automatic retraining
 2. Implement incremental training
 3. Add model versioning
@@ -467,28 +489,33 @@ Result: FAIL
 ## 16. Risks
 
 ### Technical Risks
+
 - **Model Collapse:** Retraining small model with poor data may degrade performance
 - **Memory Issues:** Vector store in memory may not scale
 - **Import Errors:** Pipeline modules have import path issues
 - **Training Time:** Larger models require more compute
 
 ### Data Risks
+
 - **Quality Control:** Public datasets may contain errors
 - **Bias:** Synthetic data may have systematic biases
 - **Copyright:** Public datasets may have licensing issues
 - **Consistency:** Mixed languages may confuse model
 
 ### Performance Risks
+
 - **Latency:** Retrieval adds overhead to chat response
 - **Concurrency:** In-memory vector store not thread-safe
 - **Scalability:** Current architecture not production-ready
 
 ### Legal/Licensing Risks
+
 - **Data Usage:** Public datasets may have unknown licenses
 - **Crawling:** Web scraping may violate ToS
 - **Content:** Generated content may need attribution
 
 ### Architectural Risks
+
 - **Coupling:** Hardcoded responses make system brittle
 - **Maintainability:** Multiple disconnected systems
 - **Testing:** No integration tests for pipeline
@@ -522,25 +549,25 @@ Result: FAIL
 
 ## 18. Final Status Table
 
-| System | Status | Evidence |
-|---|---|---|
-| Data Sources | PARTIAL | Synthetic exists, public exists but unused |
-| Data Collection | CODE ONLY | Code exists but not executed |
-| Data Storage | LOCAL | Files exist in `data/` directories |
-| Data Cleaning | CODE ONLY | Code exists but not used |
-| Deduplication | CODE ONLY | Code exists but not used |
-| Dataset Generation | CODE ONLY | Autonomous collector exists but not run |
-| Training Pipeline | WORKING | Trains on synthetic data only |
-| Knowledge Store | CODE ONLY | RAG system exists but not loaded |
-| Retrieval | NOT IMPLEMENTED | Never called during chat |
-| Transformer | WORKING | Small model trained on 186 samples |
-| Inference | WORKING | Model generates responses (poor quality) |
-| Brain Orchestrator | WORKING | Routes to model or hardcoded responses |
-| Chat Integration | WORKING | UI calls ML service correctly |
-| Conversation Memory | PARTIAL | Stored but not used for generation |
-| Continuous Updates | NOT IMPLEMENTED | No scheduling or automation |
-| Automatic Retraining | NOT IMPLEMENTED | Manual process only |
-| End-to-End Knowledge Flow | BROKEN | No path from data to chat |
+| System                    | Status          | Evidence                                   |
+| ------------------------- | --------------- | ------------------------------------------ |
+| Data Sources              | PARTIAL         | Synthetic exists, public exists but unused |
+| Data Collection           | CODE ONLY       | Code exists but not executed               |
+| Data Storage              | LOCAL           | Files exist in `data/` directories         |
+| Data Cleaning             | CODE ONLY       | Code exists but not used                   |
+| Deduplication             | CODE ONLY       | Code exists but not used                   |
+| Dataset Generation        | CODE ONLY       | Autonomous collector exists but not run    |
+| Training Pipeline         | WORKING         | Trains on synthetic data only              |
+| Knowledge Store           | CODE ONLY       | RAG system exists but not loaded           |
+| Retrieval                 | NOT IMPLEMENTED | Never called during chat                   |
+| Transformer               | WORKING         | Small model trained on 186 samples         |
+| Inference                 | WORKING         | Model generates responses (poor quality)   |
+| Brain Orchestrator        | WORKING         | Routes to model or hardcoded responses     |
+| Chat Integration          | WORKING         | UI calls ML service correctly              |
+| Conversation Memory       | PARTIAL         | Stored but not used for generation         |
+| Continuous Updates        | NOT IMPLEMENTED | No scheduling or automation                |
+| Automatic Retraining      | NOT IMPLEMENTED | Manual process only                        |
+| End-to-End Knowledge Flow | BROKEN          | No path from data to chat                  |
 
 ---
 

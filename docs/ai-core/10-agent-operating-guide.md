@@ -53,7 +53,8 @@
 
 **MANDATORY**: Do NOT trust historical reports without verification.
 
-**Action**: 
+**Action**:
+
 - Inspect actual source code before making changes
 - Verify file paths exist before referencing them
 - Verify function signatures before calling them
@@ -68,6 +69,7 @@
 **MANDATORY**: Always distinguish between verification types.
 
 **Evidence Types**:
+
 - **VERIFIED**: Runtime-tested or direct file inspection confirmed
 - **SOURCE-INSPECTED**: Code inspected but not runtime tested
 - **UNKNOWN**: No evidence available
@@ -83,6 +85,7 @@
 **MANDATORY**: Investigate the root cause before implementing fixes.
 
 **Action**:
+
 - Trace the problem through the code
 - Identify the actual cause
 - Understand dependencies
@@ -97,6 +100,7 @@
 **MANDATORY**: Request authorization before making changes outside the current scope.
 
 **Action**:
+
 - If a task is not in the authorized scope, ask for authorization
 - Clearly explain what you want to do and why
 - Wait for explicit approval before proceeding
@@ -110,6 +114,7 @@
 **MANDATORY**: Never train or fine-tune a model unless explicitly authorized.
 
 **Prohibited Actions**:
+
 - Running training scripts
 - Fine-tuning existing models
 - Generating new checkpoints
@@ -124,6 +129,7 @@
 **MANDATORY**: Never create, overwrite, delete, or modify checkpoint files.
 
 **Prohibited Actions**:
+
 - Modifying `.pt` files
 - Deleting checkpoint directories
 - Regenerating checkpoints
@@ -138,6 +144,7 @@
 **MANDATORY**: Never modify training datasets unless explicitly authorized.
 
 **Prohibited Actions**:
+
 - Modifying `train_cleaned.json`
 - Modifying `train_v2.json`
 - Adding new dataset files
@@ -153,6 +160,7 @@
 **MANDATORY**: Never modify database schemas or perform database writes without explicit authorization.
 
 **Prohibited Actions**:
+
 - Running migrations
 - Modifying migration files
 - Creating new tables
@@ -170,7 +178,8 @@
 
 **Known User Change**: `cookies.txt` is modified (pre-existing)
 
-**Action**: 
+**Action**:
+
 - Always check Git status before making changes
 - Preserve all pre-existing modifications
 - Do not "clean up" unrelated files
@@ -184,6 +193,7 @@
 **MANDATORY**: Never commit, push, pull, reset, or stash Git changes unless explicitly authorized.
 
 **Prohibited Actions**:
+
 - `git commit`
 - `git push`
 - `git pull` (unless authorized)
@@ -200,6 +210,7 @@
 **MANDATORY**: After each authorized task, update the relevant documentation.
 
 **Required Updates**:
+
 - Update `08-audit-history.md` with new audit entry
 - Update `07-known-issues.md` if issues are resolved or discovered
 - Update relevant architecture documentation if changes were made
@@ -215,6 +226,7 @@
 **MANDATORY**: Never claim tests passed unless they were actually run and results inspected.
 
 **Action**:
+
 - Only report test results you actually observed
 - Include actual output or logs
 - Mark tests as NOT TESTED if they were not executed
@@ -274,6 +286,7 @@ These actions may be authorized for specific tasks:
 **Action**: Read relevant documentation files.
 
 **Files to Check**:
+
 - `docs/ai-core/README.md` (always)
 - `docs/ai-core/07-known-issues.md` (if relevant)
 - `docs/ai-core/08-audit-history.md` (if relevant)
@@ -301,7 +314,8 @@ These actions may be authorized for specific tasks:
 
 **Action**: Document your findings in the appropriate documentation file.
 
-**Location**: 
+**Location**:
+
 - New findings: Update relevant documentation file
 - New issues: Add to `07-known-issues.md`
 - Completed audit: Add entry to `08-audit-history.md`
@@ -334,6 +348,7 @@ These actions may be authorized for specific tasks:
 **MANDATORY**: Always check Git status before starting work.
 
 **Command**:
+
 ```bash
 git status --short --branch
 ```
@@ -349,6 +364,7 @@ git status --short --branch
 **MANDATORY**: Always check Git status after completing work.
 
 **Command**:
+
 ```bash
 git status --short --branch
 ```
@@ -401,6 +417,7 @@ git status --short --branch
 **Authorization**: ALWAYS AUTHORIZED
 
 **Requirements**:
+
 - Read existing documentation first
 - Do not duplicate existing documentation
 - Cross-reference related documents
@@ -416,6 +433,7 @@ git status --short --branch
 **Authorization**: Typically AUTHORIZED for read-only investigation
 
 **Requirements**:
+
 - Read documentation first
 - Inspect actual code
 - Distinguish evidence types
@@ -431,6 +449,7 @@ git status --short --branch
 **Authorization**: NOT AUTHORIZED (current phase)
 
 **Requirements**:
+
 - Not applicable in current documentation-only phase
 
 **Git Status**: N/A
@@ -442,6 +461,7 @@ git status --short --branch
 ### When to Ask for Clarification
 
 Ask for clarification if:
+
 - The task description is unclear
 - You cannot find a referenced file
 - Documentation contradicts source code
@@ -451,6 +471,7 @@ Ask for clarification if:
 ### When to Report Issues
 
 Report issues if:
+
 - You encounter an error you cannot resolve
 - Git status shows unexpected changes
 - You cannot proceed due to a blocker
@@ -463,6 +484,7 @@ Report issues if:
 ### Documentation Quality
 
 All documentation must:
+
 - Use actual file paths from the repository
 - Include line numbers when referencing code
 - Distinguish verified from unverified information
@@ -473,6 +495,7 @@ All documentation must:
 ### Investigation Quality
 
 All investigations must:
+
 - Be evidence-based
 - Distinguish source-code from runtime evidence
 - Mark unknowns explicitly
@@ -486,6 +509,7 @@ All investigations must:
 **Phase**: DOCUMENTATION ONLY
 
 **Authorized Actions**:
+
 - ✅ Reading source code
 - ✅ Inspecting Git status
 - ✅ Creating documentation
@@ -493,6 +517,7 @@ All investigations must:
 - ✅ Investigating code (read-only)
 
 **Prohibited Actions**:
+
 - ❌ Modifying application code
 - ❌ Modifying Python model code
 - ❌ Modifying training scripts
@@ -560,6 +585,7 @@ If you violate these rules:
 3. **DO NOT** attempt to fix violations without guidance
 
 Violations can cause:
+
 - Loss of user data
 - Corruption of model checkpoints
 - Breakage of application functionality
@@ -570,6 +596,7 @@ Violations can cause:
 ## Updates
 
 This guide should be updated when:
+
 - New authorization is granted
 - New mandatory rules are established
 - Process changes are made

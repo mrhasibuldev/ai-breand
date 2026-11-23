@@ -5,6 +5,7 @@ This directory contains comprehensive technical documentation for the NexusAI ap
 ## Documentation Index
 
 ### Core Documentation
+
 1. **[01_PROJECT_OVERVIEW.md](./01_PROJECT_OVERVIEW.md)** - What NexusAI is, capabilities, tech stack, and architecture overview
 2. **[02_CODEBASE_STRUCTURE.md](./02_CODEBASE_STRUCTURE.md)** - Folder/file structure with explanations
 3. **[03_SYSTEM_ARCHITECTURE.md](./03_SYSTEM_ARCHITECTURE.md)** - System architecture with Mermaid diagrams
@@ -17,6 +18,7 @@ This directory contains comprehensive technical documentation for the NexusAI ap
 10. **[10_DEVELOPER_SETUP.md](./10_DEVELOPER_SETUP.md)** - Setup guide for new developers
 
 ### Advanced Documentation
+
 11. **[11_DATA_FLOWS_AND_WORKFLOWS.md](./11_DATA_FLOWS_AND_WORKFLOWS.md)** - User workflow walkthroughs
 12. **[12_TESTING_AND_QA.md](./12_TESTING_AND_QA.md)** - Testing coverage and verification
 13. **[13_TECHNICAL_DEBT_AND_LIMITATIONS.md](./13_TECHNICAL_DEBT_AND_LIMITATIONS.md)** - Known issues and technical debt
@@ -26,11 +28,13 @@ This directory contains comprehensive technical documentation for the NexusAI ap
 ## Quick Start
 
 For new developers, start with:
+
 1. [10_DEVELOPER_SETUP.md](./10_DEVELOPER_SETUP.md) - Get the development environment running
 2. [01_PROJECT_OVERVIEW.md](./01_PROJECT_OVERVIEW.md) - Understand the project
 3. [03_SYSTEM_ARCHITECTURE.md](./03_SYSTEM_ARCHITECTURE.md) - Learn the architecture
 
 For feature development:
+
 1. [05_BACKEND_API_REFERENCE.md](./05_BACKEND_API_REFERENCE.md) - API endpoints
 2. [06_DATABASE_GUIDE.md](./06_DATABASE_GUIDE.md) - Database schema
 3. [04_FRONTEND_GUIDE.md](./04_FRONTEND_GUIDE.md) - Frontend components

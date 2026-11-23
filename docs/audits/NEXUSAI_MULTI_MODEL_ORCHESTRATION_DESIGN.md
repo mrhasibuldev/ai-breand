@@ -1,17 +1,21 @@
 # NexusAI Multi-Model Orchestration Design (PROPOSED)
+
 Date: 2026-11-17
 
 ## Existing (VERIFIED)
+
 - model_registry.py: validated load, sha gates, strict state-dict, status lifecycle
 - model_router.py: intent detect → deterministic handlers OR neural route,
   provenance trace, neural_only flag, fallback labeling
 - ml-service: /orchestrate /inference /metrics /eval — live-verified
 
 ## Partially implemented
+
 - multi-model registry structure exists but only 1 generative model
 - deterministic handlers (identity/math/greeting) — labeled, not neural
 
 ## Proposed (NOT built)
+
 ```
 NexusAI Core
  └─ Intelligent Router (intent+lang+confidence)
@@ -21,6 +25,7 @@ NexusAI Core
      └─ Core-04 knowledge (future)
  └─ Unified Response Engine (provenance+validation+fallback)
 ```
+
 - task classifier: rule-based first (current), neural later
 - inter-model: shared context protocol {turn_id, lang, intent, history_ref}
 - output validation: safety_guard + per-model eval gates

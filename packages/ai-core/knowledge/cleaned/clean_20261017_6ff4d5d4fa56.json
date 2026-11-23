@@ -12,9 +12,7 @@
   "processing_metadata": {
     "extraction_method": "file_reader",
     "deduplication_status": "unique",
-    "quality_flags": [
-      "too_short"
-    ],
+    "quality_flags": ["too_short"],
     "processing_time_ms": 2.827,
     "document_hash": "6ff4d5d4fa5607a7e6dee160a28a3f4ecf53b4e2bcba83094cf53413660372b4"
   },

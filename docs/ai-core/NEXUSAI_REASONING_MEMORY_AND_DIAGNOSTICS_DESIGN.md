@@ -20,28 +20,32 @@ This document provides detailed design specifications for the three core intelli
 #### Problem Decomposer
 
 **Interface**:
+
 ```python
 class ProblemDecomposer:
     def decompose(self, problem: str) -> List[SubProblem]:
         """
         Decompose problem into sub-problems.
-        
+
         Returns:
             List of sub-problems with dependencies
         """
 ```
 
 **Implementation Strategy**:
+
 - **Primary**: Rule-based templates for common problem types
 - **Secondary**: Neural classification for novel problems
 - **Fallback**: Treat as single sub-problem
 
 **Template Examples**:
+
 - Math: "Calculate X op Y" → ["Calculate X op Y"]
 - Multi-step: "Calculate X op Y then add Z" → ["Calculate X op Y", "Add Z to result"]
 - Planning: "Plan a trip to X" → ["Research destination", "Find flights", "Book accommodation", "Create itinerary"]
 
 **Data Structures**:
+
 ```python
 @dataclass
 class SubProblem:
@@ -54,24 +58,27 @@ class SubProblem:
 #### Hypothesis Generator
 
 **Interface**:
+
 ```python
 class HypothesisGenerator:
     def generate_hypotheses(self, problem: str, max_hypotheses: int = 5) -> List[Hypothesis]:
         """
         Generate multiple hypotheses for a problem.
-        
+
         Returns:
             List of hypotheses with confidence scores
         """
 ```
 
 **Implementation**:
+
 - **Method**: Neural generation (language model)
 - **Prompt Engineering**: "Generate 5 possible explanations for: {problem}"
 - **Deduplication**: Remove similar hypotheses
 - **Scoring**: Initial confidence based on generation probability
 
 **Data Structures**:
+
 ```python
 @dataclass
 class Hypothesis:
@@ -84,18 +91,20 @@ class Hypothesis:
 #### Step-by-Step Executor
 
 **Interface**:
+
 ```python
 class StepExecutor:
     def execute(self, steps: List[Step]) -> ExecutionTrace:
         """
         Execute steps sequentially with verification.
-        
+
         Returns:
             Execution trace with results
         """
 ```
 
 **Execution Logic**:
+
 1. Check dependencies satisfied
 2. Execute step using appropriate tool
 3. Verify result
@@ -103,11 +112,13 @@ class StepExecutor:
 5. Continue to next step
 
 **Verification**:
+
 - Math: SymPy symbolic verification
 - Logic: Rule-based consistency check
 - Search: Result relevance check
 
 **Data Structures**:
+
 ```python
 @dataclass
 class Step:
@@ -130,6 +141,7 @@ class ExecutionTrace:
 **Implementation**: Forward-chaining rule engine
 
 **Rule Format**:
+
 ```python
 rules = [
     {
@@ -146,6 +158,7 @@ rules = [
 ```
 
 **Rule Matching**:
+
 - Pattern matching on facts
 - Inference chaining
 - Cycle detection
@@ -155,24 +168,27 @@ rules = [
 **Implementation**: SymPy integration
 
 **Operations**:
+
 - Arithmetic: add, subtract, multiply, divide
 - Algebra: solve equations
 - Calculus: differentiate, integrate
 - Symbolic: variable substitution
 
 **Interface**:
+
 ```python
 class MathTool:
     def calculate(self, expression: str) -> MathResult:
         """
         Calculate mathematical expression.
-        
+
         Returns:
             Result with intermediate steps
         """
 ```
 
 **Safety**:
+
 - Symbolic computation only (no code execution)
 - Timeout protection
 - Result size limits
@@ -180,18 +196,20 @@ class MathTool:
 #### Evidence Evaluator
 
 **Interface**:
+
 ```python
 class EvidenceEvaluator:
     def evaluate(self, hypothesis: Hypothesis, retrieved_evidence: List[Evidence]) -> float:
         """
         Evaluate hypothesis against evidence.
-        
+
         Returns:
             Support score (0-1)
         """
 ```
 
 **Scoring Method**:
+
 - Semantic similarity (embedding-based)
 - Factual consistency (rule-based)
 - Source reliability (source metadata)
@@ -199,18 +217,20 @@ class EvidenceEvaluator:
 #### Result Verifier
 
 **Interface**:
+
 ```python
 class ResultVerifier:
     def verify(self, solution: Any, problem: str) -> VerificationResult:
         """
         Verify solution correctness.
-        
+
         Returns:
             Verification result with confidence
         """
 ```
 
 **Verification Methods**:
+
 - Cross-check with known facts
 - Consistency check with problem constraints
 - Logical consistency
@@ -219,18 +239,20 @@ class ResultVerifier:
 #### Confidence Estimator
 
 **Interface**:
+
 ```python
 class ConfidenceEstimator:
     def estimate(self, solution: Any, verification: VerificationResult, evidence: List[Evidence]) -> float:
         """
         Estimate overall confidence in solution.
-        
+
         Returns:
             Confidence score (0-1)
         """
 ```
 
 **Ensemble Method**:
+
 - Verification strength (weight: 0.4)
 - Evidence quality (weight: 0.3)
 - Step confidence (weight: 0.2)
@@ -239,6 +261,7 @@ class ConfidenceEstimator:
 ### 1.2 Integration with Language Model
 
 **Reasoning-Aware Prompting**:
+
 ```
 User: {user_problem}
 
@@ -252,6 +275,7 @@ Based on this reasoning, the answer is: {final_answer}
 ```
 
 **Chain-of-Thought Training**:
+
 - Collect examples of step-by-step reasoning
 - Train model to generate reasoning traces
 - Evaluate reasoning quality separately from final answer
@@ -259,6 +283,7 @@ Based on this reasoning, the answer is: {final_answer}
 ### 1.3 Evaluation Framework
 
 **Metrics**:
+
 - **Reasoning Accuracy**: % of correct logical conclusions
 - **Step Correctness**: % of correct intermediate steps
 - **Hypothesis Coverage**: % of correct hypotheses in top-k
@@ -266,6 +291,7 @@ Based on this reasoning, the answer is: {final_answer}
 - **Confidence Calibration**: Brier score for confidence estimates
 
 **Test Scenarios**:
+
 - Multi-step math problems (GSM8K-style)
 - Logic puzzles (deductive reasoning)
 - Scientific reasoning (causal inference)
@@ -280,18 +306,19 @@ Based on this reasoning, the answer is: {final_answer}
 #### Working Memory
 
 **Interface**:
+
 ```python
 class WorkingMemory:
     def store(self, key: str, value: Any, ttl_seconds: int = 300):
         """
         Store item in working memory with TTL.
         """
-    
+
     def retrieve(self, key: str) -> Optional[Any]:
         """
         Retrieve item from working memory.
         """
-    
+
     def clear(self):
         """
         Clear all working memory.
@@ -299,11 +326,13 @@ class WorkingMemory:
 ```
 
 **Implementation**:
+
 - In-memory dictionary with TTL
 - Thread-safe access
 - Automatic cleanup of expired items
 
 **Use Cases**:
+
 - Temporary variables during reasoning
 - Intermediate results
 - Task-specific state
@@ -311,18 +340,19 @@ class WorkingMemory:
 #### Conversation Memory
 
 **Interface**:
+
 ```python
 class ConversationMemory:
     def add_message(self, conversation_id: str, message: Message):
         """
         Add message to conversation.
         """
-    
+
     def get_history(self, conversation_id: str, limit: int = 100) -> List[Message]:
         """
         Get conversation history.
         """
-    
+
     def summarize(self, conversation_id: str) -> str:
         """
         Generate summary of conversation.
@@ -330,11 +360,13 @@ class ConversationMemory:
 ```
 
 **Storage**:
+
 - PostgreSQL database
 - Table: conversations, messages
 - Indexes: conversation_id, timestamp
 
 **Summarization**:
+
 - Trigger: When conversation exceeds threshold (e.g., 50 messages)
 - Method: Generate summary using language model
 - Retention: Keep summary + recent messages (last 20)
@@ -342,6 +374,7 @@ class ConversationMemory:
 #### Memory Consolidator
 
 **Interface**:
+
 ```python
 class MemoryConsolidator:
     def consolidate(self, conversation_id: str) -> ConsolidationResult:
@@ -351,6 +384,7 @@ class MemoryConsolidator:
 ```
 
 **Consolidation Logic**:
+
 1. Identify important information (entities, facts, decisions)
 2. Generate summary
 3. Store summary as memory
@@ -358,6 +392,7 @@ class MemoryConsolidator:
 5. Update conversation metadata
 
 **Important Information Extraction**:
+
 - Named entities (people, places, organizations)
 - Key facts (what user said, what they need)
 - Decisions (agreements, preferences)
@@ -366,11 +401,13 @@ class MemoryConsolidator:
 #### Long-Term Memory
 
 **Vector Database Choice**:
+
 - **Option 1**: PostgreSQL with pgvector (simpler integration)
 - **Option 2**: Qdrant (specialized, more features)
 - **Recommendation**: Start with pgvector, migrate if needed
 
 **Schema**:
+
 ```sql
 CREATE TABLE memories (
     id UUID PRIMARY KEY,
@@ -388,23 +425,24 @@ CREATE INDEX ON memories (user_id);
 ```
 
 **Interface**:
+
 ```python
 class LongTermMemory:
     def store(self, user_id: str, content: str, metadata: Dict, privacy_level: str):
         """
         Store memory with embedding.
         """
-    
+
     def retrieve(self, user_id: str, query: str, top_k: int = 5) -> List[Memory]:
         """
         Retrieve memories by semantic similarity.
         """
-    
+
     def delete(self, memory_id: str, user_id: str):
         """
         Delete memory (privacy control).
         """
-    
+
     def update(self, memory_id: str, user_id: str, updates: Dict):
         """
         Update memory (correction).
@@ -412,6 +450,7 @@ class LongTermMemory:
 ```
 
 **Embedding Model**:
+
 - **Choice**: sentence-transformers (multilingual)
 - **Model**: paraphrase-multilingual-MiniLM-L12-v2
 - **Dimension**: 384 (small) or 768 (better quality)
@@ -420,6 +459,7 @@ class LongTermMemory:
 #### User-Specific Profiles
 
 **Schema**:
+
 ```sql
 CREATE TABLE user_profiles (
     user_id UUID PRIMARY KEY,
@@ -430,23 +470,25 @@ CREATE TABLE user_profiles (
 ```
 
 **Profile Data**:
+
 - **Preferences**: Language preference, tone preference, notification settings
 - **Facts**: User name, location, interests, relationships
 - **Privacy**: User controls what is stored
 
 **Interface**:
+
 ```python
 class UserProfile:
     def get_profile(self, user_id: str) -> UserProfile:
         """
         Get user profile.
         """
-    
+
     def update_preference(self, user_id: str, key: str, value: Any):
         """
         Update user preference.
         """
-    
+
     def add_fact(self, user_id: str, fact: str, confidence: float):
         """
         Add fact about user.
@@ -456,21 +498,25 @@ class UserProfile:
 #### Privacy Controls
 
 **Privacy Levels**:
+
 - **public**: Can be used across users (rare)
 - **private**: User-specific only (default)
 - **sensitive**: Higher protection, limited access
 
 **Access Control**:
+
 - User can only access their own memories
 - Admin access requires explicit authorization
 - Audit log for all access
 
 **Deletion**:
+
 - User can delete specific memories
 - User can request full data deletion (GDPR-style)
 - Deleted data marked as deleted, purged after retention period
 
 **Editing**:
+
 - User can correct erroneous memories
 - Edit history tracked
 - Original preserved for audit
@@ -478,12 +524,14 @@ class UserProfile:
 ### 2.2 Distinguishing Retrieved from Generated
 
 **Strategy**:
+
 1. **Tagging**: All retrieved memories tagged with source, timestamp, confidence
 2. **Attribution**: When using retrieved info, cite source
 3. **Explicit Markers**: "Based on what you told me..." vs "I think..."
 4. **No Mixing**: Never present retrieved facts as newly generated
 
 **Implementation**:
+
 ```python
 @dataclass
 class Memory:
@@ -496,6 +544,7 @@ class Memory:
 ```
 
 **Response Generation**:
+
 - Retrieved info: "You mentioned on [date] that..."
 - Generated info: "Based on my analysis..."
 - Mixed: Clearly separate the two
@@ -509,6 +558,7 @@ class Memory:
 #### Health Monitor
 
 **Monitored Components**:
+
 1. **Frontend**: Heartbeat from web app
 2. **API**: Endpoint health checks
 3. **Database**: Connection pool status
@@ -516,25 +566,27 @@ class Memory:
 5. **Inference**: Latency metrics
 
 **Implementation**:
+
 ```python
 class HealthMonitor:
     def check_frontend(self) -> HealthStatus:
         """Check frontend health via heartbeat."""
-    
+
     def check_api(self) -> HealthStatus:
         """Check API endpoints."""
-    
+
     def check_database(self) -> HealthStatus:
         """Check database connections."""
-    
+
     def check_ml_service(self) -> HealthStatus:
         """Check ML service and model."""
-    
+
     def check_inference_latency(self) -> HealthStatus:
         """Check inference latency metrics."""
 ```
 
 **Health Status**:
+
 ```python
 @dataclass
 class HealthStatus:
@@ -546,6 +598,7 @@ class HealthStatus:
 ```
 
 **Monitoring System**:
+
 - **Prometheus**: Metrics collection
 - **Grafana**: Visualization (optional)
 - **Alerts**: Configurable thresholds
@@ -553,6 +606,7 @@ class HealthStatus:
 #### Resource Monitor
 
 **Metrics**:
+
 - CPU utilization (%)
 - Memory usage (GB, %)
 - Disk space (GB, %)
@@ -560,19 +614,21 @@ class HealthStatus:
 - Disk I/O (MB/s)
 
 **Implementation**:
+
 ```python
 class ResourceMonitor:
     def get_cpu_usage(self) -> float:
         """Get CPU utilization."""
-    
+
     def get_memory_usage(self) -> Tuple[float, float]:  # (used_gb, percent)
         """Get memory usage."""
-    
+
     def get_disk_space(self) -> Tuple[float, float]:  # (available_gb, percent)
         """Get disk space."""
 ```
 
 **Thresholds**:
+
 - CPU > 80%: Warning
 - CPU > 95%: Critical
 - Memory > 90%: Warning
@@ -583,6 +639,7 @@ class ResourceMonitor:
 #### Error Classifier
 
 **Error Types**:
+
 - **connection_failure**: Cannot connect to service
 - **timeout**: Request timed out
 - **model_error**: Model inference failed
@@ -593,6 +650,7 @@ class ResourceMonitor:
 - **unknown**: Unclassified
 
 **Classification Rules**:
+
 ```python
 error_patterns = {
     "connection_failure": ["Connection refused", "ECONNREFUSED", "Could not connect"],
@@ -606,6 +664,7 @@ error_patterns = {
 ```
 
 **Implementation**:
+
 ```python
 class ErrorClassifier:
     def classify(self, error_message: str, error_type: str) -> ErrorClassification:
@@ -617,6 +676,7 @@ class ErrorClassifier:
 #### Impact Analyzer
 
 **Impact Analysis**:
+
 - **Database error**: Conversation history unavailable, but chat works
 - **Model error**: No neural generation, fallback to deterministic only
 - **API error**: Frontend cannot communicate
@@ -624,6 +684,7 @@ class ErrorClassifier:
 - **Resource exhaustion**: Slow responses, potential failures
 
 **Dependency Graph**:
+
 ```
 Frontend → API → ML Service → Model
                   ↓
@@ -631,6 +692,7 @@ Frontend → API → ML Service → Model
 ```
 
 **Implementation**:
+
 ```python
 class ImpactAnalyzer:
     def analyze_impact(self, error_type: str) -> ImpactAssessment:
@@ -640,6 +702,7 @@ class ImpactAnalyzer:
 ```
 
 **Impact Assessment**:
+
 ```python
 @dataclass
 class ImpactAssessment:
@@ -653,6 +716,7 @@ class ImpactAssessment:
 #### Explanation Generator
 
 **Template-Based Approach**:
+
 ```python
 explanation_templates = {
     "database_error": "My database connection is currently failing. {unavailable_features}. I'm investigating the issue.",
@@ -663,12 +727,14 @@ explanation_templates = {
 ```
 
 **Rules**:
+
 - Never invent symptoms
 - Only report detected issues
 - Be honest about limitations
 - Provide actionable advice when possible
 
 **Implementation**:
+
 ```python
 class ExplanationGenerator:
     def generate_explanation(self, error: ErrorClassification, impact: ImpactAssessment) -> str:
@@ -680,11 +746,13 @@ class ExplanationGenerator:
 #### Communication Adapter
 
 **Tone Adjustment**:
+
 - **Normal**: Informative, helpful
 - **Critical**: Urgent, but calm
 - **Recurring**: Apologetic, transparent
 
 **Example Outputs**:
+
 - Normal: "My database connection is currently failing. I can still chat with you, but I won't be able to save our conversation history. I'm investigating the issue."
 - Critical: "I'm experiencing a serious problem with my AI model. Most features are unavailable. I'm working to fix this as quickly as possible."
 - Recurring: "I'm still having trouble with my database connection. I apologize for the inconvenience. The team is actively working on this."
@@ -694,12 +762,14 @@ class ExplanationGenerator:
 **Rule**: Language model must never invent system status
 
 **Implementation**:
+
 1. **Monitoring-Only Source**: All diagnostic data from monitoring system
 2. **Template-Only Generation**: Language model only formats pre-vetted information
 3. **No Creative Diagnostics**: Disable creative generation for diagnostics
 4. **Evidence Requirement**: Every diagnostic claim must have monitoring evidence
 
 **Example of Correct Behavior**:
+
 - ✅ "My database connection is failing (detected by health monitor at 10:30 AM)"
 - ❌ "I think my database might be having issues" (no evidence)
 - ❌ "I'm having trouble connecting to my memory" (hallucinated)
@@ -707,11 +777,13 @@ class ExplanationGenerator:
 ### 3.3 Integration with Personality Engine
 
 **Separation**:
+
 - **Diagnostics**: Factual, from monitoring, emotion-neutral
 - **Personality**: Tone, warmth, empathy
 - **Combination**: Apply personality tone to diagnostic facts
 
 **Example**:
+
 - **Diagnostic Fact**: "Database connection failed"
 - **Personality Tone**: Warm, apologetic
 - **Combined**: "I'm sorry, but my database connection is currently failing. I can still chat with you, but I won't be able to save our conversation history."
@@ -750,6 +822,7 @@ Brain Orchestrator
 ### 4.2 Data Flow
 
 **Reasoning Flow**:
+
 1. User provides complex problem
 2. Reasoning Engine decomposes problem
 3. Retrieves relevant memories
@@ -760,6 +833,7 @@ Brain Orchestrator
 8. Returns solution with explanation
 
 **Memory Flow**:
+
 1. Conversation progresses
 2. Important information extracted
 3. Stored in long-term memory with embeddings
@@ -767,6 +841,7 @@ Brain Orchestrator
 5. Consolidated when conversation grows
 
 **Diagnostic Flow**:
+
 1. Error detected by monitoring
 2. Error classified
 3. Impact analyzed
@@ -776,17 +851,20 @@ Brain Orchestrator
 ### 4.3 Failure Modes
 
 **Reasoning Failures**:
+
 - **Decomposition Failure**: Fallback to single-step reasoning
 - **Tool Failure**: Skip tool, report limitation
 - **Verification Failure**: Flag as uncertain
 - **Timeout**: Return partial results with uncertainty
 
 **Memory Failures**:
+
 - **Retrieval Failure**: Proceed without memory
 - **Storage Failure**: Log error, continue
 - **Embedding Failure**: Fallback to keyword search
 
 **Diagnostic Failures**:
+
 - **Monitoring Failure**: Report monitoring unavailable
 - **Classification Failure**: Use generic error
 - **Explanation Failure**: Use generic template
@@ -798,6 +876,7 @@ Brain Orchestrator
 ### 5.1 Reasoning Tests
 
 **Unit Tests**:
+
 - Problem decomposer on known problems
 - Hypothesis generator on test cases
 - Step executor with mock tools
@@ -805,11 +884,13 @@ Brain Orchestrator
 - Math tool on symbolic expressions
 
 **Integration Tests**:
+
 - End-to-end reasoning on multi-step problems
 - Tool integration (math, logic)
 - Memory integration during reasoning
 
 **Evaluation Tests**:
+
 - Reasoning accuracy on benchmark
 - Step correctness analysis
 - Confidence calibration
@@ -817,17 +898,20 @@ Brain Orchestrator
 ### 5.2 Memory Tests
 
 **Unit Tests**:
+
 - Working memory storage/retrieval
 - Conversation memory persistence
 - Memory consolidation logic
 - Vector retrieval accuracy
 
 **Integration Tests**:
+
 - End-to-end memory flow
 - User profile integration
 - Privacy controls
 
 **Evaluation Tests**:
+
 - Retrieval precision/recall
 - Summarization quality
 - Privacy control effectiveness
@@ -835,17 +919,20 @@ Brain Orchestrator
 ### 5.3 Diagnostic Tests
 
 **Unit Tests**:
+
 - Health monitor on simulated failures
 - Error classifier on error messages
 - Impact analyzer on dependency graph
 - Explanation generator templates
 
 **Integration Tests**:
+
 - End-to-end diagnostic flow
 - Monitoring integration
 - Communication with personality engine
 
 **Evaluation Tests**:
+
 - Diagnostic accuracy
 - Explanation clarity
 - Tone appropriateness
@@ -855,6 +942,7 @@ Brain Orchestrator
 ## 6. Implementation Phasing
 
 ### Phase 1: Memory Engine (Foundation)
+
 - Implement vector database (pgvector)
 - Add embedding model
 - Implement long-term memory storage/retrieval
@@ -862,6 +950,7 @@ Brain Orchestrator
 - Implement privacy controls
 
 ### Phase 2: Reasoning Engine (Core Intelligence)
+
 - Implement problem decomposer
 - Add hypothesis generator
 - Implement step executor
@@ -870,6 +959,7 @@ Brain Orchestrator
 - Implement confidence estimation
 
 ### Phase 3: Self-Diagnostic Engine (Reliability)
+
 - Implement health monitoring
 - Add resource monitoring
 - Implement error classification
@@ -877,6 +967,7 @@ Brain Orchestrator
 - Implement explanation generator
 
 ### Phase 4: Integration (System)
+
 - Integrate all components with orchestrator
 - Add personality integration
 - Implement failure handling

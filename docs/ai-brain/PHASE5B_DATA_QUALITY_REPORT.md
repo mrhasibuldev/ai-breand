@@ -19,6 +19,7 @@ Quality checks performed on GSM8K and Dolly datasets. Both datasets passed all q
 **Total Records**: 8,792 (7,473 train + 1,319 test)
 
 **Quality Metrics**:
+
 - Empty Records: 0
 - Missing Fields: 0
 - Invalid JSON: 0
@@ -30,11 +31,13 @@ Quality checks performed on GSM8K and Dolly datasets. Both datasets passed all q
 **Status**: ✅ HIGH QUALITY
 
 **Word Count Analysis**:
+
 - Total Words: 854,046
 - Total Characters: 4,612,419
 - Average Words/Record: 97.1
 
 **Language Distribution**:
+
 - English: 8,792 (100%)
 - Bengali: 0 (0%)
 - Mixed: 0 (0%)
@@ -44,6 +47,7 @@ Quality checks performed on GSM8K and Dolly datasets. Both datasets passed all q
 **Total Records**: 15,011
 
 **Quality Metrics**:
+
 - Empty Records: 0
 - Missing Fields: 0
 - Invalid JSON: 0
@@ -55,11 +59,13 @@ Quality checks performed on GSM8K and Dolly datasets. Both datasets passed all q
 **Status**: ✅ HIGH QUALITY (with minor duplicates)
 
 **Word Count Analysis**:
+
 - Total Words: 1,088,210
 - Total Characters: 6,468,894
 - Average Words/Record: 72.5
 
 **Language Distribution**:
+
 - English: 15,010 (99.99%)
 - Bengali: 0 (0%)
 - Mixed: 1 (0.01%)
@@ -90,19 +96,19 @@ Quality checks performed on GSM8K and Dolly datasets. Both datasets passed all q
 
 ### C.1 Dataset-Level Distribution
 
-| Dataset | English | Bengali | Mixed | Total |
-|---------|---------|---------|-------|-------|
-| GSM8K | 8,792 (100%) | 0 (0%) | 0 (0%) | 8,792 |
-| Dolly | 15,010 (99.99%) | 0 (0%) | 1 (0.01%) | 15,011 |
-| Wikipedia | 14 (73.7%) | 5 (26.3%) | 0 (0%) | 19 |
+| Dataset   | English         | Bengali   | Mixed     | Total  |
+| --------- | --------------- | --------- | --------- | ------ |
+| GSM8K     | 8,792 (100%)    | 0 (0%)    | 0 (0%)    | 8,792  |
+| Dolly     | 15,010 (99.99%) | 0 (0%)    | 1 (0.01%) | 15,011 |
+| Wikipedia | 14 (73.7%)      | 5 (26.3%) | 0 (0%)    | 19     |
 
 ### C.2 Overall Distribution (All Datasets)
 
-| Language | Records | Words | Percentage |
-|----------|---------|-------|------------|
-| English | 23,816 | ~1,943,567 | 99.8% |
-| Bengali | 5 | 439 | 0.02% |
-| Mixed | 1 | ~1 | <0.01% |
+| Language | Records | Words      | Percentage |
+| -------- | ------- | ---------- | ---------- |
+| English  | 23,816  | ~1,943,567 | 99.8%      |
+| Bengali  | 5       | 439        | 0.02%      |
+| Mixed    | 1       | ~1         | <0.01%     |
 
 **Status**: Bengali severely underrepresented (0.02%)
 

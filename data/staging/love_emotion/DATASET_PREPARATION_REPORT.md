@@ -12,6 +12,7 @@
 This report documents the research and preparation of a multilingual conversational dataset focused on love, affection, feelings, relationships, and personal identity for the NexusAI AI Brain. Due to licensing constraints and language specificity of existing datasets, the primary dataset consists of newly authored examples specifically designed for the love/affection topic in Bengali, English, and Romanized Bengali.
 
 **Key Findings**:
+
 - Most existing emotional/romantic datasets are in Chinese, Russian, or other languages (not Bengali/English)
 - Bengali-English conversational datasets exist (DRAL, MediBeng, OpenSLR) but are not focused on love/affection
 - Roman Bengali-English datasets exist (RBE_Social_20000) but are general social conversations
@@ -25,6 +26,7 @@ This report documents the research and preparation of a multilingual conversatio
 ### Existing Datasets Investigated
 
 #### 1. DRAL Corpus (Dialogs Re-enacted Across Languages)
+
 - **URL**: https://www.cs.utep.edu/nigel/dral/
 - **License**: Public Domain (CC 0)
 - **Languages**: Spanish-English (primary), some Bengali-English pairs
@@ -33,6 +35,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Licensed for use, but content not specific to love/affection
 
 #### 2. MediBeng
+
 - **URL**: https://huggingface.co/datasets/pr0mila-gh0sh/MediBeng
 - **License**: CC-BY-4.0
 - **Languages**: Bengali, English
@@ -41,6 +44,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Licensed for use, but content not suitable
 
 #### 3. OpenSLR Bengali-English
+
 - **URL**: https://openslr.org/104
 - **License**: CC BY-SA 4.0
 - **Languages**: Bengali, English
@@ -49,6 +53,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Licensed for use (requires attribution), but content not suitable
 
 #### 4. RBE_Social_20000
+
 - **URL**: https://doi.org/10.5281/zenodo.23238816
 - **License**: Zenodo (likely CC-BY or similar)
 - **Languages**: Roman Bengali, English
@@ -57,6 +62,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Requires license verification, content not specifically love/affection
 
 #### 5. EmpatheticDialogues
+
 - **URL**: https://github.com/facebookresearch/EmpatheticDialogues
 - **License**: Custom (check LICENSE file)
 - **Languages**: English
@@ -65,6 +71,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Requires license verification
 
 #### 6. PersonaConflicts Corpus
+
 - **URL**: https://github.com/mitmedialab/persona-conflicts-corpus-emnlp-2025
 - **License**: MIT License
 - **Languages**: English
@@ -73,6 +80,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Licensed for use, but not Bengali
 
 #### 7. StrataSynth Social Reasoning
+
 - **URL**: https://huggingface.co/datasets/StrataSynth/stratasynth-social-reasoning
 - **License**: Unknown (requires verification)
 - **Languages**: English
@@ -81,6 +89,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Requires license verification
 
 #### 8. LoveConflict
+
 - **URL**: https://huggingface.co/datasets/GreenGoat/LoveConflict
 - **License**: Unknown
 - **Languages**: Chinese
@@ -89,6 +98,7 @@ This report documents the research and preparation of a multilingual conversatio
 - **Status**: Not usable for Bengali/English
 
 #### 9. Russian Romantic Dialogue
+
 - **URL**: https://huggingface.co/datasets/DenSeduct/Russian_Romantic_Dialogue_Dataset
 - **License**: Unknown
 - **Languages**: Russian
@@ -99,12 +109,14 @@ This report documents the research and preparation of a multilingual conversatio
 ### Research Conclusion
 
 Most existing emotional/romantic datasets are either:
+
 - In languages other than Bengali/English (Chinese, Russian)
 - Not specifically focused on love/affection (clinical, technical, general social)
 - English-only (no Bengali or Romanized Bengali)
 - Have unclear or restrictive licensing
 
 **Recommendation**: Create newly authored examples specifically designed for the love/affection topic in Bengali, English, and Romanized Bengali. This ensures:
+
 - Content is specifically relevant to the topic
 - Language consistency across all three forms
 - Clear licensing (authored for this project)
@@ -349,6 +361,7 @@ Most existing emotional/romantic datasets are either:
 ### Unknown Token Risk
 
 **Risk**: LOW
+
 - Previous audit showed 0% unknown tokens for Bengali and English test examples
 - Romanized Bengali uses Latin characters, which are well-supported
 
@@ -383,14 +396,17 @@ Most existing emotional/romantic datasets are either:
 ### Split by Language
 
 **Bengali**:
+
 - Training: 80 examples
 - Validation: 20 examples
 
 **English**:
+
 - Training: 80 examples
 - Validation: 20 examples
 
 **Romanized Bengali**:
+
 - Training: 80 examples
 - Validation: 20 examples
 

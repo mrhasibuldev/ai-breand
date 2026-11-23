@@ -40,20 +40,20 @@ The browser never connects directly to PostgreSQL, queues, object storage, or AI
 
 ## 3. Module boundaries
 
-| Module | Owns | May call | Must not do |
-| --- | --- | --- | --- |
-| Identity/session | Principal resolution, session events, recovery hooks | Identity provider adapter, audit | Store raw credentials or grant business permissions |
-| Account/profile | Account lifecycle, user/wellness profile | Consent, lifecycle, data access | Read another account or infer hidden health attributes |
-| Wellness | Goals, routines, plans, tasks, check-ins, progress | Ownership policy, reminders, AI proposal adapter | Commit model output directly as source-of-truth state |
-| Reminder | Preferences, reminders, delivery state | Consent, queue, notification adapter | Put restricted wellness text in notification payloads by default |
-| Conversation | Conversations and messages | Safety policy, IntelligenceEngine | Send unrestricted history/provider payloads |
-| Consent/memory | Consent records, candidate/approved memory, revoke/clear | Lifecycle, audit, context builder | Save memory without explicit current consent |
-| Safety/policy | Risk classification, modes, policy versions, safe fallbacks | Audit, evaluation metadata | Depend on model confidence or UI-only checks |
-| IntelligenceEngine | Context assembly, provider routing, normalized result | Consent/memory, safety, ModelGateway, tool gateway | Authorize access, invent clinical care, or write arbitrary data |
-| Tool gateway | Typed capability request, validation, confirmation, execution | Domain service, authorization, audit | Run arbitrary shell/database/network/provider actions |
-| Lifecycle | Export, deletion, revocation, retention jobs | Queue, object storage, providers, audit | Claim completion without reconciliation evidence |
-| Support/admin | Narrow projections and privileged workflows | Authz, audit, lifecycle | Browse private chat/memory by default |
-| Audit/usage | Append-oriented security, consent, safety, support, usage evidence | All modules | Capture raw prompts, memory, secrets, or passwords |
+| Module             | Owns                                                               | May call                                           | Must not do                                                      |
+| ------------------ | ------------------------------------------------------------------ | -------------------------------------------------- | ---------------------------------------------------------------- |
+| Identity/session   | Principal resolution, session events, recovery hooks               | Identity provider adapter, audit                   | Store raw credentials or grant business permissions              |
+| Account/profile    | Account lifecycle, user/wellness profile                           | Consent, lifecycle, data access                    | Read another account or infer hidden health attributes           |
+| Wellness           | Goals, routines, plans, tasks, check-ins, progress                 | Ownership policy, reminders, AI proposal adapter   | Commit model output directly as source-of-truth state            |
+| Reminder           | Preferences, reminders, delivery state                             | Consent, queue, notification adapter               | Put restricted wellness text in notification payloads by default |
+| Conversation       | Conversations and messages                                         | Safety policy, IntelligenceEngine                  | Send unrestricted history/provider payloads                      |
+| Consent/memory     | Consent records, candidate/approved memory, revoke/clear           | Lifecycle, audit, context builder                  | Save memory without explicit current consent                     |
+| Safety/policy      | Risk classification, modes, policy versions, safe fallbacks        | Audit, evaluation metadata                         | Depend on model confidence or UI-only checks                     |
+| IntelligenceEngine | Context assembly, provider routing, normalized result              | Consent/memory, safety, ModelGateway, tool gateway | Authorize access, invent clinical care, or write arbitrary data  |
+| Tool gateway       | Typed capability request, validation, confirmation, execution      | Domain service, authorization, audit               | Run arbitrary shell/database/network/provider actions            |
+| Lifecycle          | Export, deletion, revocation, retention jobs                       | Queue, object storage, providers, audit            | Claim completion without reconciliation evidence                 |
+| Support/admin      | Narrow projections and privileged workflows                        | Authz, audit, lifecycle                            | Browse private chat/memory by default                            |
+| Audit/usage        | Append-oriented security, consent, safety, support, usage evidence | All modules                                        | Capture raw prompts, memory, secrets, or passwords               |
 
 ## 4. Request processing pipeline
 
@@ -117,14 +117,14 @@ Extract a service only when one of these signals is demonstrated: independent sc
 
 ## 10. Error, retry and degradation behavior
 
-| Failure | API behavior | Background behavior |
-| --- | --- | --- |
-| Identity unavailable | Generic protected-operation failure | Do not process user-scoped jobs without a valid service identity |
-| Database unavailable | Safe 5xx with correlation ID; no partial success | Retry boundedly; preserve idempotency and alert |
-| AI provider timeout | Safe fallback or pending response; no fabricated wellness claim | Bounded retry; circuit-break and record usage outcome |
-| Consent/memory policy unavailable | Block memory/provider context and high-risk action | Keep job pending/failed; never bypass policy |
-| Queue unavailable | Return accepted only when durable enqueue is confirmed | Alert; do not lose deletion/export request |
-| Object storage unavailable | Keep export pending; never emit an unprotected URL | Retry and reconcile expiry |
+| Failure                           | API behavior                                                    | Background behavior                                              |
+| --------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Identity unavailable              | Generic protected-operation failure                             | Do not process user-scoped jobs without a valid service identity |
+| Database unavailable              | Safe 5xx with correlation ID; no partial success                | Retry boundedly; preserve idempotency and alert                  |
+| AI provider timeout               | Safe fallback or pending response; no fabricated wellness claim | Bounded retry; circuit-break and record usage outcome            |
+| Consent/memory policy unavailable | Block memory/provider context and high-risk action              | Keep job pending/failed; never bypass policy                     |
+| Queue unavailable                 | Return accepted only when durable enqueue is confirmed          | Alert; do not lose deletion/export request                       |
+| Object storage unavailable        | Keep export pending; never emit an unprotected URL              | Retry and reconcile expiry                                       |
 
 ## 11. Implementation quality gates
 

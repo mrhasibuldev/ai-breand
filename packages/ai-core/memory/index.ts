@@ -4,10 +4,7 @@
  * Abstract interface for memory system
  */
 
-import {
-  MemoryInterface,
-  MemoryCandidate,
-} from '../core/types';
+import { MemoryInterface, MemoryCandidate } from '../core/types';
 
 /**
  * Memory Implementation (Placeholder)

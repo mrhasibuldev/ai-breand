@@ -43,4 +43,3 @@ process.once('SIGTERM', () => void shutdown('SIGTERM'));
     process.exit(1);
   }
 })();
-

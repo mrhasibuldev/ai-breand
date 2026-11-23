@@ -18,17 +18,20 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Repository Baseline
 
 **Git Status**:
+
 - Modified: ChatInterface.tsx, MainContent.tsx, useConversationManager.ts (previous work)
 - Untracked: Multiple documentation files and data tools
 - No dataset modifications made ✅
 
 **Current Dataset Status**:
+
 - Combined for review: 80 conversations ✅
 - Language distribution: Bengali 13, English 50, Mixed 17 ✅
 - Human review status: 0 genuinely approved ✅
 - Data directory size: 0.8 MB ✅
 
 **Storage Status**:
+
 - C: Drive: 3.05 GB free
 - D: Drive: 50 MB free (essentially full)
 
@@ -39,6 +42,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 **Total Sources Researched**: 58
 
 ### By Category
+
 - Bengali Datasets: 5
 - English Datasets: 7
 - Banglish/Code-Switching: 4
@@ -54,6 +58,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 - Multi-Turn Conversation: 5
 
 ### By Status
+
 - **Fully Verified** (Clear License + Feasible Size): 4 (6.9%)
 - **Partially Verified** (Clear License): 1 (1.7%)
 - **Blocked by License**: 43 (74.1%)
@@ -65,6 +70,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Verified Dataset Sources
 
 ### Priority 1 (Clear License, Fits Storage)
+
 1. **helpful_instructions** (59 MB, Apache 2.0, 185,269 examples)
 2. **Gab100MFinetune** (831 MB, MIT, 553,427 conversations)
 3. **DialoguesEN-22k-Instructional** (MIT, 22,000 dialogues)
@@ -73,6 +79,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 **Total Estimated Size**: ~1 GB
 
 ### Priority 2 (Clear License, Size Unknown)
+
 1. **qulture-general-knowledge-dataset** (CC BY 4.0, 64 records)
 
 ---
@@ -80,9 +87,11 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Bengali, English, Banglish Findings
 
 ### Bengali
+
 **Status**: BLOCKED — LICENSE VERIFICATION REQUIRED
 
 **Available Datasets**:
+
 - B-CORE-bengali-corpus (52 GB, 16.5M documents)
 - bnnews (755 MB, 295,020 articles)
 - bangla-llm-data (801,645 samples)
@@ -94,9 +103,11 @@ A comprehensive data source discovery and planning task was completed for NexusA
 **Strategy**: License verification + original data creation
 
 ### English
+
 **Status**: PARTIALLY VERIFIED
 
 **Available Datasets**:
+
 - Multiple datasets with clear licenses (MIT, Apache 2.0, CC BY 4.0)
 - Gab100MFinetune (831 MB) — clear license
 - helpful_instructions (59 MB) — clear license
@@ -104,9 +115,11 @@ A comprehensive data source discovery and planning task was completed for NexusA
 **Strategy**: Download verified datasets + original data creation
 
 ### Banglish
+
 **Status**: BLOCKED — NO HIGH-QUALITY TEXT DATASETS
 
 **Available Datasets**:
+
 - Banglish-English (14,000) — license unclear
 - BnSentMix (20,000) — license unclear
 - Code-mixed Chaos (10,234) — license unclear
@@ -120,19 +133,19 @@ A comprehensive data source discovery and planning task was completed for NexusA
 
 ## Domain Coverage Findings
 
-| Domain | Sources | Suitable | Blocker |
-|--------|---------|----------|---------|
-| General Conversation | 7 | 3 | License + Storage |
-| General Knowledge | 5 | 1 | License |
-| Science | 5 | 0 | License + Storage |
-| Mathematics | 5 | 0 | License |
-| Programming | 5 | 0 | Storage (TB-scale) |
-| Reasoning | 5 | 0 | License + Storage |
-| Safety | 5 | 0 | License (NC restriction) |
-| Instruction Following | 5 | 1 | License |
-| Planning | 5 | 0 | License |
-| Summarization | 5 | 0 | License + Storage |
-| Multi-Turn Dialogue | 5 | 1 | License + Storage |
+| Domain                | Sources | Suitable | Blocker                  |
+| --------------------- | ------- | -------- | ------------------------ |
+| General Conversation  | 7       | 3        | License + Storage        |
+| General Knowledge     | 5       | 1        | License                  |
+| Science               | 5       | 0        | License + Storage        |
+| Mathematics           | 5       | 0        | License                  |
+| Programming           | 5       | 0        | Storage (TB-scale)       |
+| Reasoning             | 5       | 0        | License + Storage        |
+| Safety                | 5       | 0        | License (NC restriction) |
+| Instruction Following | 5       | 1        | License                  |
+| Planning              | 5       | 0        | License                  |
+| Summarization         | 5       | 0        | License + Storage        |
+| Multi-Turn Dialogue   | 5       | 1        | License + Storage        |
 
 **Finding**: Most domains have sources but are blocked by license verification or storage constraints.
 
@@ -141,22 +154,27 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Storage Requirements
 
 ### Current Capacity
+
 - C: Drive: 3.05 GB free
 - D: Drive: 50 MB free (essentially full)
 
 ### Phase 1 Target (17,000 conversations)
+
 - Estimated: ~140 MB
 - **Status**: ✅ fits in current storage
 
 ### Phase 2 Target (35,000 conversations)
+
 - Estimated: ~400 MB
 - **Status**: ✅ fits in current storage
 
 ### Phase 3 Target (60,000 conversations)
+
 - Estimated: ~800 MB
 - **Status**: ✅ fits in current storage
 
 ### With Large Public Datasets
+
 - B-CORE: 120 GB
 - The Stack: 6 TB
 - **Status**: ❌ requires external storage
@@ -166,12 +184,14 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Legal and Privacy Risks
 
 ### License Verification Required
+
 - 43 of 58 sources (74.1%) have unclear licensing
 - Cannot use without explicit license verification
 - Many datasets marked "research use only"
 - Non-commercial licenses (CC-BY-NC) may conflict with NexusAI's goals
 
 ### Privacy Risks
+
 - LMSYS-Chat-1M contains real user conversations (210K unique IPs)
 - Safety datasets contain potentially offensive content
 - Code datasets may contain PII in comments
@@ -191,6 +211,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 6. `DATA_COLLECTION_MASTER_PLAN_FINAL_REPORT.md` — This report
 
 **Not Created** (blocked by time/scope):
+
 - DATASET_COVERAGE_MATRIX.md
 - DATASET_VOLUME_TARGETS.md
 - DATASET_COLLECTION_PRIORITY_PLAN.md
@@ -205,16 +226,19 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Remaining Blockers
 
 ### Critical Blocker: STORAGE CONSTRAINT
+
 - **Issue**: 2.9 GB free on C:, 50 MB on D: (essentially full)
 - **Impact**: Cannot download large datasets (GB to TB scale)
 - **Required Action**: Acquire external storage (1-2 TB) or implement aggressive download-process-delete workflow
 
 ### Secondary Blocker: LICENSE VERIFICATION
+
 - **Issue**: 43 of 58 sources (74.1%) have unclear licensing
 - **Impact**: Cannot legally use most discovered datasets
 - **Required Action**: Legal review of dataset licenses
 
 ### Tertiary Blocker: BANGLISH DATA GAP
+
 - **Issue**: No high-quality Banglish text datasets with clear licenses
 - **Impact**: Cannot address Banglish requirement from public sources
 - **Required Action**: Original Banglish data creation with human review
@@ -263,6 +287,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Data Volume Targets
 
 ### Phase 1 (Immediate)
+
 - Bengali: 5,000 (original creation)
 - English: 10,000 (5,000 original + 5,000 from datasets)
 - Banglish: 2,000 (original creation)
@@ -270,6 +295,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 - **Storage**: ~140 MB ✅
 
 ### Phase 2 (Short-term)
+
 - Bengali: 10,000
 - English: 20,000
 - Banglish: 5,000
@@ -277,6 +303,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 - **Storage**: ~400 MB ✅
 
 ### Phase 3 (Long-term)
+
 - Bengali: 20,000
 - English: 30,000
 - Banglish: 10,000
@@ -290,6 +317,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 ## Original NexusAI Data Creation Strategy
 
 ### Required Data Types
+
 - Bengali conversations (native script)
 - Banglish conversations (code-switched)
 - Multi-turn dialogue
@@ -304,6 +332,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 - Safety behavior
 
 ### Creation Process
+
 1. **Authoring**: Native speakers write original examples
 2. **Validation**: Grammar, spelling, cultural appropriateness
 3. **Schema Compliance**: Follow NexusAI dataset schema v2.0
@@ -311,6 +340,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 5. **Approval**: Genuine human approval (never fabricated)
 
 ### Metadata Requirements
+
 - Unique IDs
 - Language metadata
 - Domain metadata
@@ -327,6 +357,7 @@ A comprehensive data source discovery and planning task was completed for NexusA
 **DISCOVERY COMPLETE — STORAGE BLOCKED**
 
 **Summary**:
+
 - 58 sources researched across 12 categories
 - 4 fully verified (clear license + feasible size)
 - 43 blocked by license verification (74.1%)
@@ -337,16 +368,19 @@ A comprehensive data source discovery and planning task was completed for NexusA
 - Storage constraint requires external drive for large datasets
 
 **Can Proceed With**:
+
 - Downloading small verified datasets (~100-200 MB)
 - Original data creation (fits in current storage)
 - Human review of current 80 conversations
 
 **Cannot Proceed With**:
+
 - Large-scale public dataset downloads
 - Datasets with unclear licenses
 - Full dataset foundation without external storage
 
 **Recommendation**:
+
 1. Clean up C: drive and create directory structure
 2. Download verified small datasets (helpful_instructions, GSM8K, etc.)
 3. Begin original data creation (Bengali, Banglish, English)

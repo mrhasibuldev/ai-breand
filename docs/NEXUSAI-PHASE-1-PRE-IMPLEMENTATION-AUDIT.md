@@ -7,16 +7,17 @@
 
 ## 1. Python Dependencies Status
 
-| Package | Required | Installed | Version | Status |
-|---------|----------|-----------|---------|--------|
-| FastAPI | >=0.100.0 | YES | 0.143.0 | ✅ PASS |
-| Uvicorn | >=0.23.0 | YES | 0.54.0 | ✅ PASS |
-| Pydantic | >=2.0.0 | YES | 2.14.1 | ✅ PASS |
-| Torch | >=2.0.0 | YES | - | ✅ PASS |
-| Numpy | >=1.24.0 | YES | - | ✅ PASS |
-| psutil | >=5.9.0 | YES | - | ✅ PASS |
+| Package  | Required  | Installed | Version | Status  |
+| -------- | --------- | --------- | ------- | ------- |
+| FastAPI  | >=0.100.0 | YES       | 0.143.0 | ✅ PASS |
+| Uvicorn  | >=0.23.0  | YES       | 0.54.0  | ✅ PASS |
+| Pydantic | >=2.0.0   | YES       | 2.14.1  | ✅ PASS |
+| Torch    | >=2.0.0   | YES       | -       | ✅ PASS |
+| Numpy    | >=1.24.0  | YES       | -       | ✅ PASS |
+| psutil   | >=5.9.0   | YES       | -       | ✅ PASS |
 
 **Verification Commands:**
+
 ```bash
 python -c "import fastapi; print(fastapi.__version__)"  # 0.143.0
 python -c "import uvicorn; print(uvicorn.__version__)"  # 0.54.0
@@ -32,13 +33,13 @@ python -c "import pydantic; print(pydantic.__version__)"  # 2.14.1
 **Audit Report Claim:** packages/ai-core/bridge/ is empty
 **Actual Status:** ❌ INCORRECT - Bridge directory contains full implementation
 
-| File | Status | Description |
-|------|--------|-------------|
-| client.ts | ✅ EXISTS | BrainServiceClient with health(), modelStatus(), inference() |
-| config.ts | ✅ EXISTS | BRAIN_SERVICE_CONFIG, ENDPOINTS |
+| File      | Status    | Description                                                      |
+| --------- | --------- | ---------------------------------------------------------------- |
+| client.ts | ✅ EXISTS | BrainServiceClient with health(), modelStatus(), inference()     |
+| config.ts | ✅ EXISTS | BRAIN_SERVICE_CONFIG, ENDPOINTS                                  |
 | errors.ts | ✅ EXISTS | BrainServiceError, ServiceUnavailableError, InferenceError, etc. |
-| types.ts | ✅ EXISTS | InferenceRequest, InferenceResponse, ModelStatus, HealthResponse |
-| index.ts | ✅ EXISTS | Exports brainServiceClient singleton |
+| types.ts  | ✅ EXISTS | InferenceRequest, InferenceResponse, ModelStatus, HealthResponse |
+| index.ts  | ✅ EXISTS | Exports brainServiceClient singleton                             |
 
 **Status:** TypeScript bridge is FULLY IMPLEMENTED but NOT USED by ChatInterface.
 
@@ -49,12 +50,14 @@ python -c "import pydantic; print(pydantic.__version__)"  # 2.14.1
 **File:** packages/ai-core/ml-service/main.py
 
 **Endpoints:**
+
 - ✅ GET /health - Returns service status
 - ✅ GET /model/status - Returns model information
 - ✅ POST /inference - Basic inference endpoint
 - ✅ POST /orchestrate - Enhanced endpoint with language detection and intent classification
 
 **Features:**
+
 - ✅ Model loading at startup (load_model_if_needed)
 - ✅ Tokenizer loading
 - ✅ Generator (inference) implementation
@@ -66,6 +69,7 @@ python -c "import pydantic; print(pydantic.__version__)"  # 2.14.1
 - ✅ Bengali fallback messages
 
 **Current Runtime Status:**
+
 - ✅ Service running on http://127.0.0.1:8000
 - ✅ Health endpoint returning 200 OK
 - ✅ Model loaded from checkpoint_epoch_5.pt
@@ -80,6 +84,7 @@ python -c "import pydantic; print(pydantic.__version__)"  # 2.14.1
 **File:** apps/web/app/components/ChatInterface.tsx
 
 **Current Implementation:**
+
 - ❌ NOT using TypeScript Bridge (BrainServiceClient)
 - ❌ Hardcoded URL: http://127.0.0.1:8000/orchestrate
 - ✅ Has backend connectivity check (checkBackendConnectivity)
@@ -88,6 +93,7 @@ python -c "import pydantic; print(pydantic.__version__)"  # 2.14.1
 - ✅ Has abort controller for request cancellation
 
 **Current Flow:**
+
 ```
 Chat UI
   ↓
@@ -104,6 +110,7 @@ Response to Chat UI
 ```
 
 **Issues:**
+
 1. Direct fetch instead of using BrainServiceClient
 2. Hardcoded URL instead of environment variable
 3. Not importing from packages/ai-core/bridge
@@ -120,6 +127,7 @@ Response to Chat UI
 **Status:** Model loaded and inference working
 
 **Known Quality Issues:**
+
 - Small training dataset (186 samples)
 - Poor responses on most inputs
 - Fallback to "not enough data" message frequently
@@ -158,21 +166,25 @@ Chat UI displays response
 ## 7. Required Changes for Phase 1
 
 ### Priority 1: Use TypeScript Bridge
+
 - Import BrainServiceClient from packages/ai-core/bridge
 - Replace direct fetch with brainServiceClient.inference()
 - Remove hardcoded URL
 
 ### Priority 2: Environment Configuration
+
 - Add environment variable for ML service URL
 - Update ChatInterface to use config
 - Update TypeScript bridge config
 
 ### Priority 3: Verify Model Output
+
 - Test actual model outputs (not hardcoded responses)
 - Document what the model actually produces
 - Verify responses come from actual inference
 
 ### Priority 4: End-to-End Testing
+
 - Test full flow through Chat UI
 - Verify each connection
 - Document results

@@ -4,11 +4,11 @@
 
 ## Files in this package (`exports/colab_smoke_package/`)
 
-| File | Purpose |
-|---|---|
-| `transformer.py` | repaired Core-01 model (attention-mask fix) |
-| `COLAB_SMOKE_TEST_CELL.py` | the one consolidated smoke-test cell |
-| `NEXUSAI_CORE01_COLAB_TRANSFER_MANIFEST.json` | SHA-256 hashes for verification |
+| File                                          | Purpose                                     |
+| --------------------------------------------- | ------------------------------------------- |
+| `transformer.py`                              | repaired Core-01 model (attention-mask fix) |
+| `COLAB_SMOKE_TEST_CELL.py`                    | the one consolidated smoke-test cell        |
+| `NEXUSAI_CORE01_COLAB_TRANSFER_MANIFEST.json` | SHA-256 hashes for verification             |
 
 ## Step-by-step (beginner)
 

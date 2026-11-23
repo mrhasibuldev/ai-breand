@@ -42,3 +42,11 @@ hybrid-test-cookies.txt
 # LFS-tracked authoritative checkpoint (see CHECKPOINT_MANIFEST.json)
 !packages/ai-core/models/checkpoints_core01_run3/checkpoint_final.pt
 *.corrupt.bak
+
+# Local-only large assets (retrievable from local disk / Colab bundles)
+archives/
+backups/
+exports/*.zip
+packages/ai-core/data/raw_bangla/
+packages/ai-core/data/cleaned_bangla/
+packages/ai-core/data/packages/

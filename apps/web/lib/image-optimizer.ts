@@ -37,7 +37,7 @@ const DEFAULT_OPTIONS: OptimizationOptions = {
  */
 export async function optimizeImage(
   file: File,
-  options: OptimizationOptions = {}
+  options: OptimizationOptions = {},
 ): Promise<OptimizationResult> {
   const startTime = performance.now();
   const opts = { ...DEFAULT_OPTIONS, ...options };
@@ -68,7 +68,10 @@ export async function optimizeImage(
     const originalWidth = bitmap.width;
     const originalHeight = bitmap.height;
 
-    console.log('[ImageOptimizer] Original dimensions:', { width: originalWidth, height: originalHeight });
+    console.log('[ImageOptimizer] Original dimensions:', {
+      width: originalWidth,
+      height: originalHeight,
+    });
 
     // Calculate new dimensions (maintain aspect ratio)
     let newWidth = originalWidth;
@@ -111,7 +114,7 @@ export async function optimizeImage(
           }
         },
         opts.outputFormat ?? 'image/webp',
-        opts.quality ?? 0.85
+        opts.quality ?? 0.85,
       );
     });
 
@@ -121,11 +124,17 @@ export async function optimizeImage(
     let iterations = 0;
     const maxIterations = 5;
 
-    while (finalBlob.size > (opts.targetSizeKB ?? 500) * 1024 && iterations < maxIterations && finalQuality > 0.5) {
+    while (
+      finalBlob.size > (opts.targetSizeKB ?? 500) * 1024 &&
+      iterations < maxIterations &&
+      finalQuality > 0.5
+    ) {
       iterations++;
       finalQuality -= 0.05;
 
-      console.log(`[ImageOptimizer] Adaptive compression iteration ${iterations}, quality: ${finalQuality}`);
+      console.log(
+        `[ImageOptimizer] Adaptive compression iteration ${iterations}, quality: ${finalQuality}`,
+      );
 
       finalBlob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
@@ -137,7 +146,7 @@ export async function optimizeImage(
             }
           },
           opts.outputFormat ?? 'image/webp',
-          finalQuality
+          finalQuality,
         );
       });
     }

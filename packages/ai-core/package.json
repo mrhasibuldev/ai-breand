@@ -11,6 +11,18 @@
     "./bridge": {
       "types": "./bridge/index.d.ts",
       "import": "./bridge/index.ts"
+    },
+    "./conversation-engine": {
+      "types": "./conversation-engine/index.d.ts",
+      "import": "./conversation-engine/index.ts"
+    },
+    "./voice-interface": {
+      "types": "./voice-interface/index.d.ts",
+      "import": "./voice-interface/index.ts"
+    },
+    "./visual-interface": {
+      "types": "./visual-interface/index.d.ts",
+      "import": "./visual-interface/index.ts"
     }
   },
   "scripts": {

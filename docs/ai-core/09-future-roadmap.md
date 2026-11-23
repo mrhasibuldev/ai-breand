@@ -33,6 +33,7 @@ Fix the root cause of poor model quality by collecting sufficient training data.
 **Description**: Collect sufficient training data to support a 2000+ token vocabulary.
 
 **Requirements**:
+
 - Minimum 1000 samples (target 10,000+ samples)
 - Bengali and English balanced distribution
 - Diverse topics (greetings, questions, knowledge, conversations)
@@ -40,12 +41,14 @@ Fix the root cause of poor model quality by collecting sufficient training data.
 - UTF-8 encoding for Bengali text
 
 **Sources to Consider**:
+
 - Public Bengali/English conversation datasets
 - Existing conversations from application (if available)
 - Synthetic data generation (as supplement only)
 - Domain-specific knowledge (health, wellness, general knowledge)
 
 **Acceptance Criteria**:
+
 - Dataset contains 1000+ samples
 - Vocabulary built from dataset reaches 1500+ tokens
 - Dataset quality verified (no excessive duplicates, proper formatting)
@@ -65,6 +68,7 @@ Fix the root cause of poor model quality by collecting sufficient training data.
 **Description**: Validate collected dataset for quality issues.
 
 **Checks**:
+
 - Duplicate detection and removal
 - Malformed data filtering
 - Length filtering (remove too short/long samples)
@@ -73,6 +77,7 @@ Fix the root cause of poor model quality by collecting sufficient training data.
 - Topic diversity analysis
 
 **Acceptance Criteria**:
+
 - Dataset passes all quality checks
 - Quality report generated
 - Issues documented and resolved
@@ -92,6 +97,7 @@ Fix the root cause of poor model quality by collecting sufficient training data.
 **Description**: Implement proper data preprocessing pipeline.
 
 **Requirements**:
+
 - Punctuation separation from words
 - Proper tokenization (improved over current whitespace split)
 - Data augmentation (if needed)
@@ -99,6 +105,7 @@ Fix the root cause of poor model quality by collecting sufficient training data.
 - Metadata preservation
 
 **Acceptance Criteria**:
+
 - Preprocessing pipeline implemented
 - Tokenizer vocabulary reaches 1500+ tokens
 - Preprocessed dataset saved
@@ -128,6 +135,7 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 **Problem**: Training uses train_cleaned.json (74 tokens, Bengali/English mix), inference rebuilt from train_v2.json (74 tokens, English-heavy). Token sets were different despite same size.
 
 **Resolution Applied** (Phase 4):
+
 - Modified `ml-service/main.py` to load tokenizer vocabulary from checkpoint
 - Added check for `tokenizer_vocab` in checkpoint
 - If tokenizer_vocab exists, load it directly ensuring exact compatibility
@@ -135,6 +143,7 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 - Ensures exact token-to-ID mapping compatibility
 
 **Acceptance Criteria**:
+
 - ✅ Training and inference use identical tokenizer vocabulary
 - ✅ Bengali words consistently included in both vocabularies
 - ✅ No unknown token mismatches
@@ -154,6 +163,7 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 **Description**: Retrain MediumTransformer with new dataset AFTER tokenizer consistency is fixed.
 
 **Configuration**:
+
 - Use improved dataset from Phase 1
 - Train for 10+ epochs (monitor validation loss)
 - Implement early stopping
@@ -162,6 +172,7 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 - Save tokenizer with checkpoint
 
 **Acceptance Criteria**:
+
 - Model trains successfully
 - Validation loss improves and stabilizes
 - Checkpoints saved with metadata
@@ -183,12 +194,14 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 **Description**: Run evaluation suite on current model to establish baseline before retraining.
 
 **Required Fix**:
+
 - Adapt evaluation suite for MediumTransformer (COMPLETED in Phase 4 - now model-agnostic)
 - Run all 10 evaluation tests
 - Document baseline performance
 - Save baseline results
 
 **Acceptance Criteria**:
+
 - Evaluation suite adapted for MediumTransformer
 - Baseline evaluation completed
 - Baseline results documented
@@ -208,6 +221,7 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 **Description**: Evaluate retrained model quality.
 
 **Tests**:
+
 - Basic generation quality
 - Question answering capability
 - Context retention
@@ -215,6 +229,7 @@ Retrain MediumTransformer with sufficient data and proper vocabulary.
 - Coherence and relevance
 
 **Acceptance Criteria**:
+
 - Model generates coherent responses
 - Model can answer basic questions
 - Evaluation report generated
@@ -243,12 +258,14 @@ Remove NexusAI-specific coupling from ML service to enable standalone AI Core.
 **Description**: Move deterministic responses from ML service to application layer.
 
 **Changes**:
+
 - Remove hardcoded Bengali/English responses from `main.py`
 - Define response interface contract
 - Implement response provider interface
 - Application provides responses via configuration or API
 
 **Acceptance Criteria**:
+
 - ML service has no hardcoded NexusAI responses
 - Response system is pluggable
 - Application can provide custom responses
@@ -268,11 +285,13 @@ Remove NexusAI-specific coupling from ML service to enable standalone AI Core.
 **Description**: Make system prompt configurable instead of hardcoded.
 
 **Changes**:
+
 - Remove hardcoded system prompt from `main.py`
 - Add system prompt configuration (config file or environment variable)
 - Allow application to provide custom system prompt
 
 **Acceptance Criteria**:
+
 - System prompt is externalized
 - ML service loads prompt from configuration
 - Application can customize prompt
@@ -292,12 +311,14 @@ Remove NexusAI-specific coupling from ML service to enable standalone AI Core.
 **Description**: Replace hardcoded filesystem paths with configuration.
 
 **Changes**:
+
 - Create configuration file (YAML or JSON)
 - Define all paths in configuration
 - ML service loads paths from configuration
 - Support environment variable overrides
 
 **Acceptance Criteria**:
+
 - All paths are configurable
 - ML service works outside monorepo structure
 - Configuration file documented
@@ -317,12 +338,14 @@ Remove NexusAI-specific coupling from ML service to enable standalone AI Core.
 **Description**: Extract actual model information instead of hardcoded values.
 
 **Changes**:
+
 - Extract model name from loaded model class
 - Extract checkpoint path from loaded checkpoint
 - Extract sequence length from model configuration
 - Remove hardcoded values from endpoint
 
 **Acceptance Criteria**:
+
 - Endpoint reports actual model information
 - Endpoint matches runtime reality
 - Information is dynamically retrieved
@@ -350,11 +373,13 @@ Improve AI Core functionality after model quality is fixed.
 **Description**: Include conversation history in model prompt.
 
 **Changes**:
+
 - Modify prompt construction to include conversation context
 - Implement context window management
 - Handle context length limits
 
 **Acceptance Criteria**:
+
 - Model prompt includes conversation history
 - Context window properly managed
 - Model can maintain context across turns
@@ -374,17 +399,20 @@ Improve AI Core functionality after model quality is fixed.
 **Description**: Investigate and fix why simple retrieval returns no context.
 
 **Investigation**:
+
 - Analyze keyword matching algorithm
 - Check document/chunk content
 - Verify stop word list
 - Test with various queries
 
 **Changes**:
+
 - Improve keyword matching logic
 - Add more relevant documents to knowledge base
 - Implement better scoring
 
 **Acceptance Criteria**:
+
 - Retrieval returns relevant context for general questions
 - Context length > 0 for test queries
 - Retrieval system documented
@@ -404,12 +432,14 @@ Improve AI Core functionality after model quality is fixed.
 **Description**: Create processed data directory and pipeline for RAG system.
 
 **Changes**:
+
 - Implement data ingestion pipeline
 - Process documents into RAG format
 - Save to `data/processed/` directory
 - Test RAG loading
 
 **Acceptance Criteria**:
+
 - RAG system loads successfully
 - Processed data exists
 - RAG augmentation works
@@ -429,11 +459,13 @@ Improve AI Core functionality after model quality is fixed.
 **Description**: Implement persistent conversation context storage.
 
 **Options**:
+
 - Database-backed context (PostgreSQL)
 - Redis-backed context
 - File-based context
 
 **Acceptance Criteria**:
+
 - Context persists across service restarts
 - Context can be retrieved by conversation ID
 - Implementation documented
@@ -461,6 +493,7 @@ Improve development and deployment infrastructure.
 **Description**: Add comprehensive logging to training pipeline.
 
 **Features**:
+
 - Training loss per epoch
 - Validation loss per epoch
 - Learning rate schedule
@@ -468,6 +501,7 @@ Improve development and deployment infrastructure.
 - Training duration
 
 **Acceptance Criteria**:
+
 - Training logs saved to file
 - Metrics can be visualized
 - Training history preserved
@@ -487,6 +521,7 @@ Improve development and deployment infrastructure.
 **Description**: Add Tensorboard logging for training visualization.
 
 **Acceptance Criteria**:
+
 - Tensorboard logging implemented
 - Metrics visible in Tensorboard
 - Documentation provided
@@ -506,12 +541,14 @@ Improve development and deployment infrastructure.
 **Description**: Add GPU support for training and inference.
 
 **Requirements**:
+
 - CUDA-compatible code
 - GPU device selection
 - GPU memory management
 - Fallback to CPU if GPU unavailable
 
 **Acceptance Criteria**:
+
 - Model can train on GPU if available
 - Model can infer on GPU if available
 - Fallback to CPU works correctly
@@ -534,6 +571,7 @@ The following tasks are BLOCKED until Phase 1 and Phase 2 are complete:
 - Production deployment
 
 **Additional Blocker for Phase 2**:
+
 - Task 2.2 (Retrain MediumTransformer) is BLOCKED until 2.1 (Fix Tokenizer Consistency) is complete
 - Task 2.4 (Model Evaluation) is BLOCKED until 2.2 (Retrain) is complete
 
@@ -557,22 +595,27 @@ The following tasks are explicitly NOT AUTHORIZED:
 ## Timeline Estimates
 
 ### Phase 1: Data Foundation
+
 - **Estimated**: 2-4 weeks (user-dependent data collection)
 - **Blocker**: User must collect data
 
 ### Phase 2: Model Retraining
+
 - **Estimated**: 1-2 weeks (CPU training may be slow)
 - **Blocker**: Dependent on Phase 1
 
 ### Phase 3: Architectural Independence
+
 - **Estimated**: 1-2 weeks
 - **Blocker**: None (can be done in parallel)
 
 ### Phase 4: Functional Improvements
+
 - **Estimated**: 2-3 weeks
 - **Blocker**: Should wait for Phase 2 (model quality)
 
 ### Phase 5: Infrastructure
+
 - **Estimated**: 1-2 weeks
 - **Blocker**: None (can be done anytime)
 
@@ -581,26 +624,31 @@ The following tasks are explicitly NOT AUTHORIZED:
 ## Success Criteria
 
 ### Phase 1 Success
+
 - Dataset contains 1000+ samples
 - Vocabulary size >= 1500 tokens
 - Dataset quality validated
 
 ### Phase 2 Success
+
 - Model trains successfully
 - Model generates coherent responses
 - Model can answer basic questions
 
 ### Phase 3 Success
+
 - ML service has no hardcoded NexusAI logic
 - All paths are configurable
 - System prompt is externalized
 
 ### Phase 4 Success
+
 - Context is passed to model
 - Retrieval returns relevant context
 - Context is persistent
 
 ### Overall Success
+
 - AI Core is standalone and reusable
 - Model quality is acceptable for basic use
 - AI Core can be used by multiple applications

@@ -25,6 +25,7 @@ already computed honestly in main.py:~915.
 ## 2. Non-neural answer sources — complete inventory (VERIFIED)
 
 ### model_router.py (ml-service)
+
 - `GREETING_ANSWER`, `THANKS`, `FAREWELL` dicts — canned replies.
 - `IDENTITY_ANSWER`, `CAPABILITY_ANSWER` — canned replies (labeled
   "registry:identity_metadata" but text is hardcoded).
@@ -36,33 +37,36 @@ already computed honestly in main.py:~915.
   when primary fails — neural but effectively garbage.
 
 ### safety_guard.py
+
 - `FALLBACKS` dict + `fallback_message()` — replaces blocked/degenerate
   neural output with canned text (`route="safety_guard:*"`).
 
 ### main.py
+
 - Input safety block returns canned Bengali message directly.
 - Output guard replaces neural text with fallback on degenerate output.
 - Legacy path (only on brain import failure): old transformer `generator`
   — neural but different/older model, plus RAG retrieval context.
 
 ### apps/api intelligence-engine.ts
+
 - On ML-service error/timeout: throws -> route returns error payload
   (no canned answer, but also no neural answer — acceptable failure mode).
 - `'No response from AI'` literal if response empty.
 
 ## 3. Live trace — 9 prompts (VERIFIED, this session)
 
-| # | Prompt | Intent | Route | Neural? | Result |
-|---|--------|--------|-------|---------|--------|
-| 1 | Hello! | GREETING | deterministic:greeting | NO | canned EN greeting |
-| 2 | What is your name? | IDENTITY | registry:identity_metadata | NO | canned identity text |
-| 3 | Who created you? | IDENTITY | registry:identity_metadata | NO | canned identity text |
-| 4 | What is gravity? | KNOWLEDGE | neural:nexus-core-04 | YES | correct curated fact |
-| 5 | What is 12 × 8? | MATH | neural:nexus-core-03 then fallback | PARTIAL | core03 degenerate -> Bengali fallback text (non-neural) |
-| 6 | Explain artificial intelligence. | KNOWLEDGE | neural:nexus-core-04 | YES | correct curated fact |
-| 7 | বাংলাদেশের রাজধানী কী? | CHAT | neural:nexus-medium | YES(bad) | gibberish "হ্যাঁ, how manyess জানি।" |
-| 8 | তুমি কেমন আছো? | CHAT | neural:nexus-core-01 | YES(bad) | incoherent math-word-problem text |
-| 9 | Tumi kemon acho? | GREETING | deterministic:greeting | NO | canned Banglish greeting |
+| #   | Prompt                           | Intent    | Route                              | Neural?  | Result                                                  |
+| --- | -------------------------------- | --------- | ---------------------------------- | -------- | ------------------------------------------------------- |
+| 1   | Hello!                           | GREETING  | deterministic:greeting             | NO       | canned EN greeting                                      |
+| 2   | What is your name?               | IDENTITY  | registry:identity_metadata         | NO       | canned identity text                                    |
+| 3   | Who created you?                 | IDENTITY  | registry:identity_metadata         | NO       | canned identity text                                    |
+| 4   | What is gravity?                 | KNOWLEDGE | neural:nexus-core-04               | YES      | correct curated fact                                    |
+| 5   | What is 12 × 8?                  | MATH      | neural:nexus-core-03 then fallback | PARTIAL  | core03 degenerate -> Bengali fallback text (non-neural) |
+| 6   | Explain artificial intelligence. | KNOWLEDGE | neural:nexus-core-04               | YES      | correct curated fact                                    |
+| 7   | বাংলাদেশের রাজধানী কী?           | CHAT      | neural:nexus-medium                | YES(bad) | gibberish "হ্যাঁ, how manyess জানি।"                    |
+| 8   | তুমি কেমন আছো?                   | CHAT      | neural:nexus-core-01               | YES(bad) | incoherent math-word-problem text                       |
+| 9   | Tumi kemon acho?                 | GREETING  | deterministic:greeting             | NO       | canned Banglish greeting                                |
 
 Score: 4/9 fully non-neural; 2/9 neural-but-degenerate->non-neural fallback;
 3/9 genuine neural (1 correct, 2 gibberish).
@@ -109,6 +113,7 @@ message -> safety input check (keep: security, not answer-gen)
 ```
 
 Required changes (pending approval):
+
 - model_router.py: remove/bypass GREETING/THANKS/FAREWELL/IDENTITY/
   CAPABILITY/FALLBACKS/tool handlers for conversational intents; keep
   intent classification solely for MODEL SELECTION.

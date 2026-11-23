@@ -18,14 +18,17 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 ## Current Storage Status
 
 ### Available Space
+
 - **C: Drive**: 3.05 GB free (119 GB total)
 - **D: Drive**: 50 MB free (29.7 GB total) — ESSENTIALLY FULL
 
 ### Current Data Usage
+
 - **Data Directory**: 0.8 MB (867.8 KB)
 - **Current 80 conversations**: 109.6 KB
 
 ### Storage Constraints
+
 - Cannot download datasets > 2 GB
 - Cannot store multiple dataset versions
 - Cannot keep raw + processed + backups
@@ -36,36 +39,40 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 
 ### Individual Datasets
 
-| Dataset | Compressed | Extracted | Processed | Backup | Total |
-|---------|-----------|-----------|-----------|--------|-------|
-| helpful_instructions | 59 MB | 60 MB | 70 MB | 70 MB | 140 MB |
-| Gab100MFinetune | 831 MB | 850 MB | 1 GB | 1 GB | 2 GB |
-| B-CORE-bengali-corpus | 20.8 GB | 52 GB | 60 GB | 60 GB | 120 GB |
-| bnnews | 755 MB | 755 MB | 800 MB | 800 MB | 1.6 GB |
-| GSM8K | 2.71 MB | 3 MB | 5 MB | 5 MB | 10 MB |
-| Olympiad Math | 43.6 MB | 45 MB | 50 MB | 50 MB | 100 MB |
+| Dataset               | Compressed | Extracted | Processed | Backup | Total  |
+| --------------------- | ---------- | --------- | --------- | ------ | ------ |
+| helpful_instructions  | 59 MB      | 60 MB     | 70 MB     | 70 MB  | 140 MB |
+| Gab100MFinetune       | 831 MB     | 850 MB    | 1 GB      | 1 GB   | 2 GB   |
+| B-CORE-bengali-corpus | 20.8 GB    | 52 GB     | 60 GB     | 60 GB  | 120 GB |
+| bnnews                | 755 MB     | 755 MB    | 800 MB    | 800 MB | 1.6 GB |
+| GSM8K                 | 2.71 MB    | 3 MB      | 5 MB      | 5 MB   | 10 MB  |
+| Olympiad Math         | 43.6 MB    | 45 MB     | 50 MB     | 50 MB  | 100 MB |
 
 ### Full Dataset Foundation Estimates
 
 **Phase 1 Target** (17,000 conversations):
+
 - Raw data: ~40 MB
 - Processed: ~50 MB
 - Backup: ~50 MB
 - **Total**: ~140 MB ✅ fits
 
 **Phase 2 Target** (35,000 conversations):
+
 - Raw data: ~100 MB
 - Processed: ~150 MB
 - Backup: ~150 MB
 - **Total**: ~400 MB ✅ fits
 
 **Phase 3 Target** (60,000 conversations):
+
 - Raw data: ~200 MB
 - Processed: ~300 MB
 - Backup: ~300 MB
 - **Total**: ~800 MB ✅ fits
 
 **With Large Public Datasets**:
+
 - B-CORE: 120 GB ❌
 - The Stack: 6 TB ❌
 - StarCoder: 783 GB ❌
@@ -75,11 +82,13 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 ## Option A: Current Computer (Minimal)
 
 ### What Can Be Done
+
 - Original data creation only
 - Small verified datasets (< 1 GB)
 - Incremental download-process-delete workflow
 
 ### Feasible Dataset Collection
+
 - helpful_instructions (59 MB) ✅
 - GSM8K (2.71 MB) ✅
 - Olympiad Math (43.6 MB) ✅
@@ -90,6 +99,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 **Total**: ~150-200 MB
 
 ### Limitations
+
 - Cannot use large Bengali datasets (B-CORE: 52 GB)
 - Cannot use code datasets (The Stack: 6 TB)
 - Cannot keep multiple versions
@@ -97,6 +107,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 - Limited to ~2-3 GB total
 
 ### Strategy
+
 1. Clean up C: drive (remove unnecessary files)
 2. Download only small verified datasets
 3. Process and delete raw data immediately
@@ -104,11 +115,13 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 5. Manual backup to external drive if available
 
 ### Pros
+
 - No additional cost
 - Immediate action possible
 - Can build initial foundation
 
 ### Cons
+
 - Severely limited long-term
 - Cannot use high-value large datasets
 - No version history
@@ -121,6 +134,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 ### 1 TB External Drive
 
 **Capacity Breakdown**:
+
 - Raw data: 200 GB
 - Processed data: 300 GB
 - Backups: 300 GB
@@ -129,6 +143,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 - **Total**: 1 TB
 
 **Feasible Dataset Collection**:
+
 - All Option A datasets ✅
 - B-CORE-bengali-corpus (52 GB) ✅
 - bnnews (755 MB) ✅
@@ -140,6 +155,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 ### 2 TB External Drive
 
 **Capacity Breakdown**:
+
 - Raw data: 500 GB
 - Processed data: 700 GB
 - Backups: 700 GB
@@ -148,6 +164,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 - **Total**: 2 TB
 
 **Feasible Dataset Collection**:
+
 - All 1 TB datasets ✅
 - Medium code datasets (if needed) ✅
 - Multiple major versions ✅
@@ -156,12 +173,15 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 **Estimated Timeline**: 24-36 months to fill
 
 ### Recommended Action
+
 **Start with 1 TB external drive**:
+
 - Sufficient for current needs
 - Lower cost
 - Can upgrade to 2 TB later if needed
 
 ### Pros
+
 - Enables large dataset collection
 - Version history possible
 - Backup protection
@@ -169,6 +189,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 - Lower risk of data loss
 
 ### Cons
+
 - Additional cost (~$50-100)
 - Requires hardware purchase
 - Transfer time for large datasets
@@ -180,23 +201,27 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 ### Cloud Storage Architecture
 
 **Design Principles**:
+
 - Hybrid local + cloud
 - Local cache for frequently used data
 - Cloud for archive and backup
 - Streaming from cloud for large datasets
 
 **Cloud Providers**:
+
 - Google Drive (15 GB free, paid tiers)
 - Dropbox (2 GB free, paid tiers)
 - AWS S3 (pay-as-you-go)
 - Microsoft OneDrive (5 GB free, paid tiers)
 
 **Storage Strategy**:
+
 1. **Local**: Current working dataset (200-500 GB)
 2. **Cloud Archive**: Older versions, raw data, backups
 3. **Streaming**: Load from cloud as needed (for TB-scale datasets)
 
 ### Pros
+
 - Scalable to unlimited size
 - Accessible from anywhere
 - Built-in redundancy
@@ -204,6 +229,7 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 - Collaboration support
 
 ### Cons
+
 - Ongoing cost
 - Internet dependency
 - Transfer time
@@ -211,7 +237,9 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 - Bandwidth requirements
 
 ### Recommendation
+
 **Implement only after local storage is established**:
+
 - Start with external drive (Option B)
 - Add cloud backup later
 - Keep primary data local for performance
@@ -221,18 +249,21 @@ The current storage capacity (2.9 GB free on C:, 50 MB on D:) is insufficient fo
 ## Recommended Strategy
 
 ### Immediate (No Cost)
+
 1. Clean up C: drive to maximize free space
 2. Download small verified datasets (Option A)
 3. Begin original data creation
 4. Implement incremental download-process-delete
 
 ### Short-term (Recommended)
+
 1. Purchase 1 TB external drive (~$50-100)
 2. Move data directory to external drive
 3. Download medium-sized datasets (bnnews, etc.)
 4. Implement versioning and backups
 
 ### Long-term
+
 1. Upgrade to 2 TB if needed
 2. Add cloud backup for critical data
 3. Consider cloud streaming for TB-scale datasets
@@ -266,11 +297,13 @@ packages/ai-core/data/
 ### Versioning Strategy
 
 **Semantic Versioning**:
+
 - v1.0.0: Initial dataset
 - v1.1.0: Addition of new data
 - v2.0.0: Major restructure or new data type
 
 **Storage per Version**:
+
 - Keep raw data for current version only
 - Archive raw data for previous versions
 - Keep processed data for last 3 versions
@@ -281,16 +314,19 @@ packages/ai-core/data/
 ## Backup Strategy
 
 ### Local Backup
+
 - External drive primary backup
 - Incremental backups (daily/weekly)
 - Full backup before major changes
 
 ### Cloud Backup (Future)
+
 - Critical data only
 - Encrypted storage
 - Version history
 
 ### Recovery Plan
+
 - Documented backup procedures
 - Regular backup verification
 - Recovery drill (restore test)
@@ -300,24 +336,28 @@ packages/ai-core/data/
 ## Data Lifecycle
 
 ### Acquisition Phase
+
 1. Download to sources/raw/
 2. Calculate checksum
 3. Store manifest
 4. Keep immutable
 
 ### Processing Phase
+
 1. Copy to normalized/
 2. Normalize text
 3. Validate schema
 4. Move to cleaned/
 
 ### Review Phase
+
 1. Copy to reviewed/
 2. Human review
 3. Move to approved/ or rejected/
 4. Update status
 
 ### Export Phase
+
 1. Export to exports/
 2. Version tag
 3. Create backup
@@ -328,18 +368,21 @@ packages/ai-core/data/
 ## Implementation Steps
 
 ### Phase 1: Current Storage (Immediate)
+
 1. Clean up C: drive
 2. Create directory structure
 3. Download helpful_instructions (59 MB)
 4. Test pipeline
 
 ### Phase 2: External Storage (1-2 months)
+
 1. Purchase 1 TB external drive
 2. Move data directory
 3. Download bnnews (755 MB)
 4. Implement versioning
 
 ### Phase 3: Expansion (3-6 months)
+
 1. Acquire B-CORE if license verified
 2. Implement full pipeline
 3. Add cloud backup
@@ -349,12 +392,12 @@ packages/ai-core/data/
 
 ## Storage Planning Summary
 
-| Option | Capacity | Cost | Feasibility | Recommendation |
-|--------|----------|------|-------------|----------------|
-| A: Current | 2-3 GB | $0 | Limited | Short-term only |
-| B: 1 TB External | 1 TB | $50-100 | Good | RECOMMENDED |
-| B: 2 TB External | 2 TB | $80-150 | Excellent | Future |
-| C: Cloud | Unlimited | Ongoing | Good | Long-term |
+| Option           | Capacity  | Cost    | Feasibility | Recommendation  |
+| ---------------- | --------- | ------- | ----------- | --------------- |
+| A: Current       | 2-3 GB    | $0      | Limited     | Short-term only |
+| B: 1 TB External | 1 TB      | $50-100 | Good        | RECOMMENDED     |
+| B: 2 TB External | 2 TB      | $80-150 | Excellent   | Future          |
+| C: Cloud         | Unlimited | Ongoing | Good        | Long-term       |
 
 ---
 

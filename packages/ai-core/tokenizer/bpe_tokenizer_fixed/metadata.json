@@ -21,7 +21,5 @@
     "SEP": 6
   },
   "num_merges": 47,
-  "fixes": [
-    "whitespace_preservation_v1.1.0"
-  ]
+  "fixes": ["whitespace_preservation_v1.1.0"]
 }

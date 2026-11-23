@@ -23,6 +23,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 
 **Package Manager**: pnpm
 **Main Packages**:
+
 - `apps/api` - Fastify backend (TypeScript)
 - `apps/web` - Next.js frontend (TypeScript)
 - `packages/database-core` - PostgreSQL abstraction
@@ -37,6 +38,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Untracked Files**: 34 (AI Core artifacts, documentation, collected data)
 
 **Modified Files** (Phase 1, NOT to be reset):
+
 - `apps/api/src/app.ts`
 - `apps/api/src/middleware/auth.ts`
 - `apps/api/src/routes/auth.ts`
@@ -45,6 +47,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 - `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 
 **Untracked Files** (preserve all):
+
 - Documentation: 11 files in `docs/ai-brain/`
 - Tokenizer: 4 files in `packages/ai-core/tokenizer/`
 - Data: Collection scripts and collected Wikipedia data
@@ -64,6 +67,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Architecture**: 6-layer Transformer decoder (autoregressive)
 
 **Configuration**:
+
 - d_model: 256
 - n_layers: 6
 - n_heads: 8
@@ -77,11 +81,13 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 ### B.2 Tokenizer
 
 **Production**: SimpleTokenizer
+
 - Type: Word-level whitespace splitting
 - Vocabulary Size: 74 tokens
 - Special Tokens: PAD (0), UNK (1), BOS (2), EOS (3)
 
 **Experimental**: BPE Tokenizer v1.1.0
+
 - Type: Byte-Pair Encoding from scratch
 - Status: Whitespace preservation fixed
 - Location: `packages/ai-core/tokenizer/bpe_tokenizer.py`
@@ -96,6 +102,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Final Val Loss**: 0.158
 
 **Known Limitations**:
+
 - 74-token vocabulary is critically small for bilingual use
 - Word-level tokenization inadequate for Bengali morphology
 - Trained on only 19 samples
@@ -110,6 +117,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Location**: `packages/ai-core/data/public_datasets/v1.0/`
 
 **Files**:
+
 - `train.json` - 19 samples
 - `validation.json` - 2 samples
 - `test.json` - 3 samples
@@ -124,6 +132,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Location**: `packages/ai-core/data/collected/wikipedia/`
 
 **Statistics**:
+
 - English: 14 articles (941 words)
 - Bengali: 5 articles (439 words)
 - Total: 19 articles (1,380 words)
@@ -136,6 +145,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Location**: `packages/ai-core/data/pilots/b4-b2-p1/`
 
 **Files**:
+
 - `pilot_dataset.json` - 9 conversations, 18 messages
 - `combined_for_review.json`
 - Other review and expansion drafts
@@ -145,6 +155,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 ### C.4 Other Dataset Files
 
 **Additional Files Found**:
+
 - `conversational_data.json`
 - `merged_train.json`
 - `train_final.json`
@@ -197,6 +208,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Location**: `packages/ai-core/training/`
 
 **Files** (untracked):
+
 - `run_training.py`
 - `test_inference.py`
 - `validate_architecture.py`
@@ -233,6 +245,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Location**: `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 
 **Key Tables**:
+
 - auth_users
 - auth_sessions
 - user_profiles
@@ -256,11 +269,13 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 ### G.1 Disk Space
 
 **C Drive**:
+
 - Total: 119 GB
 - Free: 2.8 GB
 - Available for data: ~2 GB (safety margin)
 
 **D Drive**:
+
 - Total: 29.7 GB
 - Free: 50 MB (critically low)
 
@@ -278,15 +293,18 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 ### H.1 Phase Reports
 
 **Phase 1**: Database & Security Foundation
+
 - Status: PARTIALLY VERIFIED - FIXES REQUIRED
 - Report: `docs/ai-brain/PHASE1_FOUNDATION_REPORT.md`
 - Independent Audit: `docs/ai-brain/PHASE1_INDEPENDENT_VERIFICATION_REPORT.md`
 
 **Phase 2**: Dataset Expansion & Tokenizer Foundation
+
 - Status: COMPLETE (foundation established)
 - Report: `docs/ai-brain/PHASE2_DATASET_TOKENIZER_REPORT.md`
 
 **Phase 3**: Tokenizer Implementation
+
 - Status: PARTIALLY COMPLETE
 - Report: `docs/ai-brain/PHASE3_TOKENIZER_STATUS_REPORT.md`
 - Repair Report: `docs/ai-brain/PHASE3_TOKENIZER_REPAIR_REPORT.md`
@@ -295,6 +313,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 
 **Report**: `docs/ai-brain/AI_BRAIN_DATA_TRAINING_INTEGRATION_AUDIT.md`
 **Findings**:
+
 - Internal AI Brain functional
 - Severely data-limited (19 samples)
 - 74-token vocabulary inadequate
@@ -316,6 +335,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 
 **Constraint**: Only 2.8 GB free on C drive
 **Impact**:
+
 - Cannot download large datasets (Dolma, C4, RedPajama are terabytes)
 - Must prioritize small, high-quality datasets
 - Must use streaming or incremental collection
@@ -341,6 +361,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 ## J. PRODUCTION SAFETY
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer (SimpleTokenizer, 74 tokens)
 - ✅ Production model (MediumTransformer, 4.7M parameters)
 - ✅ Production checkpoint
@@ -350,6 +371,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 - ✅ Authentication system
 
 **Experimental Artifacts**:
+
 - BPE tokenizer v1.1.0 (isolated)
 - Collected Wikipedia data (isolated)
 - Not integrated into production
@@ -365,6 +387,7 @@ Comprehensive repository audit completed. NexusAI has a functional but data-limi
 **Model Constraint**: 4.7M parameters fundamentally limits capability ceiling
 
 **Realistic Path Forward**:
+
 1. Collect small, high-quality datasets (10-100MB range)
 2. Improve tokenizer with SentencePiece
 3. Train existing model on expanded data (expect modest improvements)

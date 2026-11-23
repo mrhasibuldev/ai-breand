@@ -23,6 +23,7 @@
 **Location**: `packages/ai-core/tokenizer/tokenizer.py`
 
 **Implementation Details**:
+
 - Type: Word-level tokenizer
 - Tokenization method: `text.lower().split()`
 - Special tokens: PAD, UNK, BOS, EOS
@@ -30,6 +31,7 @@
 - Actual production vocab: 74 tokens
 
 **Tokenization Process**:
+
 ```python
 def _tokenize_text(self, text: str) -> List[str]:
     words = text.lower().split()
@@ -37,6 +39,7 @@ def _tokenize_text(self, text: str) -> List[str]:
 ```
 
 **Issues**:
+
 1. Whitespace-only splitting loses punctuation
 2. Case folding loses proper nouns
 3. No subword representation
@@ -45,6 +48,7 @@ def _tokenize_text(self, text: str) -> List[str]:
 6. Unknown words become UNK
 
 **Example Analysis**:
+
 ```
 Input: "My name is Rahim. I wake up at 7 AM."
 Tokens: ["my", "name", "is", "rahim.", "i", "wake", "up", "at", "7", "am."]
@@ -59,6 +63,7 @@ Issues:
 **Location**: `packages/ai-core/tokenizer/bpe_tokenizer.py`
 
 **Implementation Details**:
+
 - Type: Byte-Pair Encoding (subword)
 - Tokenization method: Character-level → iterative merging
 - Special tokens: PAD, UNK, BOS, EOS, USER, ASSISTANT, SEP
@@ -67,6 +72,7 @@ Issues:
 - Whitespace preservation: Fixed in v1.1.0
 
 **BPE Training Process**:
+
 ```python
 def train(self, texts: List[str]):
     # 1. Initialize with characters
@@ -76,6 +82,7 @@ def train(self, texts: List[str]):
 ```
 
 **Advantages**:
+
 1. Subword representation handles unknown words
 2. Bengali characters properly tokenized
 3. Numbers and punctuation preserved
@@ -83,6 +90,7 @@ def train(self, texts: List[str]):
 5. Morphological patterns captured
 
 **Example Tokenization**:
+
 ```
 Input: "My name is Rahim. I wake up at 7 AM."
 Subwords: ["My", " name", " is", " Ra", "him", ".", " I", " wake", " up", " at", " 7", " AM", "."]
@@ -98,30 +106,36 @@ Advantage: Even unseen words broken into known subwords
 Create comprehensive test suite with:
 
 **Bengali Sentences**:
+
 - "আমার নাম রহিম।" (My name is Rahim)
 - "আমি সকাল ৭টায় ঘুম থেকে জাগি।" (I wake up at 7 AM)
 - "বাংলাদেশ দক্ষিণ এশিয়ায় অবস্থিত।" (Bangladesh is located in South Asia)
 
 **English Sentences**:
+
 - "My name is Rahim and I live in Bangladesh."
 - "I prefer waking up at 7 AM every morning."
 - "The capital of Bangladesh is Dhaka."
 
 **Mixed Bengali-English**:
+
 - "My name রহিম. I live in Dhaka."
 - "আমি software engineer হিসেবে কাজ করি।"
 
 **Names and Numbers**:
+
 - "Rahim", "Karim", "Hasibul"
 - "7", "30", "2025"
 - "7:30 AM", "January 15, 2025"
 
 **Personal Memories**:
+
 - "I prefer waking up at 7 AM"
 - "My favorite color is blue"
 - "I work as a software engineer"
 
 **Longer Paragraphs**:
+
 - Multi-sentence text
 - Memory-like content
 - Conversation-like content
@@ -157,6 +171,7 @@ Create comprehensive test suite with:
 **Hypothesis**: Larger vocabulary reduces UNK rate but increases memory.
 
 **Variants**:
+
 - BPETokenizer with 1000 tokens
 - BPETokenizer with 2000 tokens
 - BPETokenizer with 5000 tokens
@@ -173,10 +188,11 @@ Create comprehensive test suite with:
 **Hypothesis**: Additional special tokens improve conversation handling.
 
 **Variants**:
+
 - Base: PAD, UNK, BOS, EOS
-- + USER, ASSISTANT
-- + SEP (separator)
-- + MEM (memory marker)
+- - USER, ASSISTANT
+- - SEP (separator)
+- - MEM (memory marker)
 
 **Dataset**: Conversation history samples
 
@@ -189,6 +205,7 @@ Create comprehensive test suite with:
 **Hypothesis**: Proper Unicode normalization improves Bengali handling.
 
 **Variants**:
+
 - No normalization
 - NFC normalization
 - NFD normalization
@@ -209,6 +226,7 @@ Create comprehensive test suite with:
 **Script**: `packages/ai-core/tokenizer/train_bpe_tokenizer.py`
 
 **Requirements**:
+
 - Load Phase9_3 corpus
 - Set vocabulary size: 2000 (start), 5000 (target)
 - Train BPETokenizer
@@ -216,6 +234,7 @@ Create comprehensive test suite with:
 - Save special token IDs
 
 **Output**:
+
 - `models/tokenizers/bpe_tokenizer/vocab.json`
 - `models/tokenizers/bpe_tokenizer/merges.json`
 - `models/tokenizers/bpe_tokenizer/metadata.json`
@@ -225,6 +244,7 @@ Create comprehensive test suite with:
 **File**: `packages/ai-core/ml-service/main.py`
 
 **Changes**:
+
 ```python
 # OLD
 from tokenizer.tokenizer import SimpleTokenizer
@@ -237,6 +257,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 ```
 
 **Checkpoint Compatibility**:
+
 - Checkpoint embedding layer must match new vocab size
 - Retrain model with new tokenizer
 - Save new checkpoint with tokenizer_vocab
@@ -246,6 +267,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 **Script**: `packages/ai-core/training/run_training.py`
 
 **Configuration**:
+
 - Model: MediumTransformer
 - Tokenizer: BPETokenizer (5000 tokens)
 - Dataset: Phase9_3 corpus
@@ -254,6 +276,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 - Learning rate: 0.001
 
 **Output**:
+
 - `models/checkpoints_medium/final_model.pt`
 - Includes tokenizer_vocab in checkpoint
 
@@ -262,6 +285,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 **File**: `models/production/current.json`
 
 **Content**:
+
 ```json
 {
   "model_name": "MediumTransformer",
@@ -277,6 +301,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 ### Step 5: Verification
 
 **Tests**:
+
 1. Load checkpoint successfully
 2. Tokenize Bengali text with < 10% UNK
 3. Tokenize English text with < 5% UNK
@@ -293,6 +318,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 **New**: BPETokenizer has different vocab_size
 
 **Solution**:
+
 - Reinitialize embedding layer with new vocab_size
 - Retrain from scratch (no checkpoint transfer possible)
 - Or: Map old vocab to new vocab (complex, not recommended)
@@ -376,6 +402,7 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 - **Uncertain quality**: New model may not perform well
 
 **Mitigation**:
+
 - Archive all existing artifacts before changes
 - Train with careful hyperparameter tuning
 - Have fallback to SimpleTokenizer if needed
@@ -414,18 +441,21 @@ tokenizer.load("models/tokenizers/bpe_tokenizer")
 ## Fallback Plan
 
 If BPETokenizer training fails:
+
 1. Fall back to improved SimpleTokenizer with larger vocab
 2. Keep word-level but increase to 2000 tokens
 3. Add Bengali-specific preprocessing
 4. Train model with improved tokenizer
 
 If model training fails:
+
 1. Reduce model size (use SmallTransformer)
 2. Reduce dataset size
 3. Increase training epochs
 4. Try different hyperparameters
 
 If integration fails:
+
 1. Keep SimpleTokenizer for production
 2. Use BPETokenizer for experimental branch
 3. Gradual migration
@@ -438,6 +468,7 @@ If integration fails:
 **Total Time**: 4-8 hours (with GPU), 8-16 hours (CPU only)
 
 **Breakdown**:
+
 - Preparation: 1-2 hours
 - Tokenizer training: 10-30 minutes
 - Model training: 2-4 hours (GPU) or 8-12 hours (CPU)
@@ -451,6 +482,7 @@ If integration fails:
 **Recommendation**: Switch to BPETokenizer with 5000-token vocabulary.
 
 **Reasoning**:
+
 - BPETokenizer already implemented
 - Solves 74-token vocabulary limitation
 - Enables Bengali support
@@ -458,12 +490,14 @@ If integration fails:
 - Training pipeline ready
 
 **Next Steps**:
+
 1. Train BPETokenizer on Phase9_3 corpus
 2. Train MediumTransformer with new tokenizer
 3. Update production ML service
 4. Verify and document results
 
 **Do Not**:
+
 - Keep SimpleTokenizer with 74 tokens
 - Train model with current tokenizer
 - Add features without fixing tokenizer first

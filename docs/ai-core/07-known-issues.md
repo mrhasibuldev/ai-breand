@@ -14,6 +14,7 @@
 **Description**: The training dataset `train_cleaned.json` used for MediumTransformer training contains only 19 text samples, which is severely insufficient for training a language model.
 
 **Evidence**:
+
 - File: `packages/ai-core/data/public_datasets/v1.0_cleaned/train_cleaned.json`
 - Count: 19 samples (VERIFIED by file inspection)
 - Training script: `train_medium_model.py` line 69
@@ -44,6 +45,7 @@
 **Description**: The tokenizer vocabulary contains only 74 tokens (70 unique words + 4 special tokens), which severely limits the model's language capability.
 
 **Evidence**:
+
 - Checkpoint vocabulary: 74 tokens (VERIFIED from checkpoint inspection)
 - Saved tokenizer: `tokenizer/multilingual_tokenizer.json` (VERIFIED)
 - Unique words in dataset: 70 (VERIFIED)
@@ -74,6 +76,7 @@
 **Description**: The MediumTransformer generates output like "you are an by an in you on in three in to the and of of for the in a" with no semantic meaning.
 
 **Evidence**:
+
 - Runtime test output: "you are an by an in you on in three in to the and of of for the in a" (VERIFIED)
 - Test message: "Explain why the sky appears blue in simple English."
 - Response source: "NEURAL_MODEL" (VERIFIED from runtime logs)
@@ -104,6 +107,7 @@
 **Description**: The `/model/status` endpoint returns hardcoded values that do not reflect the actual loaded model.
 
 **Evidence**:
+
 - Endpoint response claims: SmallTransformer, checkpoint_epoch_5.pt (VERIFIED from runtime)
 - Actual loaded model: MediumTransformer, final_model.pt (VERIFIED from runtime logs)
 - Code: `main.py` lines 352-361 (VERIFIED hardcoded values)
@@ -135,6 +139,7 @@
 **Description**: The ML service contains hardcoded Bengali/English deterministic responses that are specific to NexusAI, making the AI Core less portable.
 
 **Evidence**:
+
 - Code: `main.py` lines 540-611 (VERIFIED)
 - Hardcoded responses for: GREETING, FAREWELL, IDENTITY_QUESTION, etc.
 - NexusAI branding in responses
@@ -165,6 +170,7 @@
 **Description**: The system prompt contains hardcoded NexusAI-specific information ("created by Mr. Hasibul", "NexusAI", Islam-specific knowledge).
 
 **Evidence**:
+
 - Code: `main.py` lines 8-26 (VERIFIED)
 - Content: Creator information, NexusAI branding, Islam-specific knowledge
 
@@ -193,6 +199,7 @@
 **Description**: The ML service uses hardcoded relative paths that assume the monorepo structure, reducing portability.
 
 **Evidence**:
+
 - Code: `main.py` lines 213-234 (VERIFIED)
 - Paths: `os.path.join(ai_core_dir, "models/checkpoints_medium/final_model.pt")`
 - Paths: `os.path.join(ai_core_dir, "data/train_v2.json")`
@@ -223,6 +230,7 @@
 **Description**: The ML service stores conversation context in memory but does not include it in the prompt sent to the neural model.
 
 **Evidence**:
+
 - Context storage: `main.py` lines 460-471, 712-720 (VERIFIED)
 - Prompt construction: line 636 (VERIFIED)
 - Current prompt: Only includes current message
@@ -253,6 +261,7 @@
 **Description**: The simple retrieval system loads 20 documents and 24 chunks but returns no context for general knowledge questions.
 
 **Evidence**:
+
 - Runtime logs: "Loaded 20 documents and 24 chunks" (VERIFIED)
 - Runtime logs: "Context length: 0" for sky question (VERIFIED)
 - Test query: "Explain why the sky appears blue"
@@ -283,6 +292,7 @@
 **Description**: The RAG system fails to load because the `data/processed` directory does not exist.
 
 **Evidence**:
+
 - Runtime logs: "Processed data directory not found for RAG system" (VERIFIED)
 - Code: `main.py` lines 299-329
 - Expected directory: `data/processed/`
@@ -312,6 +322,7 @@
 **Description**: Conversation context is stored in Python dictionary and is lost when the ML service restarts.
 
 **Evidence**:
+
 - Code: `main.py` line 123 (VERIFIED)
 - Storage type: In-memory dict
 - Persistence: None
@@ -341,6 +352,7 @@
 **Description**: Common intents (greetings, farewells, etc.) are handled by hardcoded responses and never reach the neural model.
 
 **Evidence**:
+
 - Code: `main.py` lines 540-611 (VERIFIED)
 - Handled intents: GREETING, FAREWELL, IDENTITY_QUESTION, etc.
 - Bypass: Completely bypasses neural model
@@ -370,6 +382,7 @@
 **Description**: ML service rebuilds tokenizer from train_v2.json at runtime, but training used train_cleaned.json. Even though both produce 74-token vocabularies, the actual tokens are different.
 
 **Evidence**:
+
 - Training: train_cleaned.json (19 samples, Bengali/English mix) → 74 tokens (VERIFIED)
 - Inference: train_v2.json (502 samples, mostly English) → 74 tokens capped (VERIFIED from Phase 3)
 - Code: `main.py` lines 228-234 (VERIFIED - original code)
@@ -401,6 +414,7 @@
 **Description**: `train_with_v2.py` converts conversations to "role: content" format, losing role information for next-token prediction.
 
 **Evidence**:
+
 - Code: `train_with_v2.py` lines 29-40 (VERIFIED)
 - Conversion: "user: Hello assistant: Hello! I'm NexusAI..." (VERIFIED)
 - Impact: Model may not learn role-specific response patterns
@@ -430,6 +444,7 @@
 **Description**: The evaluation suite `evaluator.py` imports SmallTransformer and type-hints it, but the actual loaded model is MediumTransformer.
 
 **Evidence**:
+
 - Code: `evaluation/evaluator.py` line 12 (VERIFIED - original code)
 - Code: `evaluation/evaluator.py` line 21 (VERIFIED - original code)
 - Active model: MediumTransformer (VERIFIED from Phase 1-3 audits)
@@ -485,43 +500,47 @@
 
 ## Issue Summary
 
-| Issue ID | Title | Severity | Status | Authorized |
-|-----------|-------|----------|--------|------------|
-| AI-001 | Insufficient Training Data | CRITICAL | CONFIRMED | NO |
-| AI-002 | Critically Small Vocabulary | CRITICAL | CONFIRMED | NO |
-| AI-003 | Incoherent Model Output | CRITICAL | CONFIRMED | NO |
-| AI-004 | Model Status Endpoint Hardcoded | MEDIUM | RESOLVED | YES |
-| AI-005 | Hardcoded NexusAI-Specific Responses | MEDIUM | CONFIRMED | NO |
-| AI-006 | Hardcoded System Prompt | MEDIUM | CONFIRMED | NO |
-| AI-007 | Hardcoded Filesystem Paths | MEDIUM | CONFIRMED | NO |
-| AI-008 | Context Not Passed to Model | MEDIUM | CONFIRMED | NO |
-| AI-009 | Simple Retrieval Returns No Context | MEDIUM | CONFIRMED | NO |
-| AI-010 | RAG System Failed to Load | LOW | CONFIRMED | NO |
-| AI-011 | In-Memory Context Lost on Restart | LOW | CONFIRMED | NO |
-| AI-012 | Deterministic Responses Bypass Model | LOW | CONFIRMED | N/A |
-| AI-013 | Training/Inference Tokenizer Mismatch | MEDIUM | RESOLVED | YES |
-| AI-014 | train_with_v2.py Conversation Flattening | LOW | CONFIRMED | NO |
-| AI-015 | Evaluation Suite Model Mismatch | LOW | RESOLVED | YES |
-| AI-016 | Response Quality Filter Hides Neural Output | HIGH | RESOLVED | YES |
+| Issue ID | Title                                       | Severity | Status    | Authorized |
+| -------- | ------------------------------------------- | -------- | --------- | ---------- |
+| AI-001   | Insufficient Training Data                  | CRITICAL | CONFIRMED | NO         |
+| AI-002   | Critically Small Vocabulary                 | CRITICAL | CONFIRMED | NO         |
+| AI-003   | Incoherent Model Output                     | CRITICAL | CONFIRMED | NO         |
+| AI-004   | Model Status Endpoint Hardcoded             | MEDIUM   | RESOLVED  | YES        |
+| AI-005   | Hardcoded NexusAI-Specific Responses        | MEDIUM   | CONFIRMED | NO         |
+| AI-006   | Hardcoded System Prompt                     | MEDIUM   | CONFIRMED | NO         |
+| AI-007   | Hardcoded Filesystem Paths                  | MEDIUM   | CONFIRMED | NO         |
+| AI-008   | Context Not Passed to Model                 | MEDIUM   | CONFIRMED | NO         |
+| AI-009   | Simple Retrieval Returns No Context         | MEDIUM   | CONFIRMED | NO         |
+| AI-010   | RAG System Failed to Load                   | LOW      | CONFIRMED | NO         |
+| AI-011   | In-Memory Context Lost on Restart           | LOW      | CONFIRMED | NO         |
+| AI-012   | Deterministic Responses Bypass Model        | LOW      | CONFIRMED | N/A        |
+| AI-013   | Training/Inference Tokenizer Mismatch       | MEDIUM   | RESOLVED  | YES        |
+| AI-014   | train_with_v2.py Conversation Flattening    | LOW      | CONFIRMED | NO         |
+| AI-015   | Evaluation Suite Model Mismatch             | LOW      | RESOLVED  | YES        |
+| AI-016   | Response Quality Filter Hides Neural Output | HIGH     | RESOLVED  | YES        |
 
 ## Prioritization
 
 ### Immediate Priority (Critical)
+
 1. **AI-001**: Collect sufficient training data
 2. **AI-002**: Increase vocabulary size (dependent on AI-001)
 3. **AI-003**: Retrain model (dependent on AI-001 and AI-002)
 
 ### High Priority (Architectural)
+
 4. **AI-005**: Remove hardcoded NexusAI responses
 5. **AI-006**: Parameterize system prompt
 6. **AI-007**: Externalize filesystem paths
 
 ### Medium Priority (Functional)
+
 7. **AI-008**: Pass context to model
 8. **AI-009**: Fix retrieval system
 9. **AI-010**: Implement RAG data pipeline
 
 ### Low Priority (Infrastructure)
+
 10. **AI-011**: Implement persistent context
 11. **AI-004**: Fix model status endpoint
 12. **AI-012**: Review deterministic response strategy (after model quality improves)

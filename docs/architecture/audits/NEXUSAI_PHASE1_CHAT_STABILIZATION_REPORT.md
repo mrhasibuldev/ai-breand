@@ -4,15 +4,15 @@
 
 ## Changed files
 
-| File | Change |
-|---|---|
-| `apps/api/src/intelligence-engine.ts` | Guest-history bug fix; capture + return ML provenance fields (`responseSource`, `rejectionReason`, `intent`, `modelUsed`, `neuralRan`) on `ModelResponse` |
-| `apps/api/src/routes/ai.ts` | Forward the five provenance fields in `POST /api/v1/ai/chat` reply |
-| `packages/ai-core/ml-service/model_registry.py` | `neural_generation_executed` now true for `nexus_sft` kind |
-| `packages/ai-core/ml-service/safety_guard.py` | `check_output` gains `calc_markup_leak` (`<<`/`>>`/`####`), `language_mismatch` (all-Latin >40 chars for `expected_lang=bengali`), new fallback messages |
-| `packages/ai-core/ml-service/model_router.py` | Bengali digit normalization (০-৯→0-9); `BENGALI_MATH_RE` + digit-gated MATH intent; `try_math_tool` Bengali operators + equal-share division + give-away subtraction; **MATH branch reordered: deterministic tool before specialist** |
-| `packages/ai-core/ml-service/main.py` | Pass `expected_lang` from trace language into `check_output` |
-| `packages/ai-core/tests/four_core/test_phase1_stabilization.py` | NEW — 16 regression tests |
+| File                                                            | Change                                                                                                                                                                                                                                |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/api/src/intelligence-engine.ts`                           | Guest-history bug fix; capture + return ML provenance fields (`responseSource`, `rejectionReason`, `intent`, `modelUsed`, `neuralRan`) on `ModelResponse`                                                                             |
+| `apps/api/src/routes/ai.ts`                                     | Forward the five provenance fields in `POST /api/v1/ai/chat` reply                                                                                                                                                                    |
+| `packages/ai-core/ml-service/model_registry.py`                 | `neural_generation_executed` now true for `nexus_sft` kind                                                                                                                                                                            |
+| `packages/ai-core/ml-service/safety_guard.py`                   | `check_output` gains `calc_markup_leak` (`<<`/`>>`/`####`), `language_mismatch` (all-Latin >40 chars for `expected_lang=bengali`), new fallback messages                                                                              |
+| `packages/ai-core/ml-service/model_router.py`                   | Bengali digit normalization (০-৯→0-9); `BENGALI_MATH_RE` + digit-gated MATH intent; `try_math_tool` Bengali operators + equal-share division + give-away subtraction; **MATH branch reordered: deterministic tool before specialist** |
+| `packages/ai-core/ml-service/main.py`                           | Pass `expected_lang` from trace language into `check_output`                                                                                                                                                                          |
+| `packages/ai-core/tests/four_core/test_phase1_stabilization.py` | NEW — 16 regression tests                                                                                                                                                                                                             |
 
 ## What was implemented
 
@@ -39,5 +39,5 @@
 - Core-01/medium neural quality unchanged — Bengali open-ended CHAT still mostly falls back honestly now instead of showing gibberish.
 - core-03 specialist is bypassed whenever the deterministic tool parses the math — intentional (tool is exact + labeled); specialist still serves unparseable MATH prompts.
 - T7-style short English fragments (<40 chars) can still pass the language guard — conservative threshold by design.
-- UI does not yet *display* the new provenance fields (API returns them; rendering is a future UI task).
+- UI does not yet _display_ the new provenance fields (API returns them; rendering is a future UI task).
 - Not committed/pushed per boundary.

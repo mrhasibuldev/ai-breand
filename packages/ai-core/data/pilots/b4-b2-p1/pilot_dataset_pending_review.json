@@ -76,11 +76,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "bengali",
-        "greeting"
-      ],
+      "tags": ["pilot", "bengali", "greeting"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -115,11 +111,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "bengali",
-        "capability"
-      ],
+      "tags": ["pilot", "bengali", "capability"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -154,11 +146,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "english",
-        "greeting"
-      ],
+      "tags": ["pilot", "english", "greeting"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -193,12 +181,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "english",
-        "reasoning",
-        "mathematics"
-      ],
+      "tags": ["pilot", "english", "reasoning", "mathematics"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -233,12 +216,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "mixed",
-        "banglish",
-        "code-switching"
-      ],
+      "tags": ["pilot", "mixed", "banglish", "code-switching"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -273,12 +251,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "bengali",
-        "knowledge",
-        "geography"
-      ],
+      "tags": ["pilot", "bengali", "knowledge", "geography"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -313,12 +286,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "english",
-        "writing",
-        "summarization"
-      ],
+      "tags": ["pilot", "english", "writing", "summarization"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -353,12 +321,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "english",
-        "safety",
-        "refusal"
-      ],
+      "tags": ["pilot", "english", "safety", "refusal"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     },
     {
@@ -393,12 +356,7 @@
       "license_status": "project-owned",
       "license_reference": null,
       "privacy_status": "public",
-      "tags": [
-        "pilot",
-        "english",
-        "uncertainty",
-        "knowledge"
-      ],
+      "tags": ["pilot", "english", "uncertainty", "knowledge"],
       "notes": "PILOT DATA - NOT FOR PRODUCTION TRAINING | SIMULATED APPROVAL RESET - Requires genuine human review"
     }
   ]

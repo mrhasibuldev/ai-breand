@@ -22,26 +22,26 @@ Principles:
 
 ## 2. Visual direction
 
-| Attribute | Direction |
-| --- | --- |
-| Mood | Calm, warm, grounded, optimistic without hype |
-| Shape | Soft corners and restrained elevation; avoid excessive rounded “chat bubble” decoration |
-| Imagery | Optional abstract wellness illustrations; no clinical imagery or diagnostic symbols |
-| Density | Comfortable reading width, one primary action per region |
-| Voice | Encouraging, neutral, transparent, never shame-based or medically authoritative |
+| Attribute | Direction                                                                               |
+| --------- | --------------------------------------------------------------------------------------- |
+| Mood      | Calm, warm, grounded, optimistic without hype                                           |
+| Shape     | Soft corners and restrained elevation; avoid excessive rounded “chat bubble” decoration |
+| Imagery   | Optional abstract wellness illustrations; no clinical imagery or diagnostic symbols     |
+| Density   | Comfortable reading width, one primary action per region                                |
+| Voice     | Encouraging, neutral, transparent, never shame-based or medically authoritative         |
 
 ## 3. Typography
 
 Use a legible system sans-serif or approved product font with strong fallback coverage. Do not lock to a specific vendor font in this phase.
 
-| Role | Guidance |
-| --- | --- |
-| Display/title | Clear, human, restrained; used for page titles and greeting |
-| Heading | Distinguishes sections and card groups; sentence case |
-| Body | Comfortable line height for health/wellness reading |
-| Label | Short, explicit, never color-only |
+| Role           | Guidance                                                                            |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Display/title  | Clear, human, restrained; used for page titles and greeting                         |
+| Heading        | Distinguishes sections and card groups; sentence case                               |
+| Body           | Comfortable line height for health/wellness reading                                 |
+| Label          | Short, explicit, never color-only                                                   |
 | Caption/helper | Used for source, consent, status, and secondary context; maintain readable contrast |
-| Monospace | Reserved for support/request IDs, never shown for ordinary users |
+| Monospace      | Reserved for support/request IDs, never shown for ordinary users                    |
 
 Text should remain readable at 200% zoom without loss of content. Avoid all-caps paragraphs and decorative text treatments.
 
@@ -63,17 +63,17 @@ Exact pixel values, breakpoints, and grid columns are implementation decisions a
 
 Use a neutral/light canvas, high-contrast text, and a restrained accent for primary actions. The exact palette requires brand and contrast review. Semantic roles matter more than color names:
 
-| Semantic token | Use | Constraint |
-| --- | --- | --- |
-| `surface` | Page/card backgrounds | Preserve separation without heavy borders |
-| `text-primary` | Main content | Meets contrast target |
-| `text-secondary` | Helper/source text | Never used for essential content alone |
-| `accent` | Primary action and selected navigation | Not the only status signal |
-| `success` | Confirmed save/completion | Pair with text/icon |
-| `warning` | Pending, paused, or attention-needed state | Calm, non-alarmist language |
-| `danger` | Destructive action or blocked operation | Use sparingly with explicit text |
-| `safety` | Redirect/escalation treatment | Reviewed copy; not a diagnosis score |
-| `focus` | Keyboard focus ring | Clearly visible in light and dark modes |
+| Semantic token   | Use                                        | Constraint                                |
+| ---------------- | ------------------------------------------ | ----------------------------------------- |
+| `surface`        | Page/card backgrounds                      | Preserve separation without heavy borders |
+| `text-primary`   | Main content                               | Meets contrast target                     |
+| `text-secondary` | Helper/source text                         | Never used for essential content alone    |
+| `accent`         | Primary action and selected navigation     | Not the only status signal                |
+| `success`        | Confirmed save/completion                  | Pair with text/icon                       |
+| `warning`        | Pending, paused, or attention-needed state | Calm, non-alarmist language               |
+| `danger`         | Destructive action or blocked operation    | Use sparingly with explicit text          |
+| `safety`         | Redirect/escalation treatment              | Reviewed copy; not a diagnosis score      |
+| `focus`          | Keyboard focus ring                        | Clearly visible in light and dark modes   |
 
 Safety escalation should use layout, heading, and text—not red color alone—to communicate importance. Dark mode requires independently checked contrast, not simple color inversion.
 
@@ -159,18 +159,18 @@ Mobile drawers may replace non-destructive detail dialogs but must preserve focu
 
 ## 13. Loading, empty, and error states
 
-| State | Pattern |
-| --- | --- |
-| Loading | Skeleton or progress indicator that preserves layout and explains long operations |
-| Empty | Friendly explanation and one next action; no fake data |
-| Success | Confirm source-of-truth save and offer next safe step |
-| Validation error | Field-level issue plus summary; focus first invalid field |
-| Network/offline | Preserve safe drafts, offer retry, avoid duplicate mutation |
-| AI unavailable | Explain temporary issue and expose manual wellness functions |
-| Session expired | Move focus to sign-in/reauthentication without leaking the prior page |
-| Rate limited | Calm explanation and retry timing without thresholds |
-| Deleted data | Clearly unavailable; never display stale cached content |
-| Consent not granted | Explain which context is omitted and how to change consent |
+| State               | Pattern                                                                           |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Loading             | Skeleton or progress indicator that preserves layout and explains long operations |
+| Empty               | Friendly explanation and one next action; no fake data                            |
+| Success             | Confirm source-of-truth save and offer next safe step                             |
+| Validation error    | Field-level issue plus summary; focus first invalid field                         |
+| Network/offline     | Preserve safe drafts, offer retry, avoid duplicate mutation                       |
+| AI unavailable      | Explain temporary issue and expose manual wellness functions                      |
+| Session expired     | Move focus to sign-in/reauthentication without leaking the prior page             |
+| Rate limited        | Calm explanation and retry timing without thresholds                              |
+| Deleted data        | Clearly unavailable; never display stale cached content                           |
+| Consent not granted | Explain which context is omitted and how to change consent                        |
 
 ## 14. AI-specific components
 

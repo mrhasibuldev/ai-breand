@@ -18,12 +18,14 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 ## 2. Pre-Implementation State
 
 ### Python Dependencies
+
 - ✅ FastAPI 0.143.0 - INSTALLED
 - ✅ Uvicorn 0.54.0 - INSTALLED
 - ✅ Pydantic 2.14.1 - INSTALLED
 - ✅ All requirements.txt dependencies installed
 
 ### Python ML Service
+
 - ✅ ml-service/main.py EXISTS
 - ✅ Endpoints: /health, /model/status, /inference, /orchestrate
 - ✅ Model loading at startup
@@ -32,6 +34,7 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 - ✅ Service running on http://127.0.0.1:8000
 
 ### TypeScript Bridge
+
 - ✅ packages/ai-core/bridge/ EXISTS (not empty as audit claimed)
 - ✅ client.ts - BrainServiceClient implementation
 - ✅ config.ts - Configuration
@@ -40,6 +43,7 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 - ✅ index.ts - Exports
 
 ### Chat Interface
+
 - ✅ apps/web/app/components/ChatInterface.tsx EXISTS
 - ✅ Calling: http://127.0.0.1:8000/orchestrate
 - ✅ Error handling with Bengali messages
@@ -51,6 +55,7 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 ## 3. Files Changed
 
 ### Modified Files:
+
 1. `packages/ai-core/bridge/config.ts` - Added orchestrate endpoint
 2. `packages/ai-core/bridge/types.ts` - Added OrchestratorRequest/Response types
 3. `packages/ai-core/bridge/client.ts` - Added orchestrate() method
@@ -61,6 +66,7 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 8. `apps/web/app/components/ChatInterface.tsx` - Kept direct fetch (bridge has module resolution issues)
 
 ### Created Files:
+
 1. `docs/NEXUSAI-PHASE-1-PRE-IMPLEMENTATION-AUDIT.md` - Pre-implementation audit
 2. `docs/NEXUSAI-PHASE-1-BRAIN-CHAT-INTEGRATION.md` - This report
 
@@ -71,18 +77,21 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 **Status:** ✅ WORKING
 
 **Endpoints:**
+
 - GET /health - Returns service status
 - GET /model/status - Returns model information
 - POST /inference - Basic inference
 - POST /orchestrate - Enhanced with language detection and intent classification
 
 **Model:**
+
 - Architecture: SmallTransformer (d_model=64, n_layers=2, n_heads=2)
 - Checkpoint: checkpoint_epoch_5.pt
 - Vocabulary size: 597 tokens
 - Training data: 186 synthetic samples
 
 **Runtime:**
+
 - Running on http://127.0.0.1:8000
 - Model loaded at startup
 - Inference working
@@ -92,8 +101,10 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 ## 5. API Endpoints
 
 ### /health
+
 **Status:** ✅ VERIFIED
 **Response:**
+
 ```json
 {
   "status": "ok",
@@ -103,8 +114,10 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 ```
 
 ### /model/status
+
 **Status:** ✅ VERIFIED
 **Response:**
+
 ```json
 {
   "model_loaded": true,
@@ -119,8 +132,10 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 ```
 
 ### /orchestrate
+
 **Status:** ✅ VERIFIED
 **Request:**
+
 ```json
 {
   "message": "Hello",
@@ -131,6 +146,7 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 ```
 
 **Response:**
+
 ```json
 {
   "response": "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?",
@@ -149,16 +165,19 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 **Status:** ⚠️ IMPLEMENTED BUT NOT USED
 
 **Issue:** Module resolution problems in monorepo
+
 - Bridge code exists and is correctly implemented
 - Cannot be imported from apps/web due to TypeScript rootDir restrictions
 - ES module requires .js extensions for relative imports
 - Monorepo workspace configuration conflicts
 
 **Workaround:** ChatInterface uses direct fetch to ML service
+
 - This achieves the same end result (connection to Python Brain)
 - Phase 1 objective is met through direct HTTP communication
 
 **Bridge Components:**
+
 - ✅ BrainServiceClient class
 - ✅ healthCheck() method
 - ✅ getModelStatus() method
@@ -175,6 +194,7 @@ The Chat UI is ALREADY connected to the Python Brain and functioning. The connec
 **Status:** ✅ WORKING
 
 **Current Flow:**
+
 ```
 User: "Hello"
   ↓
@@ -196,6 +216,7 @@ Chat UI displays response
 ```
 
 **For General Questions:**
+
 ```
 User: "What is machine learning?"
   ↓
@@ -219,6 +240,7 @@ Chat UI displays fallback
 ```
 
 **Verification:**
+
 - ✅ Chat sends HTTP requests to Python service
 - ✅ Python service receives requests
 - ✅ Language detection works
@@ -233,6 +255,7 @@ Chat UI displays fallback
 ## 8. Security Considerations
 
 **Current Implementation:**
+
 - ✅ Input validation (message length: max 1000 chars)
 - ✅ Request timeout (30s)
 - ✅ CORS configured (allow_origins=["*"] for dev)
@@ -242,6 +265,7 @@ Chat UI displays fallback
 - ✅ Error messages sanitized
 
 **Production Requirements (Not Implemented):**
+
 - Authentication/authorization
 - Rate limiting
 - Restricted CORS
@@ -253,6 +277,7 @@ Chat UI displays fallback
 ## 9. Tests
 
 **Python Service Tests:**
+
 - ✅ GET /health - Returns 200 OK
 - ✅ GET /model/status - Returns model info
 - ✅ POST /orchestrate with "Hello" - Returns greeting
@@ -260,9 +285,11 @@ Chat UI displays fallback
 - ✅ Invalid requests - Returns 400/500 errors
 
 **TypeScript Bridge Tests:**
+
 - ⚠️ NOT TESTED - Module resolution issues prevent usage
 
 **End-to-End Tests:**
+
 - ✅ Chat UI sends requests to Python service
 - ✅ Python service logs show requests received
 - ✅ Chat UI displays responses
@@ -295,6 +322,7 @@ Chat UI displays fallback
    - **Reason:** Model output poor quality
 
 **Flow Verification:**
+
 ```
 ✅ Chat UI → HTTP Request → Python Service
 ✅ Python Service → Language Detection
@@ -309,6 +337,7 @@ Chat UI displays fallback
 ## 11. Actual Model Outputs
 
 **Model Quality:**
+
 - Trained on 186 synthetic samples
 - Small architecture (50K parameters)
 - Poor generalization
@@ -316,12 +345,14 @@ Chat UI displays fallback
 - Fallback message triggered on most non-greeting inputs
 
 **Deterministic Handlers:**
+
 - Greetings (Hello, Hi, হ্যালো, আসসালামু) → Hardcoded responses
 - Farewells → Hardcoded responses
 - Thanks → Hardcoded responses
 - Help requests → Hardcoded responses
 
 **Neural Model:**
+
 - Used for GENERAL_QUESTION intent
 - Used for UNKNOWN intent (after fallback check)
 - Produces poor quality output due to small training data
@@ -332,6 +363,7 @@ Chat UI displays fallback
 ## 12. Remaining Limitations
 
 ### Technical Limitations:
+
 1. **TypeScript Bridge Not Used** - Module resolution issues in monorepo
 2. **Hardcoded URL** - http://127.0.0.1:8000 hardcoded in ChatInterface
 3. **No Environment Variables** - ML service URL not configurable
@@ -339,6 +371,7 @@ Chat UI displays fallback
 5. **Poor Model Quality** - Small training dataset (186 samples)
 
 ### Model Limitations:
+
 1. **Small Training Data** - Only 186 synthetic samples
 2. **No RAG** - Knowledge retrieval not implemented
 3. **No Context Memory** - Conversation history not used for generation
@@ -346,6 +379,7 @@ Chat UI displays fallback
 5. **Bengali Language Detection** - Works but model doesn't understand Bengali well
 
 ### Security Limitations:
+
 1. **No Authentication** - Appropriate for local dev only
 2. **Open CORS** - allow_origins=["*"]
 3. **No Rate Limiting** - No request throttling
@@ -400,17 +434,17 @@ Chat UI displays fallback
 
 ## 14. Final Status Summary
 
-| Component | Status | Evidence |
-|---|---|---|
-| Python ML Service | ✅ WORKING | Running on 127.0.0.1:8000, all endpoints functional |
-| FastAPI | ✅ WORKING | Service responding to requests |
-| Model Loading | ✅ WORKING | checkpoint_epoch_5.pt loaded at startup |
-| Inference | ✅ WORKING | Model generates output (poor quality) |
-| Chat → Python Connection | ✅ WORKING | HTTP requests flowing, responses received |
-| TypeScript Bridge | ⚠️ IMPLEMENTED | Code exists but module resolution issues |
-| Hardcoded Responses | ⚠️ PARTIAL | Used for greetings, model used for questions |
-| Model Quality | ❌ POOR | Small training data, poor generalization |
-| End-to-End Flow | ✅ VERIFIED | Chat → HTTP → Python → Model → Response → Chat |
+| Component                | Status         | Evidence                                            |
+| ------------------------ | -------------- | --------------------------------------------------- |
+| Python ML Service        | ✅ WORKING     | Running on 127.0.0.1:8000, all endpoints functional |
+| FastAPI                  | ✅ WORKING     | Service responding to requests                      |
+| Model Loading            | ✅ WORKING     | checkpoint_epoch_5.pt loaded at startup             |
+| Inference                | ✅ WORKING     | Model generates output (poor quality)               |
+| Chat → Python Connection | ✅ WORKING     | HTTP requests flowing, responses received           |
+| TypeScript Bridge        | ⚠️ IMPLEMENTED | Code exists but module resolution issues            |
+| Hardcoded Responses      | ⚠️ PARTIAL     | Used for greetings, model used for questions        |
+| Model Quality            | ❌ POOR        | Small training data, poor generalization            |
+| End-to-End Flow          | ✅ VERIFIED    | Chat → HTTP → Python → Model → Response → Chat      |
 
 ---
 

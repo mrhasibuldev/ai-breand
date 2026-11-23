@@ -168,21 +168,25 @@ class NexusAIBrain:
 ### B.3 Model Evolution Strategy
 
 **Phase 1 (Current)**: NEXUSAI-SMALL (2-5M params)
+
 - Fast inference on CPU
 - Basic language generation
 - Quick experimentation
 
 **Phase 2 (Near-term)**: NEXUSAI-MEDIUM (9-15M params)
+
 - Better quality
 - Requires GPU for training
 - CPU inference possible
 
 **Phase 3 (Mid-term)**: NEXUSAI-LARGE (50-100M params)
+
 - High quality
 - Requires GPU for training and inference
 - Advanced reasoning
 
 **Phase 4 (Future)**: Specialized models
+
 - Domain-specific models
 - Multimodal models
 - Task-specific models
@@ -435,12 +439,14 @@ interface PersonalMemoryEngine {
 ### E.2 Privacy and Ethical Boundaries
 
 **STRICTLY PROHIBITED**:
+
 - Secret surveillance
 - Unauthorized mind-reading
 - Claiming to read private thoughts
 - Determining hidden mental states as facts
 
 **REQUIRED**:
+
 - Clear user consent
 - Transparent data collection
 - User control over tracking
@@ -661,12 +667,14 @@ interface PersonalKnowledgeEngine {
 ### H.2 Safety Boundaries
 
 **STRICTLY PROHIBITED**:
+
 - Unauthorized background monitoring
 - Unwanted notifications
 - Autonomous sensitive actions
 - Manipulation or pressure
 
 **REQUIRED**:
+
 - User control over proactive behavior
 - Explicit notification scheduling
 - Permission for monitoring
@@ -787,9 +795,9 @@ interface VoiceAndMultimodalEngine {
   transcribe(audio: Audio): Promise<Text>;
   synthesize(text: Text): Promise<Audio>;
   startVoiceConversation(): Promise<VoiceSession>;
-  understandImage(image: Image): Promise<Description>;  // Future
-  understandDocument(doc: Document): Promise<Content>;  // Future
-  understandVideo(video: Video): Promise<Summary>;  // Future
+  understandImage(image: Image): Promise<Description>; // Future
+  understandDocument(doc: Document): Promise<Content>; // Future
+  understandVideo(video: Video): Promise<Summary>; // Future
 }
 ```
 
@@ -999,6 +1007,7 @@ class AdaptiveComputingInfrastructure:
 ### L.3 Affordability Strategy
 
 **Strategy A: Minimum-Cost Development**
+
 - Local CPU training
 - Small models (2-5M params)
 - Free development tools
@@ -1006,6 +1015,7 @@ class AdaptiveComputingInfrastructure:
 - Small checkpoints
 
 **Strategy B: Future Expansion**
+
 - GPU training
 - Larger models (50-100M params)
 - Cloud GPU for training
@@ -1112,26 +1122,31 @@ interface DeveloperAIEvolutionSystem {
 ### N.1 Major Decisions
 
 **Decision 1: Independent AI Brain**
+
 - Choice: Build own models, no external APIs
 - Trade-off: More development effort, but full control
 - Rationale: Privacy, independence, long-term sustainability
 
 **Decision 2: Modular Architecture**
+
 - Choice: Each capability as separate module
 - Trade-off: More complex, but evolvable
 - Rationale: Future-proofing, incremental development
 
 **Decision 3: Privacy-First Design**
+
 - Choice: User control over all data
 - Trade-off: Less data for training, but user trust
 - Rationale: Personal AI requires privacy
 
 **Decision 4: Resource-Aware Execution**
+
 - Choice: Support CPU and GPU, quantization
 - Trade-off: More complex, but accessible
 - Rationale: Affordability, flexibility
 
 **Decision 5: No External AI APIs**
+
 - Choice: Strictly prohibit external APIs
 - Trade-off: More development effort
 - Rationale: Independence, privacy, control
@@ -1151,6 +1166,7 @@ interface DeveloperAIEvolutionSystem {
 **Summary**: This modular architecture provides a foundation for NexusAI to evolve from a current prototype into a comprehensive personal AI platform by 2050.
 
 **Key Principles**:
+
 - Independent AI Brain (no external APIs)
 - Privacy-first design
 - Modular and evolvable

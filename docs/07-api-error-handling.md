@@ -18,8 +18,8 @@ Errors must be consistent, actionable, privacy-preserving, safe for a wellness p
     "code": "validation_failed",
     "message": "One or more fields are invalid.",
     "details": [
-      {"field": "timezone", "issue": "invalid_timezone"},
-      {"field": "title", "issue": "too_long"}
+      { "field": "timezone", "issue": "invalid_timezone" },
+      { "field": "title", "issue": "too_long" }
     ],
     "request_id": "req_opaque",
     "retryable": false,
@@ -39,21 +39,21 @@ Rules:
 
 ## 3. HTTP status mapping
 
-| HTTP status | API meaning | Typical codes | Client behavior |
-| ---: | --- | --- | --- |
-| `400` | Malformed request syntax or unsupported content | `malformed_json`, `unsupported_media_type`, `invalid_request` | Fix request shape; do not retry unchanged |
-| `401` | Missing/invalid/expired authentication | `unauthenticated`, `session_expired`, `invalid_auth_proof` | Re-authenticate; preserve unsent user draft locally only if safe |
-| `403` | Authenticated but action/role/account unavailable | `forbidden`, `account_unavailable`, `consent_required`, `step_up_required` | Do not retry without changed authorization/consent |
-| `404` | Resource not found or intentionally hidden for IDOR safety | `not_found`, `demo_expired`, `lifecycle_request_not_found` | Treat as absent; do not probe IDs |
-| `409` | State, ownership, uniqueness, or idempotency conflict | `conflict`, `idempotency_key_reused`, `active_plan_exists`, `lifecycle_in_progress` | Refresh state or use a new key after user review |
-| `413` | Body/content exceeds safe limit | `payload_too_large`, `content_too_large` | Reduce content; do not retry unchanged |
-| `415` | Unsupported media type | `unsupported_media_type` | Send JSON or approved export media type |
-| `422` | Semantically invalid field/value | `validation_failed`, `invalid_cursor`, `invalid_recurrence`, `unsafe_input` | Fix indicated fields; do not retry unchanged |
-| `429` | Rate/quota/abuse limit | `rate_limited`, `ai_quota_exceeded`, `guest_quota_exceeded` | Honor `Retry-After`; apply backoff |
-| `500` | Unexpected internal failure | `internal_error` | Retry only if `retryable=true`; show generic support path |
-| `502` | Upstream provider returned unusable response | `ai_provider_invalid`, `notification_provider_invalid` | Retry according to class; never expose provider payload |
-| `503` | Temporary dependency/policy/maintenance failure | `dependency_unavailable`, `ai_unavailable`, `auth_dependency_unavailable`, `policy_unavailable` | Retry with backoff if indicated; preserve independent features |
-| `504` | Upstream timeout | `ai_timeout`, `dependency_timeout` | Retry idempotently; never claim AI success |
+| HTTP status | API meaning                                                | Typical codes                                                                                   | Client behavior                                                  |
+| ----------: | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+|       `400` | Malformed request syntax or unsupported content            | `malformed_json`, `unsupported_media_type`, `invalid_request`                                   | Fix request shape; do not retry unchanged                        |
+|       `401` | Missing/invalid/expired authentication                     | `unauthenticated`, `session_expired`, `invalid_auth_proof`                                      | Re-authenticate; preserve unsent user draft locally only if safe |
+|       `403` | Authenticated but action/role/account unavailable          | `forbidden`, `account_unavailable`, `consent_required`, `step_up_required`                      | Do not retry without changed authorization/consent               |
+|       `404` | Resource not found or intentionally hidden for IDOR safety | `not_found`, `demo_expired`, `lifecycle_request_not_found`                                      | Treat as absent; do not probe IDs                                |
+|       `409` | State, ownership, uniqueness, or idempotency conflict      | `conflict`, `idempotency_key_reused`, `active_plan_exists`, `lifecycle_in_progress`             | Refresh state or use a new key after user review                 |
+|       `413` | Body/content exceeds safe limit                            | `payload_too_large`, `content_too_large`                                                        | Reduce content; do not retry unchanged                           |
+|       `415` | Unsupported media type                                     | `unsupported_media_type`                                                                        | Send JSON or approved export media type                          |
+|       `422` | Semantically invalid field/value                           | `validation_failed`, `invalid_cursor`, `invalid_recurrence`, `unsafe_input`                     | Fix indicated fields; do not retry unchanged                     |
+|       `429` | Rate/quota/abuse limit                                     | `rate_limited`, `ai_quota_exceeded`, `guest_quota_exceeded`                                     | Honor `Retry-After`; apply backoff                               |
+|       `500` | Unexpected internal failure                                | `internal_error`                                                                                | Retry only if `retryable=true`; show generic support path        |
+|       `502` | Upstream provider returned unusable response               | `ai_provider_invalid`, `notification_provider_invalid`                                          | Retry according to class; never expose provider payload          |
+|       `503` | Temporary dependency/policy/maintenance failure            | `dependency_unavailable`, `ai_unavailable`, `auth_dependency_unavailable`, `policy_unavailable` | Retry with backoff if indicated; preserve independent features   |
+|       `504` | Upstream timeout                                           | `ai_timeout`, `dependency_timeout`                                                              | Retry idempotently; never claim AI success                       |
 
 ## 4. Error code catalog
 

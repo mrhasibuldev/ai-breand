@@ -64,7 +64,9 @@ export class DatasetAggregationService {
   /**
    * Aggregate processed documents into a dataset
    */
-  async aggregateFromDocuments(options: DatasetAggregationOptions): Promise<DatasetAggregationResult> {
+  async aggregateFromDocuments(
+    options: DatasetAggregationOptions,
+  ): Promise<DatasetAggregationResult> {
     const {
       name,
       description = '',
@@ -76,7 +78,7 @@ export class DatasetAggregationService {
       account_id,
       collection_job_id,
       source_id,
-      min_quality_score = 0.5
+      min_quality_score = 0.5,
     } = options;
 
     try {
@@ -117,7 +119,7 @@ export class DatasetAggregationService {
         processing_status: 'accepted' as const,
         quality_score: row.quality_score,
         quality_reasons: [],
-        created_at: row.created_at
+        created_at: row.created_at,
       })) as ProcessedDocument[];
 
       if (documents.length === 0) {
@@ -176,8 +178,8 @@ export class DatasetAggregationService {
           privacy_status,
           'valid',
           'pending_review',
-          false
-        ]
+          false,
+        ],
       );
 
       const datasetId = insertResult.rows[0].id;
@@ -187,7 +189,7 @@ export class DatasetAggregationService {
         `INSERT INTO nexus.dataset_versions
          (dataset_id, version, storage_key, file_size_bytes, sha256_checksum, is_active)
          VALUES ($1, $2, $3, $4, $5, true)`,
-        [datasetId, version, storageResult.key, buffer.length, sha256Checksum]
+        [datasetId, version, storageResult.key, buffer.length, sha256Checksum],
       );
 
       return {
@@ -196,7 +198,7 @@ export class DatasetAggregationService {
         file_size_bytes: buffer.length,
         sha256_checksum: sha256Checksum,
         document_count: documents.length,
-        version
+        version,
       };
     } catch (error) {
       console.error('[Dataset Aggregation] Failed to aggregate documents:', error);
@@ -208,25 +210,27 @@ export class DatasetAggregationService {
    * Prepare dataset as JSONL format
    */
   private prepareDatasetJsonl(documents: ProcessedDocument[]): string {
-    return documents.map(doc => {
-      const datasetItem = {
-        id: doc.id,
-        text: doc.content,
-        metadata: {
-          title: doc.title,
-          url: doc.final_url,
-          source_id: doc.source_id,
-          collection_job_id: doc.collection_job_id,
-          content_type: doc.content_type,
-          language: doc.language,
-          checksum: doc.checksum,
-          quality_score: doc.quality_score,
-          quality_reasons: doc.quality_reasons,
-          created_at: doc.created_at
-        }
-      };
-      return JSON.stringify(datasetItem);
-    }).join('\n');
+    return documents
+      .map((doc) => {
+        const datasetItem = {
+          id: doc.id,
+          text: doc.content,
+          metadata: {
+            title: doc.title,
+            url: doc.final_url,
+            source_id: doc.source_id,
+            collection_job_id: doc.collection_job_id,
+            content_type: doc.content_type,
+            language: doc.language,
+            checksum: doc.checksum,
+            quality_score: doc.quality_score,
+            quality_reasons: doc.quality_reasons,
+            created_at: doc.created_at,
+          },
+        };
+        return JSON.stringify(datasetItem);
+      })
+      .join('\n');
   }
 
   /**
@@ -242,11 +246,7 @@ export class DatasetAggregationService {
     average_quality_score: number;
     estimated_size_bytes: number;
   }> {
-    const {
-      collection_job_id,
-      source_id,
-      min_quality_score = 0.5
-    } = options;
+    const { collection_job_id, source_id, min_quality_score = 0.5 } = options;
 
     try {
       let query = `
@@ -277,7 +277,7 @@ export class DatasetAggregationService {
         total_documents: parseInt(row.total_documents || 0),
         accepted_documents: parseInt(row.accepted_documents || 0),
         average_quality_score: parseFloat(row.avg_quality_score || 0),
-        estimated_size_bytes: parseInt(row.estimated_size_bytes || 0)
+        estimated_size_bytes: parseInt(row.estimated_size_bytes || 0),
       };
     } catch (error) {
       console.error('[Dataset Aggregation] Failed to get stats:', error);

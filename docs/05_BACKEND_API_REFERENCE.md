@@ -53,22 +53,22 @@ Some endpoints support optional authentication (guest mode). Guests can use the 
 
 ### HTTP Status Codes
 
-| Code | Meaning |
-|------|---------|
-| 200 | Success |
-| 201 | Created |
-| 204 | No Content (successful delete) |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 409 | Conflict |
-| 422 | Validation Error |
-| 429 | Rate Limited |
-| 500 | Internal Server Error |
-| 502 | Bad Gateway (AI service unavailable) |
-| 503 | Service Unavailable |
-| 504 | Gateway Timeout (AI service timeout) |
+| Code | Meaning                              |
+| ---- | ------------------------------------ |
+| 200  | Success                              |
+| 201  | Created                              |
+| 204  | No Content (successful delete)       |
+| 400  | Bad Request                          |
+| 401  | Unauthorized                         |
+| 403  | Forbidden                            |
+| 404  | Not Found                            |
+| 409  | Conflict                             |
+| 422  | Validation Error                     |
+| 429  | Rate Limited                         |
+| 500  | Internal Server Error                |
+| 502  | Bad Gateway (AI service unavailable) |
+| 503  | Service Unavailable                  |
+| 504  | Gateway Timeout (AI service timeout) |
 
 ## Endpoints
 
@@ -83,6 +83,7 @@ Register a new user account.
 **Authentication**: Not required
 
 **Request Body**:
+
 ```json
 {
   "email": "user@example.com",
@@ -91,10 +92,12 @@ Register a new user account.
 ```
 
 **Validation**:
+
 - email: Required, valid email format
 - password: Required, minimum 8 characters
 
 **Response (201 Created)**:
+
 ```json
 {
   "account_id": "uuid",
@@ -104,14 +107,17 @@ Register a new user account.
 ```
 
 **Error Responses**:
+
 - 400: Invalid input
 - 409: Email already registered
 - 500: Registration failed
 
 **Headers**:
+
 - Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
 
 **Implementation Details**:
+
 - Normalizes email to lowercase
 - Hashes password with bcrypt
 - Creates account in nexus.accounts table
@@ -129,6 +135,7 @@ Authenticate with email and password.
 **Authentication**: Not required
 
 **Request Body**:
+
 ```json
 {
   "email": "user@example.com",
@@ -137,10 +144,12 @@ Authenticate with email and password.
 ```
 
 **Validation**:
+
 - email: Required
 - password: Required
 
 **Response (200 OK)**:
+
 ```json
 {
   "account_id": "uuid",
@@ -150,15 +159,18 @@ Authenticate with email and password.
 ```
 
 **Error Responses**:
+
 - 400: Invalid input
 - 401: Invalid email or password
 - 403: Account not active
 - 500: Login failed
 
 **Headers**:
+
 - Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
 
 **Implementation Details**:
+
 - Verifies password with bcrypt
 - Checks account status (must be 'active')
 - Creates new session
@@ -177,6 +189,7 @@ Invalidate the current session.
 **Request Body**: None
 
 **Response (200 OK)**:
+
 ```json
 {
   "logged_out": true
@@ -184,13 +197,16 @@ Invalidate the current session.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized (no session)
 - 500: Logout failed
 
 **Headers**:
+
 - Clear-Cookie: nexus_session; Path=/
 
 **Implementation Details**:
+
 - Marks session as revoked in database
 - Clears cookie
 - Works even if database error occurs (still clears cookie)
@@ -208,6 +224,7 @@ Validate current session and get user info.
 **Request Body**: None
 
 **Response (200 OK)**:
+
 ```json
 {
   "authenticated": true,
@@ -217,11 +234,13 @@ Validate current session and get user info.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized (invalid or expired session)
 - 403: Account not active
 - 500: Session validation failed
 
 **Implementation Details**:
+
 - Validates session token against all active session hashes
 - Checks account status
 - Updates last_seen_at
@@ -242,6 +261,7 @@ Get current user's profile.
 **Request Body**: None
 
 **Response (200 OK)**:
+
 ```json
 {
   "id": "uuid",
@@ -257,10 +277,12 @@ Get current user's profile.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 404: Profile not found
 
 **Implementation Details**:
+
 - Uses ProfileRepository.findByAccountId()
 - Returns 404 if profile doesn't exist
 
@@ -275,6 +297,7 @@ Create a new profile.
 **Authentication**: Required
 
 **Request Body**:
+
 ```json
 {
   "displayName": "John Doe",
@@ -285,6 +308,7 @@ Create a new profile.
 ```
 
 **Validation**:
+
 - All fields are optional
 - displayName: String
 - ageBand: String
@@ -292,6 +316,7 @@ Create a new profile.
 - timezone: String
 
 **Response (201 Created)**:
+
 ```json
 {
   "id": "uuid",
@@ -307,10 +332,12 @@ Create a new profile.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 500: Creation failed
 
 **Implementation Details**:
+
 - Uses ProfileRepository.create()
 - Account ID from session
 
@@ -325,6 +352,7 @@ Update existing profile.
 **Authentication**: Required
 
 **Request Body**:
+
 ```json
 {
   "displayName": "Jane Doe",
@@ -335,10 +363,12 @@ Update existing profile.
 ```
 
 **Validation**:
+
 - All fields are optional
 - Only provided fields are updated
 
 **Response (200 OK)**:
+
 ```json
 {
   "id": "uuid",
@@ -354,11 +384,13 @@ Update existing profile.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 404: Profile not found
 - 500: Update failed
 
 **Implementation Details**:
+
 - Uses ProfileRepository.update()
 - Dynamic update query (only provided fields)
 - Returns 404 if profile doesn't exist
@@ -378,6 +410,7 @@ List user's conversations.
 **Request Body**: None
 
 **Response (200 OK)**:
+
 ```json
 [
   {
@@ -393,10 +426,12 @@ List user's conversations.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 500: Failed to list conversations
 
 **Implementation Details**:
+
 - Uses ConversationRepository.listByAccountId()
 - Ordered by started_at DESC
 - Only returns non-deleted conversations
@@ -412,6 +447,7 @@ Create a new conversation.
 **Authentication**: Required
 
 **Request Body**:
+
 ```json
 {
   "title": "New Conversation"
@@ -419,9 +455,11 @@ Create a new conversation.
 ```
 
 **Validation**:
+
 - title: Optional string
 
 **Response (201 Created)**:
+
 ```json
 {
   "id": "uuid",
@@ -435,10 +473,12 @@ Create a new conversation.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 500: Creation failed
 
 **Implementation Details**:
+
 - Uses ConversationRepository.create()
 - Status defaults to 'active'
 - Account ID from session
@@ -454,11 +494,13 @@ Get specific conversation with messages.
 **Authentication**: Required
 
 **URL Parameters**:
+
 - id: Conversation UUID
 
 **Request Body**: None
 
 **Response (200 OK)**:
+
 ```json
 {
   "conversation": {
@@ -486,11 +528,13 @@ Get specific conversation with messages.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 404: Conversation not found
 - 500: Failed to load conversation
 
 **Implementation Details**:
+
 - Verifies conversation ownership
 - Uses ConversationRepository.findById()
 - Uses MessageRepository.listByConversationId()
@@ -507,9 +551,11 @@ Add message to conversation.
 **Authentication**: Required
 
 **URL Parameters**:
+
 - id: Conversation UUID
 
 **Request Body**:
+
 ```json
 {
   "senderRole": "user",
@@ -518,10 +564,12 @@ Add message to conversation.
 ```
 
 **Validation**:
+
 - senderRole: Required, must be 'user' or 'assistant'
 - content: Required, non-empty string
 
 **Response (201 Created)**:
+
 ```json
 {
   "id": "uuid",
@@ -536,11 +584,13 @@ Add message to conversation.
 ```
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 404: Conversation not found
 - 500: Failed to add message
 
 **Implementation Details**:
+
 - Verifies conversation ownership
 - Uses MessageRepository.create()
 - Auto-increments sequence_no
@@ -557,6 +607,7 @@ Delete conversation (soft delete).
 **Authentication**: Required
 
 **URL Parameters**:
+
 - id: Conversation UUID
 
 **Request Body**: None
@@ -564,11 +615,13 @@ Delete conversation (soft delete).
 **Response (204 No Content)**
 
 **Error Responses**:
+
 - 401: Unauthorized
 - 404: Conversation not found
 - 500: Failed to delete
 
 **Implementation Details**:
+
 - Verifies conversation ownership
 - Uses ConversationRepository.delete()
 - Soft delete (sets deleted_at)
@@ -587,6 +640,7 @@ Send message to AI service and get response.
 **Authentication**: Optional (guest mode supported)
 
 **Request Body**:
+
 ```json
 {
   "message": "Hello, AI!",
@@ -602,11 +656,13 @@ Send message to AI service and get response.
 ```
 
 **Validation**:
+
 - message: Required, non-empty string
 - conversationId: Optional UUID
 - context: Optional array of previous messages
 
 **Response (200 OK)**:
+
 ```json
 {
   "response": "AI response text",
@@ -616,12 +672,14 @@ Send message to AI service and get response.
 ```
 
 **Error Responses**:
+
 - 400: Message required
 - 502: AI service unavailable
 - 504: AI service timeout
 - 500: Backend error
 
 **Implementation Details**:
+
 - Forwards request to AI service at AI_SERVICE_URL
 - Endpoint: /orchestrate
 - Timeout: 10 seconds
@@ -629,6 +687,7 @@ Send message to AI service and get response.
 - Supports guest mode (user_id will be null)
 
 **AI Service Request**:
+
 ```json
 {
   "message": "Hello, AI!",
@@ -651,6 +710,7 @@ Check AI service health.
 **Request Body**: None
 
 **Response (200 OK)**:
+
 ```json
 {
   "status": "healthy",
@@ -659,9 +719,11 @@ Check AI service health.
 ```
 
 **Error Responses**:
+
 - 503: AI service unreachable
 
 **Implementation Details**:
+
 - Calls AI service /health endpoint
 - Returns service status and URL
 
@@ -674,6 +736,7 @@ Check AI service health.
 Liveness probe.
 
 **Response (200 OK)**:
+
 ```json
 {
   "status": "ok",
@@ -688,6 +751,7 @@ Liveness probe.
 Readiness probe.
 
 **Response (200 OK)**:
+
 ```json
 {
   "status": "ready",
@@ -696,6 +760,7 @@ Readiness probe.
 ```
 
 **Response (503 Service Unavailable)**:
+
 ```json
 {
   "status": "not_ready"
@@ -726,12 +791,14 @@ Readiness probe.
 **Status**: Implementation exists in `apps/api/src/rate-limit.ts` but not fully tested in production.
 
 **Implementation**:
+
 - IP-based rate limiting
 - Email-based rate limiting
 - Configurable windows
 - Configurable maximum attempts
 
 **Current Configuration** (from app.ts):
+
 - Register/Login: 20 attempts per IP per 60 seconds
 - Register/Login: 5 attempts per email per 60 seconds
 - Logout: 20 attempts per IP per 60 seconds
@@ -769,18 +836,21 @@ Readiness probe.
 ## CORS Configuration
 
 **Development**:
+
 - Origin: http://localhost:3000
 - Credentials: true
 - Methods: GET, POST, PUT, DELETE, OPTIONS
 - Headers: Content-Type, Authorization
 
 **Production** (TODO):
+
 - Must update to actual production origin
 - Same configuration structure
 
 ## Security Headers
 
 All responses include security headers:
+
 - `x-content-type-options: nosniff`
 - `x-frame-options: DENY`
 - `referrer-policy: no-referrer`
@@ -790,6 +860,7 @@ All responses include security headers:
 **Status**: Implementation exists in `apps/api/src/idempotency.ts` for DevAuthService mode.
 
 **Usage**:
+
 - Header: `Idempotency-Key: <unique-key>`
 - Prevents duplicate operations
 - Returns cached result for repeated requests
@@ -799,6 +870,7 @@ All responses include security headers:
 ### Example cURL Commands
 
 **Register**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/register \
   -H "Content-Type: application/json" \
@@ -806,6 +878,7 @@ curl -X POST http://localhost:4000/api/v1/auth/register \
 ```
 
 **Login**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -814,12 +887,14 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 ```
 
 **Get Profile**:
+
 ```bash
 curl -X GET http://localhost:4000/api/v1/profile \
   -b cookies.txt
 ```
 
 **AI Chat**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/ai/chat \
   -H "Content-Type: application/json" \

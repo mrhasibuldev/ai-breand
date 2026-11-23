@@ -113,14 +113,14 @@ Exact breakpoints and target-device matrix remain implementation decisions.
 
 Contrast review covers normal text, secondary text, links, buttons, focus rings, disabled controls, safety panels, warning/danger states, chart lines, and dark mode. Status examples:
 
-| State | Required non-color signal |
-| --- | --- |
-| Completed | Text/icon and optionally check mark |
-| Pending/queued | Label and progress/status text |
-| Error | Heading, field/message text, and programmatic association |
-| Safety escalation | Explicit mode heading and reviewed guidance |
-| Memory revoked/deleted | Status text and timestamp/scope |
-| Reminder paused | Label and control state |
+| State                  | Required non-color signal                                 |
+| ---------------------- | --------------------------------------------------------- |
+| Completed              | Text/icon and optionally check mark                       |
+| Pending/queued         | Label and progress/status text                            |
+| Error                  | Heading, field/message text, and programmatic association |
+| Safety escalation      | Explicit mode heading and reviewed guidance               |
+| Memory revoked/deleted | Status text and timestamp/scope                           |
+| Reminder paused        | Label and control state                                   |
 
 ## 9. Cognitive and language considerations
 

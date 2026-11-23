@@ -28,6 +28,7 @@ NexusAI currently has a **well-designed provider-neutral AI architecture** but *
 **File:** `packages/ai-core/src/index.ts`
 
 **Defined Interfaces:**
+
 - `SafetyPolicyBoundary` - Safety evaluation
 - `ModelGateway` - Provider-neutral model interface
 - `IntelligenceEngine` - Main AI orchestration
@@ -46,11 +47,13 @@ NexusAI currently has a **well-designed provider-neutral AI architecture** but *
 **File:** `docs/08-model-provider-abstraction.md`
 
 **Architecture:**
+
 ```
 App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Adapter → External Model
 ```
 
 **Key Principles:**
+
 - All AI traffic through ModelGateway
 - Product modules never call provider SDKs directly
 - Gateway owns provider selection, context minimization, safety gates
@@ -66,6 +69,7 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 **Decision:** Commercial hosted API is preferred MVP strategy
 
 **Options Evaluated:**
+
 - A. Commercial hosted API (Preferred MVP)
 - B. Hosted open-source inference (Secondary)
 - C. Self-hosted open-source model (Deferred)
@@ -83,6 +87,7 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 **Searched For:** OpenAI, Gemini, Claude, Groq, Replicate, Pollinations, Hugging Face, LLM, embedding, inference
 
 **Found:**
+
 - ✅ Documentation references in strategy docs
 - ✅ Abstract contracts in ai-core
 - ❌ NO actual SDK imports
@@ -92,26 +97,26 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 
 ### 2.2 External AI Provider Dependencies
 
-| Provider | SDK Import | API Key Usage | Integration | Status |
-|----------|-----------|---------------|-------------|--------|
-| OpenAI | ❌ None | ❌ None | ❌ None | CLEAN |
-| Gemini | ❌ None | ❌ None | ❌ None | CLEAN |
-| Claude | ❌ None | ❌ None | ❌ None | CLEAN |
-| Groq | ❌ None | ❌ None | ❌ None | CLEAN |
-| Replicate | ❌ None | ❌ None | ❌ None | CLEAN |
-| Pollinations | ❌ None | ❌ None | ❌ None | CLEAN |
-| Hugging Face | ❌ None | ❌ None | ❌ None | CLEAN |
+| Provider     | SDK Import | API Key Usage | Integration | Status |
+| ------------ | ---------- | ------------- | ----------- | ------ |
+| OpenAI       | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
+| Gemini       | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
+| Claude       | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
+| Groq         | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
+| Replicate    | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
+| Pollinations | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
+| Hugging Face | ❌ None    | ❌ None       | ❌ None     | CLEAN  |
 
 **Conclusion:** ✅ ZERO EXTERNAL AI DEPENDENCIES
 
 ### 2.3 AI-Related Dependencies
 
-| Dependency | Purpose | Type | Status |
-|------------|---------|------|--------|
-| @nexusai/ai-core | AI contracts | Internal | ✅ Contract-only |
-| @nexusai/memory-core | Memory abstraction | Internal | ✅ Contract-only |
-| @nexusai/safety-core | Safety validation | Internal | ✅ Implemented (rule-based) |
-| @nexusai/policy | Policy definitions | Internal | ✅ Implemented |
+| Dependency           | Purpose            | Type     | Status                      |
+| -------------------- | ------------------ | -------- | --------------------------- |
+| @nexusai/ai-core     | AI contracts       | Internal | ✅ Contract-only            |
+| @nexusai/memory-core | Memory abstraction | Internal | ✅ Contract-only            |
+| @nexusai/safety-core | Safety validation  | Internal | ✅ Implemented (rule-based) |
+| @nexusai/policy      | Policy definitions | Internal | ✅ Implemented              |
 
 **Conclusion:** ✅ All AI dependencies are internal contracts
 
@@ -121,24 +126,26 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 
 ### 3.1 Implemented AI Features
 
-| Feature | Implementation | Type | Status |
-|---------|----------------|------|--------|
-| Safety Validation | Rule-based lexical checks | Deterministic | ✅ WORKING |
-| Intent Classification | ❌ None | - | ❌ NOT IMPLEMENTED |
-| Planning | ❌ None | - | ❌ NOT IMPLEMENTED |
-| Memory | ❌ None | - | ❌ NOT IMPLEMENTED |
-| Tool Calling | ❌ None | - | ❌ NOT IMPLEMENTED |
-| Model Gateway | ❌ None | - | ❌ NOT IMPLEMENTED |
-| Intelligence Pipeline | ❌ None | - | ❌ NOT IMPLEMENTED |
+| Feature               | Implementation            | Type          | Status             |
+| --------------------- | ------------------------- | ------------- | ------------------ |
+| Safety Validation     | Rule-based lexical checks | Deterministic | ✅ WORKING         |
+| Intent Classification | ❌ None                   | -             | ❌ NOT IMPLEMENTED |
+| Planning              | ❌ None                   | -             | ❌ NOT IMPLEMENTED |
+| Memory                | ❌ None                   | -             | ❌ NOT IMPLEMENTED |
+| Tool Calling          | ❌ None                   | -             | ❌ NOT IMPLEMENTED |
+| Model Gateway         | ❌ None                   | -             | ❌ NOT IMPLEMENTED |
+| Intelligence Pipeline | ❌ None                   | -             | ❌ NOT IMPLEMENTED |
 
 ### 3.2 AI Usage in Application
 
 **Frontend (apps/web):**
+
 - ChatInterface: Simple rule-based responses (client-side only)
 - No backend AI integration
 - No actual model calls
 
 **Backend (apps/api):**
+
 - No AI endpoints
 - No model integration
 - No AI services
@@ -154,6 +161,7 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 **Current:** Process-local in-memory SliceStore (development/test only)
 
 **Status:**
+
 - ✅ Works for development
 - ❌ Data loss on restart (expected)
 - ❌ Not production-ready
@@ -164,6 +172,7 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 **Current:** Development-only in-memory auth
 
 **Status:**
+
 - ✅ Works for development
 - ❌ Not production-ready
 - ❌ No real provider integration
@@ -173,6 +182,7 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 **Current:** CPU-only (no GPU)
 
 **Status:**
+
 - ✅ Development environment
 - ❌ No GPU infrastructure
 - ❌ No GPU capacity for local models
@@ -183,103 +193,103 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 
 ### 5.1 Model Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Base Language Model | ❌ Not implemented | HIGH |
-| Reasoning Model | ❌ Not implemented | MEDIUM |
-| Classification Model | ❌ Not implemented | MEDIUM |
-| Embedding Model | ❌ Not implemented | HIGH |
-| Vision Model | ❌ Not implemented | LOW |
-| Image Generation Model | ❌ Not implemented | LOW |
+| Component              | Status             | Priority |
+| ---------------------- | ------------------ | -------- |
+| Base Language Model    | ❌ Not implemented | HIGH     |
+| Reasoning Model        | ❌ Not implemented | MEDIUM   |
+| Classification Model   | ❌ Not implemented | MEDIUM   |
+| Embedding Model        | ❌ Not implemented | HIGH     |
+| Vision Model           | ❌ Not implemented | LOW      |
+| Image Generation Model | ❌ Not implemented | LOW      |
 
 ### 5.2 Training Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Dataset Pipeline | ❌ Not implemented | MEDIUM |
-| Data Cleaning | ❌ Not implemented | MEDIUM |
-| Tokenization | ❌ Not implemented | MEDIUM |
-| Pretraining | ❌ Not implemented | LOW |
-| Fine-tuning | ❌ Not implemented | MEDIUM |
-| Instruction Tuning | ❌ Not implemented | MEDIUM |
-| Preference Training | ❌ Not implemented | LOW |
-| Evaluation | ❌ Not implemented | HIGH |
+| Component           | Status             | Priority |
+| ------------------- | ------------------ | -------- |
+| Dataset Pipeline    | ❌ Not implemented | MEDIUM   |
+| Data Cleaning       | ❌ Not implemented | MEDIUM   |
+| Tokenization        | ❌ Not implemented | MEDIUM   |
+| Pretraining         | ❌ Not implemented | LOW      |
+| Fine-tuning         | ❌ Not implemented | MEDIUM   |
+| Instruction Tuning  | ❌ Not implemented | MEDIUM   |
+| Preference Training | ❌ Not implemented | LOW      |
+| Evaluation          | ❌ Not implemented | HIGH     |
 
 ### 5.3 Inference Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Model Loader | ❌ Not implemented | HIGH |
-| Model Runtime | ❌ Not implemented | HIGH |
-| Quantization | ❌ Not implemented | MEDIUM |
-| Batching | ❌ Not implemented | LOW |
-| Streaming | ❌ Not implemented | MEDIUM |
-| GPU/CPU Management | ❌ Not implemented | HIGH |
+| Component          | Status             | Priority |
+| ------------------ | ------------------ | -------- |
+| Model Loader       | ❌ Not implemented | HIGH     |
+| Model Runtime      | ❌ Not implemented | HIGH     |
+| Quantization       | ❌ Not implemented | MEDIUM   |
+| Batching           | ❌ Not implemented | LOW      |
+| Streaming          | ❌ Not implemented | MEDIUM   |
+| GPU/CPU Management | ❌ Not implemented | HIGH     |
 
 ### 5.4 Intelligence Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Intent Engine | ❌ Not implemented | HIGH |
-| Planner | ❌ Not implemented | HIGH |
-| Reasoning Engine | ❌ Not implemented | MEDIUM |
-| Decision Engine | ❌ Not implemented | MEDIUM |
-| Reflection Engine | ❌ Not implemented | LOW |
-| Self-Correction | ❌ Not implemented | MEDIUM |
+| Component         | Status             | Priority |
+| ----------------- | ------------------ | -------- |
+| Intent Engine     | ❌ Not implemented | HIGH     |
+| Planner           | ❌ Not implemented | HIGH     |
+| Reasoning Engine  | ❌ Not implemented | MEDIUM   |
+| Decision Engine   | ❌ Not implemented | MEDIUM   |
+| Reflection Engine | ❌ Not implemented | LOW      |
+| Self-Correction   | ❌ Not implemented | MEDIUM   |
 
 ### 5.5 Memory Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Short-Term Memory | ❌ Not implemented | HIGH |
-| Long-Term Memory | ❌ Not implemented | HIGH |
-| User Memory | ❌ Not implemented | HIGH |
-| Task Memory | ❌ Not implemented | MEDIUM |
-| Knowledge Store | ❌ Not implemented | MEDIUM |
-| Vector Retrieval | ❌ Not implemented | MEDIUM |
+| Component         | Status             | Priority |
+| ----------------- | ------------------ | -------- |
+| Short-Term Memory | ❌ Not implemented | HIGH     |
+| Long-Term Memory  | ❌ Not implemented | HIGH     |
+| User Memory       | ❌ Not implemented | HIGH     |
+| Task Memory       | ❌ Not implemented | MEDIUM   |
+| Knowledge Store   | ❌ Not implemented | MEDIUM   |
+| Vector Retrieval  | ❌ Not implemented | MEDIUM   |
 
 ### 5.6 Tool Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Tool Registry | ❌ Not implemented | MEDIUM |
-| Code Execution | ❌ Not implemented | LOW |
-| Data Processing | ❌ Not implemented | MEDIUM |
-| File Processing | ❌ Not implemented | LOW |
-| Image Processing | ❌ Not implemented | LOW |
-| Database Tools | ❌ Not implemented | MEDIUM |
-| Browser Integration | ❌ Not implemented | LOW |
+| Component           | Status             | Priority |
+| ------------------- | ------------------ | -------- |
+| Tool Registry       | ❌ Not implemented | MEDIUM   |
+| Code Execution      | ❌ Not implemented | LOW      |
+| Data Processing     | ❌ Not implemented | MEDIUM   |
+| File Processing     | ❌ Not implemented | LOW      |
+| Image Processing    | ❌ Not implemented | LOW      |
+| Database Tools      | ❌ Not implemented | MEDIUM   |
+| Browser Integration | ❌ Not implemented | LOW      |
 
 ### 5.7 Multimodal Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Text | ❌ Not implemented | HIGH |
-| Image | ❌ Not implemented | LOW |
-| Vision | ❌ Not implemented | LOW |
-| Audio | ❌ Not implemented | LOW |
-| Video | ❌ Not implemented | LOW |
+| Component | Status             | Priority |
+| --------- | ------------------ | -------- |
+| Text      | ❌ Not implemented | HIGH     |
+| Image     | ❌ Not implemented | LOW      |
+| Vision    | ❌ Not implemented | LOW      |
+| Audio     | ❌ Not implemented | LOW      |
+| Video     | ❌ Not implemented | LOW      |
 
 ### 5.8 Safety Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Input Validation | ✅ Implemented (rule-based) | - |
-| Output Validation | ❌ Not implemented | HIGH |
-| Permission System | ❌ Not implemented | HIGH |
-| Tool Sandbox | ❌ Not implemented | MEDIUM |
-| Abuse Prevention | ❌ Not implemented | MEDIUM |
+| Component         | Status                      | Priority |
+| ----------------- | --------------------------- | -------- |
+| Input Validation  | ✅ Implemented (rule-based) | -        |
+| Output Validation | ❌ Not implemented          | HIGH     |
+| Permission System | ❌ Not implemented          | HIGH     |
+| Tool Sandbox      | ❌ Not implemented          | MEDIUM   |
+| Abuse Prevention  | ❌ Not implemented          | MEDIUM   |
 
 ### 5.9 Evaluation Layer
 
-| Component | Status | Priority |
-|-----------|--------|----------|
-| Accuracy Testing | ❌ Not implemented | HIGH |
-| Hallucination Detection | ❌ Not implemented | MEDIUM |
-| Safety Testing | ❌ Not implemented | HIGH |
-| Regression Tests | ❌ Not implemented | HIGH |
-| Benchmarking | ❌ Not implemented | MEDIUM |
-| Continuous Evaluation | ❌ Not implemented | MEDIUM |
+| Component               | Status             | Priority |
+| ----------------------- | ------------------ | -------- |
+| Accuracy Testing        | ❌ Not implemented | HIGH     |
+| Hallucination Detection | ❌ Not implemented | MEDIUM   |
+| Safety Testing          | ❌ Not implemented | HIGH     |
+| Regression Tests        | ❌ Not implemented | HIGH     |
+| Benchmarking            | ❌ Not implemented | MEDIUM   |
+| Continuous Evaluation   | ❌ Not implemented | MEDIUM   |
 
 ---
 
@@ -287,18 +297,19 @@ App → Safety/Policy Gates → ModelGateway → Provider Router → Provider Ad
 
 ### 6.1 Current Security Posture
 
-| Risk | Level | Status |
-|------|-------|--------|
-| External AI Data Leakage | ✅ LOW | No external AI integration |
-| Prompt Injection | ✅ LOW | No AI integration yet |
-| Model Poisoning | ✅ LOW | No model integration yet |
-| Credential Exposure | ✅ LOW | No AI credentials stored |
-| Unsafe Model Output | ⚠️ MEDIUM | No output validation implemented |
-| Tool Injection | ✅ LOW | No tool system yet |
+| Risk                     | Level     | Status                           |
+| ------------------------ | --------- | -------------------------------- |
+| External AI Data Leakage | ✅ LOW    | No external AI integration       |
+| Prompt Injection         | ✅ LOW    | No AI integration yet            |
+| Model Poisoning          | ✅ LOW    | No model integration yet         |
+| Credential Exposure      | ✅ LOW    | No AI credentials stored         |
+| Unsafe Model Output      | ⚠️ MEDIUM | No output validation implemented |
+| Tool Injection           | ✅ LOW    | No tool system yet               |
 
 ### 6.2 Future Security Considerations
 
 When implementing internal AI:
+
 - Model sandboxing required
 - Tool execution isolation required
 - Input/output validation critical
@@ -311,17 +322,18 @@ When implementing internal AI:
 
 ### 7.1 Current Scalability
 
-| Aspect | Status | Risk |
-|--------|--------|------|
-| Storage | In-memory only | HIGH (production) |
-| Authentication | In-memory only | HIGH (production) |
-| AI Inference | Not implemented | N/A |
-| GPU Resources | None available | HIGH (for local models) |
-| Distributed Training | Not possible | LOW (not MVP priority) |
+| Aspect               | Status          | Risk                    |
+| -------------------- | --------------- | ----------------------- |
+| Storage              | In-memory only  | HIGH (production)       |
+| Authentication       | In-memory only  | HIGH (production)       |
+| AI Inference         | Not implemented | N/A                     |
+| GPU Resources        | None available  | HIGH (for local models) |
+| Distributed Training | Not possible    | LOW (not MVP priority)  |
 
 ### 7.2 Scalability Requirements
 
 For internal AI:
+
 - GPU infrastructure required
 - Model serving infrastructure required
 - Distributed training infrastructure (future)
@@ -410,6 +422,7 @@ MODEL REGISTRY
 **Goal:** Build internal AI infrastructure without external dependencies
 
 **Tasks:**
+
 - Implement Model Registry
 - Implement Model Router
 - Implement Inference Runtime (CPU-only initially)
@@ -419,6 +432,7 @@ MODEL REGISTRY
 - Implement basic Planner (rule-based initially)
 
 **Deliverables:**
+
 - `packages/ai-core/model-registry/`
 - `packages/ai-core/model-router/`
 - `packages/ai-core/inference/`
@@ -433,6 +447,7 @@ MODEL REGISTRY
 **Goal:** Integrate small open-weight models for local inference
 
 **Tasks:**
+
 - Select small model (e.g., Phi-3, TinyLlama, or similar)
 - Implement model adapter
 - Implement quantization support (INT8, INT4)
@@ -441,6 +456,7 @@ MODEL REGISTRY
 - Implement safety validation for model outputs
 
 **Deliverables:**
+
 - `packages/ai-core/models/local-text/`
 - Working local inference
 - Basic chat capability
@@ -454,6 +470,7 @@ MODEL REGISTRY
 **Goal:** Fine-tune models for wellness domain
 
 **Tasks:**
+
 - Create wellness domain dataset
 - Implement data cleaning pipeline
 - Implement tokenization
@@ -462,6 +479,7 @@ MODEL REGISTRY
 - Evaluate model performance
 
 **Deliverables:**
+
 - `packages/ai-core/training/`
 - Fine-tuned wellness model
 - Evaluation results
@@ -475,6 +493,7 @@ MODEL REGISTRY
 **Goal:** Implement reasoning and planning capabilities
 
 **Tasks:**
+
 - Implement Reasoning Engine
 - Implement Planning Engine
 - Implement Task Decomposition
@@ -483,6 +502,7 @@ MODEL REGISTRY
 - Implement Self-Correction
 
 **Deliverables:**
+
 - `packages/ai-core/reasoning/`
 - `packages/ai-core/planning/`
 - Complex task handling
@@ -496,6 +516,7 @@ MODEL REGISTRY
 **Goal:** Implement memory architecture
 
 **Tasks:**
+
 - Implement Short-Term Memory
 - Implement Long-Term Memory
 - Implement User Memory
@@ -504,6 +525,7 @@ MODEL REGISTRY
 - Implement Memory Policy
 
 **Deliverables:**
+
 - `packages/memory-core/` implementation
 - Vector database integration
 - Memory management system
@@ -517,6 +539,7 @@ MODEL REGISTRY
 **Goal:** Implement tool calling architecture
 
 **Tasks:**
+
 - Implement Tool Registry
 - Implement Tool Selection
 - Implement Tool Execution
@@ -525,6 +548,7 @@ MODEL REGISTRY
 - Implement Tool Validation
 
 **Deliverables:**
+
 - `packages/ai-core/tools/`
 - Tool execution system
 - Permission system
@@ -538,6 +562,7 @@ MODEL REGISTRY
 **Goal:** Implement vision and image generation
 
 **Tasks:**
+
 - Implement Vision Model
 - Implement Image Generation Model
 - Implement Image Understanding
@@ -545,6 +570,7 @@ MODEL REGISTRY
 - Implement Quality Validation
 
 **Deliverables:**
+
 - `packages/ai-core/multimodal/`
 - Vision capabilities
 - Image generation
@@ -558,6 +584,7 @@ MODEL REGISTRY
 **Goal:** Implement comprehensive evaluation
 
 **Tasks:**
+
 - Implement Accuracy Testing
 - Implement Hallucination Detection
 - Implement Safety Testing
@@ -566,6 +593,7 @@ MODEL REGISTRY
 - Implement Continuous Evaluation
 
 **Deliverables:**
+
 - `packages/ai-core/evaluation/`
 - Test suite
 - Evaluation metrics
@@ -579,6 +607,7 @@ MODEL REGISTRY
 **Goal:** Train proprietary foundation model
 
 **Tasks:**
+
 - Large-scale data collection
 - Distributed training infrastructure
 - Foundation model training
@@ -596,12 +625,14 @@ MODEL REGISTRY
 ### 10.1 Phase 1 Requirements
 
 **Hardware:**
+
 - CPU: Any modern CPU
 - RAM: 16GB minimum
 - Storage: 100GB minimum
 - GPU: Not required
 
 **Software:**
+
 - Python 3.10+
 - PyTorch (CPU version)
 - ONNX Runtime (for inference)
@@ -614,12 +645,14 @@ MODEL REGISTRY
 ### 10.2 Phase 2 Requirements
 
 **Hardware:**
+
 - CPU: Modern multi-core CPU
 - RAM: 32GB recommended
 - Storage: 200GB
 - GPU: Optional (NVIDIA GPU for faster inference)
 
 **Software:**
+
 - PyTorch (with CUDA if GPU available)
 - ONNX Runtime
 - Model quantization tools
@@ -631,12 +664,14 @@ MODEL REGISTRY
 ### 10.3 Phase 3 Requirements
 
 **Hardware:**
+
 - GPU: NVIDIA GPU (VRAM 16GB+ recommended)
 - RAM: 64GB recommended
 - Storage: 500GB+ for datasets
 - CPU: Multi-core CPU
 
 **Software:**
+
 - PyTorch with CUDA
 - Training frameworks
 - Monitoring tools
@@ -648,11 +683,13 @@ MODEL REGISTRY
 ### 10.4 Phase 4-8 Requirements
 
 **Hardware:**
+
 - GPU: NVIDIA GPU (VRAM 8GB+ minimum)
 - RAM: 32GB+
 - Storage: 200GB+
 
 **Software:**
+
 - PyTorch
 - Vector database (e.g., Qdrant, Milvus, or pgvector)
 - Monitoring tools
@@ -664,12 +701,14 @@ MODEL REGISTRY
 ### 10.5 Phase 9 Requirements
 
 **Hardware:**
+
 - GPU Cluster: Multiple NVIDIA GPUs (VRAM 80GB+ per GPU)
 - RAM: 512GB+
 - Storage: 10TB+
 - CPU: High-performance cluster
 
 **Software:**
+
 - Distributed training frameworks
 - Kubernetes or Slurm
 - Monitoring and orchestration
@@ -685,6 +724,7 @@ MODEL REGISTRY
 ### 11.1 New Files/Modules
 
 **Phase 1:**
+
 ```
 packages/ai-core/
   model-registry/
@@ -711,6 +751,7 @@ packages/ai-core/
 ```
 
 **Phase 2:**
+
 ```
 packages/ai-core/models/
   local-text/
@@ -720,6 +761,7 @@ packages/ai-core/models/
 ```
 
 **Phase 3:**
+
 ```
 packages/ai-core/training/
   dataset/
@@ -734,6 +776,7 @@ packages/ai-core/training/
 ```
 
 **Phase 4:**
+
 ```
 packages/ai-core/reasoning/
   index.ts
@@ -745,6 +788,7 @@ packages/ai-core/planning/
 ```
 
 **Phase 5:**
+
 ```
 packages/memory-core/
   short-term/
@@ -757,6 +801,7 @@ packages/memory-core/
 ```
 
 **Phase 6:**
+
 ```
 packages/ai-core/tools/
   registry/
@@ -769,6 +814,7 @@ packages/ai-core/tools/
 ```
 
 **Phase 7:**
+
 ```
 packages/ai-core/multimodal/
   vision/
@@ -779,6 +825,7 @@ packages/ai-core/multimodal/
 ```
 
 **Phase 8:**
+
 ```
 packages/ai-core/evaluation/
   accuracy/
@@ -794,20 +841,24 @@ packages/ai-core/evaluation/
 ### 11.2 Files to Modify
 
 **Phase 1:**
+
 - `packages/ai-core/src/index.ts` - Implement concrete classes
 - `packages/ai-core/package.json` - Add dependencies (PyTorch, ONNX, etc.)
 - `apps/api/src/app.ts` - Add AI endpoints
 - `apps/web/app/components/ChatInterface.tsx` - Connect to real AI
 
 **Phase 2:**
+
 - Add model weights storage strategy
 - Add model download/update mechanism
 
 **Phase 3:**
+
 - Add dataset storage
 - Add training configuration
 
 **Phase 5:**
+
 - Implement PostgreSQL-based memory storage
 - Add vector database configuration
 
@@ -875,6 +926,7 @@ packages/ai-core/evaluation/
 ### 14.1 Unit Tests
 
 **Phase 1:**
+
 - Model Registry tests
 - Model Router tests
 - Inference Runtime tests
@@ -882,11 +934,13 @@ packages/ai-core/evaluation/
 - Intent Classifier tests
 
 **Phase 2:**
+
 - Model Adapter tests
 - Quantization tests
 - Inference correctness tests
 
 **Phase 3:**
+
 - Dataset Pipeline tests
 - Training Pipeline tests
 - Fine-tuning tests
@@ -894,17 +948,20 @@ packages/ai-core/evaluation/
 ### 14.2 Integration Tests
 
 **Phase 1:**
+
 - End-to-end pipeline tests
 - Model Gateway tests
 - Intelligence Pipeline tests
 
 **Phase 2:**
+
 - Model integration tests
 - API integration tests
 
 ### 14.3 AI Evaluation Tests
 
 **Phase 8:**
+
 - Accuracy benchmarks
 - Hallucination detection tests
 - Safety tests
@@ -913,6 +970,7 @@ packages/ai-core/evaluation/
 ### 14.4 Regression Tests
 
 **Each Phase:**
+
 - Ensure previous capabilities still work
 - Test model version compatibility
 - Test rollback capability
@@ -958,8 +1016,8 @@ packages/ai-core/evaluation/
 
 1. **Complete Phase 1-2:** Infrastructure + Local Model Integration
 2. **Implement Basic Chat:** Replace rule-based responses with local model
-4. **Implement Memory:** Basic memory system
-5. **Add Safety:** Output validation and safety checks
+3. **Implement Memory:** Basic memory system
+4. **Add Safety:** Output validation and safety checks
 
 ### 16.3 Medium-Term Actions (Next 6 Months)
 
@@ -980,22 +1038,22 @@ packages/ai-core/evaluation/
 
 ### 17.1 Technical Risks
 
-| Risk | Probability | Impact | Mitigation |
-|------|-------------|--------|------------|
-| GPU Infrastructure Unavailable | HIGH | HIGH | Use CPU-only models initially, cloud GPU |
-| Model Quality Poor | MEDIUM | HIGH | Evaluation system, fallback models |
-| Training Failure | MEDIUM | MEDIUM | Incremental training, checkpointing |
-| Hallucination Issues | HIGH | MEDIUM | Output validation, confidence scoring |
-| Performance Issues | MEDIUM | MEDIUM | Quantization, caching, batching |
+| Risk                           | Probability | Impact | Mitigation                               |
+| ------------------------------ | ----------- | ------ | ---------------------------------------- |
+| GPU Infrastructure Unavailable | HIGH        | HIGH   | Use CPU-only models initially, cloud GPU |
+| Model Quality Poor             | MEDIUM      | HIGH   | Evaluation system, fallback models       |
+| Training Failure               | MEDIUM      | MEDIUM | Incremental training, checkpointing      |
+| Hallucination Issues           | HIGH        | MEDIUM | Output validation, confidence scoring    |
+| Performance Issues             | MEDIUM      | MEDIUM | Quantization, caching, batching          |
 
 ### 17.2 Business Risks
 
-| Risk | Probability | Impact | Mitigation |
-|------|-------------|--------|------------|
-| Cost Overrun | MEDIUM | MEDIUM | Phased approach, cost monitoring |
-| Timeline Delay | HIGH | MEDIUM | Realistic milestones, flexibility |
-| Resource Constraints | HIGH | HIGH | Prioritize CPU-only phases first |
-| Quality Expectations | MEDIUM | MEDIUM | Clear communication of capabilities |
+| Risk                 | Probability | Impact | Mitigation                          |
+| -------------------- | ----------- | ------ | ----------------------------------- |
+| Cost Overrun         | MEDIUM      | MEDIUM | Phased approach, cost monitoring    |
+| Timeline Delay       | HIGH        | MEDIUM | Realistic milestones, flexibility   |
+| Resource Constraints | HIGH        | HIGH   | Prioritize CPU-only phases first    |
+| Quality Expectations | MEDIUM      | MEDIUM | Clear communication of capabilities |
 
 ---
 
@@ -1041,6 +1099,7 @@ packages/ai-core/evaluation/
 ### 19.1 Current State Assessment
 
 **Strengths:**
+
 - ✅ Excellent architectural foundation
 - ✅ Provider-neutral design
 - ✅ No external AI dependencies to remove
@@ -1048,6 +1107,7 @@ packages/ai-core/evaluation/
 - ✅ Well-defined contracts
 
 **Weaknesses:**
+
 - ❌ Zero actual AI implementation
 - ❌ No GPU infrastructure
 - ❌ No training data
@@ -1057,16 +1117,19 @@ packages/ai-core/evaluation/
 ### 19.2 Feasibility Assessment
 
 **Short-Term (Phase 1-2):** ✅ HIGHLY FEASIBLE
+
 - CPU-only infrastructure
 - Small local models
 - Clear path forward
 
 **Medium-Term (Phase 3-5):** ⚠️ FEASIBLE WITH INVESTMENT
+
 - Requires GPU infrastructure
 - Requires dataset preparation
 - Requires ML expertise
 
 **Long-Term (Phase 6-9):** ❌ CHALLENGING
+
 - Requires significant GPU investment
 - Requires substantial ML expertise
 - Requires large-scale infrastructure

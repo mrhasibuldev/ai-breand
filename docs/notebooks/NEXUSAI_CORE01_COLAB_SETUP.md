@@ -9,12 +9,12 @@
 
 ## Part 1 — What you need BEFORE starting
 
-| Item | Where | Notes |
-|---|---|---|
-| Google account | colab.research.google.com | same account owns Drive |
-| Repo access | public GitHub | no token/password needed |
-| ~6 GB free Colab disk | checked in Cell 7 | shard 2.1 GB + corpus ~0.5 GB + ckpts |
-| Internet | Colab default ON | needed for clone + FineWeb download |
+| Item                  | Where                     | Notes                                 |
+| --------------------- | ------------------------- | ------------------------------------- |
+| Google account        | colab.research.google.com | same account owns Drive               |
+| Repo access           | public GitHub             | no token/password needed              |
+| ~6 GB free Colab disk | checked in Cell 7         | shard 2.1 GB + corpus ~0.5 GB + ckpts |
+| Internet              | Colab default ON          | needed for clone + FineWeb download   |
 
 **Nothing to download/upload manually.** The notebook clones the repo and downloads FineWeb itself.
 
@@ -27,30 +27,30 @@
 
 ## Part 3 — Cell-by-cell guide
 
-| Cells | Title | Run? | Expected output | If it fails |
-|---|---|---|---|---|
-| 1 | Overview | read | — | — |
-| 2 | Env check | ✅ | python/torch/CUDA/GPU/disk printed | missing deps noted for Cell 4 |
-| 3 | Git clone | ✅ | `commit: a0ca7ce…`, `CLONE_OK = True` | no internet → check Colab connection; repo moved → tell developer |
-| 4 | Deps install | ✅ | `sentencepiece x.y | pyarrow x.y` | pip error → retry; network issue |
-| 5 | Import check | ✅ | `all core01 imports OK`, `params: 8842560` | ImportError → dep missing, re-run Cell 4 |
-| 6 | Drive mount | ✅ | folder tree printed, `DRIVE_OK = True` | auth popup → approve Drive access |
-| 7 | Storage check | ✅ | `STORAGE_OK = True` (needs ~6 GB) | free space / wait for new runtime |
-| 8 | FineWeb verify | ✅ | `license: odc-by`, `shards: 15`, `shard0 ~2.0 GiB`, `FINEWEB_OK = True` | internet off / HF down → retry later |
-| 9 | **Dataset prep gate** | ⏸ set `APPROVE_DATASET_PREPARATION=True` only after reading | download ~2 GiB + prep ~30–60 min | see Part 5 |
-| 10 | Dataset audit | ✅ after Cell 9 | `train: 103,846 docs / ~99M tokens`, `overlap: 0`, `DATASET_OK = True` | counts off → STOP, send output |
-| 11 | Drive backup | ✅ | `copied english_*.jsonl` → `NexusAI/data/` | Drive full → free space |
-| 12 | Tokenizer | ✅ | `vocab: 8000`, decode ok | assertion → wrong tokenizer path |
-| 13 | Model config | ✅ | `MODEL_CFG_OK = True` (6L/8H/256/1024/512/8000) | mismatch → STOP, architecture changed? |
-| 14 | Model init+forward | ✅ | `params: 8842560`, logits shape ok | OOM on CPU → use GPU runtime |
-| 15 | GPU verify | ✅ (needs T4) | `gpu: Tesla T4`, `peak VRAM ~x GB`, `GPU_OK = True` | CUDA unavailable → Runtime → T4 |
-| 16 | Config review | ✅ | prints smoke command | — read-only |
-| 17 | **Smoke test gate** | ⏸ `APPROVE_SMOKE_TEST=True` after review | ~200 steps, loss ↓, ckpts in Drive | OOM → bs16+accum2 |
-| 18 | Smoke eval | ✅ | ckpt list + status printed | no ckpts → smoke failed |
-| 19 | **Full training gate** | ⏸ `APPROVE_FULL_TRAINING=True` only after good smoke | real run, ckpts→Drive every 500 steps | session cut → Part 6 resume |
-| 20 | Checkpoint verify | ✅ after training | status/step/RNG/scaler printed | — |
-| 21 | Generation test | ✅ after training | English continuations | inference error → send output |
-| 22 | Session report | ✅ always end | status table → paste in README log | — |
+| Cells | Title                  | Run?                                                        | Expected output                                                         | If it fails                                                       |
+| ----- | ---------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1     | Overview               | read                                                        | —                                                                       | —                                                                 |
+| 2     | Env check              | ✅                                                          | python/torch/CUDA/GPU/disk printed                                      | missing deps noted for Cell 4                                     |
+| 3     | Git clone              | ✅                                                          | `commit: a0ca7ce…`, `CLONE_OK = True`                                   | no internet → check Colab connection; repo moved → tell developer |
+| 4     | Deps install           | ✅                                                          | `sentencepiece x.y                                                      | pyarrow x.y`                                                      | pip error → retry; network issue |
+| 5     | Import check           | ✅                                                          | `all core01 imports OK`, `params: 8842560`                              | ImportError → dep missing, re-run Cell 4                          |
+| 6     | Drive mount            | ✅                                                          | folder tree printed, `DRIVE_OK = True`                                  | auth popup → approve Drive access                                 |
+| 7     | Storage check          | ✅                                                          | `STORAGE_OK = True` (needs ~6 GB)                                       | free space / wait for new runtime                                 |
+| 8     | FineWeb verify         | ✅                                                          | `license: odc-by`, `shards: 15`, `shard0 ~2.0 GiB`, `FINEWEB_OK = True` | internet off / HF down → retry later                              |
+| 9     | **Dataset prep gate**  | ⏸ set `APPROVE_DATASET_PREPARATION=True` only after reading | download ~2 GiB + prep ~30–60 min                                       | see Part 5                                                        |
+| 10    | Dataset audit          | ✅ after Cell 9                                             | `train: 103,846 docs / ~99M tokens`, `overlap: 0`, `DATASET_OK = True`  | counts off → STOP, send output                                    |
+| 11    | Drive backup           | ✅                                                          | `copied english_*.jsonl` → `NexusAI/data/`                              | Drive full → free space                                           |
+| 12    | Tokenizer              | ✅                                                          | `vocab: 8000`, decode ok                                                | assertion → wrong tokenizer path                                  |
+| 13    | Model config           | ✅                                                          | `MODEL_CFG_OK = True` (6L/8H/256/1024/512/8000)                         | mismatch → STOP, architecture changed?                            |
+| 14    | Model init+forward     | ✅                                                          | `params: 8842560`, logits shape ok                                      | OOM on CPU → use GPU runtime                                      |
+| 15    | GPU verify             | ✅ (needs T4)                                               | `gpu: Tesla T4`, `peak VRAM ~x GB`, `GPU_OK = True`                     | CUDA unavailable → Runtime → T4                                   |
+| 16    | Config review          | ✅                                                          | prints smoke command                                                    | — read-only                                                       |
+| 17    | **Smoke test gate**    | ⏸ `APPROVE_SMOKE_TEST=True` after review                    | ~200 steps, loss ↓, ckpts in Drive                                      | OOM → bs16+accum2                                                 |
+| 18    | Smoke eval             | ✅                                                          | ckpt list + status printed                                              | no ckpts → smoke failed                                           |
+| 19    | **Full training gate** | ⏸ `APPROVE_FULL_TRAINING=True` only after good smoke        | real run, ckpts→Drive every 500 steps                                   | session cut → Part 6 resume                                       |
+| 20    | Checkpoint verify      | ✅ after training                                           | status/step/RNG/scaler printed                                          | —                                                                 |
+| 21    | Generation test        | ✅ after training                                           | English continuations                                                   | inference error → send output                                     |
+| 22    | Session report         | ✅ always end                                               | status table → paste in README log                                      | —                                                                 |
 
 ## Part 4 — The three approval gates
 
@@ -80,18 +80,18 @@ Colab kills sessions (~12h). Everything valuable is on Drive:
 
 ## Part 7 — Troubleshooting
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `git clone failed` | no internet / repo moved | check Colab connection; verify repo URL |
-| `ImportError` | dep missing | re-run Cell 4 |
-| `PACKAGE`/`CLONE_OK` assert | files missing in clone | re-run Cell 3 |
-| `MISSING dataset files` / prep exit≠0 | download/prep failed | check Cell 9 output; disk space |
-| `DATASET_OK` overlap>0 | split bug | STOP — send manifest |
-| tokens ≪100M | shard short (unlikely — proven) | report; approve shard 1 manually |
-| `CUDA unavailable` | CPU runtime | Runtime → T4 GPU |
-| OOM smoke | batch too big | `--batch-size 16 --gradient-accumulation-steps 2` |
-| Session dies mid-train | Colab limit | Part 6 resume |
-| `NameError`/lost vars | kernel restarted | re-run setup cells in order |
+| Symptom                               | Cause                           | Fix                                               |
+| ------------------------------------- | ------------------------------- | ------------------------------------------------- |
+| `git clone failed`                    | no internet / repo moved        | check Colab connection; verify repo URL           |
+| `ImportError`                         | dep missing                     | re-run Cell 4                                     |
+| `PACKAGE`/`CLONE_OK` assert           | files missing in clone          | re-run Cell 3                                     |
+| `MISSING dataset files` / prep exit≠0 | download/prep failed            | check Cell 9 output; disk space                   |
+| `DATASET_OK` overlap>0                | split bug                       | STOP — send manifest                              |
+| tokens ≪100M                          | shard short (unlikely — proven) | report; approve shard 1 manually                  |
+| `CUDA unavailable`                    | CPU runtime                     | Runtime → T4 GPU                                  |
+| OOM smoke                             | batch too big                   | `--batch-size 16 --gradient-accumulation-steps 2` |
+| Session dies mid-train                | Colab limit                     | Part 6 resume                                     |
+| `NameError`/lost vars                 | kernel restarted                | re-run setup cells in order                       |
 
 ## Part 8 — Honesty notes
 

@@ -52,7 +52,7 @@ export class TrainingDataGenerationService {
       account_id,
       train_split = 0.8,
       max_len = 256,
-      shuffle = true
+      shuffle = true,
     } = options;
 
     try {
@@ -61,7 +61,7 @@ export class TrainingDataGenerationService {
         `SELECT id, dataset_name, storage_key, approval_status, training_eligible, sha256_checksum
          FROM nexus.dataset_registry
          WHERE id = $1 AND account_id = $2 AND deleted_at IS NULL`,
-        [dataset_id, account_id]
+        [dataset_id, account_id],
       );
 
       if (datasetResult.rows.length === 0) {
@@ -83,21 +83,23 @@ export class TrainingDataGenerationService {
         account_id,
         dataset.dataset_name,
         dataset_version,
-        'jsonl'
+        'jsonl',
       );
 
       const datasetContent = buffer.toString('utf-8');
-      const lines = datasetContent.split('\n').filter(line => line.trim() !== '');
+      const lines = datasetContent.split('\n').filter((line) => line.trim() !== '');
 
       // Parse JSONL
-      const documents = lines.map(line => {
-        try {
-          return JSON.parse(line);
-        } catch (e) {
-          console.error('[Training Data Generation] Failed to parse line:', line);
-          return null;
-        }
-      }).filter(doc => doc !== null);
+      const documents = lines
+        .map((line) => {
+          try {
+            return JSON.parse(line);
+          } catch (e) {
+            console.error('[Training Data Generation] Failed to parse line:', line);
+            return null;
+          }
+        })
+        .filter((doc) => doc !== null);
 
       if (documents.length === 0) {
         throw new Error('No valid documents in dataset');
@@ -114,13 +116,13 @@ export class TrainingDataGenerationService {
       const valDocs = documents.slice(splitIndex);
 
       // Extract text content
-      const trainTexts = trainDocs.map(doc => doc.text || doc.content || '');
-      const valTexts = valDocs.map(doc => doc.text || doc.content || '');
+      const trainTexts = trainDocs.map((doc) => doc.text || doc.content || '');
+      const valTexts = valDocs.map((doc) => doc.text || doc.content || '');
 
       // Prepare training configuration
       const tokenizerConfig = {
         type: 'SimpleTokenizer',
-        max_len
+        max_len,
       };
 
       const preprocessingConfig = {
@@ -129,7 +131,7 @@ export class TrainingDataGenerationService {
         document_count: documents.length,
         train_count: trainDocs.length,
         validation_count: valDocs.length,
-        max_len
+        max_len,
       };
 
       // Prepare training data format (JSON)
@@ -140,8 +142,8 @@ export class TrainingDataGenerationService {
           dataset_id,
           dataset_version,
           checksum: dataset.sha256_checksum,
-          created_at: new Date().toISOString()
-        }
+          created_at: new Date().toISOString(),
+        },
       };
 
       const validationData = {
@@ -151,8 +153,8 @@ export class TrainingDataGenerationService {
           dataset_id,
           dataset_version,
           checksum: dataset.sha256_checksum,
-          created_at: new Date().toISOString()
-        }
+          created_at: new Date().toISOString(),
+        },
       };
 
       // Convert to buffers
@@ -179,8 +181,8 @@ export class TrainingDataGenerationService {
           datasetType: 'training',
           language: 'mixed',
           domain: 'general',
-          taskType: 'training'
-        }
+          taskType: 'training',
+        },
       });
 
       await this.storageService.uploadDataset(validationBuffer, 'application/json', {
@@ -193,8 +195,8 @@ export class TrainingDataGenerationService {
           datasetType: 'validation',
           language: 'mixed',
           domain: 'general',
-          taskType: 'validation'
-        }
+          taskType: 'validation',
+        },
       });
 
       return {
@@ -205,7 +207,7 @@ export class TrainingDataGenerationService {
         total_size: trainingBuffer.length + validationBuffer.length,
         checksum,
         tokenizer_config: tokenizerConfig,
-        preprocessing_config: preprocessingConfig
+        preprocessing_config: preprocessingConfig,
       };
     } catch (error) {
       console.error('[Training Data Generation] Failed to generate training data:', error);
@@ -239,7 +241,7 @@ export class TrainingDataGenerationService {
            AND approval_status = 'approved'
            AND deleted_at IS NULL
          ORDER BY created_at DESC`,
-        [account_id]
+        [account_id],
       );
 
       return result.rows;

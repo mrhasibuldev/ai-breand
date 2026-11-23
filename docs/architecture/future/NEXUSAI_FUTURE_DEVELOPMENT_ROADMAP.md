@@ -11,6 +11,7 @@
 **Objective**: Evolve NexusAI from current prototype to comprehensive personal AI platform.
 
 **Timeline**:
+
 - Phase 0: Stabilization (immediate)
 - Phase 1: Independent AI Foundation (0-8 hours)
 - Phase 2: First Functional AI Brain (8-16 hours)
@@ -753,6 +754,7 @@
 **Summary**: This roadmap provides a realistic path from current prototype to comprehensive personal AI platform.
 
 **Key Points**:
+
 - Start with Phase 0 (stabilization)
 - Focus on Phase 1-2 (functional AI Brain)
 - Incrementally add capabilities

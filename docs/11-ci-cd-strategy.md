@@ -92,15 +92,15 @@ CI uses short-lived, repository-scoped identities. Production deployment credent
 
 ## 10. Release gate ownership
 
-| Gate | Required reviewer |
-| --- | --- |
-| Product/API/database compatibility | Product + Engineering |
-| Security/authz/secrets | Security owner |
-| Privacy/consent/retention | Privacy/legal owner |
-| AI/provider/memory | AI safety + privacy/security |
-| Safety policy/evaluation | Named safety owner |
-| Reliability/restore | Platform/operations |
-| Final production approval | Founder/launch authority |
+| Gate                               | Required reviewer            |
+| ---------------------------------- | ---------------------------- |
+| Product/API/database compatibility | Product + Engineering        |
+| Security/authz/secrets             | Security owner               |
+| Privacy/consent/retention          | Privacy/legal owner          |
+| AI/provider/memory                 | AI safety + privacy/security |
+| Safety policy/evaluation           | Named safety owner           |
+| Reliability/restore                | Platform/operations          |
+| Final production approval          | Founder/launch authority     |
 
 Owners, staffing, approval quorum, cadence and RTO/RPO are `TBD / Pending Decision`.
 

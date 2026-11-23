@@ -73,9 +73,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "greet_bn",
@@ -108,9 +106,7 @@
           },
           "generated_chars": 72,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bg",
@@ -143,9 +139,7 @@
           },
           "generated_chars": 183,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_mix",
@@ -178,9 +172,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_en",
@@ -213,9 +205,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_bn",
@@ -248,9 +238,7 @@
           },
           "generated_chars": 60,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bg",
@@ -283,9 +271,7 @@
           },
           "generated_chars": 183,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_mix",
@@ -318,9 +304,7 @@
           },
           "generated_chars": 208,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_en",
@@ -353,9 +337,7 @@
           },
           "generated_chars": 154,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bn",
@@ -388,9 +370,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_bg",
@@ -423,9 +403,7 @@
           },
           "generated_chars": 195,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_mix",
@@ -458,9 +436,7 @@
           },
           "generated_chars": 183,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_en",
@@ -493,9 +469,7 @@
           },
           "generated_chars": 140,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bn",
@@ -528,9 +502,7 @@
           },
           "generated_chars": 54,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bg",
@@ -563,9 +535,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_mix",
@@ -598,9 +568,7 @@
           },
           "generated_chars": 81,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_en",
@@ -633,9 +601,7 @@
           },
           "generated_chars": 152,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bn",
@@ -668,9 +634,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_bg",
@@ -703,9 +667,7 @@
           },
           "generated_chars": 45,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_mix",
@@ -738,9 +700,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_en",
@@ -773,9 +733,7 @@
           },
           "generated_chars": 129,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bn",
@@ -808,9 +766,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_bg",
@@ -843,9 +799,7 @@
           },
           "generated_chars": 123,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_mix",
@@ -878,9 +832,7 @@
           },
           "generated_chars": 85,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         }
       ],
       "errors": [],
@@ -903,12 +855,7 @@
         "tokenizer_type": "sentencepiece_bpe",
         "vocab_size": 8000,
         "max_len": 512,
-        "languages": [
-          "en",
-          "bn",
-          "banglish",
-          "mixed"
-        ],
+        "languages": ["en", "bn", "banglish", "mixed"],
         "ram_mb_est": 420,
         "status": "candidate_primary",
         "training_run": "core01_run3 (step 1341, 3 epochs, english_first 7.43M tok)",
@@ -977,9 +924,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bn",
@@ -1012,9 +957,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bg",
@@ -1047,9 +990,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_mix",
@@ -1082,9 +1023,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_en",
@@ -1117,9 +1056,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bn",
@@ -1152,9 +1089,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bg",
@@ -1187,9 +1122,7 @@
           },
           "generated_chars": 24,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_mix",
@@ -1222,9 +1155,7 @@
           },
           "generated_chars": 22,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_en",
@@ -1257,9 +1188,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bn",
@@ -1292,9 +1221,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bg",
@@ -1327,9 +1254,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_mix",
@@ -1362,9 +1287,7 @@
           },
           "generated_chars": 22,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_en",
@@ -1397,9 +1320,7 @@
           },
           "generated_chars": 16,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bn",
@@ -1432,9 +1353,7 @@
           },
           "generated_chars": 16,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bg",
@@ -1467,9 +1386,7 @@
           },
           "generated_chars": 26,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_mix",
@@ -1502,9 +1419,7 @@
           },
           "generated_chars": 16,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_en",
@@ -1537,9 +1452,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bn",
@@ -1572,9 +1485,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bg",
@@ -1607,9 +1518,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_mix",
@@ -1642,9 +1551,7 @@
           },
           "generated_chars": 28,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_en",
@@ -1677,9 +1584,7 @@
           },
           "generated_chars": 14,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bn",
@@ -1712,9 +1617,7 @@
           },
           "generated_chars": 33,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bg",
@@ -1747,9 +1650,7 @@
           },
           "generated_chars": 22,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_mix",
@@ -1782,9 +1683,7 @@
           },
           "generated_chars": 21,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         }
       ],
       "errors": [],
@@ -1807,11 +1706,7 @@
         "tokenizer_type": "sentencepiece_bpe",
         "vocab_size": 8000,
         "max_len": 512,
-        "languages": [
-          "en",
-          "bn",
-          "banglish"
-        ],
+        "languages": ["en", "bn", "banglish"],
         "ram_mb_est": 900,
         "status": "specialist_reasoning",
         "training_run": "core02_sft_v2 (clean question-level split)",
@@ -1882,9 +1777,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bn",
@@ -1917,9 +1810,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bg",
@@ -1952,9 +1843,7 @@
           },
           "generated_chars": 4,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_mix",
@@ -1987,9 +1876,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_en",
@@ -2022,9 +1909,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bn",
@@ -2057,9 +1942,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bg",
@@ -2092,9 +1975,7 @@
           },
           "generated_chars": 4,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_mix",
@@ -2127,9 +2008,7 @@
           },
           "generated_chars": 2,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_en",
@@ -2162,9 +2041,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bn",
@@ -2197,9 +2074,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bg",
@@ -2232,9 +2107,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_mix",
@@ -2267,9 +2140,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_en",
@@ -2302,9 +2173,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bn",
@@ -2337,9 +2206,7 @@
           },
           "generated_chars": 4,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bg",
@@ -2372,9 +2239,7 @@
           },
           "generated_chars": 4,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_mix",
@@ -2407,9 +2272,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_en",
@@ -2442,9 +2305,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bn",
@@ -2477,9 +2338,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bg",
@@ -2512,9 +2371,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_mix",
@@ -2547,9 +2404,7 @@
           },
           "generated_chars": 4,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_en",
@@ -2582,9 +2437,7 @@
           },
           "generated_chars": 2,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bn",
@@ -2617,9 +2470,7 @@
           },
           "generated_chars": 4,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bg",
@@ -2652,9 +2503,7 @@
           },
           "generated_chars": 3,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_mix",
@@ -2687,9 +2536,7 @@
           },
           "generated_chars": 2,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         }
       ],
       "errors": [],
@@ -2712,11 +2559,7 @@
         "tokenizer_type": "sentencepiece_bpe",
         "vocab_size": 8000,
         "max_len": 512,
-        "languages": [
-          "en",
-          "bn",
-          "banglish"
-        ],
+        "languages": ["en", "bn", "banglish"],
         "ram_mb_est": 420,
         "status": "specialist_math",
         "training_run": "core03_sft_v2 (clean question-level split, 8 epochs)",
@@ -2787,9 +2630,7 @@
           },
           "generated_chars": 70,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bn",
@@ -2822,9 +2663,7 @@
           },
           "generated_chars": 45,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bg",
@@ -2857,9 +2696,7 @@
           },
           "generated_chars": 53,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_mix",
@@ -2892,9 +2729,7 @@
           },
           "generated_chars": 67,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_en",
@@ -2927,9 +2762,7 @@
           },
           "generated_chars": 109,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bn",
@@ -2962,9 +2795,7 @@
           },
           "generated_chars": 71,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bg",
@@ -2997,9 +2828,7 @@
           },
           "generated_chars": 10,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_mix",
@@ -3032,9 +2861,7 @@
           },
           "generated_chars": 104,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_en",
@@ -3067,9 +2894,7 @@
           },
           "generated_chars": 98,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bn",
@@ -3102,9 +2927,7 @@
           },
           "generated_chars": 78,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bg",
@@ -3137,9 +2960,7 @@
           },
           "generated_chars": 86,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_mix",
@@ -3172,9 +2993,7 @@
           },
           "generated_chars": 69,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_en",
@@ -3207,9 +3026,7 @@
           },
           "generated_chars": 10,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bn",
@@ -3242,9 +3059,7 @@
           },
           "generated_chars": 10,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_bg",
@@ -3277,9 +3092,7 @@
           },
           "generated_chars": 25,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "reason_mix",
@@ -3312,9 +3125,7 @@
           },
           "generated_chars": 10,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_en",
@@ -3347,9 +3158,7 @@
           },
           "generated_chars": 75,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bn",
@@ -3382,9 +3191,7 @@
           },
           "generated_chars": 54,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_bg",
@@ -3417,9 +3224,7 @@
           },
           "generated_chars": 25,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "math_mix",
@@ -3452,9 +3257,7 @@
           },
           "generated_chars": 72,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_en",
@@ -3487,9 +3290,7 @@
           },
           "generated_chars": 62,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bn",
@@ -3522,9 +3323,7 @@
           },
           "generated_chars": 63,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bg",
@@ -3557,9 +3356,7 @@
           },
           "generated_chars": 50,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_mix",
@@ -3592,9 +3389,7 @@
           },
           "generated_chars": 62,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         }
       ],
       "errors": [],
@@ -3617,10 +3412,7 @@
         "tokenizer_type": "sentencepiece_bpe",
         "vocab_size": 8000,
         "max_len": 512,
-        "languages": [
-          "en",
-          "bn"
-        ],
+        "languages": ["en", "bn"],
         "ram_mb_est": 1400,
         "status": "specialist_knowledge",
         "training_run": "core04_sft_v3 (full curated KB, 318 recs, 8 epochs — memorization model)",
@@ -3691,9 +3483,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "greet_bn",
@@ -3726,9 +3516,7 @@
           },
           "generated_chars": 116,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bg",
@@ -3761,9 +3549,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "greet_mix",
@@ -3796,9 +3582,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_en",
@@ -3831,9 +3615,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_bn",
@@ -3866,9 +3648,7 @@
           },
           "generated_chars": 88,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bg",
@@ -3901,9 +3681,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_mix",
@@ -3936,9 +3714,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_en",
@@ -3971,9 +3747,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_bn",
@@ -4006,9 +3780,7 @@
           },
           "generated_chars": 97,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bg",
@@ -4041,9 +3813,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_mix",
@@ -4076,9 +3846,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_en",
@@ -4111,9 +3879,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_bn",
@@ -4146,9 +3912,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_bg",
@@ -4181,9 +3945,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_mix",
@@ -4216,9 +3978,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_en",
@@ -4251,9 +4011,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_bn",
@@ -4286,9 +4044,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_bg",
@@ -4321,9 +4077,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_mix",
@@ -4356,9 +4110,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_en",
@@ -4391,9 +4143,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_bn",
@@ -4426,9 +4176,7 @@
           },
           "generated_chars": 69,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bg",
@@ -4461,9 +4209,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_mix",
@@ -4496,9 +4242,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         }
       ],
       "errors": [],
@@ -4521,10 +4265,7 @@
         "tokenizer_type": "sentencepiece_bpe",
         "vocab_size": 8000,
         "max_len": 128,
-        "languages": [
-          "en",
-          "bn"
-        ],
+        "languages": ["en", "bn"],
         "ram_mb_est": 60,
         "status": "fallback",
         "training_run": "Phase 10 (1,812 samples)",

@@ -21,6 +21,7 @@ The training pipeline has been successfully aligned with the canonical productio
 **Canonical Architecture**: **MediumTransformer**
 
 **Configuration**:
+
 ```json
 {
   "model_name": "MediumTransformer",
@@ -32,6 +33,7 @@ The training pipeline has been successfully aligned with the canonical productio
 ```
 
 **Architecture Configuration**:
+
 - **d_model**: 256 (embedding dimension)
 - **n_layers**: 6 (transformer blocks)
 - **n_heads**: 8 (attention heads)
@@ -48,6 +50,7 @@ The training pipeline has been successfully aligned with the canonical productio
 ### Production Checkpoint Structure
 
 **Keys in Production Checkpoint**:
+
 - `model_state_dict` - Model weights
 - `tokenizer_vocab` - Tokenizer vocabulary dictionary
 - `metrics` - Training metrics
@@ -55,6 +58,7 @@ The training pipeline has been successfully aligned with the canonical productio
 **Tokenizer Vocabulary Size**: 74 tokens
 
 **Special Tokens**:
+
 - PAD: 0
 - UNK: 1
 - BOS: 2
@@ -73,6 +77,7 @@ The training pipeline has been successfully aligned with the canonical productio
 **Type**: Word-level tokenizer with whitespace splitting
 
 **Special Tokens**:
+
 - `<PAD>` - Padding token
 - `<UNK>` - Unknown token
 - `<BOS>` - Beginning of sequence
@@ -82,12 +87,14 @@ The training pipeline has been successfully aligned with the canonical productio
 
 **Production Vocabulary Size**: 74 tokens
 
-**Vocabulary Storage**: 
+**Vocabulary Storage**:
+
 - Embedded in production checkpoint (`tokenizer_vocab` key)
 - Can be saved separately via `tokenizer.save(path)`
 - Can be loaded via `tokenizer.load(path)`
 
 **Save Format**:
+
 ```json
 {
   "vocab_size": 74,
@@ -105,15 +112,18 @@ The training pipeline has been successfully aligned with the canonical productio
 ### SmallTransformer vs MediumTransformer Mismatch
 
 **Previous Real-Data Run** (from `REAL_DATA_TRAINING_INTEGRATION_REPORT.md`):
+
 - Used **SmallTransformer** (2,078,088 parameters)
 - Configuration: d_model=128, n_layers=4, n_heads=4, d_ff=512, max_len=256
 - **NOT** compatible with production architecture
 
 **Production Requirements**:
+
 - Requires **MediumTransformer** (4,776,522+ parameters)
 - Configuration: d_model=256, n_layers=6, n_heads=8, d_ff=1024, max_len=512
 
 **Impact**:
+
 - SmallTransformer checkpoint cannot replace production model
 - Architecture mismatch would cause state dict loading errors
 - Parameter count difference prevents direct substitution
@@ -122,12 +132,14 @@ The training pipeline has been successfully aligned with the canonical productio
 ### Tokenizer Preservation Problem
 
 **Previous Issue**:
+
 - Checkpoints did not save tokenizer vocabulary
 - Inference could not restore exact training vocabulary
 - Compatibility issues for production use
 - Required rebuilding vocabulary (may cause mismatch)
 
 **Impact**:
+
 - Reproducibility compromised
 - Production inference may use different vocabulary
 - Tokenizer state dependency on local environment
@@ -143,6 +155,7 @@ The training pipeline has been successfully aligned with the canonical productio
 **Change**: Added `tokenizer_vocab` parameter to `save()` method
 
 **Before**:
+
 ```python
 def save(self, model, optimizer, epoch, loss, metadata=None, config=None):
     checkpoint = {
@@ -156,6 +169,7 @@ def save(self, model, optimizer, epoch, loss, metadata=None, config=None):
 ```
 
 **After**:
+
 ```python
 def save(self, model, optimizer, epoch, loss, metadata=None, config=None, tokenizer_vocab=None):
     checkpoint = {
@@ -166,7 +180,7 @@ def save(self, model, optimizer, epoch, loss, metadata=None, config=None, tokeni
         "metadata": metadata or {},
         "config": config or {}
     }
-    
+
     # Include tokenizer vocabulary if provided for reproducibility
     if tokenizer_vocab is not None:
         checkpoint["tokenizer_vocab"] = tokenizer_vocab
@@ -181,6 +195,7 @@ def save(self, model, optimizer, epoch, loss, metadata=None, config=None, tokeni
 **Change**: Modified checkpoint saving to include tokenizer vocabulary
 
 **Before**:
+
 ```python
 self.checkpoint_manager.save(
     self.model,
@@ -193,6 +208,7 @@ self.checkpoint_manager.save(
 ```
 
 **After**:
+
 ```python
 # Prepare tokenizer vocabulary for checkpoint
 tokenizer_vocab = {
@@ -224,6 +240,7 @@ self.checkpoint_manager.save(
 **File**: `packages/ai-core/training/run_training.py`
 
 **Changes**:
+
 1. Changed from SmallTransformer to MediumTransformer
 2. Updated configuration to match production architecture
 3. Changed checkpoint directory to `real_data_run_medium`
@@ -234,6 +251,7 @@ self.checkpoint_manager.save(
 8. Enhanced training summary with full provenance
 
 **Key Changes**:
+
 ```python
 # BEFORE (SmallTransformer)
 from neural.small_transformer import SmallTransformer
@@ -276,6 +294,7 @@ model = MediumTransformer(
 **Purpose**: Lightweight validation of architecture alignment and tokenizer preservation
 
 **Tests**:
+
 1. MediumTransformer instantiation
 2. Tokenizer initialization
 3. Tokenizer vocabulary building
@@ -297,16 +316,16 @@ model = MediumTransformer(
 
 ### Results
 
-| Test | Status | Details |
-|------|--------|---------|
-| MediumTransformer instantiation | ✅ PASS | 5,251,560 parameters (test vocab size 1000) |
-| Tokenizer initialization | ✅ PASS | SimpleTokenizer initialized |
-| Tokenizer vocabulary building | ✅ PASS | 23 tokens built from sample texts |
-| Real-data tokenization | ✅ PASS | 78 tokens from 500 char Wikipedia text |
-| Forward pass | ✅ PASS | Input [1, 78] → Output [1, 78, 23] |
-| Small batch execution | ✅ PASS | Batch size 2, output [2, 78, 23] |
-| Checkpoint save with tokenizer | ✅ PASS | Tokenizer vocab found in checkpoint |
-| Checkpoint load | ✅ PASS | State dict loaded successfully |
+| Test                            | Status        | Details                                          |
+| ------------------------------- | ------------- | ------------------------------------------------ |
+| MediumTransformer instantiation | ✅ PASS       | 5,251,560 parameters (test vocab size 1000)      |
+| Tokenizer initialization        | ✅ PASS       | SimpleTokenizer initialized                      |
+| Tokenizer vocabulary building   | ✅ PASS       | 23 tokens built from sample texts                |
+| Real-data tokenization          | ✅ PASS       | 78 tokens from 500 char Wikipedia text           |
+| Forward pass                    | ✅ PASS       | Input [1, 78] → Output [1, 78, 23]               |
+| Small batch execution           | ✅ PASS       | Batch size 2, output [2, 78, 23]                 |
+| Checkpoint save with tokenizer  | ✅ PASS       | Tokenizer vocab found in checkpoint              |
+| Checkpoint load                 | ✅ PASS       | State dict loaded successfully                   |
 | Production checkpoint integrity | ✅ PASS (N/A) | Production checkpoint not in current environment |
 
 ### Summary
@@ -314,6 +333,7 @@ model = MediumTransformer(
 **Overall Status**: ✅ **ALL TESTS PASSED**
 
 **Verified**:
+
 - MediumTransformer can be instantiated with production configuration
 - Canonical SimpleTokenizer loads correctly
 - Tokenizer vocabulary can be built from real data
@@ -346,6 +366,7 @@ model = MediumTransformer(
 ### Production Changes
 
 **NONE** - No changes were made to:
+
 - Production ML service (`packages/ai-core/ml-service/main.py`)
 - Production designation file (`packages/ai-core/models/production/current.json`)
 - Production checkpoint (`models/checkpoints_medium/final_model.pt`)
@@ -437,6 +458,7 @@ model = MediumTransformer(
 ### Checkpoint Artifact Structure
 
 **New Checkpoint Format**:
+
 ```python
 {
     "model_state_dict": {...},
@@ -466,12 +488,14 @@ model = MediumTransformer(
 ```
 
 **Additional Artifacts**:
+
 - `training_summary.json` - Full training provenance
 - `tokenizer.json` - Standalone tokenizer file for easy loading
 
 ### Reproducibility Information
 
 Each training run now records:
+
 - ✅ Model architecture (MediumTransformer configuration)
 - ✅ Tokenizer vocabulary (exact word_to_id and id_to_word)
 - ✅ Training configuration (epochs, batch size, learning rate, etc.)
@@ -480,6 +504,7 @@ Each training run now records:
 - ✅ Checkpoint metadata (epoch, loss, config)
 
 **Future machines can determine**:
+
 - What model was trained (MediumTransformer with specific config)
 - Which tokenizer was used (SimpleTokenizer with exact vocabulary)
 - Which dataset was used (file path and provenance)
@@ -490,16 +515,16 @@ Each training run now records:
 
 ## J. Status Labels
 
-| Component | Status | Evidence |
-|-----------|--------|----------|
-| Canonical architecture identified | ✅ PASS | Production designation file confirms MediumTransformer |
-| Canonical tokenizer identified | ✅ PASS | Production checkpoint uses SimpleTokenizer |
-| Training aligned to architecture | ✅ PASS | Training script updated to MediumTransformer |
-| Tokenizer preservation implemented | ✅ PASS | CheckpointManager and TrainingPipeline updated |
-| Validation tests | ✅ PASS | All 8 validation tests passed |
-| Production unchanged | ✅ PASS | No production files modified |
-| Checkpoint reproducibility | ✅ PASS | Full provenance metadata implemented |
-| Production promotion | ❌ NOT READY | Dataset too small, evaluation needed |
+| Component                          | Status       | Evidence                                               |
+| ---------------------------------- | ------------ | ------------------------------------------------------ |
+| Canonical architecture identified  | ✅ PASS      | Production designation file confirms MediumTransformer |
+| Canonical tokenizer identified     | ✅ PASS      | Production checkpoint uses SimpleTokenizer             |
+| Training aligned to architecture   | ✅ PASS      | Training script updated to MediumTransformer           |
+| Tokenizer preservation implemented | ✅ PASS      | CheckpointManager and TrainingPipeline updated         |
+| Validation tests                   | ✅ PASS      | All 8 validation tests passed                          |
+| Production unchanged               | ✅ PASS      | No production files modified                           |
+| Checkpoint reproducibility         | ✅ PASS      | Full provenance metadata implemented                   |
+| Production promotion               | ❌ NOT READY | Dataset too small, evaluation needed                   |
 
 ---
 
@@ -508,6 +533,7 @@ Each training run now records:
 ### Task Success Criteria
 
 **Required**:
+
 1. ✅ Canonical production model architecture explicitly identified
 2. ✅ Canonical tokenizer explicitly identified
 3. ✅ Training can target the same architecture
@@ -537,6 +563,7 @@ Each training run now records:
 ### Next Phase
 
 **Before proceeding to training**:
+
 - Expand dataset collection
 - Approve larger dataset
 - Execute training with aligned architecture

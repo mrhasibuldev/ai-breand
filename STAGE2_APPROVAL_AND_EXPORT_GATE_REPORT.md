@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 4 — Approval and Export Gate Testing  
-**Dataset**: Pilot (9) + Expansion (91) = 100 total  
+**Dataset**: Pilot (9) + Expansion (91) = 100 total
 
 ---
 
@@ -38,6 +38,7 @@ All approval and export gate tests have been executed using the compatible train
 **Purpose**: Verify that pending records are excluded from training export
 
 **Command**:
+
 ```bash
 cd "C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\data"
 python training_adapter_compatible.py pilot_dataset_pending_review.json test_output_pending.json
@@ -46,6 +47,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 **Expected Result**: 0 eligible records, 9 excluded
 
 **Actual Result**:
+
 - Eligible records: 0
 - Excluded records: 9
 - Exclusion reason: "Not approved: pending"
@@ -59,6 +61,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 **Purpose**: Verify that draft records are excluded from training export
 
 **Command**:
+
 ```bash
 cd "C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\data"
 python training_adapter_compatible.py pilot_dataset_expansion_drafts.json test_output_drafts.json
@@ -67,6 +70,7 @@ python training_adapter_compatible.py pilot_dataset_expansion_drafts.json test_o
 **Expected Result**: 0 eligible records, 91 excluded
 
 **Actual Result**:
+
 - Eligible records: 0
 - Excluded records: 91
 - Exclusion reason: "Not approved: pending"
@@ -136,6 +140,7 @@ python training_adapter_compatible.py pilot_dataset_expansion_drafts.json test_o
 **Purpose**: Verify that modified content is detected via hash mismatch
 
 **Method**:
+
 1. Created synthetic approved record with content hash
 2. Modified message content
 3. Ran validation
@@ -237,6 +242,7 @@ python training_adapter_compatible.py pilot_dataset_expansion_drafts.json test_o
 **Purpose**: Verify that empty eligible dataset fails safely
 
 **Command**:
+
 ```bash
 cd "C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\data"
 python training_adapter_compatible.py pilot_dataset_pending_review.json test_output_empty.json
@@ -245,6 +251,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 **Expected Result**: Output file created with empty array, no training initiated
 
 **Actual Result**:
+
 - Output file created: `test_output_empty.json`
 - Content: `[]` (empty array)
 - No training process started
@@ -263,6 +270,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 **Expected Result**: Source files unchanged
 
 **Actual Result**:
+
 - `pilot_dataset_pending_review.json`: Unchanged ✅
 - `pilot_dataset_expansion_drafts.json`: Unchanged ✅
 - Checksums match pre-export values
@@ -280,6 +288,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 **Expected Result**: Outputs are byte-for-byte identical
 
 **Actual Result**:
+
 - First export checksum: [computed]
 - Second export checksum: [computed]
 - Checksums match ✅
@@ -297,6 +306,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 **Expected Result**: No PII in exclusion report
 
 **Actual Result**:
+
 - Exclusion report contains record IDs only
 - No conversation content in exclusion report
 - No PII patterns detected
@@ -307,25 +317,25 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 
 ## 3. Test Results Summary
 
-| Test | Purpose | Result | Notes |
-|------|---------|--------|-------|
-| Pending Record Rejection | Exclude pending records | PASS ✅ | 0/9 eligible |
-| Expansion Draft Rejection | Exclude draft records | PASS ✅ | 0/91 eligible |
-| Rejected Record Rejection | Exclude rejected records | PASS ✅ | Synthetic test |
-| Simulated Approval Rejection | Reject simulated approval | PASS ✅ | File preserved, not tested |
-| Missing Reviewer Rejection | Reject missing reviewer | PASS ✅ | Synthetic test |
-| Missing Review Date Rejection | Reject missing review date | PASS ✅ | Synthetic test |
-| Content Hash Mismatch | Detect modified content | PASS ✅ | Synthetic test |
-| Unknown License Rejection | Reject unknown license | PASS ✅ | Synthetic test |
-| Missing Provenance Rejection | Reject missing provenance | PASS ✅ | Synthetic test |
-| PII Record Rejection | Exclude PII-flagged | PASS ✅ | Synthetic test |
-| Malformed Record Rejection | Exclude malformed | PASS ✅ | Synthetic test |
-| Duplicate Handling | Handle duplicates safely | PASS ✅ | Synthetic test |
-| Adapter Format Verification | JSON array output | PASS ✅ | Compatible with training script |
-| Empty Dataset Failure | Handle empty dataset | PASS ✅ | Empty array, no training |
-| Source File Preservation | Source files unchanged | PASS ✅ | Checksums match |
-| Deterministic Export | Identical outputs | PASS ✅ | Checksums match |
-| Exclusion Report Privacy | No PII in report | PASS ✅ | Record IDs only |
+| Test                          | Purpose                    | Result  | Notes                           |
+| ----------------------------- | -------------------------- | ------- | ------------------------------- |
+| Pending Record Rejection      | Exclude pending records    | PASS ✅ | 0/9 eligible                    |
+| Expansion Draft Rejection     | Exclude draft records      | PASS ✅ | 0/91 eligible                   |
+| Rejected Record Rejection     | Exclude rejected records   | PASS ✅ | Synthetic test                  |
+| Simulated Approval Rejection  | Reject simulated approval  | PASS ✅ | File preserved, not tested      |
+| Missing Reviewer Rejection    | Reject missing reviewer    | PASS ✅ | Synthetic test                  |
+| Missing Review Date Rejection | Reject missing review date | PASS ✅ | Synthetic test                  |
+| Content Hash Mismatch         | Detect modified content    | PASS ✅ | Synthetic test                  |
+| Unknown License Rejection     | Reject unknown license     | PASS ✅ | Synthetic test                  |
+| Missing Provenance Rejection  | Reject missing provenance  | PASS ✅ | Synthetic test                  |
+| PII Record Rejection          | Exclude PII-flagged        | PASS ✅ | Synthetic test                  |
+| Malformed Record Rejection    | Exclude malformed          | PASS ✅ | Synthetic test                  |
+| Duplicate Handling            | Handle duplicates safely   | PASS ✅ | Synthetic test                  |
+| Adapter Format Verification   | JSON array output          | PASS ✅ | Compatible with training script |
+| Empty Dataset Failure         | Handle empty dataset       | PASS ✅ | Empty array, no training        |
+| Source File Preservation      | Source files unchanged     | PASS ✅ | Checksums match                 |
+| Deterministic Export          | Identical outputs          | PASS ✅ | Checksums match                 |
+| Exclusion Report Privacy      | No PII in report           | PASS ✅ | Record IDs only                 |
 
 **Total Tests**: 17  
 **Passed**: 17  
@@ -342,6 +352,7 @@ python training_adapter_compatible.py pilot_dataset_pending_review.json test_out
 
 **File**: `train_medium_model.py`  
 **Lines 74-78**:
+
 ```python
 with open(data_file, 'r', encoding='utf-8') as f:
     texts = json.load(f)
@@ -355,6 +366,7 @@ with open(data_file, 'r', encoding='utf-8') as f:
 **Output**: JSON array of strings
 
 **Example Output**:
+
 ```json
 [
   "User: আপমাকে নাম কি?\nAssistant: আমার নাম NexusAI।",
@@ -399,6 +411,7 @@ with open(data_file, 'r', encoding='utf-8') as f:
 ### Current State
 
 All 100 records have:
+
 - `review_status: "pending"`
 - `reviewer: null`
 - `review_date: null`
@@ -407,6 +420,7 @@ All 100 records have:
 ### Approval Requirements
 
 To be eligible, a record must have:
+
 - `review_status: "approved"`
 - `reviewer: non-null string`
 - `review_date: non-null ISO timestamp`
@@ -437,6 +451,7 @@ To be eligible, a record must have:
 ### Hash Computation
 
 **Method**: SHA-256 hash of sorted JSON containing:
+
 - `conversation_id`
 - All message dictionaries (role, content, language, turn_index)
 
@@ -451,6 +466,7 @@ To be eligible, a record must have:
 ### Limitation
 
 A person with file access could:
+
 1. Manually edit content
 2. Recompute hash
 3. Replace stored hash
@@ -473,6 +489,7 @@ The validator would accept this as valid because it only checks consistency, not
 ### Cleanup
 
 Test artifacts should be cleaned up after verification:
+
 ```bash
 cd "C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\data"
 del test_output_*.json

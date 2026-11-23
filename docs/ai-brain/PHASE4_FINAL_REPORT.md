@@ -11,6 +11,7 @@
 Executed comprehensive global data source discovery and began practical data collection within hardware constraints. Critical limitation identified: only 2.8 GB free disk space on C drive. Successfully collected Alpaca instruction-following dataset (52K samples, 23 MB). GSM8K collection failed due to URL structure. Large corpora (IndicCorp, Project Gutenberg, Dolma) documented but deemed infeasible without storage expansion.
 
 **Completed**:
+
 - ✅ Complete repository audit (Phase 0)
 - ✅ Global data source registry (Phase 1-2)
 - ✅ Legal license verification
@@ -19,6 +20,7 @@ Executed comprehensive global data source discovery and began practical data col
 - ✅ Priority ranking based on feasibility
 
 **Hardware Reality**:
+
 - Free disk space: 2.8 GB
 - Target training data: 1-5 million words
 - Large corpora blocked: IndicCorp (15.99 GB), Project Gutenberg (26.2 GB), Dolma (3 TB)
@@ -42,11 +44,13 @@ Executed comprehensive global data source discovery and began practical data col
 ### A.2 Hardware Constraints
 
 **C Drive**:
+
 - Total: 119 GB
 - Free: 2.8 GB
 - Available for data: ~2 GB (safety margin)
 
 **D Drive**:
+
 - Total: 29.7 GB
 - Free: 50 MB (critically low, unusable)
 
@@ -60,6 +64,7 @@ Executed comprehensive global data source discovery and began practical data col
 
 **Total Sources Researched**: 25+
 **Categories**:
+
 - Encyclopedias (Wikipedia, Wikidata, Wikisource)
 - Books (Project Gutenberg, Internet Archive)
 - Scientific Research (arXiv, PubMed Central)
@@ -73,20 +78,24 @@ Executed comprehensive global data source discovery and began practical data col
 ### B.2 License Analysis
 
 **Commercially Approved (No Restrictions)**:
+
 - CC0: AI4Bharat IndicCorp
 - MIT: GSM8K, MATH, Alpaca, BanglaNLP
 - Apache 2.0: RedPajama, Alpaca
 - Public Domain: Project Gutenberg
 
 **Commercially Approved (Attribution Required)**:
+
 - CC BY: OpenStax
 - CC BY-SA 3.0: Wikipedia, Dolly, MDN Web Docs
 - ODC-BY: Dolma, C4
 
 **Non-Commercial Only (Rejected)**:
+
 - CC BY-NC-SA: MIT OpenCourseWare, some PubMed content
 
 **Requires Verification**:
+
 - arXiv, Internet Archive, Wikisource
 
 ---
@@ -95,19 +104,19 @@ Executed comprehensive global data source discovery and began practical data col
 
 ### C.1 Dataset Size vs Available Space
 
-| Dataset | Size | Status |
-|---------|------|--------|
+| Dataset                       | Size     | Status                    |
+| ----------------------------- | -------- | ------------------------- |
 | AI4Bharat IndicCorp (Bengali) | 15.99 GB | ❌ BLOCKED (2.8 GB limit) |
-| AI4Bharat IndicCorp (English) | 20+ GB | ❌ BLOCKED |
-| Project Gutenberg | 26.2 GB | ❌ BLOCKED |
-| Dolma | 3 TB | ❌ BLOCKED |
-| C4 | 750 GB | ❌ BLOCKED |
-| RedPajama | 1 TB | ❌ BLOCKED |
-| GSM8K | 17 MB | ✅ FEASIBLE |
-| MATH | 50 MB | ✅ FEASIBLE |
-| Dolly | 50 MB | ✅ FEASIBLE |
-| Alpaca | 5 MB | ✅ FEASIBLE |
-| Wikipedia API (200 articles) | ~50 MB | ✅ FEASIBLE |
+| AI4Bharat IndicCorp (English) | 20+ GB   | ❌ BLOCKED                |
+| Project Gutenberg             | 26.2 GB  | ❌ BLOCKED                |
+| Dolma                         | 3 TB     | ❌ BLOCKED                |
+| C4                            | 750 GB   | ❌ BLOCKED                |
+| RedPajama                     | 1 TB     | ❌ BLOCKED                |
+| GSM8K                         | 17 MB    | ✅ FEASIBLE               |
+| MATH                          | 50 MB    | ✅ FEASIBLE               |
+| Dolly                         | 50 MB    | ✅ FEASIBLE               |
+| Alpaca                        | 5 MB     | ✅ FEASIBLE               |
+| Wikipedia API (200 articles)  | ~50 MB   | ✅ FEASIBLE               |
 
 ### C.2 Storage Gap
 
@@ -128,6 +137,7 @@ Executed comprehensive global data source discovery and began practical data col
 **Location**: `packages/ai-core/data/collected/small_datasets/alpaca_data.json`
 
 **Statistics**:
+
 - Samples: 52,002
 - Size: 23 MB (23,034,003 bytes)
 - License: Apache 2.0
@@ -136,6 +146,7 @@ Executed comprehensive global data source discovery and began practical data col
 - Source: https://github.com/tatsu-lab/stanford_alpaca
 
 **License**: Apache 2.0
+
 - Commercial Permission: ✅ YES
 - Attribution Required: No
 - AI Training Permission: ✅ YES
@@ -159,6 +170,7 @@ Executed comprehensive global data source discovery and began practical data col
 **Status**: ✅ COLLECTED (previous session)
 
 **Statistics**:
+
 - English: 14 articles (941 words)
 - Bengali: 5 articles (439 words)
 - Total: 19 articles (1,380 words)
@@ -170,13 +182,13 @@ Executed comprehensive global data source discovery and began practical data col
 
 ### E.1 Current Collection
 
-| Dataset | Samples | Words | Size | License | Status |
-|---------|---------|-------|------|---------|--------|
-| Wikipedia (English) | 14 articles | 941 | ~6 KB | CC BY-SA 3.0 | ✅ Collected |
-| Wikipedia (Bengali) | 5 articles | 439 | ~3 KB | CC BY-SA 3.0 | ✅ Collected |
-| Alpaca | 52,002 | ~500K est | 23 MB | Apache 2.0 | ✅ Collected |
-| Production v1.0 | 19 | 19 | ~1 KB | Internal | ✅ Existing |
-| **TOTAL** | **52,040** | **~502K** | **~23 MB** | - | - |
+| Dataset             | Samples     | Words     | Size       | License      | Status       |
+| ------------------- | ----------- | --------- | ---------- | ------------ | ------------ |
+| Wikipedia (English) | 14 articles | 941       | ~6 KB      | CC BY-SA 3.0 | ✅ Collected |
+| Wikipedia (Bengali) | 5 articles  | 439       | ~3 KB      | CC BY-SA 3.0 | ✅ Collected |
+| Alpaca              | 52,002      | ~500K est | 23 MB      | Apache 2.0   | ✅ Collected |
+| Production v1.0     | 19          | 19        | ~1 KB      | Internal     | ✅ Existing  |
+| **TOTAL**           | **52,040**  | **~502K** | **~23 MB** | -            | -            |
 
 ### E.2 Gap to Target
 
@@ -193,14 +205,15 @@ Executed comprehensive global data source discovery and began practical data col
 ### F.1 Current Distribution
 
 | Language | Samples | Words | Percentage |
-|----------|---------|-------|------------|
-| English | 52,016 | ~501K | 99.8% |
-| Bengali | 5 | 439 | 0.2% |
-| Mixed | 0 | 0 | 0% |
+| -------- | ------- | ----- | ---------- |
+| English  | 52,016  | ~501K | 99.8%      |
+| Bengali  | 5       | 439   | 0.2%       |
+| Mixed    | 0       | 0     | 0%         |
 
 ### F.2 Balance Assessment
 
 **Status**: ❌ SEVERELY IMBALANCED
+
 - English: 99.8%
 - Bengali: 0.2%
 - Mixed: 0%
@@ -216,18 +229,22 @@ Executed comprehensive global data source discovery and began practical data col
 ### G.1 Instruction Following
 
 **Collected**:
+
 - ✅ Alpaca (52K samples, 23 MB, Apache 2.0)
 
 **Not Collected**:
+
 - ❌ Dolly (50 MB, CC BY-SA 3.0) - not attempted yet
 - Note: Both are high quality and commercially licensed
 
 ### G.2 Reasoning
 
 **Collected**:
+
 - ❌ None
 
 **Not Collected**:
+
 - ❌ GSM8K (17 MB, MIT) - collection failed (URL issue)
 - ❌ MATH (50 MB, MIT) - not attempted yet
 
@@ -240,6 +257,7 @@ Executed comprehensive global data source discovery and began practical data col
 ### H.1 Collected Datasets
 
 **Alpaca**:
+
 - License: Apache 2.0
 - Commercial Permission: ✅ YES
 - Attribution Required: No
@@ -247,6 +265,7 @@ Executed comprehensive global data source discovery and began practical data col
 - Status: ✅ VERIFIED COMMERCIAL
 
 **Wikipedia**:
+
 - License: CC BY-SA 3.0
 - Commercial Permission: ✅ YES (with attribution)
 - Attribution Required: Yes
@@ -271,6 +290,7 @@ Executed comprehensive global data source discovery and began practical data col
 ### I.2 Database Persistence
 
 **Status**: ❌ NOT EXECUTED
+
 - Neon database credentials available
 - Dataset registry tables exist
 - Not registered due to session scope
@@ -279,6 +299,7 @@ Executed comprehensive global data source discovery and began practical data col
 ### I.3 Object Storage
 
 **Status**: ❌ NOT EXECUTED
+
 - Neon Object Storage credentials available
 - Not needed for 23 MB dataset
 - Can be uploaded when dataset scales to >100 MB
@@ -305,6 +326,7 @@ Executed comprehensive global data source discovery and began practical data col
 ### J.3 SentencePiece
 
 **Status**: ✅ IMPLEMENTED, ❌ NOT TESTED
+
 - Dependency: sentencepiece package (not installed)
 - Recommended for production use
 
@@ -315,10 +337,12 @@ Executed comprehensive global data source discovery and began practical data col
 ### K.1 Eligible Data
 
 **Training-Eligible**:
+
 - ✅ Alpaca (52K instruction samples)
 - ✅ Wikipedia (19 articles, 1,380 words)
 
 **Not Training-Eligible**:
+
 - ❌ Production v1.0 (19 samples, too small)
 - ❌ Pilot datasets (marked as pilot only)
 
@@ -343,6 +367,7 @@ Executed comprehensive global data source discovery and began practical data col
 **D Drive**: 50 MB free (unusable)
 
 **Impact**:
+
 - Cannot download large corpora (IndicCorp, Project Gutenberg, Dolma, C4, RedPajama)
 - Must prioritize small, high-quality datasets
 - Maximum feasible collection: ~2 GB
@@ -365,15 +390,12 @@ Executed comprehensive global data source discovery and began practical data col
 ### M.1 Created Files
 
 **Documentation**:
+
 1. `docs/ai-brain/PHASE0_REPOSITORY_AUDIT.md`
 2. `docs/ai-brain/GLOBAL_DATA_SOURCE_REGISTRY.md`
 3. `docs/ai-brain/PHASE4_FINAL_REPORT.md` (this file)
 
-**Data Collection**:
-4. `packages/ai-core/data/collect_small_datasets.py`
-5. `packages/ai-core/data/collected/small_datasets/alpaca_data.json`
-6. `packages/ai-core/data/collected/small_datasets/alpaca_metadata.json`
-7. `packages/ai-core/data/collected/small_datasets/collection_manifest.json`
+**Data Collection**: 4. `packages/ai-core/data/collect_small_datasets.py` 5. `packages/ai-core/data/collected/small_datasets/alpaca_data.json` 6. `packages/ai-core/data/collected/small_datasets/alpaca_metadata.json` 7. `packages/ai-core/data/collected/small_datasets/collection_manifest.json`
 
 ### M.2 Modified Files
 
@@ -388,6 +410,7 @@ None
 ## N. PRODUCTION SAFETY
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer (SimpleTokenizer, 74 tokens)
 - ✅ Production model (MediumTransformer, 4.7M parameters)
 - ✅ Production checkpoint (18.76 MB)
@@ -399,6 +422,7 @@ None
 - ✅ Chat integration
 
 **Experimental Artifacts**:
+
 - Alpaca dataset (isolated in data/collected/)
 - BPE tokenizer v1.1.0 (isolated in tokenizer/)
 - Wikipedia data (isolated in data/collected/)
@@ -413,6 +437,7 @@ None
 ### O.1 Immediate (Feasible within 2 GB)
 
 **High Priority**:
+
 1. Collect Dolly dataset (50 MB, CC BY-SA 3.0)
 2. Retry GSM8K via Hugging Face (17 MB, MIT)
 3. Collect MATH dataset (50 MB, MIT)
@@ -433,6 +458,7 @@ None
 ### O.3 Future (Requires Storage Expansion)
 
 **BLOCKED by 2.8 GB constraint**:
+
 1. AI4Bharat IndicCorp Bengali (15.99 GB)
 2. AI4Bharat IndicCorp English (20+ GB)
 3. Project Gutenberg full corpus (26.2 GB)
@@ -449,6 +475,7 @@ None
 ### P.1 Immediate Next Steps
 
 **Option 1 (Recommended)**: Complete small dataset collection
+
 1. Collect Dolly (50 MB)
 2. Collect GSM8K via Hugging Face (17 MB)
 3. Collect MATH (50 MB)
@@ -457,6 +484,7 @@ None
 6. Train tokenizer on combined data (~300 MB total)
 
 **Option 2**: Install SentencePiece and integrate with ML service
+
 1. `pip install sentencepiece`
 2. Train SentencePiece on collected data
 3. Evaluate vocabulary sizes
@@ -464,6 +492,7 @@ None
 5. Test integration
 
 **Option 3**: Plan storage expansion
+
 1. Research external drive options
 2. Research cloud storage options
 3. Plan IndicCorp collection strategy
@@ -472,16 +501,19 @@ None
 ### P.2 Realistic Path Forward
 
 **Short-term (current session)**:
+
 - Collect remaining small datasets (Dolly, GSM8K, MATH)
 - Install SentencePiece
 - Train tokenizer
 
 **Medium-term (future session)**:
+
 - Expand Wikipedia collection
 - Register datasets in Neon database
 - Experimental training on expanded data
 
 **Long-term (future)**:
+
 - Acquire external storage (1-2 TB)
 - Collect AI4Bharat IndicCorp
 - Collect Project Gutenberg subset
@@ -493,6 +525,7 @@ None
 ## Q. CONCLUSION
 
 **Session Achievements**:
+
 - ✅ Complete repository audit
 - ✅ Global data source registry (25+ sources)
 - ✅ Legal license verification
@@ -501,11 +534,13 @@ None
 - ✅ Priority ranking based on feasibility
 
 **Critical Constraints**:
+
 - 2.8 GB free disk space severely limits large-scale data collection
 - 4.7M parameter model has fundamental capacity limitations
 - Bengali data severely limited (IndicCorp blocked by disk space)
 
 **Realistic Assessment**:
+
 - Cannot achieve "powerful AI Brain" objectives with current hardware and model size
 - Can achieve modest improvements through small dataset collection
 - Major progress requires: (1) storage expansion, (2) model architecture expansion, (3) large-scale data collection

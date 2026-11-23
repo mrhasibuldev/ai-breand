@@ -10,6 +10,7 @@ No external AI. Same messages-schema as v1 (ChatSFTDataset compatible),
 plus optional `capabilities` metadata (ignored by loader).
 
 ## Stats v2
+
 1054 approved / 51 rejected (dup_question + near-dup prefix).
 train 950 / val 52 / test 52. Groups: sha256(split_group) atomic.
 Langs (train): en 504 (53%), bn 302 (32%), banglish 141 (15%), mixed 3.
@@ -20,6 +21,7 @@ thanks 4, self_correction 4, clarification 5, refusal 4, logic 2,
 mixed_lang 3.
 
 ## Honest limitations
+
 - Multi-turn (35) still below the 300-500 aspiration — scenario scripts
   are authored, not template-expanded; v3 should add more scenarios.
 - English-heavy (53%) vs bn40/en30/banglish20/mixed10 target — math

@@ -27,6 +27,7 @@ Self-managed email/password authentication (not dependent on external identity p
 **Implementation**: `apps/api/src/auth-utils.ts`
 
 **Functions**:
+
 ```typescript
 hashPassword(password: string): Promise<string>
 verifyPassword(password: string, hash: string): Promise<boolean>
@@ -52,6 +53,7 @@ verifyPassword(password: string, hash: string): Promise<boolean>
 **File**: `apps/api/src/auth-utils.ts`
 
 **Functions**:
+
 ```typescript
 generateSessionToken(): string
 hashSessionToken(token: string): Promise<string>
@@ -59,6 +61,7 @@ verifySessionToken(token: string, hash: string): Promise<boolean>
 ```
 
 **Process**:
+
 1. Generate random session token (UUID)
 2. Hash token with bcrypt for storage
 3. Store hash in database
@@ -69,6 +72,7 @@ verifySessionToken(token: string, hash: string): Promise<boolean>
 
 **Cookie Name**: nexus_session
 **Cookie Attributes**:
+
 - `HttpOnly`: true (prevents JavaScript access)
 - `SameSite`: Lax (CSRF protection, allows navigation)
 - `Path`: / (entire domain)
@@ -76,6 +80,7 @@ verifySessionToken(token: string, hash: string): Promise<boolean>
 - `Secure`: true in production (HTTPS only)
 
 **Example Set-Cookie Header**:
+
 ```
 Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
 ```
@@ -85,6 +90,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **Table**: nexus.auth_sessions
 
 **Columns**:
+
 - `id`: Session UUID
 - `account_id`: Associated account
 - `session_token_hash`: Hashed session token
@@ -99,6 +105,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **Middleware**: `apps/api/src/middleware/auth.ts`
 
 **Process**:
+
 1. Extract nexus_session cookie from request
 2. Query all active sessions for the account
 3. Compare token hash against each session hash using bcrypt
@@ -122,6 +129,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **File**: `apps/api/src/routes/auth.ts`
 
 **Process**:
+
 1. Validate email and password (8 characters minimum)
 2. Normalize email to lowercase
 3. Check if email already exists
@@ -132,6 +140,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 8. Return account_id and email
 
 **Security Considerations**:
+
 - Email normalization prevents case-sensitivity issues
 - Password hashing prevents plaintext storage
 - Session creation prevents double registration
@@ -142,6 +151,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **File**: `apps/api/src/routes/auth.ts`
 
 **Process**:
+
 1. Validate email and password
 2. Query account by email
 3. Check account status (must be 'active')
@@ -151,6 +161,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 7. Return account_id and email
 
 **Security Considerations**:
+
 - Generic error message ("Invalid email or password") prevents email enumeration
 - Account status check prevents suspended/deleted account login
 - New session on each login prevents session fixation
@@ -161,6 +172,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **File**: `apps/api/src/routes/auth.ts`
 
 **Process**:
+
 1. Extract nexus_session cookie
 2. Find session by comparing token against hashes
 3. Mark session as revoked in database
@@ -168,6 +180,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 5. Return success
 
 **Security Considerations**:
+
 - Session revocation prevents reuse
 - Cookie clearing on client
 - Still clears cookie even if database error (fail-safe)
@@ -177,6 +190,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **File**: `apps/api/src/routes/auth.ts`
 
 **Process**:
+
 1. Extract nexus_session cookie
 2. Find session by comparing token against hashes
 3. Check account status
@@ -184,6 +198,7 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 5. Return account_id and email if valid
 
 **Security Considerations**:
+
 - Validates session on each request
 - Updates last_seen_at for activity tracking
 - Returns 401 if invalid or expired
@@ -197,12 +212,14 @@ Set-Cookie: nexus_session=<token>; HttpOnly; SameSite=Lax; Path=/; Max-Age=60480
 **Usage**: Required for authenticated endpoints
 
 **Process**:
+
 1. Validates nexus_session cookie
 2. Sets request.accountId
 3. Returns 401 if invalid
 4. Returns 403 if account not active
 
 **Example**:
+
 ```typescript
 app.get('/api/v1/profile', { preHandler: authMiddleware }, handler);
 ```
@@ -214,11 +231,13 @@ app.get('/api/v1/profile', { preHandler: authMiddleware }, handler);
 **Usage**: Optional authentication (guest mode support)
 
 **Process**:
+
 1. Validates nexus_session cookie if present
 2. Sets request.accountId if valid
 3. Continues without accountId if invalid or missing
 
 **Example**:
+
 ```typescript
 app.post('/api/v1/ai/chat', { preHandler: optionalAuthMiddleware }, handler);
 ```
@@ -248,6 +267,7 @@ app.post('/api/v1/ai/chat', { preHandler: optionalAuthMiddleware }, handler);
 **Class**: `InMemoryAuthRateLimit`
 
 **Configuration** (from app.ts):
+
 - Register/Login: 20 attempts per IP per 60 seconds
 - Register/Login: 5 attempts per email per 60 seconds
 - Logout: 20 attempts per IP per 60 seconds
@@ -256,6 +276,7 @@ app.post('/api/v1/ai/chat', { preHandler: optionalAuthMiddleware }, handler);
 ### Rate Limit Headers
 
 On rate limit exceeded:
+
 - Header: `retry-after: <seconds>`
 - Status: 429 Too Many Requests
 
@@ -299,6 +320,7 @@ cache-control: private, no-store (for auth endpoints)
 ### Production (TODO)
 
 Must update to actual production origin:
+
 - Origin: https://your-domain.com
 - Same configuration structure
 - HTTPS required for secure cookies
@@ -450,6 +472,7 @@ No audit logging for authentication events.
 ### cURL Examples
 
 **Register**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/register \
   -H "Content-Type: application/json" \
@@ -458,6 +481,7 @@ curl -X POST http://localhost:4000/api/v1/auth/register \
 ```
 
 **Login**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -466,12 +490,14 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 ```
 
 **Get Session**:
+
 ```bash
 curl -X GET http://localhost:4000/api/v1/auth/session \
   -b cookies.txt
 ```
 
 **Logout**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/logout \
   -b cookies.txt
@@ -484,6 +510,7 @@ curl -X POST http://localhost:4000/api/v1/auth/logout \
 **File**: `apps/web/app/components/AuthContext.tsx`
 
 **Features**:
+
 - Manages user authentication state
 - Handles session validation
 - Refreshes session on visibility change (not polling)
@@ -491,6 +518,7 @@ curl -X POST http://localhost:4000/api/v1/auth/logout \
 - Supports guest mode
 
 **Session Refresh**:
+
 - Refreshes when page becomes visible (user returns to tab)
 - No polling (reduces network traffic)
 - Abort controller prevents race conditions
@@ -500,6 +528,7 @@ curl -X POST http://localhost:4000/api/v1/auth/logout \
 **File**: `apps/web/app/components/AuthModal.tsx`
 
 **Features**:
+
 - Tab-based UI (Login/Register)
 - Email/password form
 - Validation (8 character minimum password)
@@ -510,6 +539,7 @@ curl -X POST http://localhost:4000/api/v1/auth/logout \
 **File**: `apps/web/lib/backend-auth.ts`
 
 **Functions**:
+
 - `register(email, password)`: Register new account
 - `login(email, password)`: Login with credentials
 - `logout()`: Logout current session

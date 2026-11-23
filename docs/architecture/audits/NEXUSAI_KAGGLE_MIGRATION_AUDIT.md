@@ -7,44 +7,44 @@
 
 ## A. Current Project Status
 
-| Component | Status | Evidence |
-|---|---|---|
-| Core-01 model code | VERIFIED | `packages/ai-core/core01/` + `models/nexusai_core_01/` — 8,842,560 params, vocab 8,000, ctx 512 |
-| Core-01 tokenizer | VERIFIED | `sp_bpe_8k.model` + `.vocab` under `data/experimental/phase9_2/tokenizers/bpe_8k/` |
-| Core-01 pretraining driver | VERIFIED | `core01/pretraining_driver.py` + `PackedTextDataset` + `PretrainingEngine` (Phase 5/5.1 hardened) |
-| Core-01 trained checkpoint | **MISSING** | No Core-01 checkpoint with trained weights exists anywhere in repo |
-| 100M-token English corpus | **MISSING** | Never prepared; prep script ready but never run on real data |
-| FineWeb shard | **MISSING** | Never downloaded |
-| Portable Kaggle package | VERIFIED | `exports/nexusai_core01_kaggle_package.zip` — 306,348 B, 15 files, sha256 `1b0c66f0…be970` |
-| Notebook | VERIFIED | `docs/notebooks/nexusai_core01_fineweb_pretraining.ipynb` (23 cells, 4 approval gates) |
-| Local GPU | MISSING | `torch.cuda.is_available()=False`, no nvidia-smi — this PC cannot train |
+| Component                  | Status      | Evidence                                                                                          |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
+| Core-01 model code         | VERIFIED    | `packages/ai-core/core01/` + `models/nexusai_core_01/` — 8,842,560 params, vocab 8,000, ctx 512   |
+| Core-01 tokenizer          | VERIFIED    | `sp_bpe_8k.model` + `.vocab` under `data/experimental/phase9_2/tokenizers/bpe_8k/`                |
+| Core-01 pretraining driver | VERIFIED    | `core01/pretraining_driver.py` + `PackedTextDataset` + `PretrainingEngine` (Phase 5/5.1 hardened) |
+| Core-01 trained checkpoint | **MISSING** | No Core-01 checkpoint with trained weights exists anywhere in repo                                |
+| 100M-token English corpus  | **MISSING** | Never prepared; prep script ready but never run on real data                                      |
+| FineWeb shard              | **MISSING** | Never downloaded                                                                                  |
+| Portable Kaggle package    | VERIFIED    | `exports/nexusai_core01_kaggle_package.zip` — 306,348 B, 15 files, sha256 `1b0c66f0…be970`        |
+| Notebook                   | VERIFIED    | `docs/notebooks/nexusai_core01_fineweb_pretraining.ipynb` (23 cells, 4 approval gates)            |
+| Local GPU                  | MISSING     | `torch.cuda.is_available()=False`, no nvidia-smi — this PC cannot train                           |
 
 ## B. Dataset Inventory
 
-| File | Size | Records | Format | Verdict |
-|---|---|---|---|---|
-| `packages/ai-core/data/train_v2.json` | 152 KB | **502** | `[{"messages":[{role,content}…]}]` chat/SFT format | Legacy instruction data for OLD SimpleTokenizer model — NOT usable by Core-01 pretraining driver directly |
-| `packages/ai-core/data/train_final.json` | 11 KB | ~10 | plain sentence list | Toy data |
-| `training/train.json` + `val.json` | 1.8/0.6 KB | 10/2 texts | `{texts,config,metadata}` | Verification fixture only |
-| `training/original_dataset.jsonl` | 144 KB | **1 record** (140 KB text blob) | single JSON dict | Single-document dump — not a corpus |
-| `data/public_datasets/v1.0*/` | ~1–7 KB | handful | json | Negligible |
-| `data/synthetic/` | ~7 KB | handful | json | Synthetic only |
-| `data/collected/{dolly,gsm8k}/` | jsonl | dolly-15k + gsm8k | instruction pairs | SFT candidates for LATER phase, not pretraining |
-| `data/experimental/phase7/tokenizer_corpus/corpus_combined.txt` | **11.2 MB / 103,749 lines** | ~103K docs | plain text lines | **Only real pretraining-scale corpus** — measured ~3.47M Core-01 tokens (Phase 5). English+mixed, NOT 100M |
-| `data/experimental/phase9/curated/corpus_expanded.txt` | 11.1 MB | — | plain text | Similar scale, unverified token count |
-| `data/staging/love_emotion/*.jsonl` | small | — | bn/en emotion chat | Bengali SFT material, later phase |
+| File                                                            | Size                        | Records                         | Format                                             | Verdict                                                                                                    |
+| --------------------------------------------------------------- | --------------------------- | ------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `packages/ai-core/data/train_v2.json`                           | 152 KB                      | **502**                         | `[{"messages":[{role,content}…]}]` chat/SFT format | Legacy instruction data for OLD SimpleTokenizer model — NOT usable by Core-01 pretraining driver directly  |
+| `packages/ai-core/data/train_final.json`                        | 11 KB                       | ~10                             | plain sentence list                                | Toy data                                                                                                   |
+| `training/train.json` + `val.json`                              | 1.8/0.6 KB                  | 10/2 texts                      | `{texts,config,metadata}`                          | Verification fixture only                                                                                  |
+| `training/original_dataset.jsonl`                               | 144 KB                      | **1 record** (140 KB text blob) | single JSON dict                                   | Single-document dump — not a corpus                                                                        |
+| `data/public_datasets/v1.0*/`                                   | ~1–7 KB                     | handful                         | json                                               | Negligible                                                                                                 |
+| `data/synthetic/`                                               | ~7 KB                       | handful                         | json                                               | Synthetic only                                                                                             |
+| `data/collected/{dolly,gsm8k}/`                                 | jsonl                       | dolly-15k + gsm8k               | instruction pairs                                  | SFT candidates for LATER phase, not pretraining                                                            |
+| `data/experimental/phase7/tokenizer_corpus/corpus_combined.txt` | **11.2 MB / 103,749 lines** | ~103K docs                      | plain text lines                                   | **Only real pretraining-scale corpus** — measured ~3.47M Core-01 tokens (Phase 5). English+mixed, NOT 100M |
+| `data/experimental/phase9/curated/corpus_expanded.txt`          | 11.1 MB                     | —                               | plain text                                         | Similar scale, unverified token count                                                                      |
+| `data/staging/love_emotion/*.jsonl`                             | small                       | —                               | bn/en emotion chat                                 | Bengali SFT material, later phase                                                                          |
 
 **Duplicate/incomplete check:** not exhaustively measurable per-file without loading all; `train_v2.json` is valid JSON with consistent `messages` schema. No corrupt files found in spot checks. **No dataset is suitable for 100M-token pretraining as-is.**
 
 ## C. Checkpoint Inventory
 
-| Checkpoint | Params (measured) | Architecture | Status |
-|---|---|---|---|
-| `models/checkpoints*/checkpoint_epoch_*.pt` | ~185K–2.1M | Legacy small transformer | Loadable by legacy code only |
-| `packages/ai-core/models/checkpoints*/` | ~2.2M | Legacy small | same |
-| `packages/ai-core/models/checkpoints_medium/*` (incl. `final_model.pt`, `best_model.pt`) | **2,468,928** | Legacy MEDIUM transformer | Best legacy model; vocab = old SimpleTokenizer (8K BPE but DIFFERENT tokenizer) |
-| `data/experimental/phase8|phase10/checkpoints/` | ~2.47M / ~29MB files | Legacy medium variants | Experimental |
-| **Core-01 checkpoints** | — | — | **NONE exist.** All Core-01 `.pt` files were temp test artifacts (deleted). Core-01 is UNTRAINED. |
+| Checkpoint                                                                               | Params (measured)     | Architecture              | Status                                                                                            |
+| ---------------------------------------------------------------------------------------- | --------------------- | ------------------------- | ------------------------------------------------------------------------------------------------- |
+| `models/checkpoints*/checkpoint_epoch_*.pt`                                              | ~185K–2.1M            | Legacy small transformer  | Loadable by legacy code only                                                                      |
+| `packages/ai-core/models/checkpoints*/`                                                  | ~2.2M                 | Legacy small              | same                                                                                              |
+| `packages/ai-core/models/checkpoints_medium/*` (incl. `final_model.pt`, `best_model.pt`) | **2,468,928**         | Legacy MEDIUM transformer | Best legacy model; vocab = old SimpleTokenizer (8K BPE but DIFFERENT tokenizer)                   |
+| `data/experimental/phase8                                                                | phase10/checkpoints/` | ~2.47M / ~29MB files      | Legacy medium variants                                                                            | Experimental |
+| **Core-01 checkpoints**                                                                  | —                     | —                         | **NONE exist.** All Core-01 `.pt` files were temp test artifacts (deleted). Core-01 is UNTRAINED. |
 
 **Compatibility verdict:** legacy checkpoints CANNOT initialize Core-01 (different arch: 2.47M vs 8.84M params, different tokenizer). Core-01 must train from random init — by design.
 
@@ -58,14 +58,14 @@
 
 ## E. Kaggle Environment Compatibility
 
-| Need | Status in new env |
-|---|---|
-| torch 2.11+cu130, CUDA 13, 2×T4 | ✅ present (owner-verified) |
-| numpy/pandas/sklearn | ✅ present |
-| **sentencepiece** | ⚠️ **likely MISSING** — not in reported list; needed by `NexusAITokenizer`. Install: `pip install sentencepiece` (small, pure wheel) |
-| **pyarrow** | ⚠️ needed ONLY for FineWeb parquet prep; install when reaching Cell 7 (`pip install pyarrow`) |
-| Core-01 code | ✅ self-contained in ZIP; imports torch+sentencepiece only |
-| Python 3.13 compat | ✅ code uses stdlib+torch+spm only; no version-sensitive deps found |
+| Need                            | Status in new env                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| torch 2.11+cu130, CUDA 13, 2×T4 | ✅ present (owner-verified)                                                                                                          |
+| numpy/pandas/sklearn            | ✅ present                                                                                                                           |
+| **sentencepiece**               | ⚠️ **likely MISSING** — not in reported list; needed by `NexusAITokenizer`. Install: `pip install sentencepiece` (small, pure wheel) |
+| **pyarrow**                     | ⚠️ needed ONLY for FineWeb parquet prep; install when reaching Cell 7 (`pip install pyarrow`)                                        |
+| Core-01 code                    | ✅ self-contained in ZIP; imports torch+sentencepiece only                                                                           |
+| Python 3.13 compat              | ✅ code uses stdlib+torch+spm only; no version-sensitive deps found                                                                  |
 
 ## F. ZIP Archive Analysis
 
@@ -82,14 +82,14 @@
 
 ## H. Package Installation Plan (minimal)
 
-| Package | Needed? | Version | Why |
-|---|---|---|---|
-| torch | already installed | 2.11.0+cu130 | training |
-| sentencepiece | **YES — install** | latest stable | Core-01 tokenizer |
-| pyarrow | YES at Cell 7 | latest | parquet reading |
-| numpy/pandas/sklearn | already | — | present |
-| transformers/datasets | **NO** | — | not used by Core-01 path |
-| All legacy deps | NO | — | old model path unused |
+| Package               | Needed?           | Version       | Why                      |
+| --------------------- | ----------------- | ------------- | ------------------------ |
+| torch                 | already installed | 2.11.0+cu130  | training                 |
+| sentencepiece         | **YES — install** | latest stable | Core-01 tokenizer        |
+| pyarrow               | YES at Cell 7     | latest        | parquet reading          |
+| numpy/pandas/sklearn  | already           | —             | present                  |
+| transformers/datasets | **NO**            | —             | not used by Core-01 path |
+| All legacy deps       | NO                | —             | old model path unused    |
 
 ## I. Recommended Sequence
 

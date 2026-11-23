@@ -22,12 +22,12 @@ All other components were independently audited and are documented below. The ar
 
 ## 3. Dataset V5 Verification — FAILED / NOT READY
 
-| Check | Result |
-|---|---|
-| `data/unified_conversational/v5/` exists | **NO** |
-| Builder scripts exist | YES (`build_unified_conv_v5.py` ~70 lines stub; `build_unified_conv_v5_mt.py` ~407 lines, compiles, never executed) |
-| Records/splits/manifests/checksums/reports | **NONE** |
-| V1–V4 modified | NO (verified intact) |
+| Check                                      | Result                                                                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `data/unified_conversational/v5/` exists   | **NO**                                                                                                              |
+| Builder scripts exist                      | YES (`build_unified_conv_v5.py` ~70 lines stub; `build_unified_conv_v5_mt.py` ~407 lines, compiles, never executed) |
+| Records/splits/manifests/checksums/reports | **NONE**                                                                                                            |
+| V1–V4 modified                             | NO (verified intact)                                                                                                |
 
 **Consequence:** Every V5-dependent readiness item (language distribution, multi-turn depth, reasoning/decision counts, benchmark isolation, loader compatibility of V5 records, reproducibility) is **NOT VERIFIED — cannot be assessed**. The most recent real dataset is **v4: 1,223 approved records** (en 604 / bn 290 / banglish 182 / mixed 27; math 32%; multi-turn 63). This is far below V5 spec targets (multi-turn 300+, reasoning 150+, decision 150+, bn 35%).
 
@@ -39,17 +39,18 @@ Tokenizer: SentencePiece BPE, `sp_bpe_8k.model`, vocab **8001** reported by `get
 
 Measured tokenization (chars→tokens, UNK count):
 
-| Sample | chars | tokens | UNK | tok/char |
-|---|---|---|---|---|
-| English | 42 | 10 | 0 | 0.24 |
-| Bengali | 32 | 9 | 0 | 0.28 |
-| Banglish (Romanized) | 32 | 13 | 0 | 0.41 |
-| Mixed + foreign script | 38 | 16 | 1 | 0.42 |
+| Sample                 | chars | tokens | UNK | tok/char |
+| ---------------------- | ----- | ------ | --- | -------- |
+| English                | 42    | 10     | 0   | 0.24     |
+| Bengali                | 32    | 9      | 0   | 0.28     |
+| Banglish (Romanized)   | 32    | 13     | 0   | 0.41     |
+| Mixed + foreign script | 38    | 16     | 1   | 0.42     |
 
 Findings:
+
 - Bengali script tokenizes reasonably (multi-char pieces like `প্রোগ্রামিং`); **Banglish fragments heavily** (e.g. `Programming`→`Pro gr am ming`, `shikhAR`→`sh ik h ar`) — ~70% more tokens per char than English.
 - Foreign scripts (Arabic in test) produce UNK — acceptable but lossy.
-- 8K vocab is **adequate for English/Bengali script, marginal for Banglish**; context efficiency for Banglish conversations will be poor. A larger or retrained tokenizer is a *future* option, not a blocker for an initial SFT experiment — but it caps achievable Banglish quality.
+- 8K vocab is **adequate for English/Bengali script, marginal for Banglish**; context efficiency for Banglish conversations will be poor. A larger or retrained tokenizer is a _future_ option, not a blocker for an initial SFT experiment — but it caps achievable Banglish quality.
 - **VERIFIED:** tokenizer file exists, loads, IDs match config, no UNK on bn/en/bg test samples.
 
 ## 5. Core-05 Architecture Feasibility — VERIFIED (math), RECOMMENDATION (design)
@@ -57,17 +58,20 @@ Findings:
 Proposed: d_model=512, n_layers=12, n_heads=8, d_ff=2048, vocab=8000, max_len=1024.
 
 Parameter calculation (matches `model_config.estimated_parameter_count` formula):
+
 - Per layer: attn 4·d²+4d = 1,050,624; FFN 2·d·ff+ff+d = 2,099,712; LN 2·2·d = 2,048 → **3,152,384/layer**
 - 12 layers = 37,828,608
 - Token embedding 8000·512 = 4,096,000; output head 512·8000+8000 = 4,104,000
 - **Total ≈ 45.93M parameters** — the "~45M" claim is VERIFIED.
 
 Consistency checks:
+
 - 512 % 8 heads = 0 ✓; head_dim=64 ✓; d_ff=2048=4×d_model ✓
-- Sinusoidal PE supports max_len=1024 (buffer sized by config) ✓ — but note PE is *fixed*, quality at 1024 unverified
+- Sinusoidal PE supports max_len=1024 (buffer sized by config) ✓ — but note PE is _fixed_, quality at 1024 unverified
 - Existing `transformer.py` is config-driven; Core-05 can reuse it with a new config (no code change needed) — VERIFIED by reading `NexusAICore01.__init__`
 
 Caveats:
+
 - No weight tying between embedding and output head → +4.1M params; fine.
 - No KV cache in `generate()` → CPU inference will be slow (see §10).
 - max_len 512→1024 doubles activation memory and attention cost (S²).
@@ -76,22 +80,22 @@ Caveats:
 
 Existing infrastructure (`core01/training.py`, `sft_dataset.py`, `dataset.py`, `pretraining_driver.py`, `evaluation.py`, `inference.py`):
 
-| Capability | Status | Evidence |
-|---|---|---|
-| Causal LM objective | VERIFIED | `transformer.py` forward, cross-entropy w/ ignore_index=pad |
-| Response-only SFT masking | VERIFIED | `sft_dataset.serialize_conversation` masks user/role tokens with -100 |
-| Shift/labels convention | VERIFIED | shift applied in serializer (input=seq[:-1], labels=seq[1:]) |
-| AdamW + warmup scheduler | VERIFIED | `training.py` PretrainingEngine |
-| Grad clip, grad accumulation | VERIFIED | `train_epoch`, correct group-size averaging |
-| AMP fp16/bf16 | VERIFIED | `resolve_amp_dtype`, GradScaler for fp16 |
-| Checkpoint save/load/resume | VERIFIED | atomic save w/ backup, RNG state capture/restore |
-| Pretrained-checkpoint gate for SFT | VERIFIED | `validate_pretrained_checkpoint` refuses UNTRAINED/random init |
-| Validation loop | VERIFIED | `validate()` |
-| Attention-mask padding handling | VERIFIED | causal×pad mask in forward |
-| KV cache / efficient generation | **MISSING** | `generate()` recomputes full forward per token |
-| `generate()` batch EOS bug | MINOR | breaks entire batch when *any* sample hits EOS (`next_token.item()`) — fine for batch=1 inference |
-| Core-05 config class | **MISSING** | would need `models/nexusai_core_05/config/model_config.py` (new file, not a modification) |
-| Data loader for Core-05 | PARTIAL | `ChatSFTDataset` is schema-compatible with v1–v4/v5 JSONL `{messages:[...]}` — VERIFIED by code inspection; untested on v5 (doesn't exist) |
+| Capability                         | Status      | Evidence                                                                                                                                   |
+| ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Causal LM objective                | VERIFIED    | `transformer.py` forward, cross-entropy w/ ignore_index=pad                                                                                |
+| Response-only SFT masking          | VERIFIED    | `sft_dataset.serialize_conversation` masks user/role tokens with -100                                                                      |
+| Shift/labels convention            | VERIFIED    | shift applied in serializer (input=seq[:-1], labels=seq[1:])                                                                               |
+| AdamW + warmup scheduler           | VERIFIED    | `training.py` PretrainingEngine                                                                                                            |
+| Grad clip, grad accumulation       | VERIFIED    | `train_epoch`, correct group-size averaging                                                                                                |
+| AMP fp16/bf16                      | VERIFIED    | `resolve_amp_dtype`, GradScaler for fp16                                                                                                   |
+| Checkpoint save/load/resume        | VERIFIED    | atomic save w/ backup, RNG state capture/restore                                                                                           |
+| Pretrained-checkpoint gate for SFT | VERIFIED    | `validate_pretrained_checkpoint` refuses UNTRAINED/random init                                                                             |
+| Validation loop                    | VERIFIED    | `validate()`                                                                                                                               |
+| Attention-mask padding handling    | VERIFIED    | causal×pad mask in forward                                                                                                                 |
+| KV cache / efficient generation    | **MISSING** | `generate()` recomputes full forward per token                                                                                             |
+| `generate()` batch EOS bug         | MINOR       | breaks entire batch when _any_ sample hits EOS (`next_token.item()`) — fine for batch=1 inference                                          |
+| Core-05 config class               | **MISSING** | would need `models/nexusai_core_05/config/model_config.py` (new file, not a modification)                                                  |
+| Data loader for Core-05            | PARTIAL     | `ChatSFTDataset` is schema-compatible with v1–v4/v5 JSONL `{messages:[...]}` — VERIFIED by code inspection; untested on v5 (doesn't exist) |
 
 No blocking bugs found for an SFT run at batch sizes feasible on T4. The missing KV cache affects inference speed only.
 
@@ -109,26 +113,27 @@ Options evaluated:
 
 ## 8. Compute & Colab Feasibility — PARTIALLY VERIFIED
 
-Local: 8.5 GB RAM, CPU-only torch — **CPU training of even 8.8M is impractical** (verified: no CUDA). CPU *inference* of 45.9M is feasible but slow (no KV cache).
+Local: 8.5 GB RAM, CPU-only torch — **CPU training of even 8.8M is impractical** (verified: no CUDA). CPU _inference_ of 45.9M is feasible but slow (no KV cache).
 
 T4 (16 GB VRAM, free Colab):
+
 - 45.9M model, fp32 weights+grads+AdamW ≈ 550 MB; activations dominate. Estimated feasible: seq 512, batch 8–16 with grad-accum; seq 1024, batch 4–8 bf16. **SFT feasible; full pretraining of meaningful token count NOT feasible** on free-tier session limits (typically ≤12h, disconnects).
 - Dataset transfer: V5-sized JSONL (~tens of MB) — minutes. Checkpoint ~184 MB fp32 (or ~92 MB fp16) per save — Drive backup needed per session.
 
 ## 9. Final Readiness Gates
 
-| Component | Verdict |
-|---|---|
-| Dataset V5 | **BLOCKED** — does not exist |
-| Dataset v4 (fallback) | PARTIALLY READY — real but below spec targets |
-| Tokenizer | PARTIALLY READY — works; Banglish fragmentation caps quality |
-| Architecture design | READY (math verified); implementation = new config only |
-| Training pipeline | READY WITH CONDITIONS — reusable; no KV cache; needs Core-05 config |
-| Compute (SFT-scale) | READY WITH CONDITIONS — T4 sufficient for SFT, not pretraining |
-| Checkpoint strategy | READY — existing CheckpointManager is solid; needs core05 dir naming |
-| CPU inference | PARTIALLY READY — feasible, slow without KV cache |
-| Evaluation | PARTIALLY READY — benchmark suites not yet built (depend on V5) |
-| **Overall Core-05 training readiness** | **BLOCKED** — gated on V5 dataset completion |
+| Component                              | Verdict                                                              |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| Dataset V5                             | **BLOCKED** — does not exist                                         |
+| Dataset v4 (fallback)                  | PARTIALLY READY — real but below spec targets                        |
+| Tokenizer                              | PARTIALLY READY — works; Banglish fragmentation caps quality         |
+| Architecture design                    | READY (math verified); implementation = new config only              |
+| Training pipeline                      | READY WITH CONDITIONS — reusable; no KV cache; needs Core-05 config  |
+| Compute (SFT-scale)                    | READY WITH CONDITIONS — T4 sufficient for SFT, not pretraining       |
+| Checkpoint strategy                    | READY — existing CheckpointManager is solid; needs core05 dir naming |
+| CPU inference                          | PARTIALLY READY — feasible, slow without KV cache                    |
+| Evaluation                             | PARTIALLY READY — benchmark suites not yet built (depend on V5)      |
+| **Overall Core-05 training readiness** | **BLOCKED** — gated on V5 dataset completion                         |
 
 ## 10. Critical Path
 

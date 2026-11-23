@@ -17,18 +17,21 @@ This document reviews the current NexusAI implementation against the approved St
 ### Current Architecture
 
 **Frontend**: `apps/web` (Next.js, React 19)
+
 - Port: 3000
 - Chat Interface: `ChatInterface.tsx`
 - API Client: `lib/api-client.ts`
 - Auth Context: `AuthContext.tsx`
 
 **Backend**: `apps/api` (Fastify)
+
 - Port: 4000
 - Server: `server.ts`, `app.ts`
 - Routes: auth, conversations, ai, profile, storage, memory, knowledge, training
 - Services: intelligence-engine, context-builder, memory-service
 
 **ML Service**: `packages/ai-core/ml-service` (FastAPI)
+
 - Port: 8000
 - Main: `main.py`
 - Endpoints: /orchestrate, /health, /status, /inference
@@ -55,17 +58,20 @@ Frontend → Backend API → Intelligence Engine → ML Service → Model
 ### Current Implementation
 
 **Intelligence Engine**: `apps/api/src/intelligence-engine.ts`
+
 - Loads conversation context
 - Retrieves memory with consent
 - Calls Python ML service
 - 10-second timeout
 
 **Context Builder**: `apps/api/src/context-builder.ts`
+
 - Builds conversation history
 - Limits to 10 messages, 2000 tokens
 - Handles guest mode
 
 **Memory Service**: `apps/api/src/memory-service.ts`
+
 - Checks consent before retrieval
 - Guest isolation
 - Memory approval workflow
@@ -73,6 +79,7 @@ Frontend → Backend API → Intelligence Engine → ML Service → Model
 ### Flow Review
 
 **Expected Flow**:
+
 1. User message → Frontend
 2. Frontend → Backend API (POST /api/v1/ai/chat)
 3. Backend → Intelligence Engine
@@ -97,6 +104,7 @@ None - orchestration flow is well-implemented.
 **ML Service**: `packages/ai-core/ml-service/main.py`
 
 **Model Loading** (lines 244-281):
+
 - Loads from `models/production/current.json` designation
 - Falls back to `models/checkpoints_medium/final_model.pt`
 - Loads SentencePiece tokenizer
@@ -107,6 +115,7 @@ None - orchestration flow is well-implemented.
 ### Issues Found
 
 **Minor Issue**: No model version switching or hot-reload capability
+
 - This is not a critical issue for Phase 1
 - Can be added in future phases (Phase H: Model Registry)
 
@@ -121,11 +130,9 @@ None - orchestration flow is well-implemented.
 **Memory Service**: `apps/api/src/memory-service.ts`
 
 **Consent Check** (lines 48-67):
+
 ```typescript
-const consentGranted = await this.consentRecordRepository.isGranted(
-  accountId,
-  'memory'
-);
+const consentGranted = await this.consentRecordRepository.isGranted(accountId, 'memory');
 if (!consentGranted) {
   return [];
 }
@@ -134,6 +141,7 @@ if (!consentGranted) {
 **Consent Repository**: `packages/repositories/src/consent-record-repository.ts`
 
 **Logic**:
+
 - Missing consent → returns false (fail closed)
 - Denied consent → returns false
 - Revoked consent → returns false
@@ -163,6 +171,7 @@ if (!consentGranted) {
 ### Schema Review
 
 **Core Tables** (VERIFIED):
+
 - accounts ✅
 - auth_sessions ✅
 - user_profiles ✅
@@ -176,6 +185,7 @@ if (!consentGranted) {
 - dataset_registry ✅
 
 **Platform Tables** (MISSING):
+
 - model_registry ❌
 - model_versions ❌
 - developer_accounts ❌
@@ -195,20 +205,24 @@ None - database integration is working correctly for current scope.
 ### Error Handling Review
 
 **Frontend**: `apps/web/lib/api-client.ts`
+
 - Has try-catch for API calls
 - Returns ApiError type
 
 **Backend**: `apps/api/src/app.ts`
+
 - Global error handler
 - HTTP error codes
 
 **ML Service**: `packages/ai-core/ml-service/main.py`
+
 - Try-catch for model loading
 - Fallback mechanisms
 
 ### Logging Review
 
 **Structured Logging**: ⚠️ PARTIAL
+
 - Console logging exists
 - No centralized logging service
 - No log aggregation
@@ -218,6 +232,7 @@ None - database integration is working correctly for current scope.
 ### Issues Found
 
 **Minor Issue**: No centralized logging infrastructure
+
 - This is not a critical issue for Phase 1
 - Can be added in Phase K (Observability)
 
@@ -230,15 +245,18 @@ None - database integration is working correctly for current scope.
 ### Current Implementation
 
 **Authentication**: HTTP-only cookies
+
 - Session token in `nexus_session` cookie
 - Session ID in `nexus_session_id` cookie
 - bcrypt password hashing
 
 **Authorization**: Session-based
+
 - Middleware checks session validity
 - Account status check (active only)
 
 **Security Headers**:
+
 - X-Content-Type-Options: nosniff
 - X-Frame-Options: DENY
 - Referrer-Policy: no-referrer
@@ -250,6 +268,7 @@ None - database integration is working correctly for current scope.
 ### Issues Found
 
 **Minor Issue**: Rate limiting is in-memory (not database-backed)
+
 - This is acceptable for Phase 1
 - Can be improved in Phase I (Public API) with database-backed rate limiting
 
@@ -262,6 +281,7 @@ None - database integration is working correctly for current scope.
 ### Duplicate Implementations
 
 **Found**: None
+
 - No duplicate route handlers
 - No duplicate service implementations
 - No duplicate repository implementations
@@ -269,16 +289,19 @@ None - database integration is working correctly for current scope.
 ### Conflicting Implementations
 
 **Found**: None
+
 - No conflicting configurations
 - No conflicting import paths
 
 ### Unused Implementations
 
 **Found**: Bridge package (DELETED)
+
 - `packages/ai-core/bridge/*` was deleted in Phase 1
 - This was correct - deprecated code
 
 **Found**: Worker app (PARTIAL)
+
 - `apps/worker/` exists but no jobs registered
 - This is foundation-only, acceptable
 
@@ -290,17 +313,17 @@ None - database integration is working correctly for current scope.
 
 ### Architecture Review Results
 
-| Component | Status | Notes |
-|-----------|--------|-------|
-| Frontend/Backend/ML Service Separation | ✅ GOOD | Correct separation, HTTP-based communication |
-| AI Orchestration Flow | ✅ VERIFIED | Flow is correct, no issues |
-| Model Loading | ✅ WORKING | Loads on startup, functional |
-| Memory & Consent Enforcement | ✅ CODE CORRECT | Runtime verification BLOCKED (known issue) |
-| Database Integration | ✅ WORKING | Neon integration working, platform tables missing (expected) |
-| Error Handling | ✅ ADEQUATE | Try-catch in place, error types defined |
-| Logging | ⚠️ BASIC | Console logging only, adequate for Phase 1 |
-| Security | ✅ GOOD | HTTP-only cookies, CSRF protection, rate limiting |
-| Duplicates/Conflicts | ✅ CLEAN | No significant issues found |
+| Component                              | Status          | Notes                                                        |
+| -------------------------------------- | --------------- | ------------------------------------------------------------ |
+| Frontend/Backend/ML Service Separation | ✅ GOOD         | Correct separation, HTTP-based communication                 |
+| AI Orchestration Flow                  | ✅ VERIFIED     | Flow is correct, no issues                                   |
+| Model Loading                          | ✅ WORKING      | Loads on startup, functional                                 |
+| Memory & Consent Enforcement           | ✅ CODE CORRECT | Runtime verification BLOCKED (known issue)                   |
+| Database Integration                   | ✅ WORKING      | Neon integration working, platform tables missing (expected) |
+| Error Handling                         | ✅ ADEQUATE     | Try-catch in place, error types defined                      |
+| Logging                                | ⚠️ BASIC        | Console logging only, adequate for Phase 1                   |
+| Security                               | ✅ GOOD         | HTTP-only cookies, CSRF protection, rate limiting            |
+| Duplicates/Conflicts                   | ✅ CLEAN        | No significant issues found                                  |
 
 ### Issues Requiring Repair
 

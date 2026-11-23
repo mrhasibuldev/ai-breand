@@ -4,12 +4,7 @@
  * Abstract interface for AI evaluation
  */
 
-import {
-  AIEvaluation,
-  EvaluationResult,
-  BenchmarkResult,
-  AIResponse,
-} from '../core/types';
+import { AIEvaluation, EvaluationResult, BenchmarkResult, AIResponse } from '../core/types';
 
 /**
  * AI Evaluation Implementation (Placeholder)

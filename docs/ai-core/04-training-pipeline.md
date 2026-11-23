@@ -24,6 +24,7 @@ The AI Core includes a complete training pipeline for training neural models on 
 **Purpose**: Main training loop and optimization logic
 
 **Responsibilities**:
+
 - Create data loaders
 - Setup optimizer (AdamW)
 - Training loop with gradient clipping
@@ -32,6 +33,7 @@ The AI Core includes a complete training pipeline for training neural models on 
 - Training configuration management
 
 **Key Methods**:
+
 - `train()` — Main training method
 - `_train_epoch()` — Single epoch training
 - `_validate_epoch()` — Single epoch validation
@@ -45,12 +47,14 @@ The AI Core includes a complete training pipeline for training neural models on 
 **Purpose**: Dataset loader for training
 
 **Responsibilities**:
+
 - Load text samples
 - Tokenize text
 - Create input/target pairs (shifted by 1 for next-token prediction)
 - Padding/truncation to max_len
 
 **Data Format**:
+
 ```python
 {
     "input_ids": torch.Tensor,  # [batch_size, seq_len-1]
@@ -67,12 +71,14 @@ The AI Core includes a complete training pipeline for training neural models on 
 **Purpose**: Save and load model checkpoints
 
 **Responsibilities**:
+
 - Save checkpoints with metadata
 - Load checkpoints
 - Resume training from checkpoint
 - Get latest checkpoint
 
 **Checkpoint Format**:
+
 ```python
 {
     "model_state_dict": dict,
@@ -101,6 +107,7 @@ The AI Core includes a complete training pipeline for training neural models on 
 **Format**: Array of strings (simple text)
 
 **Sample Data**:
+
 ```json
 [
   "ঢাকা কী?",
@@ -142,6 +149,7 @@ The AI Core includes a complete training pipeline for training neural models on 
 **Model**: MediumTransformer
 
 **Configuration** (lines 112-120):
+
 ```python
 model = MediumTransformer(
     vocab_size=tokenizer.get_vocab_size(),  # 74
@@ -159,6 +167,7 @@ model = MediumTransformer(
 ### Training Configuration
 
 **Training Configuration** (lines 136-145):
+
 ```python
 metrics = pipeline.train(
     train_dataset=train_dataset,
@@ -173,6 +182,7 @@ metrics = pipeline.train(
 ```
 
 **Details**:
+
 - **Epochs**: 5
 - **Batch Size**: 4
 - **Learning Rate**: 0.001
@@ -186,6 +196,7 @@ metrics = pipeline.train(
 **Type**: AdamW
 
 **Configuration** (from `pipeline.py` lines 77-81):
+
 ```python
 optimizer = torch.optim.AdamW(
     self.model.parameters(),
@@ -197,6 +208,7 @@ optimizer = torch.optim.AdamW(
 ### Data Split
 
 **Split** (lines 96-101):
+
 ```python
 train_size = int(len(texts) * 0.8)
 val_size = int(len(texts) * 0.1)
@@ -207,6 +219,7 @@ test_texts = texts[train_size + val_size:]
 ```
 
 **Actual Split** (19 samples):
+
 - Train: 15 samples (80%)
 - Validation: 2 samples (10%)
 - Test: 2 samples (10%)
@@ -220,6 +233,7 @@ test_texts = texts[train_size + val_size:]
 **Final Checkpoint**: `final_model.pt`
 
 **Save Code** (lines 152-157):
+
 ```python
 final_checkpoint = checkpoint_dir / "final_model.pt"
 torch.save({
@@ -230,6 +244,7 @@ torch.save({
 ```
 
 **Saved Metadata**:
+
 - Model state dict
 - Tokenizer vocabulary (74 tokens)
 - Training metrics
@@ -239,6 +254,7 @@ torch.save({
 ### Checkpoint Format
 
 **Structure**:
+
 ```python
 {
     "model_state_dict": {
@@ -267,6 +283,7 @@ torch.save({
 ### Available Checkpoints
 
 **Medium Model**:
+
 - `models/checkpoints_medium/checkpoint_epoch_1.pt`
 - `models/checkpoints_medium/checkpoint_epoch_2.pt`
 - `models/checkpoints_medium/checkpoint_epoch_3.pt`
@@ -275,6 +292,7 @@ torch.save({
 - `models/checkpoints_medium/final_model.pt` (currently loaded)
 
 **Small Model**:
+
 - `models/checkpoints/checkpoint_epoch_1.pt`
 - `models/checkpoints/checkpoint_epoch_2.pt`
 - `models/checkpoints/checkpoint_epoch_3.pt`
@@ -284,6 +302,7 @@ torch.save({
 ### Checkpoint Loading
 
 **ML Service Loading** (lines 214-258 in `main.py`):
+
 ```python
 checkpoint_path = os.path.join(ai_core_dir, "models/checkpoints_medium/final_model.pt")
 checkpoint = torch.load(checkpoint_path, map_location="cpu")
@@ -323,7 +342,8 @@ model.eval()
 
 **Problem**: Training dataset contains only 19 samples
 
-**Impact**: 
+**Impact**:
+
 - Vocabulary limited to 74 tokens (instead of configured 2000)
 - Model severely undertrained
 - Output quality is incoherent
@@ -402,6 +422,7 @@ model.eval()
 **Final Checkpoint**: `models/checkpoints_medium/final_model.pt`
 
 **Training Loss History**:
+
 - Epoch 1: 1.7583
 - Epoch 2: 0.4355
 - Epoch 3: 0.3038
@@ -409,6 +430,7 @@ model.eval()
 - Epoch 5: 0.1933
 
 **Validation Loss History**:
+
 - Epoch 1: 0.4361
 - Epoch 2: 0.2376
 - Epoch 3: 0.1964
@@ -416,6 +438,7 @@ model.eval()
 - Epoch 5: 0.1579
 
 **Final Metrics**:
+
 - Final train loss: 0.1933
 - Final val loss: 0.1579
 

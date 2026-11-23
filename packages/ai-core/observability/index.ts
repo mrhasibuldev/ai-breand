@@ -45,9 +45,10 @@ export class NexusAIObservability implements AIObservability {
 
     const totalRequests = filteredEvents.length;
     const totalTokens = filteredEvents.reduce((sum, e) => sum + e.inputTokens + e.outputTokens, 0);
-    const averageLatency = totalRequests > 0
-      ? filteredEvents.reduce((sum, e) => sum + e.latencyMs, 0) / totalRequests
-      : 0;
+    const averageLatency =
+      totalRequests > 0
+        ? filteredEvents.reduce((sum, e) => sum + e.latencyMs, 0) / totalRequests
+        : 0;
     const successCount = filteredEvents.filter((e) => !e.error).length;
     const successRate = totalRequests > 0 ? successCount / totalRequests : 0;
     const errorRate = 1 - successRate;

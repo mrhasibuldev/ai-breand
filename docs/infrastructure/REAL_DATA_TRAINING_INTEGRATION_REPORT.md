@@ -40,13 +40,15 @@ The previous training run (2026-11-03) had a critical disconnect:
 **Purpose**: Extract real collected data from Neon PostgreSQL
 
 **Key Logic**:
+
 - Connects to Neon PostgreSQL using `DATABASE_URL` from `.env`
 - Queries `nexus.documents` table for processed documents
 - Extracts `content` field from approved documents
 - Saves to `training/original_dataset.jsonl` (JSONL format)
 - Creates `training/provenance.json` with metadata
 
-**Output**: 
+**Output**:
+
 - 1 document extracted (Wikipedia Machine Learning article)
 - 144,461 bytes of real collected content
 - Metadata confirms source as "real_collected_data_from_neon"
@@ -56,6 +58,7 @@ The previous training run (2026-11-03) had a critical disconnect:
 **File**: `packages/ai-core/training/run_training.py`
 
 **Changes**:
+
 - Changed dataset path from synthetic files to `../../../training/original_dataset.jsonl`
 - Added absolute path resolution for Windows compatibility
 - Modified dataset split logic to handle small datasets (1 document)
@@ -65,6 +68,7 @@ The previous training run (2026-11-03) had a critical disconnect:
 - Changed checkpoint output directory to `models/checkpoints/real_data_run`
 
 **Critical Change**:
+
 ```python
 # OLD (synthetic data)
 ORIGINAL_DATASET_PATH = "../../training/train.json"
@@ -80,6 +84,7 @@ ORIGINAL_DATASET_PATH = "../../../training/original_dataset.jsonl"
 **Purpose**: Verify that the new checkpoint loads and performs forward passes
 
 **Verification Steps**:
+
 1. Load training summary from `training_summary.json`
 2. Load checkpoint file
 3. Reconstruct model with correct architecture
@@ -95,14 +100,14 @@ ORIGINAL_DATASET_PATH = "../../../training/original_dataset.jsonl"
 
 **URL**: `https://en.wikipedia.org/wiki/Machine_learning`  
 **Collection Job ID**: `0963dd8f-92b7-48dd-90c9-e15fa320d41d` (from previous run)  
-**Storage**: Neon PostgreSQL (`nexus.documents` table)  
+**Storage**: Neon PostgreSQL (`nexus.documents` table)
 
 ### Dataset Metadata
 
 **Dataset ID**: `ada876a2-f553-443c-b4dc-821b5cb1103a`  
 **Dataset Version**: `v1.0`  
 **Approval Status**: `approved`  
-**Training Eligible**: `true`  
+**Training Eligible**: `true`
 
 ### Extraction Result
 
@@ -110,7 +115,7 @@ ORIGINAL_DATASET_PATH = "../../../training/original_dataset.jsonl"
 **File Size**: 144,461 bytes  
 **Document Count**: 1  
 **Content**: Full Wikipedia Machine Learning article text  
-**Provenance**: Verified as real collected data from Neon PostgreSQL  
+**Provenance**: Verified as real collected data from Neon PostgreSQL
 
 ### Provenance File Content
 
@@ -133,7 +138,7 @@ ORIGINAL_DATASET_PATH = "../../../training/original_dataset.jsonl"
 
 **Source File**: `training/original_dataset.jsonl`  
 **Documents**: 1  
-**Text Samples**: 1  
+**Text Samples**: 1
 
 ### Dataset Split
 
@@ -264,9 +269,9 @@ Training summary saved to: C:\Users\Nusaiba\Desktop\Ai Breand\models\checkpoints
 
 ### Loss Progression
 
-| Epoch | Train Loss | Validation Loss | Change |
-|-------|------------|-----------------|--------|
-| 1     | 8.5476     | 8.2819          | -      |
+| Epoch | Train Loss | Validation Loss | Change            |
+| ----- | ---------- | --------------- | ----------------- |
+| 1     | 8.5476     | 8.2819          | -                 |
 | 2     | 8.3074     | 8.0310          | -0.2402 / -0.2509 |
 
 ### Final Metrics
@@ -281,6 +286,7 @@ Training summary saved to: C:\Users\Nusaiba\Desktop\Ai Breand\models\checkpoints
 ### Interpretation
 
 The loss values are high relative to typical training runs, which is expected given:
+
 - Very small dataset (1 document)
 - Large vocabulary (5,000 tokens)
 - Short training duration (2 epochs)
@@ -296,6 +302,7 @@ The decreasing loss indicates the model is learning from the data, but this does
 
 **Directory**: `models/checkpoints/real_data_run/`  
 **Files**:
+
 - `checkpoint_epoch_1.pt`
 - `checkpoint_epoch_2.pt`
 - `training_summary.json`
@@ -342,14 +349,14 @@ Vocabulary preservation between training and inference needs separate handling.
 
 ### Verification Results
 
-| Check | Status | Evidence |
-|-------|--------|----------|
-| Checkpoint file exists | ✅ PASS | File found at expected path |
-| Checkpoint loads | ✅ PASS | PyTorch load successful |
-| State dict loads | ✅ PASS | Model state dict loaded |
-| Model reconstruction | ✅ PASS | Architecture matches |
-| Forward pass | ✅ PASS | Output tensor generated |
-| Trained on real data | ✅ PASS | Metadata confirms `trained_on_real_data: true` |
+| Check                  | Status  | Evidence                                       |
+| ---------------------- | ------- | ---------------------------------------------- |
+| Checkpoint file exists | ✅ PASS | File found at expected path                    |
+| Checkpoint loads       | ✅ PASS | PyTorch load successful                        |
+| State dict loads       | ✅ PASS | Model state dict loaded                        |
+| Model reconstruction   | ✅ PASS | Architecture matches                           |
+| Forward pass           | ✅ PASS | Output tensor generated                        |
+| Trained on real data   | ✅ PASS | Metadata confirms `trained_on_real_data: true` |
 
 ---
 
@@ -359,7 +366,7 @@ Vocabulary preservation between training and inference needs separate handling.
 
 **Type**: Basic forward pass with dummy input  
 **Input**: Random tensor of shape `[1, 10]` (batch size 1, sequence length 10)  
-**Output**: Tensor of shape `[1, 10, 5000]` (batch, sequence, vocabulary)  
+**Output**: Tensor of shape `[1, 10, 5000]` (batch, sequence, vocabulary)
 
 ### Result
 
@@ -368,6 +375,7 @@ Vocabulary preservation between training and inference needs separate handling.
 ### Limitations
 
 This is a **basic verification only**:
+
 - No actual text generation tested
 - No real-world inference scenarios
 - Vocabulary not preserved between training and inference
@@ -384,6 +392,7 @@ This is a **basic verification only**:
 **Lines**: 241-367
 
 **Loading Logic**:
+
 1. First attempts to load from `models/production/current.json` (production designation file)
 2. Falls back to `models/checkpoints_medium/final_model.pt` if designation not found
 3. Uses MediumTransformer architecture (not SmallTransformer)
@@ -398,9 +407,10 @@ This is a **basic verification only**:
 ### New Checkpoint Isolation
 
 **New Checkpoint Path**: `models/checkpoints/real_data_run/checkpoint_epoch_2.pt`  
-**Production Connection**: ❌ **NOT CONNECTED**  
+**Production Connection**: ❌ **NOT CONNECTED**
 
 **Evidence**:
+
 - Production ML service does not reference `real_data_run` directory
 - Production designation file (`models/production/current.json`) does not exist
 - No code changes were made to connect new checkpoint to production
@@ -411,6 +421,7 @@ This is a **basic verification only**:
 To integrate the new checkpoint into production NexusAI inference:
 
 1. **Create production designation file**:
+
    ```json
    {
      "model_name": "SmallTransformer",
@@ -420,6 +431,7 @@ To integrate the new checkpoint into production NexusAI inference:
      "trained_at": "2026-11-03"
    }
    ```
+
    Location: `models/production/current.json`
 
 2. **Preserve tokenizer vocabulary**:
@@ -504,6 +516,7 @@ git status
 ```
 
 **Expected Changes**:
+
 - Modified: `packages/ai-core/training/run_training.py`
 - New: `extract-training-data.py` (root)
 - New: `packages/ai-core/training/verify_checkpoint.py`
@@ -522,21 +535,21 @@ Will be provided at task completion upon request.
 
 ## Final Status Matrix
 
-| Component | Status | Evidence |
-|-----------|--------|----------|
-| Data-flow disconnect fixed | ✅ PASS | Training script now reads from `original_dataset.jsonl` |
-| Real data extraction | ✅ PASS | Successfully extracted 1 document from Neon PostgreSQL |
-| Data provenance verification | ✅ PASS | Provenance file confirms real collected data |
-| Python training execution | ✅ PASS | Training completed on real data, 2 epochs |
-| New checkpoint creation | ✅ PASS | Checkpoint saved to `real_data_run` directory |
-| Checkpoint loading | ✅ PASS | Checkpoint loads and state dict matches |
-| Forward pass verification | ✅ PASS | Dummy input produces valid output |
-| Vocabulary preservation | ⚠️ PARTIAL | Vocabulary not saved to checkpoint (inference limitation) |
-| Production integration | ❌ NOT VERIFIED | New checkpoint not connected to ML service |
-| Architecture compatibility | ⚠️ PARTIAL | SmallTransformer vs MediumTransformer mismatch |
-| Dataset size | ⚠️ PARTIAL | Only 1 document, insufficient for production |
-| Evaluation | ❌ NOT VERIFIED | No comprehensive evaluation performed |
-| Human-like capability | ❌ NOT VERIFIED | Basic forward pass only, no quality assessment |
+| Component                    | Status          | Evidence                                                  |
+| ---------------------------- | --------------- | --------------------------------------------------------- |
+| Data-flow disconnect fixed   | ✅ PASS         | Training script now reads from `original_dataset.jsonl`   |
+| Real data extraction         | ✅ PASS         | Successfully extracted 1 document from Neon PostgreSQL    |
+| Data provenance verification | ✅ PASS         | Provenance file confirms real collected data              |
+| Python training execution    | ✅ PASS         | Training completed on real data, 2 epochs                 |
+| New checkpoint creation      | ✅ PASS         | Checkpoint saved to `real_data_run` directory             |
+| Checkpoint loading           | ✅ PASS         | Checkpoint loads and state dict matches                   |
+| Forward pass verification    | ✅ PASS         | Dummy input produces valid output                         |
+| Vocabulary preservation      | ⚠️ PARTIAL      | Vocabulary not saved to checkpoint (inference limitation) |
+| Production integration       | ❌ NOT VERIFIED | New checkpoint not connected to ML service                |
+| Architecture compatibility   | ⚠️ PARTIAL      | SmallTransformer vs MediumTransformer mismatch            |
+| Dataset size                 | ⚠️ PARTIAL      | Only 1 document, insufficient for production              |
+| Evaluation                   | ❌ NOT VERIFIED | No comprehensive evaluation performed                     |
+| Human-like capability        | ❌ NOT VERIFIED | Basic forward pass only, no quality assessment            |
 
 ---
 
@@ -558,6 +571,7 @@ Will be provided at task completion upon request.
 **Result**: ✅ **ACHIEVED**
 
 **Evidence**:
+
 1. Training script modified to read from `training/original_dataset.jsonl`
 2. Original dataset extracted from Neon PostgreSQL (verified via provenance file)
 3. Training execution logs confirm dataset path and document count

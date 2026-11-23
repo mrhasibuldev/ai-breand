@@ -54,6 +54,7 @@ Frontend Display
 **Location**: Lines 115-157 (estimated, need verification)
 
 **Behavior**:
+
 1. User types message in chat input
 2. User submits form (Enter key or Send button)
 3. `handleSubmit()` is called
@@ -64,11 +65,13 @@ Frontend Display
 **Function**: `handleGuestMessage()`
 
 **Behavior**:
+
 1. Creates in-memory guest conversation
 2. Sends request to backend API
 3. Displays response in guest conversation
 
 **Request Payload**:
+
 ```typescript
 {
   message: userMessage,
@@ -78,6 +81,7 @@ Frontend Display
 ```
 
 **Request Details**:
+
 ```typescript
 const response = await fetch('http://localhost:4000/api/v1/ai/chat', {
   method: 'POST',
@@ -94,9 +98,10 @@ const response = await fetch('http://localhost:4000/api/v1/ai/chat', {
 ```
 
 **Response Handling**:
+
 ```typescript
 const data = await response.json();
-content: data.response
+content: data.response;
 ```
 
 ### Authenticated Mode Flow
@@ -104,12 +109,14 @@ content: data.response
 **Function**: `handleSendMessage()`
 
 **Behavior**:
+
 1. Creates conversation via conversation manager
 2. Sends request to backend API with accountId
 3. Updates conversation with response
 4. Persists to database
 
 **Request Payload**:
+
 ```typescript
 {
   message: userMessage,
@@ -149,6 +156,7 @@ content: data.response
 **Location**: Lines 29-83
 
 **Behavior**:
+
 1. Extract `accountId` from request (if authenticated)
 2. Extract `message`, `conversationId`, `context` from body
 3. Validate message is not empty
@@ -158,6 +166,7 @@ content: data.response
 ### ML Service Call
 
 **Code**:
+
 ```typescript
 const aiServiceUrl = process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000';
 
@@ -180,6 +189,7 @@ const response = await fetch(`${aiServiceUrl}/orchestrate`, {
 ```
 
 **Request Payload to ML Service**:
+
 ```json
 {
   "message": "user message",
@@ -192,6 +202,7 @@ const response = await fetch(`${aiServiceUrl}/orchestrate`, {
 ### Response Handling
 
 **Code**:
+
 ```typescript
 const aiResponse = await response.json();
 
@@ -203,6 +214,7 @@ return reply.send({
 ```
 
 **Response to Frontend**:
+
 ```json
 {
   "response": "generated text",
@@ -214,6 +226,7 @@ return reply.send({
 ### Error Handling
 
 **Timeout** (10 seconds):
+
 ```typescript
 if (error instanceof Error && error.name === 'AbortError') {
   return reply.status(504).send({ error: 'AI service timeout' });
@@ -221,6 +234,7 @@ if (error instanceof Error && error.name === 'AbortError') {
 ```
 
 **Service Unavailable**:
+
 ```typescript
 return reply.status(502).send({ error: 'AI service unavailable' });
 ```
@@ -252,6 +266,7 @@ return reply.status(502).send({ error: 'AI service unavailable' });
 ### Request Parsing
 
 **Code** (lines 423-432):
+
 ```python
 body_bytes = await request.body()
 body_text = body_bytes.decode('utf-8')
@@ -268,6 +283,7 @@ request_id = body_data.get('request_id')
 ### Model Loading
 
 **Code** (lines 433-434):
+
 ```python
 if not model_loaded:
     load_model_if_needed()
@@ -278,6 +294,7 @@ if not model_loaded:
 ### RAG Loading
 
 **Code** (lines 436-437):
+
 ```python
 if not rag_loaded:
     load_rag_if_needed()
@@ -435,6 +452,7 @@ else:
 **Location**: Lines 540-611
 
 **Handled Intents**:
+
 - GREETING
 - FAREWELL
 - IDENTITY_QUESTION
@@ -446,6 +464,7 @@ else:
 **Behavior**: Returns hardcoded Bengali/English responses
 
 **Example** (Bengali Greeting):
+
 ```python
 greetings = [
     "হ্যালো! আমি NexusAI, আপনার ব্যক্তিগত AI সহকারী। আমি আপনাকে কীভাবে সাহায্য করতে পারি?",
@@ -462,10 +481,12 @@ response_text = random.choice(greetings)
 **Location**: Lines 614-690
 
 **Triggered Intents**:
+
 - GENERAL_QUESTION
 - UNKNOWN
 
 **Behavior**:
+
 1. Try simple retrieval first
 2. Try RAG augmentation if available
 3. Use neural model generation
@@ -505,13 +526,15 @@ response_text = generator.generate(
 ### Augmented Prompt
 
 **Code** (line 636):
+
 ```python
 augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"
 ```
 
 **System Prompt** (lines 8-26):
+
 ```
-You are an AI assistant created by Mr. Hasibul, an engineer based in Bangladesh. 
+You are an AI assistant created by Mr. Hasibul, an engineer based in Bangladesh.
 You respond accurately based on your knowledge base in three styles/languages:
 - English
 - Banglish (Bengali written in English alphabet)
@@ -536,6 +559,7 @@ Key Knowledge:
 **File**: `packages/ai-core/inference/generator.py`
 
 **Behavior**:
+
 1. Encode prompt to token IDs
 2. Autoregressively generate tokens
 3. Apply temperature, top-k, top-p sampling
@@ -614,6 +638,7 @@ elif response_text.lower() in message.lower() or message.lower() in response_tex
 ### Response Format
 
 **Code** (lines 760-767):
+
 ```python
 return OrchestratorResponse(
     response=response_text,
@@ -637,6 +662,7 @@ return OrchestratorResponse(
 ### Example Response
 
 **Deterministic Handler**:
+
 ```json
 {
   "response": "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?",
@@ -649,6 +675,7 @@ return OrchestratorResponse(
 ```
 
 **Neural Model**:
+
 ```json
 {
   "response": "you are an by an in you on in three in to the and of of for the in a",
@@ -719,14 +746,16 @@ return reply.send({
 ### Response Handling
 
 **Code** (estimated):
+
 ```typescript
 const data = await response.json();
-content: data.response
+content: data.response;
 ```
 
 ### Display
 
 **Behavior**:
+
 1. Parse response from backend
 2. Create assistant message object
 3. Append to conversation messages array
@@ -755,20 +784,20 @@ content: data.response
 
 ## Complete Flow Summary
 
-| Stage | Component | Status | Evidence |
-|-------|-----------|--------|----------|
-| 1. Frontend submission | ChatInterface.tsx | SOURCE-INSPECTED | Source code shows correct implementation |
-| 2. Backend API receipt | ai.ts POST /api/v1/ai/chat | RUNTIME VERIFIED | Backend started and received requests |
-| 3. Backend-to-ML request | Backend proxies to ML service | RUNTIME VERIFIED | Backend called ML service successfully |
-| 4. ML service receipt | main.py POST /orchestrate | RUNTIME VERIFIED | ML service received requests |
-| 5. Language detection | detect_language() | SOURCE-INSPECTED | Source code shows Unicode detection |
-| 6. Intent classification | Pattern matching | SOURCE-INSPECTED | Source code shows keyword patterns |
-| 7. Response routing | Deterministic vs neural | RUNTIME VERIFIED | Runtime test confirmed routing |
-| 8. Neural model invocation | TextGenerator.generate() | RUNTIME VERIFIED | Runtime logs show inference success |
-| 9. Response validation | Validation rules | SOURCE-INSPECTED | Source code shows validation logic |
-| 10. ML service response | OrchestratorResponse | RUNTIME VERIFIED | Runtime test confirmed response format |
-| 11. Backend response | Extracts response field | RUNTIME VERIFIED | Backend returned correct response |
-| 12. Frontend display | ChatInterface renders | NOT TESTED | Frontend not tested due to port 3000 |
+| Stage                      | Component                     | Status           | Evidence                                 |
+| -------------------------- | ----------------------------- | ---------------- | ---------------------------------------- |
+| 1. Frontend submission     | ChatInterface.tsx             | SOURCE-INSPECTED | Source code shows correct implementation |
+| 2. Backend API receipt     | ai.ts POST /api/v1/ai/chat    | RUNTIME VERIFIED | Backend started and received requests    |
+| 3. Backend-to-ML request   | Backend proxies to ML service | RUNTIME VERIFIED | Backend called ML service successfully   |
+| 4. ML service receipt      | main.py POST /orchestrate     | RUNTIME VERIFIED | ML service received requests             |
+| 5. Language detection      | detect_language()             | SOURCE-INSPECTED | Source code shows Unicode detection      |
+| 6. Intent classification   | Pattern matching              | SOURCE-INSPECTED | Source code shows keyword patterns       |
+| 7. Response routing        | Deterministic vs neural       | RUNTIME VERIFIED | Runtime test confirmed routing           |
+| 8. Neural model invocation | TextGenerator.generate()      | RUNTIME VERIFIED | Runtime logs show inference success      |
+| 9. Response validation     | Validation rules              | SOURCE-INSPECTED | Source code shows validation logic       |
+| 10. ML service response    | OrchestratorResponse          | RUNTIME VERIFIED | Runtime test confirmed response format   |
+| 11. Backend response       | Extracts response field       | RUNTIME VERIFIED | Backend returned correct response        |
+| 12. Frontend display       | ChatInterface renders         | NOT TESTED       | Frontend not tested due to port 3000     |
 
 ---
 

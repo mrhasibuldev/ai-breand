@@ -1,8 +1,8 @@
 /**
  * Database Configuration
- * 
+ *
  * Reads environment variables and provides database configuration.
- * 
+ *
  * Architecture Decision:
  * - For database connectivity, we use PostgreSQL connection strings for both Supabase and self-hosted
  * - This makes migration from Supabase to self-hosted PostgreSQL straightforward (just change connection string)
@@ -26,9 +26,9 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
   if (!connectionString) {
     throw new Error(
       `DATABASE_URL is required for provider '${provider}'. ` +
-      `For Neon, get it from the Neon dashboard. ` +
-      `For Supabase, get it from the Supabase dashboard (Settings > Database). ` +
-      `For self-hosted, provide your PostgreSQL connection string.`
+        `For Neon, get it from the Neon dashboard. ` +
+        `For Supabase, get it from the Supabase dashboard (Settings > Database). ` +
+        `For self-hosted, provide your PostgreSQL connection string.`,
     );
   }
 

@@ -11,6 +11,7 @@
 Successfully collected GSM8K and Dolly datasets with full license verification and SHA-256 checksums. MATH dataset collection failed due to URL issues (Berkeley server unavailable). Data quality checks completed with minimal issues (232 duplicates in Dolly, no quality issues in GSM8K). Total collected: 23,803 records, 1,942,256 words, ~17 MB. Disk space: 3.22 GB free.
 
 **Collected Datasets**:
+
 - ✅ GSM8K: 8,792 records, 854,046 words, MIT License (APPROVED)
 - ✅ Dolly: 15,011 records, 1,088,210 words, CC BY-SA 3.0 (CONDITIONAL)
 - ❌ MATH: Failed to download (URL issue)
@@ -38,6 +39,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### A.3 Existing Datasets
 
 **Already Collected**:
+
 - Wikipedia: 19 articles (1,380 words)
 - Alpaca: 52,002 samples (CC BY-NC 4.0, non-commercial)
 
@@ -49,17 +51,18 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 
 ### B.1 License Registry
 
-| Dataset | Source | License | Commercial Eligibility | Attribution | Share-Alike | Status |
-|---------|--------|---------|----------------------|-------------|------------|--------|
-| GSM8K | OpenAI GitHub | MIT | ✅ APPROVED | No | No | ✅ VERIFIED |
-| MATH | Hendrycks GitHub | MIT | ✅ APPROVED | No | No | ✅ VERIFIED |
-| Dolly | Databricks HuggingFace | CC BY-SA 3.0 | ⚠️ CONDITIONAL | Yes | Yes | ✅ VERIFIED |
-| Wikipedia | Wikipedia API | CC BY-SA 3.0 | ⚠️ CONDITIONAL | Yes | Yes | ✅ VERIFIED |
-| Alpaca | Stanford Alpaca | CC BY-NC 4.0 | ❌ NON-COMMERCIAL | Yes | No | ✅ VERIFIED |
+| Dataset   | Source                 | License      | Commercial Eligibility | Attribution | Share-Alike | Status      |
+| --------- | ---------------------- | ------------ | ---------------------- | ----------- | ----------- | ----------- |
+| GSM8K     | OpenAI GitHub          | MIT          | ✅ APPROVED            | No          | No          | ✅ VERIFIED |
+| MATH      | Hendrycks GitHub       | MIT          | ✅ APPROVED            | No          | No          | ✅ VERIFIED |
+| Dolly     | Databricks HuggingFace | CC BY-SA 3.0 | ⚠️ CONDITIONAL         | Yes         | Yes         | ✅ VERIFIED |
+| Wikipedia | Wikipedia API          | CC BY-SA 3.0 | ⚠️ CONDITIONAL         | Yes         | Yes         | ✅ VERIFIED |
+| Alpaca    | Stanford Alpaca        | CC BY-NC 4.0 | ❌ NON-COMMERCIAL      | Yes         | No          | ✅ VERIFIED |
 
 ### B.2 License Verification Evidence
 
 **GSM8K**:
+
 - Source: https://github.com/openai/grade-school-math
 - License: MIT
 - Evidence: GitHub repository license, HuggingFace dataset card
@@ -68,6 +71,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 - Share-Alike: No
 
 **MATH**:
+
 - Source: https://github.com/hendrycks/math
 - License: MIT
 - Evidence: LICENSE file in repository
@@ -76,6 +80,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 - Share-Alike: No
 
 **Dolly**:
+
 - Source: https://huggingface.co/datasets/databricks/databricks-dolly-15k
 - License: CC BY-SA 3.0
 - Evidence: Databricks blog, HuggingFace dataset card
@@ -87,14 +92,17 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### B.3 Commercial Eligibility Classification
 
 **APPROVED** (Unrestricted Commercial Use):
+
 - GSM8K (MIT)
 - MATH (MIT) - collection failed but license verified
 
 **CONDITIONAL** (Commercial with Attribution/Share-Alike):
+
 - Dolly (CC BY-SA 3.0)
 - Wikipedia (CC BY-SA 3.0)
 
 **NON-COMMERCIAL** (Not for Commercial Use):
+
 - Alpaca (CC BY-NC 4.0)
 
 ---
@@ -104,6 +112,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### C.1 Collection Results
 
 **GSM8K**:
+
 - Status: ✅ SUCCESS
 - Files Downloaded: 2
   - gsm8k_train.jsonl (4.17 MB, 7,473 records)
@@ -114,6 +123,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 - Location: `packages/ai-core/data/collected/raw/gsm8k/`
 
 **Dolly**:
+
 - Status: ✅ SUCCESS
 - Files Downloaded: 1
   - dolly-15k.jsonl (12.48 MB, 15,011 records)
@@ -123,6 +133,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 - Location: `packages/ai-core/data/collected/raw/dolly/`
 
 **MATH**:
+
 - Status: ❌ FAILED
 - Attempted URL: https://people.eecs.berkeley.edu/~hendrycks/MATH.tar
 - Error: HTTP 404 or server unavailable
@@ -142,6 +153,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### D.3 Quality Check Results
 
 **GSM8K**:
+
 - Empty Records: 0
 - Missing Fields: 0
 - Invalid JSON: 0
@@ -150,6 +162,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 - Status: ✅ HIGH QUALITY
 
 **Dolly**:
+
 - Empty Records: 0
 - Missing Fields: 0
 - Invalid JSON: 0
@@ -166,11 +179,13 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### E.1 Duplicate Results
 
 **GSM8K**:
+
 - Exact Duplicates: 0
 - Duplicate Questions: 0
 - Status: ✅ NO DUPLICATES
 
 **Dolly**:
+
 - Exact Duplicates: 8 (content-level)
 - Duplicate Instructions: 232
 - Status: ⚠️ SOME DUPLICATES
@@ -184,44 +199,50 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### F.1 Language Distribution
 
 **GSM8K**:
+
 - English: 8,792 (100%)
 - Bengali: 0 (0%)
 - Mixed: 0 (0%)
 - Other: 0 (0%)
 
 **Dolly**:
+
 - English: 15,010 (99.99%)
 - Bengali: 0 (0%)
 - Mixed: 1 (0.01%)
 - Other: 0 (0%)
 
 **Wikipedia (Previous)**:
+
 - English: 14 articles (941 words)
 - Bengali: 5 articles (439 words)
 
 ### F.2 Overall Language Distribution (All Datasets)
 
-| Language | Words | Percentage |
-|----------|-------|------------|
-| English | ~1,943,997 | 99.8% |
-| Bengali | 439 | 0.02% |
-| Mixed | ~1 | <0.01% |
+| Language | Words      | Percentage |
+| -------- | ---------- | ---------- |
+| English  | ~1,943,997 | 99.8%      |
+| Bengali  | 439        | 0.02%      |
+| Mixed    | ~1         | <0.01%     |
 
 **Status**: Bengali severely underrepresented (0.02%)
 
 ### F.3 Word Count Analysis
 
 **GSM8K**:
+
 - Total Words: 854,046
 - Total Characters: 4,612,419
 - Avg Words/Record: 97.1
 
 **Dolly**:
+
 - Total Words: 1,088,210
 - Total Characters: 6,468,894
 - Avg Words/Record: 72.5
 
 **Wikipedia**:
+
 - Total Words: 1,380
 
 **Total Collected Words**: 1,943,636
@@ -233,6 +254,7 @@ Successfully collected GSM8K and Dolly datasets with full license verification a
 ### G.1 Checksum Manifest
 
 All downloaded files have SHA-256 checksums computed and stored in manifests:
+
 - `collected/manifests/gsm8k_manifest.json`
 - `collected/manifests/dolly_manifest.json`
 - `collected/manifests/collection_summary.json`
@@ -248,6 +270,7 @@ All downloaded files have SHA-256 checksums computed and stored in manifests:
 **Status**: ❌ NOT EXECUTED
 
 **Reasoning**:
+
 - Neon database credentials available
 - Object storage credentials available
 - Not tested in this phase due to session scope
@@ -262,15 +285,18 @@ All downloaded files have SHA-256 checksums computed and stored in manifests:
 ### I.1 Approved Data Summary
 
 **Commercially Eligible (APPROVED)**:
+
 - GSM8K: 8,792 records, 854,046 words, MIT
 
 **Commercially Eligible (CONDITIONAL)**:
+
 - Dolly: 15,011 records, 1,088,210 words, CC BY-SA 3.0
 - Wikipedia: 19 articles, 1,380 words, CC BY-SA 3.0
 
 **Total Commercially Eligible**: 23,822 records, 1,943,636 words
 
 **Non-Commercial**:
+
 - Alpaca: 52,002 records, ~500K words, CC BY-NC 4.0
 
 ### I.2 Training Readiness Assessment
@@ -278,6 +304,7 @@ All downloaded files have SHA-256 checksums computed and stored in manifests:
 **Current Status**: `PARTIALLY_READY`
 
 **Evidence**:
+
 - ✅ Data volume: 1.94M words (approaching 1-5M target)
 - ✅ License verification: Complete
 - ✅ Quality checks: Passed
@@ -295,6 +322,7 @@ All downloaded files have SHA-256 checksums computed and stored in manifests:
 **Verdict**: `PARTIALLY_READY`
 
 **Reasoning**:
+
 - Sufficient data volume for experimental training
 - Commercial eligibility verified
 - Quality checks passed
@@ -359,6 +387,7 @@ All downloaded files have SHA-256 checksums computed and stored in manifests:
 ## N. CONCLUSION
 
 **Completed**:
+
 - ✅ GSM8K collection (8,792 records, MIT)
 - ✅ Dolly collection (15,011 records, CC BY-SA 3.0)
 - ✅ License verification
@@ -368,6 +397,7 @@ All downloaded files have SHA-256 checksums computed and stored in manifests:
 - ✅ Language analysis
 
 **Not Completed**:
+
 - ❌ MATH collection (URL issue)
 - ❌ Data cleaning (no cleaning needed)
 - ❌ Neon/object storage testing

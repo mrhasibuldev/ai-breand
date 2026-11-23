@@ -15,6 +15,7 @@ The NexusAI project is a health and wellness AI companion application built with
 **Overall Health:** PARTIALLY WORKING
 
 **Critical Findings:**
+
 1. **CSS Variable Missing:** `--surface` CSS variable is referenced 9 times in globals.css but never defined in :root, causing navigation bar styling issues
 2. **Unnecessary Guest Mode Loading:** Application shows loading screen on refresh even in Guest Mode when no authentication is needed
 3. **Uncommitted Local Changes:** 8 files have uncommitted modifications from the last working session
@@ -22,6 +23,7 @@ The NexusAI project is a health and wellness AI companion application built with
 5. **Database Migration Gaps:** 17 migration files exist but migration status is unclear
 
 **Key Strengths:**
+
 - TypeScript compilation passes without errors
 - Clean architecture with proper separation of concerns
 - Authentication system is well-structured with HTTP-only cookies
@@ -40,6 +42,7 @@ The NexusAI project is a health and wellness AI companion application built with
 **Ahead of Origin:** 1 commit (unpushed)
 
 **Uncommitted Changes:**
+
 ```
 Modified files (8):
 - apps/web/app/components/AuthContext.tsx
@@ -57,6 +60,7 @@ Untracked files (2):
 ```
 
 **Analysis:** The uncommitted changes appear to be legitimate bug fixes from the previous debugging session. The changes include:
+
 - Added `forceRefresh` function to AuthContext for post-login session refresh
 - Removed `window.location.reload()` from AuthModal in favor of `forceRefresh()`
 - Removed artificial setTimeout delays from ChatInterface
@@ -75,6 +79,7 @@ Untracked files (2):
 ### Technology Stack
 
 **Frontend:**
+
 - Framework: Next.js 15.0.0
 - UI Library: React 19.0.0
 - Language: TypeScript 5.0.0
@@ -83,6 +88,7 @@ Untracked files (2):
 - Node Version: >=22 <25
 
 **Backend:**
+
 - Framework: Fastify 5.12.5
 - Language: TypeScript 5.0.0
 - Authentication: bcrypt ^6.0.0
@@ -90,6 +96,7 @@ Untracked files (2):
 - CORS: @fastify/cors ^11.3.1
 
 **Database:**
+
 - Provider: Neon PostgreSQL
 - Client: pg (node-postgres)
 - Connection String: DATABASE_URL environment variable
@@ -97,6 +104,7 @@ Untracked files (2):
 - Migrations: 17 migration files
 
 **AI Service:**
+
 - Framework: Python FastAPI
 - ML Library: PyTorch
 - Inference: Custom transformer model
@@ -143,6 +151,7 @@ nexusai/
 ### Component Architecture
 
 **Frontend Components:**
+
 - AuthContext.tsx - Authentication state management
 - AuthModal.tsx - Login/Signup modal
 - ChatInterface.tsx - Chat UI component
@@ -153,12 +162,14 @@ nexusai/
 - useConversationManager.ts - Conversation state hook
 
 **Backend Routes:**
+
 - auth.ts - Authentication endpoints (register, login, logout, session)
 - profile.ts - Profile management endpoints
 - conversations.ts - Conversation CRUD endpoints
 - ai.ts - AI orchestration endpoints
 
 **Middleware:**
+
 - auth.ts - Session validation middleware
 - optionalAuth.ts - Optional session validation for guest access
 
@@ -178,18 +189,21 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Restoration Analysis
 
 **Evidence of Restoration:**
+
 1. Commit d2590f1 message explicitly states "Checkpoint before master debugging audit"
 2. Large number of files added in d2590f1 (369 files changed, 62754 insertions)
 3. Multiple documentation files created with audit reports suggesting prior debugging
 4. Uncommitted changes represent post-restore fixes
 
 **Restoration Impact:**
+
 - Authentication system was re-implemented with self-managed backend (Supabase removed)
 - Database migrated to Neon PostgreSQL
 - AI service integration re-established
 - UI components refactored for new architecture
 
 **Current State vs Last Known Working:**
+
 - Last working state likely had Supabase authentication
 - Current state uses self-managed PostgreSQL authentication
 - Migration appears to be complete but uncommitted
@@ -211,6 +225,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Authentication Flow
 
 **Signup Flow:**
+
 1. User enters email/password in AuthModal
 2. POST /api/v1/auth/register called
 3. Backend validates email format and password length (min 8 chars)
@@ -226,6 +241,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 13. Application enters authenticated mode
 
 **Login Flow:**
+
 1. User enters email/password in AuthModal
 2. POST /api/v1/auth/login called
 3. Backend validates credentials
@@ -240,6 +256,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 12. Application enters authenticated mode
 
 **Logout Flow:**
+
 1. User clicks logout in Sidebar
 2. POST /api/v1/auth/logout called
 3. Backend finds session by token hash comparison
@@ -249,6 +266,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 7. Application enters guest mode
 
 **Session Validation Flow:**
+
 1. On app mount, AuthContext calls refreshUser()
 2. GET /api/v1/auth/session called
 3. Backend validates cookie against all active session hashes
@@ -307,7 +325,8 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 
 **Definition:** Unauthenticated state where user can chat but conversations are not persisted  
 **Trigger:** No valid session cookie or session validation fails  
-**Behavior:** 
+**Behavior:**
+
 - In-memory conversation storage (guestConversations Map)
 - Chat functionality available
 - No database persistence
@@ -325,14 +344,16 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Expected Behavior:** Guest mode should load immediately without loading screen  
 **Actual Behavior:** All users see loading screen until auth initialization completes  
 **Root Cause:** AuthContext loading/initialized state triggers loading overlay for all users  
-**Recommended Fix:** 
+**Recommended Fix:**
+
 ```typescript
 // Change from:
 {!initialized && (<div className="loading-overlay">...</div>)}
 
 // To:
 {!initialized && isAuthenticated && (<div className="loading-overlay">...</div>)}
-```  
+```
+
 **Risk of Fixing:** Low - improves UX for guest users  
 **Regression Risk:** None - authenticated users still see loading screen
 
@@ -372,11 +393,12 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Connection String:** postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full  
 **Schema:** nexus  
 **Connection Pool:** 20 connections  
-**SSL Mode:** verify-full  
+**SSL Mode:** verify-full
 
 ### Database Schema
 
 **Tables:**
+
 1. **nexus.accounts** - User accounts with email and password
    - id (uuid, primary key)
    - auth_issuer (varchar(100))
@@ -473,12 +495,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Database-Frontend Agreement
 
 **Verified Agreements:**
+
 - Table names match (nexus.accounts, nexus.conversations, etc.)
 - Column names match (account_id, email_normalized, etc.)
 - Foreign key relationships match
 - Timestamp fields correctly mapped to Date objects
 
 **Potential Mismatches:**
+
 - Frontend uses camelCase (display_name, age_band) but database uses snake_case
 - Repository layer handles conversion correctly (ProfileRepository)
 - No critical mismatches found
@@ -490,12 +514,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Navigation Architecture
 
 **Desktop Navigation:**
+
 - Left sidebar (280px fixed width)
 - Navigation items: Home, Explore, Library, History, Chat
 - Tomorrow section with Scheduled items
 - User profile card at bottom
 
 **Mobile Navigation:**
+
 - Bottom navigation bar (fixed position)
 - Navigation items: Home, Explore, Library, Chat
 - Profile avatar on right side
@@ -513,6 +539,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Actual Behavior:** Falls back to default, may cause inconsistent styling  
 **Root Cause:** `--surface` referenced 9 times but never defined in :root  
 **Occurrences:**
+
 - Line 642: .mobile-nav background
 - Line 1106: .profile-edit-dialog background
 - Line 1178: .profile-edit-cancel background
@@ -524,12 +551,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - Line 1434: .auth-form-group input focus
 
 **Recommended Fix:** Add to :root in globals.css:
+
 ```css
 :root {
   /* ... existing variables ... */
-  --surface: #ffffff;  /* Surface/card background */
+  --surface: #ffffff; /* Surface/card background */
 }
 ```
+
 **Risk of Fixing:** None  
 **Regression Risk:** None - ensures consistent styling
 
@@ -543,11 +572,13 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Actual Behavior:** May overlap with browser chrome or virtual keyboard  
 **Root Cause:** No safe-area handling for iOS Safari  
 **Recommended Fix:** Add safe-area-inset-bottom:
+
 ```css
 .mobile-nav {
   padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
 ```
+
 **Risk of Fixing:** Low - improves mobile UX  
 **Regression Risk:** None
 
@@ -561,12 +592,13 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Actual Behavior:** May appear behind loading overlay (z-index: 4000) or auth modal (z-index: 3500)  
 **Root Cause:** No z-index documentation or hierarchy  
 **Recommended Fix:** Establish z-index scale and document:
+
 - Loading: 4000
 - Auth Modal: 3500
 - Profile Edit: 3000
 - Mobile Nav: 1000 (current)
-**Risk of Fixing:** None  
-**Regression Risk:** None
+  **Risk of Fixing:** None  
+  **Regression Risk:** None
 
 ---
 
@@ -579,6 +611,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Style:** CSS classes in globals.css (section 18)
 
 **Current Design:**
+
 - Modal overlay with backdrop (rgba(0, 0, 0, 0.5))
 - White dialog box with rounded corners
 - Form with email and password fields
@@ -599,13 +632,15 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Actual Behavior:** Standard modal with purple gradient  
 **Root Cause:** CSS uses `--accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)` (indigo to purple)  
 **Recommended Fix:** Update accent colors to aqua palette:
+
 ```css
 :root {
-  --accent-primary: #06b6d4;  /* cyan-500 */
-  --accent-secondary: #0891b2;  /* cyan-600 */
+  --accent-primary: #06b6d4; /* cyan-500 */
+  --accent-secondary: #0891b2; /* cyan-600 */
   --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
 }
 ```
+
 **Risk of Fixing:** Medium - changes global accent colors  
 **Regression Risk:** Medium - affects all accent-colored elements
 
@@ -633,6 +668,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Actual Behavior:** Subtle disabled state may confuse users  
 **Root Cause:** Browser default disabled styling is subtle  
 **Recommended Fix:** Add explicit disabled styling:
+
 ```css
 .auth-form-group input:disabled {
   opacity: 0.5;
@@ -640,6 +676,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
   background: var(--bg-light);
 }
 ```
+
 **Risk of Fixing:** None  
 **Regression Risk:** None
 
@@ -650,6 +687,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Loading State Inventory
 
 **1. AuthContext Loading (apps/web/app/components/AuthContext.tsx)**
+
 - **Variable:** `loading` (boolean)
 - **Purpose:** Indicates session validation in progress
 - **Triggers:** On mount, when refreshUser() called
@@ -659,6 +697,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Can Become Stuck:** No - has finally block
 
 **2. AuthContext Initialized (apps/web/app/components/AuthContext.tsx)**
+
 - **Variable:** `initialized` (boolean)
 - **Purpose:** Indicates first session check completed
 - **Triggers:** After first refreshUser() call
@@ -668,6 +707,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Can Become Stuck:** No - set in finally block
 
 **3. AuthModal Loading (apps/web/app/components/AuthModal.tsx)**
+
 - **Variable:** `loading` (boolean)
 - **Purpose:** Indicates authentication request in progress
 - **Triggers:** On form submit
@@ -677,6 +717,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Can Become Stuck:** No - has finally block
 
 **4. Conversation Manager Loading (apps/web/app/components/useConversationManager.ts)**
+
 - **Variable:** `loading` (boolean)
 - **Purpose:** Indicates conversation list loading
 - **Triggers:** On mount when authenticated
@@ -686,6 +727,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Can Become Stuck:** No - has finally block
 
 **5. ChatInterface Typing (apps/web/app/components/ChatInterface.tsx)**
+
 - **Variable:** `isTyping` (boolean)
 - **Purpose:** Indicates AI request in progress
 - **Triggers:** When message submitted
@@ -695,6 +737,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Can Become Stuck:** No - has finally block
 
 **6. ProfileEdit Uploading (apps/web/app/components/ProfileEdit.tsx)**
+
 - **Variable:** `isUploading` (boolean)
 - **Purpose:** Indicates photo upload in progress
 - **Triggers:** When file selected
@@ -704,6 +747,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Can Become Stuck:** No - has finally block
 
 **7. Page Loading Overlay (apps/web/app/page.tsx)**
+
 - **Component:** Loading overlay div
 - **Trigger:** `!initialized` from AuthContext
 - **Purpose:** Shows full-screen loading during auth init
@@ -722,7 +766,8 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Expected Behavior:** Guest mode should load immediately  
 **Actual Behavior:** Guest users see loading screen on every refresh  
 **Root Cause:** Loading condition doesn't check isAuthenticated  
-**Recommended Fix:** 
+**Recommended Fix:**
+
 ```typescript
 {!initialized && isAuthenticated && (
   <div className="loading-overlay">
@@ -733,6 +778,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
   </div>
 )}
 ```
+
 **Risk of Fixing:** Low - improves UX  
 **Regression Risk:** None - authenticated users still see loading
 
@@ -769,6 +815,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### TypeScript Compilation
 
 **Web App (apps/web):**
+
 - Command: `npm run typecheck`
 - Result: PASS - No errors
 - Configuration: tsconfig.json with Next.js 15 configuration
@@ -777,6 +824,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - Target: ES2022
 
 **API (apps/api):**
+
 - Command: `npm run typecheck`
 - Result: PASS - No errors
 - Configuration: tsconfig.json
@@ -844,6 +892,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Security Audit
 
 **Authentication Security:**
+
 - Password hashing: bcrypt with 12 salt rounds ✓
 - Session storage: HTTP-only cookies ✓
 - Cookie security: HttpOnly, SameSite=Lax ✓
@@ -851,12 +900,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - Token storage: Hashed in database ✓
 
 **Input Validation:**
+
 - Email validation: Backend normalizes and validates ✓
 - Password length: Minimum 8 characters ✓
 - SQL injection: Parameterized queries ✓
 - XSS: React auto-escapes ✓
 
 **Data Protection:**
+
 - Secrets: DATABASE_URL in .env (not committed) ✓
 - Cookie secret: Configurable via COOKIE_SECRET ✓
 - HTTPS: SSL mode verify-full ✓
@@ -921,74 +972,77 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 
 ### A. Guest Mode Tests
 
-| Test | Status | Notes |
-|-----|--------|-------|
-| First load | NOT TESTABLE | Application not running |
-| Refresh | BLOCKED | LOAD-001 prevents verification |
-| Navigation | NOT TESTABLE | Application not running |
-| Back/forward | NOT TESTABLE | Application not running |
-| Chat | NOT TESTABLE | Application not running |
-| Export | NOT TESTABLE | Feature not implemented |
-| Library | NOT TESTABLE | Placeholder page |
-| History | NOT TESTABLE | Requires authentication |
-| Profile | NOT TESTABLE | Requires authentication |
+| Test         | Status       | Notes                          |
+| ------------ | ------------ | ------------------------------ |
+| First load   | NOT TESTABLE | Application not running        |
+| Refresh      | BLOCKED      | LOAD-001 prevents verification |
+| Navigation   | NOT TESTABLE | Application not running        |
+| Back/forward | NOT TESTABLE | Application not running        |
+| Chat         | NOT TESTABLE | Application not running        |
+| Export       | NOT TESTABLE | Feature not implemented        |
+| Library      | NOT TESTABLE | Placeholder page               |
+| History      | NOT TESTABLE | Requires authentication        |
+| Profile      | NOT TESTABLE | Requires authentication        |
 
 ### B. Signup Tests
 
-| Test | Status | Notes |
-|-----|--------|-------|
-| Valid signup | NOT TESTABLE | Application not running |
-| Invalid email | PASS | Backend validates email format |
-| Weak password | PASS | Backend requires 8 chars (LS-002 frontend mismatch) |
-| Duplicate account | PASS | Backend checks existing email |
-| Missing fields | PASS | Backend validates required fields |
+| Test              | Status       | Notes                                               |
+| ----------------- | ------------ | --------------------------------------------------- |
+| Valid signup      | NOT TESTABLE | Application not running                             |
+| Invalid email     | PASS         | Backend validates email format                      |
+| Weak password     | PASS         | Backend requires 8 chars (LS-002 frontend mismatch) |
+| Duplicate account | PASS         | Backend checks existing email                       |
+| Missing fields    | PASS         | Backend validates required fields                   |
 
 ### C. Login Tests
 
-| Test | Status | Notes |
-|-----|--------|-------|
-| Valid existing account | NOT TESTABLE | Application not running |
-| Invalid password | PASS | Backend verifies with bcrypt |
-| Nonexistent account | PASS | Backend returns 401 |
-| Refresh after login | BLOCKED | LOAD-001 affects test |
-| Logout | PASS | Backend clears session and cookie |
-| Login again | NOT TESTABLE | Application not running |
+| Test                   | Status       | Notes                             |
+| ---------------------- | ------------ | --------------------------------- |
+| Valid existing account | NOT TESTABLE | Application not running           |
+| Invalid password       | PASS         | Backend verifies with bcrypt      |
+| Nonexistent account    | PASS         | Backend returns 401               |
+| Refresh after login    | BLOCKED      | LOAD-001 affects test             |
+| Logout                 | PASS         | Backend clears session and cookie |
+| Login again            | NOT TESTABLE | Application not running           |
 
 ### D. UI Tests
 
-| Test | Status | Notes |
-|-----|--------|-------|
-| Mobile | BLOCKED | NAV-001 CSS variable issue |
-| Desktop | PASS | Layout renders correctly |
-| Different viewport heights | NOT TESTABLE | Application not running |
-| Scrolling | NOT TESTABLE | Application not running |
-| Keyboard/input interaction | NOT TESTABLE | Application not running |
-| Navigation transitions | NOT TESTABLE | Application not running |
+| Test                       | Status       | Notes                      |
+| -------------------------- | ------------ | -------------------------- |
+| Mobile                     | BLOCKED      | NAV-001 CSS variable issue |
+| Desktop                    | PASS         | Layout renders correctly   |
+| Different viewport heights | NOT TESTABLE | Application not running    |
+| Scrolling                  | NOT TESTABLE | Application not running    |
+| Keyboard/input interaction | NOT TESTABLE | Application not running    |
+| Navigation transitions     | NOT TESTABLE | Application not running    |
 
 ### E. Database Tests
 
-| Test | Status | Notes |
-|-----|--------|-------|
-| Read | PASS | Repository pattern implemented |
-| Write | PASS | Repository pattern implemented |
-| Update | PASS | Repository pattern implemented |
-| Missing record | PASS | Returns null/404 |
-| Unauthorized access | PASS | authMiddleware protects routes |
+| Test                | Status | Notes                          |
+| ------------------- | ------ | ------------------------------ |
+| Read                | PASS   | Repository pattern implemented |
+| Write               | PASS   | Repository pattern implemented |
+| Update              | PASS   | Repository pattern implemented |
+| Missing record      | PASS   | Returns null/404               |
+| Unauthorized access | PASS   | authMiddleware protects routes |
 
 ---
 
 ## All Issues by Severity
 
 ### P0 - Critical / Application Unusable
+
 **None identified**
 
 ### P1 - Major Functional Problem
+
 - **LOAD-001:** Loading overlay shows for guest users (page.tsx)
 - **NAV-001:** CSS variable --surface undefined (globals.css)
 - **GUEST-001:** Guest mode unnecessary loading screen (page.tsx)
 - **AUTH-003:** AuthModal forceRefresh without loading feedback (AuthModal.tsx)
 
 ### P2 - Important UX/UI Problem
+
 - **AUTH-001:** Unnecessary 30-second polling (AuthContext.tsx)
 - **AUTH-002:** Initial session check failure preserves state (AuthContext.tsx)
 - **DB-001:** Migration status unclear (migrations/)
@@ -996,6 +1050,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **LS-002:** Frontend password validation mismatch (AuthModal.tsx)
 
 ### P3 - Minor Issue
+
 - **AUTH-004:** Fixed positioning mobile nav may overlap browser chrome (globals.css)
 - **DB-002:** Session validation loops through 100 sessions (auth.ts)
 - **DB-003:** password_hash allows NULL (migrations)
@@ -1007,6 +1062,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **SEC-003:** No rate limiting on auth routes (auth.ts)
 
 ### P4 - Cosmetic
+
 - **GUEST-002:** Guest conversation ID hardcoded (ChatInterface.tsx)
 - **GUEST-003:** Guest mode message in English (ChatInterface.tsx)
 - **NAV-003:** Mobile nav z-index may conflict (globals.css)
@@ -1023,30 +1079,35 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Primary Root Causes
 
 **1. CSS Variable --surface Undefined (NAV-001)**
+
 - **Root Cause:** CSS refactoring introduced `--surface` references but forgot to define the variable
 - **Impact:** Navigation bar and modals may render with incorrect background colors
 - **Evidence:** 9 references in globals.css, 0 definitions in :root
 - **Fix Complexity:** Low - add one line to CSS
 
 **2. Guest Mode Loading Screen (LOAD-001, GUEST-001)**
+
 - **Root Cause:** Loading overlay condition doesn't distinguish authenticated from guest users
 - **Impact:** Guest users see unnecessary loading screen on every refresh
 - **Evidence:** `{!initialized && ...}` checks initialization but not authentication
 - **Fix Complexity:** Low - add `&& isAuthenticated` to condition
 
 **3. Auth Polling (AUTH-001, LOAD-003, SEC-004)**
+
 - **Root Cause:** Demo code with 30-second setInterval left in production
 - **Impact:** Unnecessary network traffic, potential timing attack vector
 - **Evidence:** Comment states "for demo purposes"
 - **Fix Complexity:** Medium - requires alternative session validation strategy
 
 **4. Migration Status Unclear (DB-001)**
+
 - **Root Cause:** Migration runner exists but status tracking not documented
 - **Impact:** Unclear which migrations are applied to production
 - **Evidence:** 17 migration files, no status table or log
 - **Fix Complexity:** Low - run migration status and document
 
 **5. Password Validation Mismatch (LS-002)**
+
 - **Root Cause:** Frontend and backend validation not synchronized
 - **Impact:** Users can submit invalid passwords, confusing UX
 - **Evidence:** Frontend minLength={6}, backend requires 8
@@ -1057,28 +1118,33 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ## Recommended Repair Order
 
 ### Phase 1: Critical CSS Fixes (Immediate)
+
 1. **NAV-001:** Define `--surface` CSS variable in :root
 2. **LOAD-001:** Add `&& isAuthenticated` to loading overlay condition
 3. **GUEST-001:** Same as LOAD-001 (duplicate issue)
 
 ### Phase 2: Authentication Improvements (High Priority)
+
 4. **AUTH-003:** Add loading state to AuthModal during forceRefresh
 5. **AUTH-001:** Remove 30-second polling (implement event-driven refresh)
 6. **AUTH-002:** Improve session error handling with retry logic
 7. **LS-002:** Fix password validation mismatch (6 → 8)
 
 ### Phase 3: Security Hardening (Medium Priority)
+
 8. **SEC-001:** Rotate DATABASE_URL credentials, use environment variable
 9. **SEC-002:** Add validation for COOKIE_SECRET at startup
 10. **SEC-003:** Implement rate limiting on auth routes
 11. **SEC-004:** Addressed by AUTH-001 (remove polling)
 
 ### Phase 4: Database & Infrastructure (Medium Priority)
+
 12. **DB-001:** Document migration status
 13. **DB-002:** Evaluate session lookup performance (may be acceptable)
 14. **DB-003:** Add NOT NULL constraint to password_hash for new accounts
 
 ### Phase 5: UX/UI Polish (Low Priority)
+
 15. **LS-001:** Update auth modal design to aqua/water theme
 16. **LS-003:** Improve disabled state styling
 17. **NAV-002:** Add safe-area-inset for mobile nav
@@ -1087,6 +1153,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 20. **GUEST-003:** Translate guest mode message to Bengali
 
 ### Phase 6: Code Quality (Low Priority)
+
 21. **TS-001:** Move types.d.ts to proper location
 22. **RUN-001:** Improve AbortController logic
 23. **RUN-002:** Increase AI service timeout
@@ -1098,24 +1165,29 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ## Files That Must Be Modified
 
 ### Critical (Phase 1)
+
 1. **apps/web/app/globals.css** - Define `--surface` variable
 2. **apps/web/app/page.tsx** - Fix loading overlay condition
 
 ### High Priority (Phase 2)
+
 3. **apps/web/app/components/AuthModal.tsx** - Add loading state
 4. **apps/web/app/components/AuthContext.tsx** - Remove polling, improve error handling
 5. **apps/web/app/components/AuthModal.tsx** - Fix password validation
 
 ### Medium Priority (Phase 3)
+
 6. **.env** - Rotate DATABASE_URL (manual operation)
 7. **apps/api/src/app.ts** - Add COOKIE_SECRET validation
 8. **apps/api/src/routes/auth.ts** - Add rate limiting
 
 ### Medium Priority (Phase 4)
+
 9. **packages/database-core/** - Document migration status
 10. **packages/database-core/migrations/** - Add constraint migration
 
 ### Low Priority (Phase 5-6)
+
 11. **apps/web/app/globals.css** - Multiple CSS updates
 12. **apps/web/app/components/ChatInterface.tsx** - Guest conversation IDs
 13. **apps/web/tsconfig.json** - Remove types.d.ts from include
@@ -1126,12 +1198,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ## Files That Must NOT Be Modified
 
 ### Database Schema (No Changes Without Migration)
+
 - **packages/database-core/migrations/001_bootstrap.sql** - No changes
 - **packages/database-core/migrations/002_core_identity.sql** - No changes
 - **packages/database-core/migrations/004_conversations_messages.sql** - No changes
 - **All other migration files** - No changes
 
 ### Core Architecture (Stable)
+
 - **apps/api/src/server.ts** - No changes
 - **apps/api/src/app.ts** - Only COOKIE_SECRET validation
 - **apps/web/app/layout.tsx** - Already modified, no further changes needed
@@ -1139,6 +1213,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **packages/database-core/src/postgres-client.ts** - No changes
 
 ### Already Fixed (Do Not Revert)
+
 - **apps/web/app/components/ChatInterface.tsx** - setTimeout removal already done
 - **apps/web/app/components/ProfileEdit.tsx** - Opacity fix already done
 - **apps/web/app/components/AuthContext.tsx** - forceRefresh already added
@@ -1150,12 +1225,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Optional Changes (Not Required for Operation)
 
 **1. Migration Status Documentation (DB-001)**
+
 - **Type:** Documentation only
 - **Action:** Run migration status, document which migrations are applied
 - **Schema Change:** None
 - **Risk:** None
 
 **2. Session Lookup Performance (DB-002)**
+
 - **Type:** Schema optimization (optional)
 - **Action:** Evaluate if current performance is acceptable
 - **Schema Change:** Would require adding indexed column
@@ -1163,6 +1240,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - **Recommendation:** Defer - current implementation acceptable for scale
 
 **3. Password Hash Constraint (DB-003)**
+
 - **Type:** Data integrity improvement
 - **Action:** Add NOT NULL constraint for new accounts
 - **Schema Change:** `ALTER TABLE nexus.accounts ALTER COLUMN password_hash SET NOT NULL`
@@ -1174,16 +1252,19 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ## Regression Risks
 
 ### High Risk Changes
+
 - **DB-002:** Session lookup schema change - breaks existing sessions
 - **LS-001:** Global accent color change - affects entire UI
 - **AUTH-001:** Remove polling - may delay session expiry detection
 
 ### Medium Risk Changes
+
 - **AUTH-002:** Session error handling - may cause UI flicker
 - **SEC-002:** COOKIE_SECRET validation - requires environment variable setup
 - **SEC-003:** Rate limiting - may affect legitimate users
 
 ### Low Risk Changes
+
 - **NAV-001:** Define CSS variable - pure improvement
 - **LOAD-001:** Loading overlay condition - pure improvement
 - **LS-002:** Password validation - pure improvement
@@ -1196,6 +1277,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Audit Status: COMPLETE
 
 **Coverage:**
+
 - ✓ All source directories inspected
 - ✓ All application pages reviewed
 - ✓ All components audited
@@ -1226,6 +1308,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Project Health: PARTIALLY WORKING
 
 **Functional Areas:**
+
 - Authentication: WORKING (with polling inefficiency)
 - Guest Mode: WORKING (with unnecessary loading)
 - Chat: WORKING (with guest ID limitation)
@@ -1237,6 +1320,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 - Export: NOT IMPLEMENTED
 
 **Technical Areas:**
+
 - TypeScript: PASS (no errors)
 - Build: PASS (assumed based on typecheck)
 - API: WORKING
@@ -1269,20 +1353,14 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 The NexusAI project is in a **PARTIALLY WORKING** state post-restoration. The core functionality operates correctly, but several regressions and inconsistencies exist that should be addressed:
 
 **Immediate Actions Required:**
+
 1. Define the missing `--surface` CSS variable to fix navigation styling
 2. Fix the guest mode loading overlay condition to improve UX
 3. Commit the uncompleted local changes as they represent legitimate fixes
 
-**Short-Term Improvements:**
-4. Remove the 30-second authentication polling
-5. Add loading feedback to AuthModal
-6. Fix password validation mismatch
-7. Rotate exposed database credentials
+**Short-Term Improvements:** 4. Remove the 30-second authentication polling 5. Add loading feedback to AuthModal 6. Fix password validation mismatch 7. Rotate exposed database credentials
 
-**Long-Term Improvements:**
-8. Document migration status
-9. Implement rate limiting on auth routes
-10. Improve session lookup performance (if needed)
+**Long-Term Improvements:** 8. Document migration status 9. Implement rate limiting on auth routes 10. Improve session lookup performance (if needed)
 
 The application is **NOT production-ready** due to security concerns (exposed credentials, no rate limiting) and UX issues (guest mode loading, navigation styling). However, the core architecture is sound and the issues are well-understood with clear remediation paths.
 

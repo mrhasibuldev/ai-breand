@@ -23,6 +23,7 @@ The Profile Picture Upload was failing with 401 Unauthorized error due to a host
 **Status**: Failed
 
 **Browser Console**:
+
 ```
 lib/avatar-service.ts:45 Upload failed: Error: Unauthorized
 app/components/ProfileEdit.tsx:51 async*handleFileSelect
@@ -39,16 +40,19 @@ app/components/ProfileEdit.tsx:51 async*handleFileSelect
 ### Request Comparison
 
 **Successful Requests** (200 OK):
+
 - POST http://localhost:4000/api/v1/conversations
 - POST http://localhost:4000/api/v1/ai/chat
 - POST http://localhost:4000/api/v1/conversations/.../messages
 
 **Failed Request** (401 Unauthorized):
+
 - POST http://127.0.0.1:4000/api/storage/avatar
 
 ### Hostname Analysis
 
 **Why It Failed**:
+
 1. User logs in via `localhost:4000` → Browser sets `nexus_session` cookie for `localhost` domain
 2. Avatar upload uses `127.0.0.1:4000` → Browser does NOT send cookie (cookie scoped to `localhost`)
 3. Backend receives no session cookie → Returns 401 Unauthorized
@@ -57,6 +61,7 @@ app/components/ProfileEdit.tsx:51 async*handleFileSelect
 ### Code Analysis
 
 **File**: `apps/web/lib/avatar-service.ts` line 13
+
 ```typescript
 // BEFORE (WRONG):
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
@@ -66,6 +71,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ```
 
 **Other API Clients** (using correct hostname):
+
 - `apps/web/lib/api-client.ts`: `http://localhost:4000`
 - `apps/web/lib/backend-profile.ts`: `http://localhost:4000`
 - `apps/web/lib/backend-auth.ts`: `http://localhost:4000`
@@ -98,6 +104,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ### Cookie Configuration
 
 **Cookie Attributes** (from backend):
+
 - Name: `nexus_session`
 - Domain: Not set (defaults to current hostname)
 - Path: `/`
@@ -106,6 +113,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 - HttpOnly: `true`
 
 **Cookie Scoping**:
+
 - When set via `localhost:4000`, cookie is scoped to `localhost`
 - Browser sends cookie to `localhost` but NOT to `127.0.0.1`
 - This is standard browser security behavior
@@ -113,6 +121,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ### Authentication Flow
 
 **After Fix**:
+
 1. User logs in via `localhost:4000` → Cookie set for `localhost`
 2. Avatar upload uses `localhost:4000` → Browser sends cookie
 3. Backend receives cookie → Session validated → Upload succeeds ✅
@@ -122,6 +131,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ## Neon Storage Verification
 
 **Storage Configuration** (unchanged):
+
 - Provider: Neon Object Storage
 - Endpoint: https://br-round-thunder-b4sivnc5.storage.c-6.us-east-2.aws.neon.tech
 - Bucket: `upload`
@@ -136,6 +146,7 @@ Frontend → Backend Avatar API → Session Validation → Neon Object Storage �
 ## PostgreSQL Verification
 
 **Schema**: `nexus.user_profiles`
+
 - Column: `avatar_storage_path` varchar(500)
 - Update Query: ✅ Correct
 - Transaction: ✅ Non-blocking (continues even if DB update fails)
@@ -166,12 +177,14 @@ After fix, user must:
 ## Security Considerations
 
 **No Security Weakness Introduced**:
+
 - Authentication still required ✅
 - Session validation still enforced ✅
 - Cookie scope still enforced by browser ✅
 - No bypass of security ✅
 
 **Improvement**:
+
 - Consistent hostname across all API requests ✅
 - Environment variable support for production ✅
 

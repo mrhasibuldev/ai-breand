@@ -9,19 +9,19 @@
 
 ## 1. Dataset Inventory (verified by filesystem scan + tokenizer-based token estimates)
 
-| Corpus | Path | Size | Est. tokens | Language reality |
-|---|---|---|---|---|
-| Phase-7 combined corpus | `data/experimental/phase7/tokenizer_corpus/corpus_combined.txt` | 11.08 MB | ~3.23 M | **99.97% English**; Bengali = 31 lines / 3,066 Unicode chars (0.03%); 8.8% exact-duplicate lines |
-| Phase-9 expanded corpus | `data/experimental/phase9/curated/corpus_expanded.txt` | 10.98 MB | ~3.29 M | Same profile: English Wikipedia-style text + 31 Bengali lines; 0% dup lines |
-| Phase-9.2 combined corpus | `data/experimental/phase9_2/corpus/combined.txt` | 0.19 MB | ~0.04 M | Bengali chat/SFT texts (726 bn + 1111 en + 14 mixed per manifest) |
-| Phase-9.2 bengali.txt | same dir | 0.06 MB | ~0.01 M | Bengali only — **tiny** |
-| Phase-8 train.txt | `data/experimental/phase8/data/train.txt` | 0.97 MB | ~0.28 M | Legacy experiment data |
-| Dolly-15k (cleaned) | `data/collected/cleaned/dolly/` | 12.85 MB | ~1.5 M words | Instruction data — SFT asset, not pretraining corpus. License CC BY-SA 3.0 (conditional, attribution+share-alike) |
-| GSM8K (cleaned) | `data/collected/cleaned/gsm8k/` | 4.92 MB | 8,792 records | Math reasoning — SFT/eval asset. MIT |
-| Alpaca | `data/collected/small_datasets/alpaca_data.json` | 23.03 MB | ~52k records | Instruction data. License needs review (Alpaca is CC BY-NC 4.0 — non-commercial) |
-| Wikipedia scrape | `data/collected/wikipedia/` | ~9 KB total | ~1,380 words | Negligible; 6/11 Bengali titles failed |
-| Staging: love_emotion | `data/staging/love_emotion/` | ~40 KB | negligible | BN/EN/BN-Latn emotion pairs — SFT asset |
-| `knowledge/` | `packages/ai-core/knowledge/` | ~0.2 MB | — | **PRIVATE — excluded from any training corpus** |
+| Corpus                    | Path                                                            | Size        | Est. tokens   | Language reality                                                                                                  |
+| ------------------------- | --------------------------------------------------------------- | ----------- | ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Phase-7 combined corpus   | `data/experimental/phase7/tokenizer_corpus/corpus_combined.txt` | 11.08 MB    | ~3.23 M       | **99.97% English**; Bengali = 31 lines / 3,066 Unicode chars (0.03%); 8.8% exact-duplicate lines                  |
+| Phase-9 expanded corpus   | `data/experimental/phase9/curated/corpus_expanded.txt`          | 10.98 MB    | ~3.29 M       | Same profile: English Wikipedia-style text + 31 Bengali lines; 0% dup lines                                       |
+| Phase-9.2 combined corpus | `data/experimental/phase9_2/corpus/combined.txt`                | 0.19 MB     | ~0.04 M       | Bengali chat/SFT texts (726 bn + 1111 en + 14 mixed per manifest)                                                 |
+| Phase-9.2 bengali.txt     | same dir                                                        | 0.06 MB     | ~0.01 M       | Bengali only — **tiny**                                                                                           |
+| Phase-8 train.txt         | `data/experimental/phase8/data/train.txt`                       | 0.97 MB     | ~0.28 M       | Legacy experiment data                                                                                            |
+| Dolly-15k (cleaned)       | `data/collected/cleaned/dolly/`                                 | 12.85 MB    | ~1.5 M words  | Instruction data — SFT asset, not pretraining corpus. License CC BY-SA 3.0 (conditional, attribution+share-alike) |
+| GSM8K (cleaned)           | `data/collected/cleaned/gsm8k/`                                 | 4.92 MB     | 8,792 records | Math reasoning — SFT/eval asset. MIT                                                                              |
+| Alpaca                    | `data/collected/small_datasets/alpaca_data.json`                | 23.03 MB    | ~52k records  | Instruction data. License needs review (Alpaca is CC BY-NC 4.0 — non-commercial)                                  |
+| Wikipedia scrape          | `data/collected/wikipedia/`                                     | ~9 KB total | ~1,380 words  | Negligible; 6/11 Bengali titles failed                                                                            |
+| Staging: love_emotion     | `data/staging/love_emotion/`                                    | ~40 KB      | negligible    | BN/EN/BN-Latn emotion pairs — SFT asset                                                                           |
+| `knowledge/`              | `packages/ai-core/knowledge/`                                   | ~0.2 MB     | —             | **PRIVATE — excluded from any training corpus**                                                                   |
 
 **Banglish:** effectively zero dedicated text (14–19 "mixed" lines in manifests; no romanized-Bengali corpus found).
 
@@ -32,7 +32,7 @@ Evidence:
 - **Total usable pretraining text ≈ 3.2–3.3 M tokens** (phase-7/9 corpora overlap heavily — they are near-duplicates of each other, not additive).
 - Chinchilla-style target for 8.8 M params ≈ **~176 M tokens** → current corpus is **~2%** of optimal, **~0.37 tokens/param**.
 - **Bengali share ≈ 0.03%** of the large corpus. A Bengali-first companion model cannot learn Bengali from this.
-- The corpus *is* sufficient for a **pipeline-validation run** (Stage-0: verify end-to-end training, checkpointing, resume, throughput on real data) — explicitly NOT for capability.
+- The corpus _is_ sufficient for a **pipeline-validation run** (Stage-0: verify end-to-end training, checkpointing, resume, throughput on real data) — explicitly NOT for capability.
 
 ### Critical data-pipeline inefficiency (verified in `core01/dataset.py`)
 
@@ -47,6 +47,7 @@ Evidence:
 ## 4. Training Pipeline Readiness: **MOSTLY READY, gaps listed**
 
 Verified present (`core01/training.py`, `dataset.py`):
+
 - AdamW + linear-warmup LambdaLR, grad clipping config, label smoothing n/a.
 - FP32 / FP16-AMP+GradScaler / BF16-with-fallback (`resolve_amp_dtype`), `resolve_device` CPU fallback.
 - Gradient accumulation with **mathematically correct partial-group averaging** (Phase 4.2.2 fix, tested).
@@ -55,6 +56,7 @@ Verified present (`core01/training.py`, `dataset.py`):
 - Response-only loss masking for SFT (verified vs manual reference).
 
 Gaps:
+
 1. **No top-level `train()` orchestrator** — `PretrainingEngine` exposes `train_epoch`/`evaluate`/`save`/`load`; a driver script must wire dataset→loader→engine. (Missing component, not a bug.)
 2. **No packed-sequence loader** (see §2) — needs new code before real runs.
 3. **LR schedule = warmup only, no decay** — acceptable for a short stage-0 run; add cosine/linear decay before long runs.
@@ -66,22 +68,23 @@ Gaps:
 **Recommendation: use ONE T4 (`cuda:0`), not both.** Multi-GPU is not implemented; do not assume x2.
 
 VRAM estimate (8.8 M model — tiny):
+
 - Weights+grads+AdamW ≈ ~160 MB. Activations dominate.
 - batch 32 × seq 512, fp16 autocast: activations ≈ ~0.5–1.5 GB → **far below 16 GB**.
 
 Suggested Stage-0 config (safe starting point, owner-tunable):
 
-| Param | Value | Rationale |
-|---|---|---|
-| device | `cuda` (single GPU) | DDP not implemented |
-| precision | `fp16` | T4 has no BF16 (sm_75); `resolve_amp_dtype` auto-falls-back anyway |
-| batch_size | 32 | micro-batch |
-| gradient_accumulation_steps | 1–2 | effective batch 32–64 seqs |
-| max_len | 512 | config default; corpus lines are short so real seqs mostly padded (see §2) |
-| learning_rate | 3e-4 (config default) | standard for this scale; short run tolerant |
-| warmup_steps | 100–500 | config default 100 |
-| checkpoint_interval_steps | 250–500 | ~150–200 MB per ckpt (model+optimizer+RNG) |
-| epochs | 1–3 on 3.2 M-token corpus ≈ 200–600 steps/epoch | will overfit — that is expected for stage-0 |
+| Param                       | Value                                           | Rationale                                                                  |
+| --------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| device                      | `cuda` (single GPU)                             | DDP not implemented                                                        |
+| precision                   | `fp16`                                          | T4 has no BF16 (sm_75); `resolve_amp_dtype` auto-falls-back anyway         |
+| batch_size                  | 32                                              | micro-batch                                                                |
+| gradient_accumulation_steps | 1–2                                             | effective batch 32–64 seqs                                                 |
+| max_len                     | 512                                             | config default; corpus lines are short so real seqs mostly padded (see §2) |
+| learning_rate               | 3e-4 (config default)                           | standard for this scale; short run tolerant                                |
+| warmup_steps                | 100–500                                         | config default 100                                                         |
+| checkpoint_interval_steps   | 250–500                                         | ~150–200 MB per ckpt (model+optimizer+RNG)                                 |
+| epochs                      | 1–3 on 3.2 M-token corpus ≈ 200–600 steps/epoch | will overfit — that is expected for stage-0                                |
 
 Throughput estimate: T4 fp16 ≈ 65 TFLOPS; ~53 MFLOP/token fwd+bwd → theoretical ceiling ~1M tok/s, realistic small-model MFU 10–30% → **~50k–200k tok/s**. The entire 3.2 M-token corpus ≈ **under ~1 minute/epoch** compute-wise; data loading (per-line tokenization) will dominate wall-clock. Expect step-time of tens of ms.
 

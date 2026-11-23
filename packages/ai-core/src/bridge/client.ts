@@ -12,10 +12,7 @@ import {
   OrchestratorRequest,
   OrchestratorResponse,
 } from './types.js';
-import {
-  BRAIN_SERVICE_CONFIG,
-  ENDPOINTS,
-} from './config.js';
+import { BRAIN_SERVICE_CONFIG, ENDPOINTS } from './config.js';
 import {
   BrainServiceError,
   ServiceUnavailableError,
@@ -41,13 +38,10 @@ export class BrainServiceClient {
    */
   async healthCheck(): Promise<HealthResponse> {
     try {
-      const response = await this.fetchWithTimeout(
-        `${this.baseUrl}${ENDPOINTS.health}`,
-        {
-          method: 'GET',
-          headers: { 'Content-Type': 'application/json' },
-        }
-      );
+      const response = await this.fetchWithTimeout(`${this.baseUrl}${ENDPOINTS.health}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      });
 
       if (!response.ok) {
         throw new ServiceUnavailableError(`Health check failed: ${response.status}`);
@@ -65,13 +59,10 @@ export class BrainServiceClient {
    */
   async getModelStatus(): Promise<ModelStatus> {
     try {
-      const response = await this.fetchWithTimeout(
-        `${this.baseUrl}${ENDPOINTS.modelStatus}`,
-        {
-          method: 'GET',
-          headers: { 'Content-Type': 'application/json' },
-        }
-      );
+      const response = await this.fetchWithTimeout(`${this.baseUrl}${ENDPOINTS.modelStatus}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      });
 
       if (!response.ok) {
         throw new Error(`Model status check failed: ${response.status}`);
@@ -91,25 +82,22 @@ export class BrainServiceClient {
     this.validateInferenceRequest(request);
 
     try {
-      const response = await this.fetchWithTimeout(
-        `${this.baseUrl}${ENDPOINTS.inference}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(request),
-        }
-      );
+      const response = await this.fetchWithTimeout(`${this.baseUrl}${ENDPOINTS.inference}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ detail: 'Unknown error' }));
         throw new InferenceError(
           errorData.detail || `Inference failed: ${response.status}`,
-          errorData
+          errorData,
         );
       }
 
       const data = await response.json();
-      
+
       // Validate response
       if (!data.response || data.response.trim() === '') {
         throw new InferenceError('Model generated empty response');
@@ -137,30 +125,27 @@ export class BrainServiceClient {
 
     if (request.message.length > BRAIN_SERVICE_CONFIG.maxMessageLength) {
       throw new ValidationError(
-        `Message too long (max ${BRAIN_SERVICE_CONFIG.maxMessageLength} characters)`
+        `Message too long (max ${BRAIN_SERVICE_CONFIG.maxMessageLength} characters)`,
       );
     }
 
     try {
-      const response = await this.fetchWithTimeout(
-        `${this.baseUrl}${ENDPOINTS.orchestrate}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(request),
-        }
-      );
+      const response = await this.fetchWithTimeout(`${this.baseUrl}${ENDPOINTS.orchestrate}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ detail: 'Unknown error' }));
         throw new InferenceError(
           errorData.detail || `Orchestration failed: ${response.status}`,
-          errorData
+          errorData,
         );
       }
 
       const data = await response.json();
-      
+
       // Validate response
       if (!data.response || data.response.trim() === '') {
         throw new InferenceError('Model generated empty response');
@@ -187,7 +172,7 @@ export class BrainServiceClient {
 
     if (request.message.length > BRAIN_SERVICE_CONFIG.maxMessageLength) {
       throw new ValidationError(
-        `Message too long (max ${BRAIN_SERVICE_CONFIG.maxMessageLength} characters)`
+        `Message too long (max ${BRAIN_SERVICE_CONFIG.maxMessageLength} characters)`,
       );
     }
 
@@ -203,10 +188,7 @@ export class BrainServiceClient {
   /**
    * Fetch with timeout
    */
-  private async fetchWithTimeout(
-    url: string,
-    options: RequestInit
-  ): Promise<Response> {
+  private async fetchWithTimeout(url: string, options: RequestInit): Promise<Response> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 

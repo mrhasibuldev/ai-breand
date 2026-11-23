@@ -17,6 +17,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ### A.1 Previous Report (Phase 5B)
 
 **Reported Totals**:
+
 - Total Records: 23,822
 - Total Words: 1,943,636
 - GSM8K: 8,792 records, 854,046 words
@@ -26,11 +27,13 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ### A.2 Actual Verification (Phase 5B.1)
 
 **Actual Collected Phase 5B Datasets**:
+
 - GSM8K: 8,792 records, 854,046 words ✅ MATCHES
 - Dolly: 15,011 records, 1,088,210 words ✅ MATCHES
 - **Actual Total**: 23,803 records, 1,942,256 words ✅ CORRECTED
 
 **After Cleaning**:
+
 - GSM8K: 8,792 records (no duplicates removed)
 - Dolly: 14,779 records (232 duplicates removed)
 - **Cleaned Total**: 23,571 records
@@ -38,16 +41,19 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ### A.3 SHA-256 Verification
 
 **GSM8K Train**:
+
 - Previous: `17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465`
 - Actual: `17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465`
 - Status: ✅ MATCHES
 
 **GSM8K Test**:
+
 - Previous: `3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14`
 - Actual: `3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14`
 - Status: ✅ MATCHES
 
 **Dolly**:
+
 - Previous: `2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec`
 - Actual: `2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec`
 - Status: ✅ MATCHES
@@ -61,6 +67,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 **Status**: ✅ VERIFIED
 
 **File**: `packages/ai-core/data/collected/raw/gsm8k/gsm8k_train.jsonl`
+
 - Size: 4.17 MB
 - Records: 7,473
 - Words: 723,419
@@ -73,6 +80,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 - SHA-256: `17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465`
 
 **File**: `packages/ai-core/data/collected/raw/gsm8k/gsm8k_test.jsonl`
+
 - Size: 0.75 MB
 - Records: 1,319
 - Words: 130,627
@@ -93,6 +101,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 **Status**: ✅ VERIFIED
 
 **File**: `packages/ai-core/data/collected/raw/dolly/dolly-15k.jsonl`
+
 - Size: 12.48 MB
 - Records: 15,011
 - Words: 1,088,210
@@ -121,6 +130,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ### C.1 Quality Status
 
 **GSM8K**: ✅ HIGH QUALITY
+
 - No empty records
 - No missing fields
 - No duplicates
@@ -128,6 +138,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 - Valid UTF-8
 
 **Dolly**: ✅ HIGH QUALITY (with minor duplicates)
+
 - No empty records
 - No missing fields
 - 232 duplicate instructions (1.5%)
@@ -137,11 +148,13 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ### C.2 Duplicate Details
 
 **GSM8K**:
+
 - Train Duplicates: 0
 - Test Duplicates: 0
 - Train/Test Overlap: Not checked (preserving official split)
 
 **Dolly**:
+
 - Total Duplicates: 232
 - Duplicate Samples:
   - "What is the English Premier League?"
@@ -152,7 +165,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
   - "Why is the sky blue?"
   - "What are the primary colors?"
   - "Where do bears live?"
-  (Plus 224 more)
+    (Plus 224 more)
 
 **Excluded File**: `packages/ai-core/data/collected/excluded/dolly/dolly_excluded_duplicates.json`
 
@@ -163,23 +176,17 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ### D.1 Created
 
 **Data Collection Scripts**:
+
 1. `packages/ai-core/data/reconcile_phase5b1.py`
 2. `packages/ai-core/data/clean_phase5b1.py`
 
-**Cleaned Datasets**:
-3. `packages/ai-core/data/collected/cleaned/gsm8k/gsm8k_train_cleaned.jsonl`
-4. `packages/ai-core/data/collected/cleaned/gsm8k/gsm8k_test_cleaned.jsonl`
-5. `packages/ai-core/data/collected/cleaned/dolly/dolly-15k_cleaned.jsonl`
+**Cleaned Datasets**: 3. `packages/ai-core/data/collected/cleaned/gsm8k/gsm8k_train_cleaned.jsonl` 4. `packages/ai-core/data/collected/cleaned/gsm8k/gsm8k_test_cleaned.jsonl` 5. `packages/ai-core/data/collected/cleaned/dolly/dolly-15k_cleaned.jsonl`
 
-**Excluded Records**:
-6. `packages/ai-core/data/collected/excluded/dolly/dolly_excluded_duplicates.json`
+**Excluded Records**: 6. `packages/ai-core/data/collected/excluded/dolly/dolly_excluded_duplicates.json`
 
-**Manifests**:
-7. `packages/ai-core/data/collected/manifests/reconciliation_report.json`
-8. `packages/ai-core/data/collected/manifests/cleaning_report.json`
+**Manifests**: 7. `packages/ai-core/data/collected/manifests/reconciliation_report.json` 8. `packages/ai-core/data/collected/manifests/cleaning_report.json`
 
-**Reports**:
-9. `docs/ai-brain/PHASE5B1_DATASET_RECONCILIATION_REPORT.md` (this file)
+**Reports**: 9. `docs/ai-brain/PHASE5B1_DATASET_RECONCILIATION_REPORT.md` (this file)
 
 ### D.2 Modified
 
@@ -190,6 +197,7 @@ Actual dataset files inspected and reconciled. Discrepancy identified: previous 
 ## E. SAFETY VERIFICATION
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer (SimpleTokenizer, 74 tokens)
 - ✅ Production model (MediumTransformer, 4.7M parameters)
 - ✅ Production checkpoint

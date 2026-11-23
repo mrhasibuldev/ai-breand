@@ -147,20 +147,20 @@ The UI may hide an action, but only the server-side authorization decision is au
 
 This is the minimum logical baseline for architecture. Staffing, role naming, break-glass approvers, and exact scope identifiers require explicit approval.
 
-| Capability | Guest | User (own account) | Support | Admin | Security admin | Worker/service |
-| --- | --- | --- | --- | --- | --- | --- |
-| Public policy/health | Read public/health | Read | Read | Read | Read | Read |
-| Guest demo | Create/use own ephemeral demo | No | No | No | No | Execute bounded worker path |
-| Own profile/wellness/preferences | No | Read/write own | No by default | No by default | Break-glass only | Scoped service operation |
-| Own goals/plans/tasks/check-ins/reminders | No | Read/write own | No by default | No by default | Break-glass only | Execute approved job scope |
-| Own conversations/messages | Ephemeral only | Read/write own | No by default | No by default | Break-glass only | No raw content by default |
-| Own memory/consent | No durable memory | Read/write own with consent | No by default | No by default | Break-glass only | Lifecycle/index scope without plaintext by default |
-| Own export/deletion | No | Request/read own status | No default initiation | Controlled support action only | Approve/execute privileged path | Execute scoped lifecycle job |
-| Account status/support signals | No | Read own | Read scoped metadata | Read scoped metadata | Read/audit all approved | Read job scope |
-| Audit/security events | No | Read safe own projections | Read assigned scoped events | Read operational scope | Read security scope | Write assigned events |
-| User role/credential changes | No | Own approved path | No | Controlled admin path | Approve/execute privileged path | No |
-| Policy/configuration | No | No | No | Operational config only | Security/policy config with separation | Read versioned config |
-| Database/backups/secrets | No | No | No | No direct access | Controlled recovery only | Narrow service identity |
+| Capability                                | Guest                         | User (own account)          | Support                     | Admin                          | Security admin                         | Worker/service                                     |
+| ----------------------------------------- | ----------------------------- | --------------------------- | --------------------------- | ------------------------------ | -------------------------------------- | -------------------------------------------------- |
+| Public policy/health                      | Read public/health            | Read                        | Read                        | Read                           | Read                                   | Read                                               |
+| Guest demo                                | Create/use own ephemeral demo | No                          | No                          | No                             | No                                     | Execute bounded worker path                        |
+| Own profile/wellness/preferences          | No                            | Read/write own              | No by default               | No by default                  | Break-glass only                       | Scoped service operation                           |
+| Own goals/plans/tasks/check-ins/reminders | No                            | Read/write own              | No by default               | No by default                  | Break-glass only                       | Execute approved job scope                         |
+| Own conversations/messages                | Ephemeral only                | Read/write own              | No by default               | No by default                  | Break-glass only                       | No raw content by default                          |
+| Own memory/consent                        | No durable memory             | Read/write own with consent | No by default               | No by default                  | Break-glass only                       | Lifecycle/index scope without plaintext by default |
+| Own export/deletion                       | No                            | Request/read own status     | No default initiation       | Controlled support action only | Approve/execute privileged path        | Execute scoped lifecycle job                       |
+| Account status/support signals            | No                            | Read own                    | Read scoped metadata        | Read scoped metadata           | Read/audit all approved                | Read job scope                                     |
+| Audit/security events                     | No                            | Read safe own projections   | Read assigned scoped events | Read operational scope         | Read security scope                    | Write assigned events                              |
+| User role/credential changes              | No                            | Own approved path           | No                          | Controlled admin path          | Approve/execute privileged path        | No                                                 |
+| Policy/configuration                      | No                            | No                          | No                          | Operational config only        | Security/policy config with separation | Read versioned config                              |
+| Database/backups/secrets                  | No                            | No                          | No                          | No direct access               | Controlled recovery only               | Narrow service identity                            |
 
 Support/admin access to private chat or memory is not granted by this matrix. Exact role hierarchy and break-glass procedure remain TBD.
 

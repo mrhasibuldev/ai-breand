@@ -17,6 +17,7 @@ Data quality verification and cleaning completed. All datasets high quality. Dol
 ### A.1 GSM8K
 
 **Quality Metrics**:
+
 - Empty Records: 0
 - Missing Fields: 0
 - Invalid JSON: 0
@@ -30,6 +31,7 @@ Data quality verification and cleaning completed. All datasets high quality. Dol
 ### A.2 Dolly
 
 **Quality Metrics**:
+
 - Empty Records: 0
 - Missing Fields: 0
 - Invalid JSON: 0
@@ -39,6 +41,7 @@ Data quality verification and cleaning completed. All datasets high quality. Dol
 **Status**: ✅ HIGH QUALITY (after duplicate removal)
 
 **Cleaning**: 232 duplicate instructions removed
+
 - Original: 15,011 records
 - Cleaned: 14,779 records
 - Excluded: 232 records
@@ -50,11 +53,13 @@ Data quality verification and cleaning completed. All datasets high quality. Dol
 ### B.1 Files Created
 
 **Cleaned Datasets**:
+
 - `collected/cleaned/gsm8k/gsm8k_train_cleaned.jsonl` (7,473 records)
 - `collected/cleaned/gsm8k/gsm8k_test_cleaned.jsonl` (1,319 records)
 - `collected/cleaned/dolly/dolly-15k_cleaned.jsonl` (14,779 records)
 
 **Excluded Records**:
+
 - `collected/excluded/dolly/dolly_excluded_duplicates.json` (232 records)
 
 ### B.2 Cleaning Manifest

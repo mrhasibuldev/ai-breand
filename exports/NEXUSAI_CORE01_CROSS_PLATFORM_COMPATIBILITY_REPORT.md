@@ -12,27 +12,27 @@
 
 ## 2. VERIFIED FACTS
 
-| Check | Result | Evidence |
-|---|---|---|
-| Param count | **8,842,560 — exact match** | diagnostic on extracted zip: PASS |
-| Tokenizer load | vocab=8000, specials 0/1/2/3 | PASS |
-| Imports self-contained | only torch/numpy/sentencepiece/stdlib + intra-package | grep audit |
-| Hardcoded paths in package | **none** — `create_default_tokenizer` uses package-relative path; `sys.path` bootstrap is relative | grep audit |
-| Zip integrity | extracts cleanly, 13 files, no pycache | verified |
-| CPU diagnostic | **13/13 PASS** on extracted copy | actual run |
-| CPU forward/backward | loss finite, grads computed, no weight update | PASS |
-| AMP resolution logic | fp32/fp16/bf16 → correct dtype/None on CPU | PASS |
-| SFT gate | `validate_pretrained_checkpoint` present in packaged training.py | code present |
+| Check                      | Result                                                                                             | Evidence                          |
+| -------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Param count                | **8,842,560 — exact match**                                                                        | diagnostic on extracted zip: PASS |
+| Tokenizer load             | vocab=8000, specials 0/1/2/3                                                                       | PASS                              |
+| Imports self-contained     | only torch/numpy/sentencepiece/stdlib + intra-package                                              | grep audit                        |
+| Hardcoded paths in package | **none** — `create_default_tokenizer` uses package-relative path; `sys.path` bootstrap is relative | grep audit                        |
+| Zip integrity              | extracts cleanly, 13 files, no pycache                                                             | verified                          |
+| CPU diagnostic             | **13/13 PASS** on extracted copy                                                                   | actual run                        |
+| CPU forward/backward       | loss finite, grads computed, no weight update                                                      | PASS                              |
+| AMP resolution logic       | fp32/fp16/bf16 → correct dtype/None on CPU                                                         | PASS                              |
+| SFT gate                   | `validate_pretrained_checkpoint` present in packaged training.py                                   | code present                      |
 
 ## 3. GPU COMPATIBILITY — VERIFIED vs NOT TESTED
 
-| Platform | Status |
-|---|---|
-| Kaggle T4 FP16+GradScaler | **NOT TESTED** — code path correct-by-design, needs notebook run |
-| Kaggle T4 BF16 | NOT TESTED — expected unsupported (Turing) → auto fp16 fallback by `is_bf16_supported()` |
-| Local NVIDIA GPU | NOT TESTED — no CUDA device on this machine |
-| Future GPU server | NOT TESTED — same code, device-agnostic |
-| CPU fallback | **TESTED — works** |
+| Platform                  | Status                                                                                   |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| Kaggle T4 FP16+GradScaler | **NOT TESTED** — code path correct-by-design, needs notebook run                         |
+| Kaggle T4 BF16            | NOT TESTED — expected unsupported (Turing) → auto fp16 fallback by `is_bf16_supported()` |
+| Local NVIDIA GPU          | NOT TESTED — no CUDA device on this machine                                              |
+| Future GPU server         | NOT TESTED — same code, device-agnostic                                                  |
+| CPU fallback              | **TESTED — works**                                                                       |
 
 **Honest statement**: Kaggle/CUDA compatibility is code-verified only. The packaged diagnostic script + notebook must be run on the actual GPU to claim hardware verification.
 
@@ -46,6 +46,7 @@
 ## 5. FUTURE GPU MIGRATION
 
 **No code changes required** to move from Kaggle → local NVIDIA → future server:
+
 - Same zip, same architecture, same tokenizer.
 - Only env differences: PyTorch CUDA build, driver, `device`/`precision` config values.
 - Checkpoints are plain `.pt` dicts — load anywhere.

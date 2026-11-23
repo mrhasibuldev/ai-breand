@@ -25,6 +25,7 @@
 #### SmallTransformer (`packages/ai-core/neural/small_transformer.py`)
 
 **Architecture**:
+
 - Type: Decoder-only Transformer
 - Parameters: ~500K (estimated)
 - Layers: 4
@@ -37,6 +38,7 @@
 - Output Layer: Linear projection to vocab_size
 
 **Components**:
+
 - TokenEmbedding: Learnable token embeddings
 - PositionalEncoding: Sinusoidal positional encodings
 - MultiHeadAttention: Scaled dot-product attention
@@ -45,6 +47,7 @@
 - Residual Connections: Standard transformer residuals
 
 **Generation Features**:
+
 - Causal masking for autoregressive generation
 - Temperature sampling
 - Top-k filtering
@@ -53,6 +56,7 @@
 - Greedy decoding option
 
 **Limitations**:
+
 - Small capacity for complex language understanding
 - Limited context window (256 tokens)
 - No architectural innovations beyond standard transformer
@@ -60,6 +64,7 @@
 #### MediumTransformer (`packages/ai-core/neural/medium_transformer.py`)
 
 **Architecture**:
+
 - Type: Decoder-only Transformer
 - Parameters: ~2-3M (estimated)
 - Layers: 6
@@ -76,6 +81,7 @@
 **Location**: `packages/ai-core/ml-service/main.py` (lines 251-335)
 
 **Checkpoint Loading Logic**:
+
 ```python
 checkpoint_path = os.path.join(ai_core_dir, "models/checkpoints_medium/final_model.pt")
 if os.path.exists(checkpoint_path):
@@ -88,11 +94,13 @@ else:
 **CRITICAL ISSUE**: The checkpoint path `models/checkpoints_medium/final_model.pt` does not exist in the repository.
 
 **Fallback Behavior**: When checkpoint is not found, the system falls back to:
+
 1. Random initialization of SmallTransformer
 2. Building vocabulary from dataset (may cause incompatibility)
 3. Using untrained random weights for inference
 
 **Verification**:
+
 - Searched entire repository for .pt files: **None found**
 - Searched entire repository for .pth files: **None found**
 - Searched for `models/` directory: **Does not exist**
@@ -108,6 +116,7 @@ else:
 **Location**: `packages/ai-core/tokenizer/tokenizer.py`
 
 **Implementation**:
+
 - Type: Word-level tokenizer
 - Tokenization: Whitespace-based (`text.lower().split()`)
 - Vocabulary Size: Configurable (default 5000)
@@ -116,6 +125,7 @@ else:
 **CRITICAL ISSUE**: Production vocabulary is only **74 tokens** (confirmed in Phase 3 verification)
 
 **Consequences**:
+
 - 60-80% of natural language text becomes UNK tokens
 - Bengali text becomes almost entirely UNK
 - Category names, complex values become UNK
@@ -123,6 +133,7 @@ else:
 - Numbers and dates are poorly represented
 
 **Example Tokenization**:
+
 ```
 Input: "I prefer waking up at 7 AM"
 Tokens: ["i", "prefer", "waking", "up", "at", "7", "am"]
@@ -134,6 +145,7 @@ With 74-token vocab: Most of these become UNK
 **Location**: `packages/ai-core/tokenizer/bpe_tokenizer.py`
 
 **Implementation**:
+
 - Type: Byte-Pair Encoding (subword)
 - Vocabulary Size: Configurable (default 32000)
 - Special Tokens: PAD, UNK, BOS, EOS, USER, ASSISTANT, SEP
@@ -143,6 +155,7 @@ With 74-token vocab: Most of these become UNK
 **Status**: Implemented but **not used in production**
 
 **Why Not Used**:
+
 - ML service imports SimpleTokenizer, not BPETokenizer
 - Production code path hardcodes SimpleTokenizer
 - No production designation for BPE-based model
@@ -152,6 +165,7 @@ With 74-token vocab: Most of these become UNK
 **Location**: `packages/ai-core/ml-service/main.py` (lines 287-300)
 
 **Current Usage**:
+
 ```python
 vocab_size = checkpoint_vocab_size if checkpoint_vocab_size else 2000
 tokenizer = SimpleTokenizer(vocab_size=vocab_size)
@@ -170,6 +184,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/training/pipeline.py`
 
 **Features**:
+
 - AdamW optimizer with weight decay
 - Gradient clipping
 - Train/validation split
@@ -178,6 +193,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 - Resume from checkpoint capability
 
 **Training Configuration**:
+
 - Epochs: Configurable (default 10)
 - Batch Size: Configurable (default 8)
 - Learning Rate: Configurable (default 0.001)
@@ -187,6 +203,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### C.2 Dataset Status
 
 **Production Dataset**: `packages/ai-core/data/public_datasets/v1.0/`
+
 - Training samples: 19
 - Validation samples: 2
 - Test samples: 3
@@ -195,6 +212,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **CRITICAL ISSUE**: Production dataset has only **24 samples** - this is completely insufficient for training a neural language model.
 
 **Experimental Datasets**:
+
 - Phase9_3: Comprehensive evaluation data
 - Wikipedia Bengali/English collections
 - Alpaca data
@@ -206,6 +224,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### C.3 Training Execution
 
 **Training Scripts**:
+
 - `train_medium_model.py`
 - `retrain_model.py`
 - `training/run_training.py`
@@ -224,11 +243,13 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `apps/api/src/memory-service.ts`
 
 **Implemented**:
+
 - Memory retrieval from database
 - Guest mode handling (empty memories)
 - Memory candidate proposal (stub)
 
 **Issues**:
+
 - Consent boundary not enforced at runtime
 - MemoryConsentBoundary interface has no implementation
 - No actual consent check before memory retrieval
@@ -238,6 +259,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/repositories/src/memory-repository.ts`
 
 **Database Operations**:
+
 - Find by ID with ownership check
 - List approved memories
 - Save memory records
@@ -249,6 +271,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### D.3 Memory Integration
 
 **Flow**:
+
 1. MemoryService retrieves approved memories
 2. IntelligenceEngine sends memory to Python service
 3. Python service validates and formats memory
@@ -263,6 +286,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### E.1 Service Architecture
 
 **Components**:
+
 - Next.js 15.5.24 Frontend
 - Fastify API Backend
 - Python FastAPI ML Service
@@ -272,6 +296,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### E.2 Communication Flow
 
 **Request Flow**:
+
 ```
 Frontend ChatInterface
   → POST /api/v1/ai/chat
@@ -363,6 +388,7 @@ Fix 74-Token Vocabulary (2)
 ```
 
 **Critical Path**:
+
 1. Fix vocabulary (switch to BPE)
 2. Use larger dataset
 3. Train model with new tokenizer
@@ -376,24 +402,28 @@ Fix 74-Token Vocabulary (2)
 ### Phase 1: Immediate Critical Fixes
 
 **Task 1.1: Switch to BPETokenizer**
+
 - Update ML service to use BPETokenizer instead of SimpleTokenizer
 - Train BPETokenizer on existing dataset (Phase9_3 corpus)
 - Target vocabulary: 2000-5000 tokens
 - Save tokenizer with metadata
 
 **Task 1.2: Prepare Training Dataset**
+
 - Use Phase9_3 curated corpus
 - Merge Wikipedia Bengali/English collections
 - Ensure train/validation/test split
 - Target: At least 10,000 training samples
 
 **Task 1.3: Train Model**
+
 - Use MediumTransformer architecture
 - Train with BPETokenizer
 - Save checkpoint with tokenizer compatibility
 - Target: At least 5 epochs with validation
 
 **Task 1.4: Update Production Designation**
+
 - Create `models/production/current.json`
 - Point to actual checkpoint path
 - Verify checkpoint loading
@@ -401,12 +431,14 @@ Fix 74-Token Vocabulary (2)
 ### Phase 2: Memory and Consent
 
 **Task 2.1: Implement Consent Enforcement**
+
 - Create ConsentRecordRepository
 - Implement MemoryConsentBoundary
 - Update MemoryService to check consent before retrieval
 - Test with different consent states
 
 **Task 2.2: Improve Memory Limits**
+
 - Increase history limit after vocab expansion
 - Improve memory formatting
 - Test memory utilization with actual trained model
@@ -414,6 +446,7 @@ Fix 74-Token Vocabulary (2)
 ### Phase 3: Testing and Verification
 
 **Task 3.1: Runtime Verification**
+
 - Start Python ML service
 - Test inference with actual trained model
 - Verify memory retrieval
@@ -421,6 +454,7 @@ Fix 74-Token Vocabulary (2)
 - Verify consent enforcement
 
 **Task 3.2: Benchmarking**
+
 - Create intelligence benchmark suite
 - Test language understanding
 - Test memory recall
@@ -434,6 +468,7 @@ Fix 74-Token Vocabulary (2)
 ### Compute Requirements
 
 **Training MediumTransformer**:
+
 - Dataset: 10,000 samples
 - Epochs: 5
 - Batch size: 8
@@ -441,6 +476,7 @@ Fix 74-Token Vocabulary (2)
 - Memory: ~4GB GPU VRAM recommended
 
 **Training BPETokenizer**:
+
 - Dataset: 50,000+ tokens
 - Vocabulary: 2000-5000
 - Estimated time: 5-10 minutes on CPU
@@ -457,6 +493,7 @@ Fix 74-Token Vocabulary (2)
 ## Backup Requirements
 
 Before making changes:
+
 1. Archive existing SimpleTokenizer files
 2. Archive existing dataset v1.0
 3. Archive any experimental checkpoints (if found later)
@@ -536,6 +573,7 @@ Before making changes:
 **Root Cause**: No trained model checkpoint exists in the repository. The system is running with randomly initialized weights.
 
 **Critical Path**:
+
 1. Switch to BPETokenizer (fixes 74-token limitation)
 2. Use Phase9_3 dataset (fixes 24-sample limitation)
 3. Train MediumTransformer with new tokenizer

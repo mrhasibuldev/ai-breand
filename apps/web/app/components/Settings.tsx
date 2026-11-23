@@ -13,17 +13,7 @@
  */
 
 import { useState } from 'react';
-import {
-  User,
-  Palette,
-  Bot,
-  Shield,
-  Bell,
-  Info,
-  ChevronRight,
-  X,
-  Camera,
-} from 'lucide-react';
+import { User, Palette, Bot, Shield, Bell, Info, ChevronRight, X, Camera } from 'lucide-react';
 import MobileSettingsDetailScreen from './MobileSettingsDetailScreen';
 import { useTheme } from './ThemeProvider';
 
@@ -84,13 +74,11 @@ export default function Settings({
         <div className="settings-header">
           <div className="settings-header-content">
             <h2>Settings</h2>
-            <p className="settings-header-description">Manage your account, preferences, and application settings</p>
+            <p className="settings-header-description">
+              Manage your account, preferences, and application settings
+            </p>
           </div>
-          <button
-            className="settings-close"
-            onClick={onClose}
-            aria-label="Close"
-          >
+          <button className="settings-close" onClick={onClose} aria-label="Close">
             <X size={20} />
           </button>
         </div>
@@ -132,9 +120,7 @@ export default function Settings({
                   onEditProfile={onProfileEditRequest}
                 />
               )}
-              {activeSection === 'appearance' && (
-                <SettingsAppearance />
-              )}
+              {activeSection === 'appearance' && <SettingsAppearance />}
               {activeSection === 'ai' && <SettingsAIPreferences />}
               {activeSection === 'privacy' && <SettingsPrivacySecurity />}
               {activeSection === 'notifications' && <SettingsNotifications />}
@@ -145,10 +131,7 @@ export default function Settings({
 
         {/* Mobile Settings Detail Screen */}
         {isMobile && isMobileDetailOpen && (
-          <MobileSettingsDetailScreen
-            activeSection={activeSection}
-            onBack={handleMobileDetailBack}
-          >
+          <MobileSettingsDetailScreen activeSection={activeSection} onBack={handleMobileDetailBack}>
             {activeSection === 'account' && (
               <SettingsAccount
                 profileName={profileName}
@@ -157,9 +140,7 @@ export default function Settings({
                 onEditProfile={onProfileEditRequest}
               />
             )}
-            {activeSection === 'appearance' && (
-              <SettingsAppearance />
-            )}
+            {activeSection === 'appearance' && <SettingsAppearance />}
             {activeSection === 'ai' && <SettingsAIPreferences />}
             {activeSection === 'privacy' && <SettingsPrivacySecurity />}
             {activeSection === 'notifications' && <SettingsNotifications />}
@@ -203,10 +184,7 @@ function SettingsAccount({
           <div className="settings-profile-name">{profileName}</div>
           <div className="settings-profile-email">{profileEmail}</div>
         </div>
-        <button
-          className="settings-profile-edit"
-          onClick={onEditProfile}
-        >
+        <button className="settings-profile-edit" onClick={onEditProfile}>
           <Camera size={16} />
           Edit Profile
         </button>
@@ -286,7 +264,8 @@ function SettingsPrivacySecurity() {
       <div className="settings-info-group">
         <h4>Privacy Information</h4>
         <p className="settings-info-text">
-          NexusAI values your privacy. Your personal information is stored securely and is not shared with third parties.
+          NexusAI values your privacy. Your personal information is stored securely and is not
+          shared with third parties.
         </p>
       </div>
     </div>
@@ -339,7 +318,8 @@ function SettingsAbout() {
       <div className="settings-info-group">
         <h4>About NexusAI</h4>
         <p className="settings-info-text">
-          NexusAI is your Personal AI Health & Wellness Companion, designed to help you achieve your wellness goals through intelligent conversations and personalized insights.
+          NexusAI is your Personal AI Health & Wellness Companion, designed to help you achieve your
+          wellness goals through intelligent conversations and personalized insights.
         </p>
       </div>
 

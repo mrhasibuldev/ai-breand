@@ -7,7 +7,7 @@
  * Facebook-inspired design with organized profile information and settings navigation
  */
 
-import { ArrowLeft, Settings, LogOut, Edit, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Settings, LogOut, Edit, ChevronRight, Code } from 'lucide-react';
 
 interface MobileProfileScreenProps {
   /** Profile name */
@@ -20,6 +20,8 @@ interface MobileProfileScreenProps {
   onBack: () => void;
   /** Callback when Settings is clicked */
   onSettings: () => void;
+  /** Callback when Developer is clicked */
+  onDeveloper?: () => void;
   /** Callback when Logout is clicked */
   onLogout: () => void;
   /** Callback when Edit Profile is clicked */
@@ -32,6 +34,7 @@ export default function MobileProfileScreen({
   profilePhoto,
   onBack,
   onSettings,
+  onDeveloper,
   onLogout,
   onEditProfile,
 }: MobileProfileScreenProps) {
@@ -69,24 +72,43 @@ export default function MobileProfileScreen({
       {/* Actions Section */}
       <div className="mobile-profile-section">
         <h3 className="mobile-profile-section-title">Account</h3>
-        
+
         <button className="mobile-profile-action-item" onClick={onSettings}>
           <div className="mobile-profile-action-icon">
             <Settings size={20} />
           </div>
           <div className="mobile-profile-action-content">
             <span className="mobile-profile-action-label">Settings</span>
-            <span className="mobile-profile-action-subtitle">Manage your account and preferences</span>
+            <span className="mobile-profile-action-subtitle">
+              Manage your account and preferences
+            </span>
           </div>
           <ChevronRight className="mobile-profile-action-chevron" size={20} />
         </button>
+
+        {onDeveloper && (
+          <button className="mobile-profile-action-item" onClick={onDeveloper}>
+            <div className="mobile-profile-action-icon">
+              <Code size={20} />
+            </div>
+            <div className="mobile-profile-action-content">
+              <span className="mobile-profile-action-label">Developer</span>
+              <span className="mobile-profile-action-subtitle">
+                Developer tools and models
+              </span>
+            </div>
+            <ChevronRight className="mobile-profile-action-chevron" size={20} />
+          </button>
+        )}
 
         <button className="mobile-profile-action-item" onClick={onLogout}>
           <div className="mobile-profile-action-icon mobile-profile-action-icon-danger">
             <LogOut size={20} />
           </div>
           <div className="mobile-profile-action-content">
-            <span className="mobile-profile-action-label mobile-profile-action-label-danger">Log Out</span>
+            <span className="mobile-profile-action-label mobile-profile-action-label-danger">
+              Log Out
+            </span>
             <span className="mobile-profile-action-subtitle">Sign out of your account</span>
           </div>
           <ChevronRight className="mobile-profile-action-chevron" size={20} />

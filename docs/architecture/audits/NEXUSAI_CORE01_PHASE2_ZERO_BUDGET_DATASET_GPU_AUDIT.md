@@ -24,78 +24,78 @@
 
 All paths relative to `C:\Users\Nusaiba\Desktop\Ai Breand`.
 
-| Dataset | Path | Records | Size | Format | Status |
-|---|---|---|---|---|---|
-| Phase 10 train (PRODUCTION legacy data) | `packages/ai-core/data/experimental/phase10/datasets/train.json` | 1,449 | 699 KB | JSON list, pre-tokenized | Pre-tokenized w/ `tokens` field |
-| Phase 10 val | `.../phase10/datasets/val.json` | 181 | 90 KB | same | — |
-| Phase 10 test | `.../phase10/datasets/test.json` | 182 | 81 KB | same | — |
-| Dolly 15K cleaned | `packages/ai-core/data/collected/cleaned/dolly/dolly-15k_cleaned.jsonl` | 14,779 | 12.5 MB | JSONL instruction/context/response | Collected |
-| GSM8K train cleaned | `.../cleaned/gsm8k/gsm8k_train_cleaned.jsonl` | 7,473 | 4.1 MB | JSONL math CoT | Collected |
-| GSM8K test cleaned | `.../cleaned/gsm8k/gsm8k_test_cleaned.jsonl` | 1,319 | 733 KB | JSONL | Collected |
-| Alpaca | `.../collected/small_datasets/alpaca_data.json` | 52,002 | 22.5 MB | JSON | ⚠️ LICENSE RISK |
-| Wikipedia BN | `.../collected/wikipedia/bn/*.json` | 5 articles | 10 KB | JSON | Tiny |
-| Wikipedia EN | `.../collected/wikipedia/en/*.json` | 14 articles | 11 KB | JSON | Tiny |
-| Phase 9.1 combined cleaned | `.../phase9_1/cleaned/combined_cleaned.jsonl` | 741 | 217 KB | JSONL Bengali chat | Project-generated |
-| Phase 9.1 Bengali chat | `.../phase9_1/cleaned/bengali_chat_conv_cleaned.jsonl` | 590 | 184 KB | JSONL | Project-generated |
-| Phase 9.1 Bengali SFT | `.../phase9_1/cleaned/bengali_sft_v1_cleaned.jsonl` | 151 | 33 KB | JSONL | Project-generated |
-| Phase 9.2 corpus combined | `.../phase9_2/corpus/combined.txt` | 1,867 lines | 288 KB | TXT | Project-generated |
-| Phase 9.2 corpus Bengali | `.../phase9_2/corpus/bengali.txt` | 742 lines | 168 KB | TXT | overlaps phase9_1 |
-| Phase 9.2 corpus English | `.../phase9_2/corpus/english.txt` | 1,111 lines | 118 KB | TXT | has junk lines |
-| Phase 9.2 corpus mixed | `.../phase9_2/corpus/mixed.txt` | 14 lines | 2 KB | TXT | — |
-| Public v1.0 train/val/test | `.../public_datasets/v1.0/*.json` | 19/2/3 | ~1 KB | JSON string arrays | Tiny |
-| Public v1.0 cleaned | `.../public_datasets/v1.0_cleaned/*.json` | 17+19 | ~2 KB | JSON | Tiny |
-| Bengali-English mixed | `.../public_datasets/bengali_english_mixed.json` | 24 | 2 KB | JSON | Tiny |
-| train_v2 | `.../data/train_v2.json` | 502 | 149 KB | JSON messages format | Project-generated |
-| train_final | `.../data/train_final.json` | 223 | 11 KB | JSON strings | Project-generated |
-| merged_train | `.../data/merged_train.json` | 167 | 8 KB | JSON strings | subset of train_final |
-| conversational_data | `.../data/conversational_data.json` | 28 | 5 KB | JSON messages | Tiny |
-| synthetic train/val | `.../data/synthetic/*.json` | 148/38 | 9 KB | JSON strings | Synthetic, low value |
-| Love/emotion staging | `data/staging/love_emotion/*.jsonl` | 69 total | 23 KB | JSONL | Staged, unverified license field |
-| training/ dir | `training/train.json`, `val.json`, `original_dataset.jsonl` | 10/2/1 | 143 KB | mixed | 1 huge Wikipedia dump w/ nav junk |
-| Knowledge base | `packages/ai-core/knowledge/**` | ~50 raw + cleaned | varies | txt/json | ⚠️ USER DATA — privacy |
+| Dataset                                 | Path                                                                    | Records           | Size    | Format                             | Status                            |
+| --------------------------------------- | ----------------------------------------------------------------------- | ----------------- | ------- | ---------------------------------- | --------------------------------- |
+| Phase 10 train (PRODUCTION legacy data) | `packages/ai-core/data/experimental/phase10/datasets/train.json`        | 1,449             | 699 KB  | JSON list, pre-tokenized           | Pre-tokenized w/ `tokens` field   |
+| Phase 10 val                            | `.../phase10/datasets/val.json`                                         | 181               | 90 KB   | same                               | —                                 |
+| Phase 10 test                           | `.../phase10/datasets/test.json`                                        | 182               | 81 KB   | same                               | —                                 |
+| Dolly 15K cleaned                       | `packages/ai-core/data/collected/cleaned/dolly/dolly-15k_cleaned.jsonl` | 14,779            | 12.5 MB | JSONL instruction/context/response | Collected                         |
+| GSM8K train cleaned                     | `.../cleaned/gsm8k/gsm8k_train_cleaned.jsonl`                           | 7,473             | 4.1 MB  | JSONL math CoT                     | Collected                         |
+| GSM8K test cleaned                      | `.../cleaned/gsm8k/gsm8k_test_cleaned.jsonl`                            | 1,319             | 733 KB  | JSONL                              | Collected                         |
+| Alpaca                                  | `.../collected/small_datasets/alpaca_data.json`                         | 52,002            | 22.5 MB | JSON                               | ⚠️ LICENSE RISK                   |
+| Wikipedia BN                            | `.../collected/wikipedia/bn/*.json`                                     | 5 articles        | 10 KB   | JSON                               | Tiny                              |
+| Wikipedia EN                            | `.../collected/wikipedia/en/*.json`                                     | 14 articles       | 11 KB   | JSON                               | Tiny                              |
+| Phase 9.1 combined cleaned              | `.../phase9_1/cleaned/combined_cleaned.jsonl`                           | 741               | 217 KB  | JSONL Bengali chat                 | Project-generated                 |
+| Phase 9.1 Bengali chat                  | `.../phase9_1/cleaned/bengali_chat_conv_cleaned.jsonl`                  | 590               | 184 KB  | JSONL                              | Project-generated                 |
+| Phase 9.1 Bengali SFT                   | `.../phase9_1/cleaned/bengali_sft_v1_cleaned.jsonl`                     | 151               | 33 KB   | JSONL                              | Project-generated                 |
+| Phase 9.2 corpus combined               | `.../phase9_2/corpus/combined.txt`                                      | 1,867 lines       | 288 KB  | TXT                                | Project-generated                 |
+| Phase 9.2 corpus Bengali                | `.../phase9_2/corpus/bengali.txt`                                       | 742 lines         | 168 KB  | TXT                                | overlaps phase9_1                 |
+| Phase 9.2 corpus English                | `.../phase9_2/corpus/english.txt`                                       | 1,111 lines       | 118 KB  | TXT                                | has junk lines                    |
+| Phase 9.2 corpus mixed                  | `.../phase9_2/corpus/mixed.txt`                                         | 14 lines          | 2 KB    | TXT                                | —                                 |
+| Public v1.0 train/val/test              | `.../public_datasets/v1.0/*.json`                                       | 19/2/3            | ~1 KB   | JSON string arrays                 | Tiny                              |
+| Public v1.0 cleaned                     | `.../public_datasets/v1.0_cleaned/*.json`                               | 17+19             | ~2 KB   | JSON                               | Tiny                              |
+| Bengali-English mixed                   | `.../public_datasets/bengali_english_mixed.json`                        | 24                | 2 KB    | JSON                               | Tiny                              |
+| train_v2                                | `.../data/train_v2.json`                                                | 502               | 149 KB  | JSON messages format               | Project-generated                 |
+| train_final                             | `.../data/train_final.json`                                             | 223               | 11 KB   | JSON strings                       | Project-generated                 |
+| merged_train                            | `.../data/merged_train.json`                                            | 167               | 8 KB    | JSON strings                       | subset of train_final             |
+| conversational_data                     | `.../data/conversational_data.json`                                     | 28                | 5 KB    | JSON messages                      | Tiny                              |
+| synthetic train/val                     | `.../data/synthetic/*.json`                                             | 148/38            | 9 KB    | JSON strings                       | Synthetic, low value              |
+| Love/emotion staging                    | `data/staging/love_emotion/*.jsonl`                                     | 69 total          | 23 KB   | JSONL                              | Staged, unverified license field  |
+| training/ dir                           | `training/train.json`, `val.json`, `original_dataset.jsonl`             | 10/2/1            | 143 KB  | mixed                              | 1 huge Wikipedia dump w/ nav junk |
+| Knowledge base                          | `packages/ai-core/knowledge/**`                                         | ~50 raw + cleaned | varies  | txt/json                           | ⚠️ USER DATA — privacy            |
 
 ## 2. VERIFIED TOKEN STATISTICS (actual 8K SentencePiece tokenizer)
 
 Measured by running `sp.encode()` on every record. Script: `C:\Users\Nusaiba\AppData\Local\Temp\nexusai_dataset_audit.py` (outside repo, read-only).
 
-| Dataset | Records | Tokens | UNK tokens | Exact dups |
-|---|---|---|---|---|
-| phase10 train | 1,449 | 32,013 | 7 | 0 |
-| phase10 val | 181 | 4,064 | 0 | 0 |
-| phase10 test | 182 | 3,669 | 0 | 0 |
-| dolly-15k cleaned | 14,779 | 3,565,503 | 6,035 | 1 |
-| gsm8k train | 7,473 | 643,787 | 229 | 0 |
-| gsm8k test | 1,319 | 116,006 | 28 | 0 |
-| alpaca | 52,002 | 889,355 | 243 | 0 |
-| wikipedia bn | 5 | 950 | 0 | 0 |
-| wikipedia en | 14 | 1,895 | 0 | 0 |
-| phase9_1 combined | 741 | 14,211 | 1 | 0 |
-| phase9_1 chat | 590 | 11,815 | 1 | 0 |
-| phase9_1 sft | 151 | 2,396 | 0 | 0 |
-| phase9_2 combined | 1,867 | 44,485 | 10 | 28 |
-| phase9_2 bengali | 742 | 13,985 | 1 | 1 |
-| phase9_2 english | 1,111 | 30,301 | 9 | 27 |
-| phase9_2 mixed | 14 | 199 | 0 | 0 |
-| public v1.0 (all) | 24 | 213 | 0 | 0 |
-| v1.0_cleaned (all) | 36 | 332 | 0 | 0 |
-| train_v2 | 502 | 18,199 | 0 | 0 |
-| train_final | 223 | 2,114 | 0 | 6 |
-| merged_train | 167 | 1,590 | 0 | 0 |
-| conversational_data | 28 | 444 | 0 | 0 |
-| synthetic (all) | 186 | 1,789 | 0 | 0 |
-| love_emotion (all 4 files) | 69 | 9,137 | ~400 | 0 |
-| training/ (all 3) | 13 | 51,528 | 375 | 0 |
+| Dataset                    | Records | Tokens    | UNK tokens | Exact dups |
+| -------------------------- | ------- | --------- | ---------- | ---------- |
+| phase10 train              | 1,449   | 32,013    | 7          | 0          |
+| phase10 val                | 181     | 4,064     | 0          | 0          |
+| phase10 test               | 182     | 3,669     | 0          | 0          |
+| dolly-15k cleaned          | 14,779  | 3,565,503 | 6,035      | 1          |
+| gsm8k train                | 7,473   | 643,787   | 229        | 0          |
+| gsm8k test                 | 1,319   | 116,006   | 28         | 0          |
+| alpaca                     | 52,002  | 889,355   | 243        | 0          |
+| wikipedia bn               | 5       | 950       | 0          | 0          |
+| wikipedia en               | 14      | 1,895     | 0          | 0          |
+| phase9_1 combined          | 741     | 14,211    | 1          | 0          |
+| phase9_1 chat              | 590     | 11,815    | 1          | 0          |
+| phase9_1 sft               | 151     | 2,396     | 0          | 0          |
+| phase9_2 combined          | 1,867   | 44,485    | 10         | 28         |
+| phase9_2 bengali           | 742     | 13,985    | 1          | 1          |
+| phase9_2 english           | 1,111   | 30,301    | 9          | 27         |
+| phase9_2 mixed             | 14      | 199       | 0          | 0          |
+| public v1.0 (all)          | 24      | 213       | 0          | 0          |
+| v1.0_cleaned (all)         | 36      | 332       | 0          | 0          |
+| train_v2                   | 502     | 18,199    | 0          | 0          |
+| train_final                | 223     | 2,114     | 0          | 6          |
+| merged_train               | 167     | 1,590     | 0          | 0          |
+| conversational_data        | 28      | 444       | 0          | 0          |
+| synthetic (all)            | 186     | 1,789     | 0          | 0          |
+| love_emotion (all 4 files) | 69      | 9,137     | ~400       | 0          |
+| training/ (all 3)          | 13      | 51,528    | 375        | 0          |
 
 **GRAND TOTAL: 83,892 records → 5,460,193 tokens, 18.16M chars, 63 exact duplicates, 7,340 UNK tokens**
 
 ### Language distribution (by token count)
 
-| Language | Records | Tokens | % of tokens |
-|---|---|---|---|
-| English | 79,737 | 5,383,266 | 98.6% |
-| Bengali | 3,878 | 73,145 | 1.3% |
-| Mixed | 42 | 3,177 | 0.06% |
-| Other | 235 | 605 | 0.01% |
+| Language | Records | Tokens    | % of tokens |
+| -------- | ------- | --------- | ----------- |
+| English  | 79,737  | 5,383,266 | 98.6%       |
+| Bengali  | 3,878   | 73,145    | 1.3%        |
+| Mixed    | 42      | 3,177     | 0.06%       |
+| Other    | 235     | 605       | 0.01%       |
 
 **VERIFIED FACT**: Bengali representation is critically low. Romanized Bengali is counted inside "english" bucket (Latin script) — true Romanized-Bengali share is a subset of that, unverified separately.
 
@@ -112,6 +112,7 @@ Measured by running `sp.encode()` on every record. Script: `C:\Users\Nusaiba\App
 - Phase 10 data is already tokenized with the same 8K tokenizer — directly reusable.
 
 **License status:**
+
 - GSM8K: MIT ✅ safe
 - Dolly 15K: CC BY-SA 3.0 ⚠️ attribution + share-alike required
 - Alpaca: **non-commercial research license** ❌ exclude for product
@@ -120,14 +121,14 @@ Measured by running `sp.encode()` on every record. Script: `C:\Users\Nusaiba\App
 
 ## 4. FREE GPU PLATFORM COMPARISON
 
-| Platform | Free GPU | VRAM | Session limit | Weekly quota | Persist storage | Payment required | Auto-charge risk | Evidence |
-|---|---|---|---|---|---|---|---|---|
-| **Kaggle Notebooks** | 2× Tesla T4 | 16 GB each | 12 h | ~30 GPU-h/week (resets Sat UTC) | 20 GB `/kaggle/working` persists | No (phone verify) | None on free tier | kaggle.com/docs/efficient-gpu-usage |
-| **Google Colab free** | T4 (sometimes K80) | 16 GB | ~12 h, 90-min idle disconnect | Dynamic/unstated (~100 compute units/mo reported) | None persistent (Drive mount possible) | No | None on free tier; Pro=$9.99/mo optional | research.google.com/colaboratory/faq.html |
-| **Lightning AI** | T4, L4, etc. | 16-24 GB | Studio restarts every 4 h | ~75 free T4-h (30 credits, interruptible) | 50 GB persistent Drive | No card for 5 credits; +25 credits needs card | Credits expire 12 mo; no auto-charge without purchase | lightning.ai/pricing |
-| **SageMaker Studio Lab** | varies | ~12-16 GB | 4 h/session, 4 h/24 h | — | env persists | AWS account | ❌ **CLOSED to new customers** | docs.aws.amazon.com studio-lab-availability-change |
-| Paperspace Gradient Free | M4000/P4000 | 8 GB | 12 h auto-shutdown | — | limited | account | free tier only, old GPUs | thundercompute comparison |
-| Modal | T4+ serverless | varies | scales to zero | $30/mo credits claimed | ephemeral | card for credits | possible if credits configured | modal.com |
+| Platform                 | Free GPU           | VRAM       | Session limit                 | Weekly quota                                      | Persist storage                        | Payment required                              | Auto-charge risk                                      | Evidence                                           |
+| ------------------------ | ------------------ | ---------- | ----------------------------- | ------------------------------------------------- | -------------------------------------- | --------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------- |
+| **Kaggle Notebooks**     | 2× Tesla T4        | 16 GB each | 12 h                          | ~30 GPU-h/week (resets Sat UTC)                   | 20 GB `/kaggle/working` persists       | No (phone verify)                             | None on free tier                                     | kaggle.com/docs/efficient-gpu-usage                |
+| **Google Colab free**    | T4 (sometimes K80) | 16 GB      | ~12 h, 90-min idle disconnect | Dynamic/unstated (~100 compute units/mo reported) | None persistent (Drive mount possible) | No                                            | None on free tier; Pro=$9.99/mo optional              | research.google.com/colaboratory/faq.html          |
+| **Lightning AI**         | T4, L4, etc.       | 16-24 GB   | Studio restarts every 4 h     | ~75 free T4-h (30 credits, interruptible)         | 50 GB persistent Drive                 | No card for 5 credits; +25 credits needs card | Credits expire 12 mo; no auto-charge without purchase | lightning.ai/pricing                               |
+| **SageMaker Studio Lab** | varies             | ~12-16 GB  | 4 h/session, 4 h/24 h         | —                                                 | env persists                           | AWS account                                   | ❌ **CLOSED to new customers**                        | docs.aws.amazon.com studio-lab-availability-change |
+| Paperspace Gradient Free | M4000/P4000        | 8 GB       | 12 h auto-shutdown            | —                                                 | limited                                | account                                       | free tier only, old GPUs                              | thundercompute comparison                          |
+| Modal                    | T4+ serverless     | varies     | scales to zero                | $30/mo credits claimed                            | ephemeral                              | card for credits                              | possible if credits configured                        | modal.com                                          |
 
 **VERIFIED**: Kaggle = best free option (documented 30 h/week, 2×T4, persistent 20 GB). Colab = good backup but unguaranteed GPU + idle disconnects. Lightning AI = decent third option with persistent storage. Studio Lab = unavailable to new users.
 
@@ -137,14 +138,14 @@ Measured by running `sp.encode()` on every record. Script: `C:\Users\Nusaiba\App
 
 Computed from real config: d_model=256, 6 layers, 8 heads, d_ff=1024, vocab=8000, max_len=512.
 
-| Component | FP32 | Mixed precision (FP16/BF16) |
-|---|---|---|
-| Weights | 8.84M × 4B = **35.4 MB** | 17.7 MB |
-| AdamW states (m+v) | 8.84M × 8B = **70.7 MB** | 35.4 MB (master weights FP32: +35.4) |
-| Gradients | 8.84M × 4B = **35.4 MB** | 17.7 MB |
-| Static total | **~142 MB** | **~106 MB** |
-| Activations (batch 8 × seq 512, est.) | ~1.5-3 GB (attention scores B×H×S×S dominate: 8×8×512×512×4B ≈ 67 MB/layer ×6 ≈ 400 MB + FFN intermediates) | ~half |
-| **Total @ batch 8, seq 512** | **~2-3.5 GB** | **~1.5-2 GB** |
+| Component                             | FP32                                                                                                        | Mixed precision (FP16/BF16)          |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Weights                               | 8.84M × 4B = **35.4 MB**                                                                                    | 17.7 MB                              |
+| AdamW states (m+v)                    | 8.84M × 8B = **70.7 MB**                                                                                    | 35.4 MB (master weights FP32: +35.4) |
+| Gradients                             | 8.84M × 4B = **35.4 MB**                                                                                    | 17.7 MB                              |
+| Static total                          | **~142 MB**                                                                                                 | **~106 MB**                          |
+| Activations (batch 8 × seq 512, est.) | ~1.5-3 GB (attention scores B×H×S×S dominate: 8×8×512×512×4B ≈ 67 MB/layer ×6 ≈ 400 MB + FFN intermediates) | ~half                                |
+| **Total @ batch 8, seq 512**          | **~2-3.5 GB**                                                                                               | **~1.5-2 GB**                        |
 
 **Estimated, not measured.** Even batch 16/32 likely fits in 8-12 GB.
 

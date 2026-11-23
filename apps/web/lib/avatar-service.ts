@@ -6,7 +6,11 @@
  * Includes client-side image optimization for better performance
  */
 
-import { optimizeImage, supportsImageOptimization, type OptimizationResult } from './image-optimizer';
+import {
+  optimizeImage,
+  supportsImageOptimization,
+  type OptimizationResult,
+} from './image-optimizer';
 
 export interface UploadResult {
   publicUrl: string;
@@ -24,7 +28,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
  */
 export async function uploadAvatar(
   userId: string,
-  file: File
+  file: File,
 ): Promise<UploadResultWithOptimization> {
   console.log('[Avatar] Starting upload for user:', userId);
   console.log('[Avatar] File:', file.name, 'Size:', file.size, 'Type:', file.type);
@@ -174,7 +178,7 @@ export async function deleteAvatar(storagePath: string, userId?: string): Promis
       {
         method: 'DELETE',
         credentials: 'include',
-      }
+      },
     );
 
     if (!response.ok) {

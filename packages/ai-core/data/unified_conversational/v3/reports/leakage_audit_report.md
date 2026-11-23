@@ -1,4 +1,5 @@
 # v3 Leakage Audit (VERIFIED)
+
 - Split method: sha256(split_group) ordering, 90/5/5.
 - Groups atomic: multi-turn scenarios + paraphrase variants share
   split_group via same base seed → cannot cross splits.

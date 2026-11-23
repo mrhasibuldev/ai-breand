@@ -76,9 +76,14 @@ export class DatasetStorageService {
   async uploadDataset(
     data: Buffer | Uint8Array | string,
     contentType: string,
-    options: DatasetUploadOptions
+    options: DatasetUploadOptions,
   ): Promise<{ key: string; metadata: ObjectMetadata }> {
-    const key = this.generateDatasetKey(options.userId, options.datasetId, options.version, options.fileFormat);
+    const key = this.generateDatasetKey(
+      options.userId,
+      options.datasetId,
+      options.version,
+      options.fileFormat,
+    );
 
     try {
       const result = await this.storage.upload(key, data, contentType, {
@@ -102,7 +107,7 @@ export class DatasetStorageService {
         `Dataset upload failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
         'DATASET_UPLOAD_FAILED',
         500,
-        key
+        key,
       );
     }
   }
@@ -110,7 +115,12 @@ export class DatasetStorageService {
   /**
    * Download a dataset file
    */
-  async downloadDataset(userId: string, datasetId: string, version: string, fileFormat: string): Promise<Buffer> {
+  async downloadDataset(
+    userId: string,
+    datasetId: string,
+    version: string,
+    fileFormat: string,
+  ): Promise<Buffer> {
     const key = this.generateDatasetKey(userId, datasetId, version, fileFormat);
     return await this.storage.download(key);
   }
@@ -118,7 +128,12 @@ export class DatasetStorageService {
   /**
    * Get dataset file metadata
    */
-  async getDatasetMetadata(userId: string, datasetId: string, version: string, fileFormat: string): Promise<ObjectMetadata> {
+  async getDatasetMetadata(
+    userId: string,
+    datasetId: string,
+    version: string,
+    fileFormat: string,
+  ): Promise<ObjectMetadata> {
     const key = this.generateDatasetKey(userId, datasetId, version, fileFormat);
     return await this.storage.getMetadata(key);
   }
@@ -126,7 +141,12 @@ export class DatasetStorageService {
   /**
    * Delete a dataset file
    */
-  async deleteDataset(userId: string, datasetId: string, version: string, fileFormat: string): Promise<void> {
+  async deleteDataset(
+    userId: string,
+    datasetId: string,
+    version: string,
+    fileFormat: string,
+  ): Promise<void> {
     const key = this.generateDatasetKey(userId, datasetId, version, fileFormat);
     await this.storage.delete(key);
   }
@@ -134,7 +154,12 @@ export class DatasetStorageService {
   /**
    * Check if a dataset version exists
    */
-  async datasetExists(userId: string, datasetId: string, version: string, fileFormat: string): Promise<boolean> {
+  async datasetExists(
+    userId: string,
+    datasetId: string,
+    version: string,
+    fileFormat: string,
+  ): Promise<boolean> {
     const key = this.generateDatasetKey(userId, datasetId, version, fileFormat);
     return await this.storage.exists(key);
   }
@@ -158,7 +183,7 @@ export class DatasetStorageService {
     userId: string,
     data: Buffer | Uint8Array,
     contentType: string,
-    fileExtension: string
+    fileExtension: string,
   ): Promise<{ key: string; url: string; metadata: ObjectMetadata }> {
     const timestamp = Date.now();
     const key = `avatars/${userId}/${timestamp}.${fileExtension}`;
@@ -189,7 +214,7 @@ export class DatasetStorageService {
         `Avatar upload failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
         'AVATAR_UPLOAD_FAILED',
         500,
-        key
+        key,
       );
     }
   }
@@ -224,7 +249,12 @@ export class DatasetStorageService {
   /**
    * Generate a safe dataset object key
    */
-  private generateDatasetKey(userId: string, datasetId: string, version: string, fileFormat: string): string {
+  private generateDatasetKey(
+    userId: string,
+    datasetId: string,
+    version: string,
+    fileFormat: string,
+  ): string {
     // Sanitize inputs to prevent path traversal
     const safeUserId = this.sanitizeKey(userId);
     const safeDatasetId = this.sanitizeKey(datasetId);

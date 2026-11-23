@@ -11,6 +11,7 @@
 Phase 7 successfully completed dataset curation and experimental SentencePiece tokenizer development. The phase audited storage resources, collected and cleaned available datasets, trained an 8K BPE SentencePiece tokenizer, and evaluated it against the existing SimpleTokenizer.
 
 **Key Achievements**:
+
 - ✅ Storage capacity audit completed
 - ✅ Dataset inventory and curation completed
 - ✅ Training corpus prepared (47,336 texts, 1.94M words)
@@ -19,6 +20,7 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 - ✅ Storage optimization strategy documented
 
 **Critical Findings**:
+
 - Disk space is limited (3.12 GB free on C:)
 - Bengali data is severely underrepresented (0.06% of corpus)
 - SentencePiece 8K BPE significantly outperforms SimpleTokenizer for English
@@ -34,6 +36,7 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 ### Hardware Resources
 
 **Disk Capacity**:
+
 - C: Drive: 119.2 GB total, 3.12 GB free (2.6% available)
 - D: Drive: 29.7 GB total, 50 MB free (0.2% available)
 
@@ -44,6 +47,7 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 ### Dataset Storage
 
 **Existing Dataset Storage**:
+
 - `data/collected/`: 57 MB
 - `models/`: 306 MB
 - Total existing data storage: ~363 MB
@@ -51,11 +55,13 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 ### Storage Assessment
 
 **Current State**: ⚠️ CONSTRAINED
+
 - Limited free disk space (3.12 GB on C:)
 - D: drive has insufficient space
 - Dataset expansion must be carefully managed
 
 **Future Training Requirements**:
+
 - Tokenizer training: Minimal (corpus is ~15 MB)
 - Model training: Significant (checkpoints, intermediate files)
 - Dataset expansion: Requires disk space management
@@ -68,17 +74,17 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 
 ### Datasets Discovered
 
-| Dataset Name | Location | Size | Language | Records | Format | License | Training Suitability |
-|--------------|----------|------|----------|---------|--------|---------|---------------------|
-| Production Train Cleaned | `public_datasets/v1.0_cleaned/train_cleaned.json` | Small | Mixed | 19 | JSON | UNKNOWN | SUITABLE |
-| Bengali-English Mixed | `public_datasets/bengali_english_mixed.json` | Small | Mixed | 24 | JSON | UNKNOWN | SUITABLE |
-| GSM8K Train | `collected/raw/gsm8k/gsm8k_train.jsonl` | 3.97 MB | English | 7,473 | JSONL | MIT | SUITABLE |
-| GSM8K Test | `collected/raw/gsm8k/gsm8k_test.jsonl` | 0.72 MB | English | 1,319 | JSONL | MIT | SUITABLE |
-| Dolly 15K | `collected/raw/dolly/dolly-15k.jsonl` | 12.48 MB | English | 15,011 | JSONL | CC BY-SA 3.0 | CONDITIONAL |
-| Wikipedia Bengali | `collected/wikipedia/bn/` | Small | Bengali | 5 | JSON | CC BY-SA 3.0 | CONDITIONAL |
-| Wikipedia English | `collected/wikipedia/en/` | Small | English | 14 | JSON | CC BY-SA 3.0 | CONDITIONAL |
-| Conversational Data | `conversational_data.json` | Small | Mixed | 28 | JSON | UNKNOWN | SUITABLE |
-| MATH | Not collected | N/A | N/A | 0 | N/A | MIT | NOT AVAILABLE |
+| Dataset Name             | Location                                          | Size     | Language | Records | Format | License      | Training Suitability |
+| ------------------------ | ------------------------------------------------- | -------- | -------- | ------- | ------ | ------------ | -------------------- |
+| Production Train Cleaned | `public_datasets/v1.0_cleaned/train_cleaned.json` | Small    | Mixed    | 19      | JSON   | UNKNOWN      | SUITABLE             |
+| Bengali-English Mixed    | `public_datasets/bengali_english_mixed.json`      | Small    | Mixed    | 24      | JSON   | UNKNOWN      | SUITABLE             |
+| GSM8K Train              | `collected/raw/gsm8k/gsm8k_train.jsonl`           | 3.97 MB  | English  | 7,473   | JSONL  | MIT          | SUITABLE             |
+| GSM8K Test               | `collected/raw/gsm8k/gsm8k_test.jsonl`            | 0.72 MB  | English  | 1,319   | JSONL  | MIT          | SUITABLE             |
+| Dolly 15K                | `collected/raw/dolly/dolly-15k.jsonl`             | 12.48 MB | English  | 15,011  | JSONL  | CC BY-SA 3.0 | CONDITIONAL          |
+| Wikipedia Bengali        | `collected/wikipedia/bn/`                         | Small    | Bengali  | 5       | JSON   | CC BY-SA 3.0 | CONDITIONAL          |
+| Wikipedia English        | `collected/wikipedia/en/`                         | Small    | English  | 14      | JSON   | CC BY-SA 3.0 | CONDITIONAL          |
+| Conversational Data      | `conversational_data.json`                        | Small    | Mixed    | 28      | JSON   | UNKNOWN      | SUITABLE             |
+| MATH                     | Not collected                                     | N/A      | N/A      | 0       | N/A    | MIT          | NOT AVAILABLE        |
 
 ### Dataset Categories
 
@@ -97,6 +103,7 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 ### Curation Process
 
 **Preprocessing Steps**:
+
 1. Unicode normalization (NFC)
 2. Empty record removal
 3. Duplicate removal (exact match)
@@ -106,12 +113,14 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 ### Deduplication Results
 
 **Before Deduplication**:
+
 - Bengali: 51 texts
 - English: 65,137 texts
 - Mixed: 4 texts
 - Unknown: 94 texts
 
 **After Deduplication**:
+
 - Bengali: 28 texts (removed 23 duplicates)
 - English: 47,221 texts (removed 17,916 duplicates)
 - Mixed: 3 texts (removed 1 duplicate)
@@ -121,13 +130,13 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 
 ### Language Distribution
 
-| Language | Texts | Percentage |
-|----------|-------|------------|
-| English | 47,221 | 99.76% |
-| Bengali | 28 | 0.06% |
-| Mixed | 3 | 0.01% |
-| Unknown | 84 | 0.18% |
-| **Total** | **47,336** | **100%** |
+| Language  | Texts      | Percentage |
+| --------- | ---------- | ---------- |
+| English   | 47,221     | 99.76%     |
+| Bengali   | 28         | 0.06%      |
+| Mixed     | 3          | 0.01%      |
+| Unknown   | 84         | 0.18%      |
+| **Total** | **47,336** | **100%**   |
 
 **Critical Issue**: Bengali data is severely underrepresented (0.06%).
 
@@ -187,11 +196,13 @@ data/experimental/phase7/
 ### Corpus Statistics
 
 **Combined Corpus**:
+
 - Total texts: 47,336
 - Total words: 1,937,334
 - Total characters: 11,030,754
 
 **Language Distribution**:
+
 - English: 99.76% (47,221 texts)
 - Bengali: 0.06% (28 texts)
 - Mixed: 0.01% (3 texts)
@@ -204,6 +215,7 @@ data/experimental/phase7/
 **Gap**: Critical (99.4% shortfall)
 
 **Implications**:
+
 - Current corpus is predominantly English
 - Bengali tokenization will have high UNK rate
 - Bengali language understanding will be severely limited
@@ -254,18 +266,19 @@ data/experimental/phase7/
 
 ### SentencePiece 8K BPE Results
 
-| Sentence | Tokens | UNK Count | Decode Match |
-|----------|--------|-----------|--------------|
-| "Hello, how are you?" | 8 | 0 | ✅ Yes |
-| "তুমি কেমন আছো?" | 7 | 3 | ❌ No |
-| "আমি NexusAI তৈরি করছি।" | 11 | 3 | ❌ No |
-| "Hello, তুমি কেমন আছো?" | 11 | 3 | ❌ No |
-| "Explain artificial intelligence বাংলায়।" | 6 | 1 | ❌ No |
-| "Solve 25 × 4." | 6 | 1 | ❌ No |
-| "বাংলাদেশের রাজধানী ঢাকা।" | 6 | 3 | ❌ No |
-| "I want to build an advanced AI Brain." | 10 | 0 | ✅ Yes |
+| Sentence                                   | Tokens | UNK Count | Decode Match |
+| ------------------------------------------ | ------ | --------- | ------------ |
+| "Hello, how are you?"                      | 8      | 0         | ✅ Yes       |
+| "তুমি কেমন আছো?"                           | 7      | 3         | ❌ No        |
+| "আমি NexusAI তৈরি করছি।"                   | 11     | 3         | ❌ No        |
+| "Hello, তুমি কেমন আছো?"                    | 11     | 3         | ❌ No        |
+| "Explain artificial intelligence বাংলায়।" | 6      | 1         | ❌ No        |
+| "Solve 25 × 4."                            | 6      | 1         | ❌ No        |
+| "বাংলাদেশের রাজধানী ঢাকা।"                 | 6      | 3         | ❌ No        |
+| "I want to build an advanced AI Brain."    | 10     | 0         | ✅ Yes       |
 
 **Statistics**:
+
 - Total tokens: 65
 - Total UNK: 14
 - Average UNK rate: 21.54%
@@ -273,18 +286,19 @@ data/experimental/phase7/
 
 ### SimpleTokenizer (Baseline) Results
 
-| Sentence | Tokens | UNK Count | Decode Match |
-|----------|--------|-----------|--------------|
-| "Hello, how are you?" | 6 | 0 | ❌ No (lowercase) |
-| "তুমি কেমন আছো?" | 5 | 0 | ✅ Yes |
-| "আমি NexusAI তৈরি করছি।" | 6 | 0 | ❌ No (lowercase) |
-| "Hello, তুমি কেমন আছো?" | 6 | 0 | ❌ No (lowercase) |
-| "Explain artificial intelligence বাংলায়।" | 6 | 0 | ❌ No (lowercase) |
-| "Solve 25 × 4." | 6 | 0 | ❌ No (lowercase) |
-| "বাংলাদেশের রাজধানী ঢাকা।" | 5 | 0 | ✅ Yes |
-| "I want to build an advanced AI Brain." | 10 | 0 | ❌ No (lowercase) |
+| Sentence                                   | Tokens | UNK Count | Decode Match      |
+| ------------------------------------------ | ------ | --------- | ----------------- |
+| "Hello, how are you?"                      | 6      | 0         | ❌ No (lowercase) |
+| "তুমি কেমন আছো?"                           | 5      | 0         | ✅ Yes            |
+| "আমি NexusAI তৈরি করছি।"                   | 6      | 0         | ❌ No (lowercase) |
+| "Hello, তুমি কেমন আছো?"                    | 6      | 0         | ❌ No (lowercase) |
+| "Explain artificial intelligence বাংলায়।" | 6      | 0         | ❌ No (lowercase) |
+| "Solve 25 × 4."                            | 6      | 0         | ❌ No (lowercase) |
+| "বাংলাদেশের রাজধানী ঢাকা।"                 | 5      | 0         | ✅ Yes            |
+| "I want to build an advanced AI Brain."    | 10     | 0         | ❌ No (lowercase) |
 
 **Statistics**:
+
 - Total tokens: 50
 - Total UNK: 0
 - Average UNK rate: 0%
@@ -292,21 +306,22 @@ data/experimental/phase7/
 
 ### Comparison
 
-| Metric | SimpleTokenizer (74 tokens) | SentencePiece 8K BPE (8,000 tokens) |
-|--------|----------------------------|----------------------------------|
-| Vocabulary Size | 74 | 8,000 |
-| Bengali Tokenization | ✅ Good (word-level) | ❌ Poor (high UNK) |
-| English Tokenization | ⚠️ Limited (word-level) | ✅ Excellent (subword) |
-| Mixed Language | ✅ Good | ⚠️ Moderate |
-| UNK Rate (English) | 0% | 0% |
-| UNK Rate (Bengali) | 0% | 21.54% |
-| Case Preservation | ❌ No (lowercases) | ✅ Yes |
-| Model Size | Small | 357 KB |
-| Future Scalability | ❌ No | ✅ Yes |
+| Metric               | SimpleTokenizer (74 tokens) | SentencePiece 8K BPE (8,000 tokens) |
+| -------------------- | --------------------------- | ----------------------------------- |
+| Vocabulary Size      | 74                          | 8,000                               |
+| Bengali Tokenization | ✅ Good (word-level)        | ❌ Poor (high UNK)                  |
+| English Tokenization | ⚠️ Limited (word-level)     | ✅ Excellent (subword)              |
+| Mixed Language       | ✅ Good                     | ⚠️ Moderate                         |
+| UNK Rate (English)   | 0%                          | 0%                                  |
+| UNK Rate (Bengali)   | 0%                          | 21.54%                              |
+| Case Preservation    | ❌ No (lowercases)          | ✅ Yes                              |
+| Model Size           | Small                       | 357 KB                              |
+| Future Scalability   | ❌ No                       | ✅ Yes                              |
 
 ### Analysis
 
 **SentencePiece 8K BPE Advantages**:
+
 - 108x larger vocabulary (8,000 vs 74)
 - Subword tokenization handles morphological variations
 - Case preservation
@@ -314,15 +329,18 @@ data/experimental/phase7/
 - Handles English excellently
 
 **SentencePiece 8K BPE Limitations**:
+
 - High UNK rate for Bengali (21.54%)
 - Bengali data in corpus is insufficient (0.06%)
 - Cannot tokenize Bengali words not seen in training
 
 **SimpleTokenizer Advantages**:
+
 - Zero UNK rate for Bengali on test set (built vocab from test sentences)
 - Simple word-level tokenization
 
 **SimpleTokenizer Limitations**:
+
 - Critically small vocabulary (74 tokens)
 - Destroys Bengali morphology
 - Cannot scale
@@ -338,12 +356,14 @@ data/experimental/phase7/
 ### Vocabulary Compatibility
 
 **SentencePiece 8K BPE**:
+
 - Vocabulary size: 8,000 tokens
 - Special tokens: PAD (0), UNK (1), BOS (2), EOS (3)
 - Embedding matrix requirement: 8,000 × d_model
 - Output projection requirement: d_model × 8,000
 
 **Model Compatibility**:
+
 - ✅ Compatible with MediumTransformer architecture
 - ✅ Compatible with SmallTransformer architecture
 - ✅ Embedding layer can be initialized with 8,000 vocab size
@@ -352,12 +372,14 @@ data/experimental/phase7/
 ### Checkpoint Compatibility
 
 **Production Checkpoint Incompatibility**:
+
 - ❌ Existing production checkpoint uses 74-token vocabulary
 - ❌ Cannot directly use with 8,000-token tokenizer
 - ❌ No conversion strategy available
 - ❌ Must train new model with matching tokenizer
 
 **Future Experimental Models**:
+
 - ✅ Must use matching SentencePiece tokenizer
 - ✅ Must initialize with 8,000 vocab size
 - ✅ Can use existing architecture (MediumTransformer/SmallTransformer)
@@ -377,6 +399,7 @@ data/experimental/phase7/
 **Training Time**: 6.72 seconds
 **Peak RAM**: Not measured (estimated <1 GB)
 **Disk Usage**:
+
 - Corpus: 15 MB
 - Model: 357 KB
 - Total: ~15.4 MB
@@ -396,52 +419,47 @@ data/experimental/phase7/
 ### Files Created
 
 **Scripts**:
+
 1. `packages/ai-core/data/curate_phase7_corpus.py` (Dataset curation)
 2. `packages/ai-core/data/train_sentencepiece.py` (Tokenizer training - full)
 3. `packages/ai-core/data/train_sentencepiece_fast.py` (Tokenizer training - fast)
 
-**Corpus Files**:
-4. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_bengali.txt`
-5. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_english.txt`
-6. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_mixed.txt`
-7. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_unknown.txt`
-8. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_combined.txt`
+**Corpus Files**: 4. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_bengali.txt` 5. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_english.txt` 6. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_mixed.txt` 7. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_unknown.txt` 8. `packages/ai-core/data/experimental/phase7/tokenizer_corpus/corpus_combined.txt`
 
-**Manifests**:
-9. `packages/ai-core/data/experimental/phase7/manifests/corpus_manifest.json`
+**Manifests**: 9. `packages/ai-core/data/experimental/phase7/manifests/corpus_manifest.json`
 
-**Tokenizer Models**:
-10. `packages/ai-core/data/experimental/phase7/tokenizer_models/sp_8k_bpe.model`
-11. `packages/ai-core/data/experimental/phase7/tokenizer_models/sp_8k_bpe.vocab`
+**Tokenizer Models**: 10. `packages/ai-core/data/experimental/phase7/tokenizer_models/sp_8k_bpe.model` 11. `packages/ai-core/data/experimental/phase7/tokenizer_models/sp_8k_bpe.vocab`
 
-**Evaluations**:
-12. `packages/ai-core/data/experimental/phase7/evaluations/tokenizer_evaluation_results.json`
+**Evaluations**: 12. `packages/ai-core/data/experimental/phase7/evaluations/tokenizer_evaluation_results.json`
 
-**Reports**:
-13. `docs/ai-brain/PHASE7_EXPERIMENTAL_TOKENIZER_AND_DATA_OPTIMIZATION.md` (this file)
+**Reports**: 13. `docs/ai-brain/PHASE7_EXPERIMENTAL_TOKENIZER_AND_DATA_OPTIMIZATION.md` (this file)
 
 ---
 
 ## Known Limitations
 
 ### Bengali Data Scarcity
+
 - Current corpus: 0.06% Bengali (28 texts)
 - Target: >10% Bengali
 - Impact: High UNK rate for Bengali tokenization
 - Blocker: Bengali data collection required
 
 ### Disk Space Constraints
+
 - Free space: 3.12 GB (C: drive)
 - Impact: Limits dataset expansion and model training
 - Blocker: Disk space management or external storage required
 
 ### License Constraints
+
 - Dolly: CC BY-SA 3.0 (conditional, share-alike)
 - Wikipedia: CC BY-SA 3.0 (conditional, share-alike)
 - Impact: Commercial use requires attribution and share-alike compliance
 - Blocker: Legal review required
 
 ### Corpus Quality
+
 - Limited Bengali data
 - No conversational Bengali data
 - No planning/problem-solving data
@@ -453,6 +471,7 @@ data/experimental/phase7/
 ## Recommended Development Roadmap
 
 ### Phase 8: Dataset Expansion (CRITICAL)
+
 **Objective**: Expand Bengali data and increase corpus size
 **Priority**: HIGH
 **Dependencies**: None
@@ -460,6 +479,7 @@ data/experimental/phase7/
 **Risks**: License compliance, disk space
 
 ### Phase 9: Experimental Model Pretraining
+
 **Objective**: Train new model with SentencePiece tokenizer
 **Priority**: HIGH
 **Dependencies**: Phase 7 (complete), Phase 8 (recommended)
@@ -467,6 +487,7 @@ data/experimental/phase7/
 **Risks**: Training time, model quality
 
 ### Phase 10: Instruction Tuning
+
 **Objective**: Fine-tune on Dolly dataset
 **Priority**: MEDIUM
 **Dependencies**: Phase 9
@@ -474,6 +495,7 @@ data/experimental/phase7/
 **Risks**: Fine-tuning quality
 
 ### Phase 11: Mathematical Reasoning Training
+
 **Objective**: Train on GSM8K dataset
 **Priority**: MEDIUM
 **Dependencies**: Phase 10
@@ -481,6 +503,7 @@ data/experimental/phase7/
 **Risks**: Reasoning difficulty
 
 ### Phase 12: Evaluation and Benchmarking
+
 **Objective**: Evaluate model quality
 **Priority**: HIGH
 **Dependencies**: Phase 11
@@ -488,6 +511,7 @@ data/experimental/phase7/
 **Risks**: Low
 
 ### Phase 13: Memory and Retrieval Improvements
+
 **Objective**: Implement long-term memory
 **Priority**: MEDIUM
 **Dependencies**: Phase 12
@@ -495,6 +519,7 @@ data/experimental/phase7/
 **Risks**: Database integration
 
 ### Phase 14: Planning and Decision-Making
+
 **Objective**: Implement planning capabilities
 **Priority**: LOW
 **Dependencies**: Phase 13
@@ -502,6 +527,7 @@ data/experimental/phase7/
 **Risks**: High complexity
 
 ### Phase 15: Safe Production Integration
+
 **Objective**: Replace production model
 **Priority**: HIGH
 **Dependencies**: Phase 12
@@ -534,6 +560,7 @@ data/experimental/phase7/
 Phase 7 successfully completed dataset curation and experimental SentencePiece tokenizer development. The 8K BPE tokenizer is a significant improvement over the 74-token SimpleTokenizer and is suitable for experimental model training. However, Bengali data expansion is critical before the tokenizer can effectively support Bengali language understanding.
 
 **Key Achievements**:
+
 - ✅ Storage audit completed
 - ✅ Dataset inventory and curation completed
 - ✅ 47,336-text corpus prepared (1.94M words)
@@ -542,6 +569,7 @@ Phase 7 successfully completed dataset curation and experimental SentencePiece t
 - ✅ All work isolated from production
 
 **Critical Blockers**:
+
 - ❌ Bengali data scarcity (0.06% of corpus)
 - ❌ Disk space constraints (3.12 GB free)
 - ❌ License compliance review needed

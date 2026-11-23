@@ -7,7 +7,13 @@
 
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { readDatabaseConfig, createDatabaseClient } from '@nexusai/database-core';
-import { hashPassword, verifyPassword, generateSessionToken, hashSessionToken, verifySessionToken } from '../auth-utils.js';
+import {
+  hashPassword,
+  verifyPassword,
+  generateSessionToken,
+  hashSessionToken,
+  verifySessionToken,
+} from '../auth-utils.js';
 
 interface SignupBody {
   email: string;
@@ -45,7 +51,7 @@ export async function authRoutes(app: FastifyInstance) {
       // Check if email already exists
       const existingAccounts = await db.query(
         `SELECT id FROM nexus.accounts WHERE email_normalized = $1 AND deleted_at IS NULL`,
-        [email.toLowerCase()]
+        [email.toLowerCase()],
       );
 
       if (existingAccounts.rows.length > 0) {
@@ -60,7 +66,7 @@ export async function authRoutes(app: FastifyInstance) {
         `INSERT INTO nexus.accounts (auth_issuer, auth_subject, email_normalized, password_hash)
          VALUES ($1, $2, $3, $4)
          RETURNING id, email_normalized`,
-        ['self-managed', email, email.toLowerCase(), passwordHash]
+        ['self-managed', email, email.toLowerCase(), passwordHash],
       );
 
       const account = accountResult.rows[0] as { id: string; email_normalized: string };
@@ -74,7 +80,7 @@ export async function authRoutes(app: FastifyInstance) {
         `INSERT INTO nexus.auth_sessions (account_id, session_token_hash, expires_at)
          VALUES ($1, $2, $3)
          RETURNING id`,
-        [account.id, sessionTokenHash, expiresAt]
+        [account.id, sessionTokenHash, expiresAt],
       );
 
       // Set HTTP-only cookie with session token
@@ -126,14 +132,19 @@ export async function authRoutes(app: FastifyInstance) {
         `SELECT id, email_normalized, password_hash, status
          FROM nexus.accounts
          WHERE email_normalized = $1 AND deleted_at IS NULL`,
-        [email.toLowerCase()]
+        [email.toLowerCase()],
       );
 
       if (accountResult.rows.length === 0) {
         return reply.status(401).send({ error: 'Invalid email or password' });
       }
 
-      const account = accountResult.rows[0] as { id: string; email_normalized: string; password_hash: string | null; status: string };
+      const account = accountResult.rows[0] as {
+        id: string;
+        email_normalized: string;
+        password_hash: string | null;
+        status: string;
+      };
 
       // Check account status
       if (account.status !== 'active') {
@@ -142,7 +153,9 @@ export async function authRoutes(app: FastifyInstance) {
 
       // Verify password
       if (!account.password_hash) {
-        return reply.status(401).send({ error: 'Account uses Supabase Auth, not self-managed auth' });
+        return reply
+          .status(401)
+          .send({ error: 'Account uses Supabase Auth, not self-managed auth' });
       }
 
       const passwordValid = await verifyPassword(password, account.password_hash);
@@ -159,7 +172,7 @@ export async function authRoutes(app: FastifyInstance) {
         `INSERT INTO nexus.auth_sessions (account_id, session_token_hash, expires_at)
          VALUES ($1, $2, $3)
          RETURNING id`,
-        [account.id, sessionTokenHash, expiresAt]
+        [account.id, sessionTokenHash, expiresAt],
       );
 
       // Set HTTP-only cookie with session token
@@ -215,7 +228,7 @@ export async function authRoutes(app: FastifyInstance) {
            WHERE s.id = $1
            AND s.revoked_at IS NULL
            AND s.expires_at > NOW()`,
-          [sessionId]
+          [sessionId],
         );
 
         if (sessionResult.rows.length > 0) {
@@ -235,7 +248,7 @@ export async function authRoutes(app: FastifyInstance) {
            WHERE s.revoked_at IS NULL
            AND s.expires_at > NOW()
            ORDER BY s.created_at DESC
-           LIMIT 100`
+           LIMIT 100`,
         );
 
         for (const session of sessionsResult.rows) {
@@ -254,7 +267,7 @@ export async function authRoutes(app: FastifyInstance) {
           `UPDATE nexus.auth_sessions
            SET revoked_at = NOW()
            WHERE id = $1`,
-          [sessionToDelete]
+          [sessionToDelete],
         );
       }
 
@@ -284,7 +297,12 @@ export async function authRoutes(app: FastifyInstance) {
     const sessionToken = request.cookies.nexus_session;
     const sessionId = request.cookies.nexus_session_id;
 
-    console.log('[Auth] Session validation - token present:', !!sessionToken, 'session_id present:', !!sessionId);
+    console.log(
+      '[Auth] Session validation - token present:',
+      !!sessionToken,
+      'session_id present:',
+      !!sessionId,
+    );
 
     if (!sessionToken) {
       return reply.status(401).send({ authenticated: false });
@@ -302,7 +320,7 @@ export async function authRoutes(app: FastifyInstance) {
            WHERE s.id = $1
            AND s.revoked_at IS NULL
            AND s.expires_at > NOW()`,
-          [sessionId]
+          [sessionId],
         );
 
         if (sessionResult.rows.length > 0) {
@@ -331,7 +349,7 @@ export async function authRoutes(app: FastifyInstance) {
            WHERE s.revoked_at IS NULL
            AND s.expires_at > NOW()
            ORDER BY s.created_at DESC
-           LIMIT 100`
+           LIMIT 100`,
         );
 
         for (const session of sessionsResult.rows) {
@@ -375,7 +393,7 @@ export async function authRoutes(app: FastifyInstance) {
         `UPDATE nexus.auth_sessions
          SET last_seen_at = NOW()
          WHERE id = $1`,
-        [session.id]
+        [session.id],
       );
 
       return reply.send({

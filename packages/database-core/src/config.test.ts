@@ -1,11 +1,16 @@
 /**
  * Database Configuration Test
- * 
+ *
  * Tests that database configuration can be read and validated.
  */
 
 import { describe, it, expect } from 'vitest';
-import { readDatabaseConfig, isDatabaseConfigured, createDatabaseClient, UnconfiguredDatabaseClient } from '../src/index.js';
+import {
+  readDatabaseConfig,
+  isDatabaseConfigured,
+  createDatabaseClient,
+  UnconfiguredDatabaseClient,
+} from '../src/index.js';
 
 describe('Database Configuration', () => {
   it('should read configuration from environment', () => {

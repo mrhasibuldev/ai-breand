@@ -46,18 +46,18 @@ The intelligence layer owns orchestration, context policy, memory policy, safety
 
 ## 3. Core separation of responsibilities
 
-| Concern | Owns | Must not own |
-| --- | --- | --- |
-| Conversation | Turn order, message lifecycle, user-visible response | Hidden policy text, raw provider payloads, business truth |
-| Reasoning | Interpreting a bounded request and choosing a response strategy | Clinical conclusions, permission grants, irreversible actions |
-| Planning | Drafting goals/plans/tasks/routine adjustments for user review | Silent plan activation or sensitive execution |
-| Memory | Candidate generation, consent, storage, retrieval eligibility, revocation | Remembering everything or inferring hidden attributes |
-| Safety | Scope/risk classification, response mode, escalation guidance, fail-closed decisions | Invented medical protocols or emergency dispatch |
-| Tool execution | A narrowly defined capability with authorization and validation | General system access or arbitrary code execution |
-| User preferences | Explicit profile and communication settings | Inferred permanent preferences without consent |
-| Long-term context | Approved, purpose-bound summaries derived from allowed sources | Raw unrestricted history |
-| AI model/provider | Generate/analyze within a gateway contract | Account authorization, consent, retention promises, or policy ownership |
-| Application business logic | Database truth, state transitions, ownership, quotas, lifecycle | Direct provider calls or model-specific assumptions |
+| Concern                    | Owns                                                                                 | Must not own                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Conversation               | Turn order, message lifecycle, user-visible response                                 | Hidden policy text, raw provider payloads, business truth               |
+| Reasoning                  | Interpreting a bounded request and choosing a response strategy                      | Clinical conclusions, permission grants, irreversible actions           |
+| Planning                   | Drafting goals/plans/tasks/routine adjustments for user review                       | Silent plan activation or sensitive execution                           |
+| Memory                     | Candidate generation, consent, storage, retrieval eligibility, revocation            | Remembering everything or inferring hidden attributes                   |
+| Safety                     | Scope/risk classification, response mode, escalation guidance, fail-closed decisions | Invented medical protocols or emergency dispatch                        |
+| Tool execution             | A narrowly defined capability with authorization and validation                      | General system access or arbitrary code execution                       |
+| User preferences           | Explicit profile and communication settings                                          | Inferred permanent preferences without consent                          |
+| Long-term context          | Approved, purpose-bound summaries derived from allowed sources                       | Raw unrestricted history                                                |
+| AI model/provider          | Generate/analyze within a gateway contract                                           | Account authorization, consent, retention promises, or policy ownership |
+| Application business logic | Database truth, state transitions, ownership, quotas, lifecycle                      | Direct provider calls or model-specific assumptions                     |
 
 ## 4. Conceptual intelligence pipeline
 
@@ -151,13 +151,13 @@ Candidate generation is optional and bounded. A candidate contains a proposed ca
 
 NexusAI’s consistent identity is an application-owned persona and policy bundle, not a claim that a model has a persistent self. The response style, scope disclaimer, uncertainty behavior, and capability vocabulary are versioned product/policy artifacts. User-specific facts are injected only through the context classes below.
 
-| Context class | Examples | Lifetime | User control / policy |
-| --- | --- | --- | --- |
-| Session context | Current request, authenticated principal, locale/timezone, current consent snapshot | One request/session | Derived from current session; never permanent by default |
-| Short-term context | Recent conversation turns, current plan/task, recent check-in | Bounded conversation/window | Retention and message deletion rules apply; not automatically memory |
-| Long-term memory | Approved name, age band, preference, wellness goal, daily habit, or plan preference | Until expiry/revocation/deletion | Explicit user visibility, edit, delete, clear, and revoke |
-| Derived context | Progress summary, relevance rank, plan suggestion, communication-style hint | Request or bounded cache | Recomputed from source; must not outlive source consent without policy approval |
-| User-controlled memory | The subset of long-term memory the user has approved | User-defined | Memory can be disabled globally; revocation blocks retrieval immediately |
+| Context class          | Examples                                                                            | Lifetime                         | User control / policy                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |
+| Session context        | Current request, authenticated principal, locale/timezone, current consent snapshot | One request/session              | Derived from current session; never permanent by default                        |
+| Short-term context     | Recent conversation turns, current plan/task, recent check-in                       | Bounded conversation/window      | Retention and message deletion rules apply; not automatically memory            |
+| Long-term memory       | Approved name, age band, preference, wellness goal, daily habit, or plan preference | Until expiry/revocation/deletion | Explicit user visibility, edit, delete, clear, and revoke                       |
+| Derived context        | Progress summary, relevance rank, plan suggestion, communication-style hint         | Request or bounded cache         | Recomputed from source; must not outlive source consent without policy approval |
+| User-controlled memory | The subset of long-term memory the user has approved                                | User-defined                     | Memory can be disabled globally; revocation blocks retrieval immediately        |
 
 Age handling remains constrained by the approved profile/age-band design. Exact age, age assurance, minimum age, and jurisdiction remain `TBD / Pending Decision`; the intelligence layer must not invent or infer an age category.
 
@@ -190,15 +190,15 @@ Each layer has a maximum size and an explicit provenance label. The assembler ca
 
 ## 8. MVP request classes
 
-| Request class | Context policy | Model use | Side effects |
-| --- | --- | --- | --- |
-| Wellness explanation | Current message + minimal approved context | Optional generation | None |
-| Goal/routine support | Relevant goals/routines and recent progress | Suggestion or structured plan | User confirms domain update |
-| Daily-plan suggestion | Active goal/routine/check-in context | Structured planning | Plan/task write only after service validation |
-| Check-in reflection | Current check-in and bounded recent context | Optional summary/reflection | Check-in remains source of truth |
-| Reminder request | Task/routine reference + notification preferences | May classify timing/text | Reminder service validates and commits |
-| Memory control | Memory metadata and consent state | No model required for delete/revoke | Immediate control action, async cleanup |
-| Out-of-scope/high-risk request | Minimal context + safety policy | Safety evaluator/fallback only | Redirect, escalation guidance, or block |
+| Request class                  | Context policy                                    | Model use                           | Side effects                                  |
+| ------------------------------ | ------------------------------------------------- | ----------------------------------- | --------------------------------------------- |
+| Wellness explanation           | Current message + minimal approved context        | Optional generation                 | None                                          |
+| Goal/routine support           | Relevant goals/routines and recent progress       | Suggestion or structured plan       | User confirms domain update                   |
+| Daily-plan suggestion          | Active goal/routine/check-in context              | Structured planning                 | Plan/task write only after service validation |
+| Check-in reflection            | Current check-in and bounded recent context       | Optional summary/reflection         | Check-in remains source of truth              |
+| Reminder request               | Task/routine reference + notification preferences | May classify timing/text            | Reminder service validates and commits        |
+| Memory control                 | Memory metadata and consent state                 | No model required for delete/revoke | Immediate control action, async cleanup       |
+| Out-of-scope/high-risk request | Minimal context + safety policy                   | Safety evaluator/fallback only      | Redirect, escalation guidance, or block       |
 
 ## 9. Cost, performance, and reliability principles
 
@@ -213,17 +213,17 @@ Each layer has a maximum size and an explicit provenance label. The assembler ca
 
 ## 10. Failure handling
 
-| Failure | Required behavior |
-| --- | --- |
-| Input validation failure | Reject before model/provider call; return stable API validation error |
-| Missing/expired consent | Omit memory/personalization or require consent; never silently broaden scope |
-| Safety policy unavailable | Fail closed for high-risk generation and memory writes; preserve safe non-AI functions |
-| Model timeout/outage | Return safe temporary-unavailability response; do not fabricate assistant success |
-| Invalid model structure | Discard invalid result, log minimized category, use safe fallback |
-| Tool denied | Explain that confirmation/permission is required; do not retry with broader authority |
-| Tool execution partial failure | Preserve source-of-truth state, expose eventual status, audit failure |
-| Memory storage failure | Show response without claiming memory saved; keep candidate ephemeral |
-| Deletion/revocation worker failure | Retrieval remains blocked; lifecycle status remains incomplete until evidence exists |
+| Failure                            | Required behavior                                                                      |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| Input validation failure           | Reject before model/provider call; return stable API validation error                  |
+| Missing/expired consent            | Omit memory/personalization or require consent; never silently broaden scope           |
+| Safety policy unavailable          | Fail closed for high-risk generation and memory writes; preserve safe non-AI functions |
+| Model timeout/outage               | Return safe temporary-unavailability response; do not fabricate assistant success      |
+| Invalid model structure            | Discard invalid result, log minimized category, use safe fallback                      |
+| Tool denied                        | Explain that confirmation/permission is required; do not retry with broader authority  |
+| Tool execution partial failure     | Preserve source-of-truth state, expose eventual status, audit failure                  |
+| Memory storage failure             | Show response without claiming memory saved; keep candidate ephemeral                  |
+| Deletion/revocation worker failure | Retrieval remains blocked; lifecycle status remains incomplete until evidence exists   |
 
 ## 11. Future evolution boundary
 

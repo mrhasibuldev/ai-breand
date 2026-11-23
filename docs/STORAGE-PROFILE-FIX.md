@@ -16,6 +16,7 @@ Created a separate `supabaseStorage` client without schema configuration specifi
 The `nexus` schema doesn't exist in the Supabase database because the migration hasn't been applied yet. The client tries to query against a non-existent schema.
 
 **Solution:**
+
 1. Relaxed validation to handle missing optional fields
 2. Added fallback field names (e.g., `avatar_url`, `avatar` in addition to `avatar_storage_path`)
 3. Added clear error messages with solutions
@@ -28,34 +29,38 @@ The `nexus` schema doesn't exist in the Supabase database because the migration 
 ### 1. Supabase Client Configuration (`lib/supabase-client.ts`)
 
 **Before:**
+
 ```typescript
-export const supabase = configValid && supabaseUrl && supabaseAnonKey 
-  ? createClient(supabaseUrl, supabaseAnonKey, {
-      db: {
-        schema: 'nexus',
-      },
-    }) 
-  : null;
+export const supabase =
+  configValid && supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey, {
+        db: {
+          schema: 'nexus',
+        },
+      })
+    : null;
 ```
 
 **After:**
+
 ```typescript
 // Main client with schema configuration for database operations
-export const supabase = configValid && supabaseUrl && supabaseAnonKey 
-  ? createClient(supabaseUrl, supabaseAnonKey, {
-      db: {
-        schema: 'nexus',
-      },
-    }) 
-  : null;
+export const supabase =
+  configValid && supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey, {
+        db: {
+          schema: 'nexus',
+        },
+      })
+    : null;
 
 // Storage client WITHOUT schema configuration (Storage doesn't use schemas)
-export const supabaseStorage = configValid && supabaseUrl && supabaseAnonKey 
-  ? createClient(supabaseUrl, supabaseAnonKey) 
-  : null;
+export const supabaseStorage =
+  configValid && supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
 ```
 
 **Why This Works:**
+
 - `supabase` client: Used for database operations with `nexus` schema
 - `supabaseStorage` client: Used for Storage operations without schema
 - Storage API doesn't support schemas, so removing it fixes bucket detection
@@ -65,11 +70,13 @@ export const supabaseStorage = configValid && supabaseUrl && supabaseAnonKey
 ### 2. Avatar Service (`lib/avatar-service.ts`)
 
 **Changes:**
+
 - Changed import from `supabase` to `supabaseStorage`
 - Added detailed error logging for bucket check failures
 - Added verification checklist in error messages
 
 **Before:**
+
 ```typescript
 import { supabase } from './supabase-client';
 
@@ -77,6 +84,7 @@ const { data, error } = await supabase.storage.getBucket('avatars');
 ```
 
 **After:**
+
 ```typescript
 import { supabaseStorage } from './supabase-client';
 
@@ -88,12 +96,14 @@ const { data, error } = await supabaseStorage.storage.getBucket('avatars');
 ### 3. Profile Service (`lib/profile-service.ts`)
 
 **Changes:**
+
 - Relaxed validation to allow alternative field names
 - Made optional fields truly optional
 - Added fallback values for missing fields
 - Clearer error messages with solutions
 
 **Validation Before (Strict):**
+
 ```typescript
 function validateProfileData(data: any): UserProfile | null {
   if (!data.id || typeof data.id !== 'string') {
@@ -105,6 +115,7 @@ function validateProfileData(data: any): UserProfile | null {
 ```
 
 **Validation After (Relaxed):**
+
 ```typescript
 function validateProfileData(data: any): UserProfile | null {
   if (!data) return null;
@@ -124,16 +135,22 @@ function validateProfileData(data: any): UserProfile | null {
 ```
 
 **Error Messages Before:**
+
 ```typescript
 console.error('[Profile] Failed to load profile:', error.message || error);
 ```
 
 **Error Messages After:**
+
 ```typescript
 if (error.message?.includes('Invalid schema')) {
   console.error('[Profile] Schema error:', error.message);
-  console.error('[Profile] SOLUTION: Run COMPLETE_SCHEMA.sql in Supabase SQL Editor to create the nexus schema');
-  console.error('[Profile] Or temporarily use public schema by removing db.schema from supabase-client.ts');
+  console.error(
+    '[Profile] SOLUTION: Run COMPLETE_SCHEMA.sql in Supabase SQL Editor to create the nexus schema',
+  );
+  console.error(
+    '[Profile] Or temporarily use public schema by removing db.schema from supabase-client.ts',
+  );
   return null;
 }
 ```
@@ -163,9 +180,10 @@ if (error.message?.includes('Invalid schema')) {
 ## Environment Configuration
 
 **Verified Configuration (.env.local):**
+
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://qzfynpuvbybqgmbaccu.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<REDACTED_JWT>.
 ```
 
 **Supabase Project:** qzfynpuvbybqgmbaccu
@@ -179,39 +197,46 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ### If Storage Still Fails
 
 **Check 1: Bucket Name**
+
 ```sql
-SELECT name, public 
-FROM storage.buckets 
+SELECT name, public
+FROM storage.buckets
 WHERE name = 'avatars';
 ```
 
 **Check 2: Storage Policies**
+
 ```sql
-SELECT * FROM storage.policies 
+SELECT * FROM storage.policies
 WHERE bucket_id = 'avatars';
 ```
 
 **Check 3: Anon Key Permissions**
+
 - Go to Supabase Dashboard > Authentication > Policies
 - Verify anon role has storage access
 
 ### If Profile Still Fails
 
 **Option 1: Apply Database Schema (Recommended)**
+
 ```sql
 -- Run in Supabase SQL Editor
 -- File: packages/database-core/migrations/COMPLETE_SCHEMA.sql
 ```
 
 **Option 2: Use Public Schema (Temporary)**
+
 ```typescript
 // In lib/supabase-client.ts
-export const supabase = configValid && supabaseUrl && supabaseAnonKey 
-  ? createClient(supabaseUrl, supabaseAnonKey) // Remove db.schema
-  : null;
+export const supabase =
+  configValid && supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey) // Remove db.schema
+    : null;
 ```
 
 **Option 3: Create Tables in Public Schema**
+
 ```sql
 -- Temporary: Create tables in public schema
 CREATE TABLE IF NOT EXISTS public.user_profiles (
@@ -229,6 +254,7 @@ CREATE TABLE IF NOT EXISTS public.user_profiles (
 ## Expected Console Logs
 
 ### Successful Avatar Upload
+
 ```
 [Supabase] Configuration loaded (URL present, key present)
 [Supabase] Project URL: https://qzfynpuvbybqgmbaccu.supabase.co
@@ -241,6 +267,7 @@ CREATE TABLE IF NOT EXISTS public.user_profiles (
 ```
 
 ### Successful Profile Load (After Schema Applied)
+
 ```
 [Profile] Loading profile for user: xxx
 [Profile] Data validated successfully: { id: '...', account_id: '...', has_display_name: true, has_avatar: false }
@@ -248,6 +275,7 @@ CREATE TABLE IF NOT EXISTS public.user_profiles (
 ```
 
 ### Profile Load (Schema Not Applied)
+
 ```
 [Profile] Loading profile for user: xxx
 [Profile] Schema error: Invalid schema: nexus
@@ -260,12 +288,14 @@ CREATE TABLE IF NOT EXISTS public.user_profiles (
 ## Current Status
 
 ✅ **Fixed:**
+
 - Storage bucket detection now uses separate client without schema
 - Profile validation relaxed to handle optional fields
 - Alternative field names supported
 - Clear error messages with solutions
 
 ⏳ **Still Required:**
+
 - Database schema application (manual step)
 - Storage policies application (manual step)
 

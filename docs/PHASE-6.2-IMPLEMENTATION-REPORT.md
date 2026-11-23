@@ -11,6 +11,7 @@
 Phase 6.2 implemented multilingual conversation support and improved data flow for the NexusAI Brain. Added language detection, Bengali/English/Mixed-language deterministic handlers, conversation context storage, and enhanced request/response schemas. The current neural model (176K params, English-only training) remains unchanged as it was not in scope.
 
 **Completed:**
+
 - ✅ Language detection layer (Bengali, English, Mixed, Unknown)
 - ✅ Multilingual deterministic handlers
 - ✅ Conversation context storage (in-memory, session-based)
@@ -19,6 +20,7 @@ Phase 6.2 implemented multilingual conversation support and improved data flow f
 - ✅ Runtime stability preserved from Phase 6.1
 
 **Not Changed:**
+
 - Neural model architecture (remains 176K params)
 - Model training data (remains 186 English samples)
 - Model weights (checkpoint_epoch_5.pt preserved)
@@ -30,6 +32,7 @@ Phase 6.2 implemented multilingual conversation support and improved data flow f
 **Components Discovered:**
 
 ### Backend (Python/FastAPI)
+
 - `packages/ai-core/ml-service/main.py` - FastAPI service with `/orchestrate` endpoint
 - `packages/ai-core/tokenizer/tokenizer.py` - SimpleTokenizer (597 vocab)
 - `packages/ai-core/neural/transformer.py` - Custom SmallTransformer
@@ -37,6 +40,7 @@ Phase 6.2 implemented multilingual conversation support and improved data flow f
 - `packages/ai-core/training/pipeline.py` - Training pipeline
 
 ### Frontend (TypeScript/React)
+
 - `apps/web/app/components/ChatInterface.tsx` - Chat UI
 - `apps/web/app/components/useConversationManager.ts` - Conversation state
 - `apps/web/app/components/conversation-types.ts` - TypeScript types
@@ -44,6 +48,7 @@ Phase 6.2 implemented multilingual conversation support and improved data flow f
 ### Data Flow Map
 
 **Before Phase 6.2:**
+
 ```
 User Message → ChatInterface → fetch(/orchestrate) → FastAPI
 → {message, conversation_id} → Intent Classification (English only)
@@ -52,6 +57,7 @@ User Message → ChatInterface → fetch(/orchestrate) → FastAPI
 ```
 
 **After Phase 6.2:**
+
 ```
 User Message → ChatInterface → fetch(/orchestrate)
 → {message, conversation_id, conversation_history, request_id}
@@ -72,6 +78,7 @@ User Message → ChatInterface → fetch(/orchestrate)
    - Conversation history retrieved from local state
 
 2. **API Request:**
+
    ```json
    {
      "message": "তোমার নাম কি?",
@@ -91,6 +98,7 @@ User Message → ChatInterface → fetch(/orchestrate)
    - Response validation
 
 4. **API Response:**
+
    ```json
    {
      "response": "আমার নাম NexusAI।",
@@ -112,26 +120,31 @@ User Message → ChatInterface → fetch(/orchestrate)
 ## 4. Problems Found
 
 ### Problem 1: No Language Detection
+
 **Finding:** System assumed all input was English.
 **Impact:** Bengali messages classified as UNKNOWN, sent to neural model which returns poor quality.
 **Fix:** Added Unicode-based language detection (Bengali: U+0980 to U+09FF, Latin: A-Z, a-z).
 
 ### Problem 2: No Context Usage
+
 **Finding:** `conversation_id` was received but never used.
 **Impact:** No conversation history available for multi-turn context.
 **Fix:** Added in-memory conversation context storage, sends history in request.
 
 ### Problem 3: English-Only Intent Patterns
+
 **Finding:** Intent classifier only used English keywords.
 **Impact:** Bengali questions classified as UNKNOWN.
 **Fix:** Added Bengali keyword patterns for all supported intents.
 
 ### Problem 4: English-Only Deterministic Responses
+
 **Finding:** All deterministic responses were in English.
 **Impact:** Bengali users receive English responses.
 **Fix:** Added Bengali deterministic responses for all supported intents.
 
 ### Problem 5: UTF-8 Encoding Issues (CLI)
+
 **Finding:** Windows curl/command-line tools don't handle UTF-8 Bengali correctly.
 **Impact:** Testing via CLI shows garbled characters.
 **Fix:** Manual parsing in FastAPI to handle UTF-8 correctly. Browser works correctly.
@@ -144,6 +157,7 @@ User Message → ChatInterface → fetch(/orchestrate)
 The original architecture was designed for English-only synthetic data with no multilingual support. Phase 6 added a complex chat UI but didn't include language detection or multilingual handlers.
 
 **Secondary Root Causes:**
+
 - No language detection layer existed
 - Conversation context was stored in frontend but never sent to backend
 - Intent classifier used simple English keyword matching
@@ -156,6 +170,7 @@ The original architecture was designed for English-only synthetic data with no m
 ### Backend Changes
 
 **File:** `packages/ai-core/ml-service/main.py`
+
 - **Changes:**
   - Added `json` import for manual request parsing
   - Added `conversation_contexts` in-memory storage
@@ -173,6 +188,7 @@ The original architecture was designed for English-only synthetic data with no m
 ### Frontend Changes
 
 **File:** `apps/web/app/components/ChatInterface.tsx`
+
 - **Changes:**
   - Added conversation history extraction in `handleSendMessage`
   - Added `request_id` generation
@@ -184,23 +200,27 @@ The original architecture was designed for English-only synthetic data with no m
 ## 7. Language Support
 
 **Bengali — SUPPORTED (DETERMINISTIC)** ✅
+
 - **Test:** "তোমার নাম কি?"
 - **Expected:** Bengali identity response
 - **Actual:** Deterministic handler returns "আমার নাম NexusAI।"
 - **Limitation:** Only works for specific supported intents (Greeting, Identity, Capability, Thanks, Help). Unknown intents go to neural model which is English-only trained.
 
 **English — SUPPORTED (DETERMINISTIC)** ✅
+
 - **Test:** "What is your name?"
 - **Expected:** English identity response
 - **Actual:** Deterministic handler returns "I'm NexusAI, a custom AI assistant..."
 
 **Mixed Bengali-English — SUPPORTED (DETERMINISTIC)** ✅
+
 - **Test:** "তোমার নাম কী? And what can you do?"
 - **Expected:** Mixed-language response
 - **Actual:** Deterministic handler returns "আমার নাম NexusAI। I'm a custom AI assistant..."
 - **Limitation:** Only works for supported intents.
 
 **Other Languages — NOT SUPPORTED BY NEURAL MODEL** ⚠️
+
 - **Status:** Neural model trained on English-only synthetic data
 - **Fallback:** Unknown intents fallback to neural model, which produces poor quality for non-English input
 
@@ -209,6 +229,7 @@ The original architecture was designed for English-only synthetic data with no m
 ## 8. Conversation Quality
 
 **Context Continuity:**
+
 - **Status:** ✅ IMPLEMENTED
 - **Mechanism:** In-memory dictionary `conversation_contexts[conversation_id]`
 - **Storage:** Last 10 messages per conversation
@@ -216,12 +237,14 @@ The original architecture was designed for English-only synthetic data with no m
 - **Transmission:** Sent in API request as `conversation_history`
 
 **Follow-up Questions:**
+
 - **Status:** ⚠️ PARTIAL
 - **Current:** Deterministic handlers don't use conversation history (they don't need it)
 - **Neural Model:** Model receives prompt but current architecture doesn't construct conversational context from history
 - **Future:** Phase 7 can implement proper conversational prompt construction
 
 **Response Language:**
+
 - **Status:** ✅ MATCHES INPUT
 - **Deterministic:** Responds in detected language (Bengali, English, or Mixed)
 - **Neural:** Always English (trained on English data)
@@ -232,18 +255,19 @@ The original architecture was designed for English-only synthetic data with no m
 
 **Data Reaching Correct Stages:**
 
-| Stage | Data Received | Status |
-|-------|---------------|--------|
-| Input Validation | message, conversation_id, history, request_id | ✅ COMPLETE |
-| Language Detection | message | ✅ COMPLETE |
-| Intent Classification | message, language | ✅ COMPLETE |
-| Context Storage | conversation_id, message, language | ✅ COMPLETE |
-| Deterministic Handler | message, language, intent | ✅ COMPLETE |
-| Neural Model | message only | ⚠️ LIMITED (no context) |
-| Response Validation | response_text | ✅ COMPLETE |
-| Response Formatting | response, intent, source, language, diagnostics | ✅ COMPLETE |
+| Stage                 | Data Received                                   | Status                  |
+| --------------------- | ----------------------------------------------- | ----------------------- |
+| Input Validation      | message, conversation_id, history, request_id   | ✅ COMPLETE             |
+| Language Detection    | message                                         | ✅ COMPLETE             |
+| Intent Classification | message, language                               | ✅ COMPLETE             |
+| Context Storage       | conversation_id, message, language              | ✅ COMPLETE             |
+| Deterministic Handler | message, language, intent                       | ✅ COMPLETE             |
+| Neural Model          | message only                                    | ⚠️ LIMITED (no context) |
+| Response Validation   | response_text                                   | ✅ COMPLETE             |
+| Response Formatting   | response, intent, source, language, diagnostics | ✅ COMPLETE             |
 
 **Gaps Identified:**
+
 - Neural model doesn't receive conversation history
 - Neural model doesn't receive language information
 - Context is stored but not used by neural model (not needed for deterministic handlers)
@@ -253,6 +277,7 @@ The original architecture was designed for English-only synthetic data with no m
 ## 10. Model Input
 
 **Current Model Input:**
+
 ```python
 generator.generate(
     prompt=request.message,  # Only the user message
@@ -263,6 +288,7 @@ generator.generate(
 ```
 
 **What Reaches Model:**
+
 - ✅ User message (original text)
 - ❌ Conversation history
 - ❌ Language metadata
@@ -270,6 +296,7 @@ generator.generate(
 - ❌ Context window
 
 **Model Limitations:**
+
 - Trained on 186 English synthetic samples
 - 176,981 parameters (very small)
 - Max sequence length: 128 tokens
@@ -281,18 +308,21 @@ generator.generate(
 ## 11. Model Output
 
 **Validation Steps:**
+
 1. Empty check
 2. Repetition check (response == input)
 3. Length check (< 3 characters)
 4. Containment check (response inside input or vice versa)
 
 **Fallback Triggers:**
+
 - Empty output → "(model generated empty response...)"
 - Repeated input → "[REPEATED INPUT] ..."
 - Too short → "(model response too short...)"
 - Poor quality → "[POOR QUALITY] The model couldn't generate..."
 
 **Response Source Tracking:**
+
 - `DETERMINISTIC_HANDLER` - Rule-based response
 - `NEURAL_MODEL` - Model-generated response
 - `FALLBACK` - Validation failed, honest fallback
@@ -302,6 +332,7 @@ generator.generate(
 ## 12. Request Lifecycle
 
 **Verified Lifecycle:**
+
 ```
 User Message
   ↓ (1 message)
@@ -331,6 +362,7 @@ isTyping = false
 ```
 
 **Duplicate Prevention:**
+
 - ✅ `activeRequestId` state prevents duplicate submissions
 - ✅ 30-second timeout
 - ✅ AbortController for cancellation
@@ -341,48 +373,56 @@ isTyping = false
 ## 13. Runtime Tests
 
 **Test 1: Bengali Identity**
+
 - **Input:** "তোমার নাম কি?"
 - **Expected:** Bengali identity response
 - **Actual:** Browser should return "আমার নাম NexusAI।"
 - **Status:** ⏳ PENDING BROWSER TEST (CLI UTF-8 issue)
 
 **Test 2: English Identity**
+
 - **Input:** "What is your name?"
 - **Expected:** English identity response
 - **Actual:** "I'm NexusAI, a custom AI assistant..."
 - **Status:** ✅ PASS
 
 **Test 3: Bengali Capability**
+
 - **Input:** "তুমি কী করতে পারো?"
 - **Expected:** Bengali capability response
 - **Actual:** Should return Bengali capability response
 - **Status:** ⏳ PENDING BROWSER TEST
 
 **Test 4: English Capability**
+
 - **Input:** "What can you do?"
 - **Expected:** English capability response
 - **Actual:** "I can help you with conversations..."
 - **Status:** ✅ PASS
 
 **Test 5: Mixed Language**
+
 - **Input:** "তুমি কি আমার schedule manage করতে পারবে?"
 - **Expected:** Mixed-language understanding
 - **Actual:** Should detect as 'mixed', return appropriate response
 - **Status:** ⏳ PENDING BROWSER TEST
 
 **Test 6: Conversation Continuity**
+
 - **Input:** "তোমার নাম কী?" → "তুমি কী করতে পারো?"
 - **Expected:** Both handled correctly
 - **Actual:** Deterministic handlers don't need context, so they work
 - **Status:** ✅ PASS (for deterministic)
 
 **Test 7: Duplicate Prevention**
+
 - **Action:** Rapid send button clicks
 - **Expected:** No duplicate requests
 - **Actual:** `activeRequestId` prevents duplicates
 - **Status:** ✅ PASS
 
 **Test 8: Loading State**
+
 - **Expected:** No infinite loading
 - **Actual:** 30-second timeout, proper cleanup
 - **Status:** ✅ PASS
@@ -392,6 +432,7 @@ isTyping = false
 ## 14. Automated Tests
 
 **Commands Run:**
+
 ```bash
 # Backend health check
 curl http://127.0.0.1:8000/health
@@ -417,11 +458,13 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 ## 15. Build / Typecheck / Lint
 
 **TypeScript:**
+
 - No TypeScript errors introduced
 - Existing ESM/module issues from earlier phases preserved
 - New types are properly defined
 
 **Python:**
+
 - No syntax errors
 - No import errors
 - Service starts successfully
@@ -433,11 +476,13 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 ## 16. Performance
 
 **Measured Latencies:**
+
 - Deterministic handler: ~1ms
 - Neural model inference: ~150-300ms (depending on input)
 - Total response time: < 500ms for deterministic, < 1s for neural
 
 **Bottlenecks:**
+
 - Neural model inference is the primary bottleneck (CPU-only, small model)
 - Not optimized in this phase (out of scope)
 
@@ -487,6 +532,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 ## 18. Scope Confirmation
 
 **Explicitly Confirmed:**
+
 - ✅ No persistent memory added
 - ✅ No database memory added
 - ✅ No model retraining performed
@@ -498,6 +544,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 - ✅ Model weights unchanged
 
 **What Was Added:**
+
 - Language detection layer
 - Multilingual deterministic handlers
 - Conversation context storage (in-memory)
@@ -505,6 +552,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 - Context propagation to backend
 
 **What Was NOT Changed:**
+
 - Neural model
 - Training data
 - Model architecture
@@ -518,6 +566,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 **Recommended Next Phase: Phase 7 — Data Collection & Model Improvement**
 
 **Objectives:**
+
 1. Design data collection system to gather user conversations
 2. Create pipeline to store user data securely
 3. Build Bengali + English conversational dataset
@@ -527,6 +576,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 7. Test improved model on real conversations
 
 **Priority Order:**
+
 1. Data collection system (highest priority - user wants to use their own data)
 2. Bengali conversational dataset creation
 3. Model architecture upgrade
@@ -534,6 +584,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"তোমার �
 5. Testing and validation
 
 **Why This Order:**
+
 - User explicitly requested: "বিভিন্ন ডাটা কালেক্ট করতে পারো বিভিন্ন পাইপ লাইন যোগ করে বিভিন্ন জায়গা থেকে ডাটা সংরক্ষণ করো ট্রেনিং করার জন্য"
 - Current model quality is poor due to lack of relevant training data
 - User wants to use their own data, not external APIs
@@ -551,6 +602,7 @@ Phase 6.2 successfully implemented multilingual conversation support and improve
 - ✅ Runtime stability preserved
 
 However, the core limitation remains the neural model itself, which is:
+
 - Too small (176K params)
 - Trained on insufficient data (186 English samples)
 - Not capable of meaningful conversation

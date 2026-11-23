@@ -11,6 +11,7 @@
 This task completed the critical data foundation infrastructure for NexusAI, making the system capable of storing, managing, and retrieving data through Neon PostgreSQL and Neon Object Storage without requiring application code changes for new data additions.
 
 **Major Achievements**:
+
 - ✅ Dataset registration now fully integrated with storage upload (no longer a 501 placeholder)
 - ✅ End-to-end dataset lifecycle verified: upload → database registration → approval → training-eligible
 - ✅ SHA-256 checksum calculation and storage
@@ -30,6 +31,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Internal Checklist Created**: `docs/infrastructure/INTERNAL_CHECKLIST.md`
 
 **Already Verified**:
+
 - Neon PostgreSQL configuration
 - Database client with connection pooling
 - Migration system (18 migrations)
@@ -45,6 +47,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - Dataset registry API endpoints (5 endpoints)
 
 **Already Implemented**:
+
 - Database schema (21 total tables)
 - Authentication routes
 - Storage routes
@@ -55,6 +58,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - File metadata table
 
 **Partially Implemented**:
+
 - Dataset registration (NOW COMPLETE - integrated with storage)
 - Memory API endpoints (schema exists, no API)
 - Knowledge retrieval API (schema exists, no API)
@@ -62,6 +66,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - Training pipeline integration (training_runs table exists, no connection)
 
 **Not Implemented**:
+
 - Memory CRUD API endpoints
 - Knowledge retrieval API endpoints
 - Ingestion backend API
@@ -73,6 +78,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 ## C. What Was Already Implemented
 
 **From Previous Work**:
+
 - Neon PostgreSQL database with 17 tables
 - Neon Object Storage integration with S3-compatible API
 - Authentication system with HTTP-only cookies
@@ -86,6 +92,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 ## D. What Was Missing
 
 **Before This Task**:
+
 - Dataset registration endpoint was a 501 placeholder
 - No integration between storage upload and database registration
 - No SHA-256 checksum calculation in upload flow
@@ -96,6 +103,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 ## E. What You Changed
 
 ### Files Modified
+
 1. `apps/api/src/routes/storage.ts`:
    - Added database client initialization
    - Added crypto import for SHA-256
@@ -104,6 +112,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
    - Added database INSERT with conflict handling
 
 ### Files Created
+
 1. `docs/infrastructure/INTERNAL_CHECKLIST.md` — Internal audit checklist
 2. `docs/infrastructure/DATA_FOUNDATION_PHASE_0_AUDIT_REPORT.md` — Previous audit report
 3. `docs/infrastructure/DATA_FOUNDATION_IMPLEMENTATION_REPORT.md` — Initial implementation report
@@ -111,6 +120,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 5. `docs/infrastructure/DATA_FOUNDATION_COMPLETE_FINAL_REPORT.md` — This report
 
 ### No Database Schema Changes
+
 - Migration 018 already executed in previous task
 - No new migrations created in this task
 
@@ -121,6 +131,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ✅ VERIFIED (Runtime)
 
 **Evidence**:
+
 - ✅ Database client connects successfully
 - ✅ Connection pool configured (size 20, timeout 10s)
 - ✅ 18 migrations applied successfully
@@ -129,6 +140,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - ✅ Dataset deletion verified
 
 **Tables Verified** (21 total):
+
 - accounts, auth_sessions, user_profiles, conversations, messages, consent_records, memory_records, notification_preferences, library_items, file_metadata, knowledge_sources, documents, document_chunks, document_metadata, ingestion_runs, knowledge_gaps, dataset_registry, dataset_versions, dataset_approval_history, training_runs
 
 ---
@@ -138,6 +150,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ✅ VERIFIED (Previous Work + New Test)
 
 **Evidence**:
+
 - ✅ Dataset upload successful (previous work)
 - ✅ Dataset download successful (previous work)
 - ✅ Dataset delete successful (previous work)
@@ -146,6 +159,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - ✅ Storage object deletion successful (cleanup)
 
 **Test Results**:
+
 - Upload: ✅ PASSED
 - Database registration: ✅ PASSED
 - Checksum calculation: ✅ PASSED
@@ -158,6 +172,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ✅ FULLY IMPLEMENTED AND VERIFIED
 
 **Evidence**:
+
 - ✅ Database tables exist (dataset_registry, dataset_versions, dataset_approval_history, training_runs)
 - ✅ API endpoints implemented and registered
 - ✅ POST /api/storage/dataset now registers in database (no longer 501)
@@ -168,6 +183,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - ✅ Dataset lifecycle: upload → registered (pending_review) → approved → training_eligible
 
 **Runtime Test Results**:
+
 1. Dataset upload: ✅ Upload to storage + database registration - PASSED
 2. Dataset listing: ✅ Returns registered dataset - PASSED
 3. Dataset approval: ✅ Approved and marked training-eligible - PASSED
@@ -182,11 +198,13 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ⚠️ PARTIALLY IMPLEMENTED
 
 **What Exists**:
+
 - ✅ Python ingestion pipeline (packages/ai-core/knowledge/pipeline/)
 - ✅ Document creation schema (nexus.documents, nexus.document_chunks)
 - ✅ Ingestion run tracking (nexus.ingestion_runs)
 
 **What's Missing**:
+
 - ❌ Backend API endpoint to trigger ingestion
 - ❌ Integration between file upload and ingestion pipeline
 - ❌ Ingestion status tracking in database
@@ -200,10 +218,12 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ⚠️ NOT IMPLEMENTED
 
 **What Exists**:
+
 - ✅ Database table (nexus.memory_records)
 - ✅ Schema with categories, consent linkage, timestamps
 
 **What's Missing**:
+
 - ❌ API endpoints for memory CRUD operations
 - ❌ Frontend integration
 
@@ -216,11 +236,13 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ⚠️ NOT IMPLEMENTED
 
 **What Exists**:
+
 - ✅ Database tables (nexus.knowledge_sources, nexus.documents, nexus.document_chunks)
 - ✅ Python retrieval system (packages/ai-core/knowledge/store/)
 - ✅ RAG system (packages/ai-core/data/rag_system.py)
 
 **What's Missing**:
+
 - ❌ Backend API endpoints for knowledge retrieval
 - ❌ Integration between Python retrieval and backend API
 - ❌ Frontend integration
@@ -234,11 +256,13 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ⚠️ FRAMEWORK READY, NOT INTEGRATED
 
 **What Exists**:
+
 - ✅ Training runs table (nexus.training_runs)
 - ✅ Python training pipeline (packages/ai-core/training/)
 - ✅ Training pipeline loads from local JSON files
 
 **What's Missing**:
+
 - ❌ Training pipeline connection to dataset registry
 - ❌ Dataset download from backend storage
 - ❌ Checksum verification before training
@@ -254,6 +278,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ✅ READY FOR IMPLEMENTATION
 
 **Evidence**:
+
 - ✅ Database schema supports knowledge storage
 - ✅ File upload and registration working
 - ✅ Dataset approval workflow working
@@ -261,6 +286,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - ✅ Ingestion infrastructure exists
 
 **How It Would Work** (if ingestion API implemented):
+
 1. User uploads file → Neon Object Storage
 2. Dataset registered → PostgreSQL
 3. Ingestion API triggered → Python pipeline
@@ -278,6 +304,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Reason**: Safe two-user test environment not available without creating multiple test accounts.
 
 **Code-Level Verification**:
+
 - ✅ Dataset keys include userId: `datasets/{userId}/{datasetId}/versions/{version}.{format}`
 - ✅ Avatar keys include userId: `avatars/{userId}/{timestamp}.{ext}`
 - ✅ All dataset operations require authentication
@@ -291,10 +318,12 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 ## O. Build Results
 
 **TypeScript Compilation**: ✅ PASSED
+
 - Database-core: ✅ PASSED
 - API: ✅ PASSED
 
 **API Startup**: ✅ PASSED
+
 - Server starts successfully
 - Database client initialized
 - Storage service initialized
@@ -305,6 +334,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 ## P. Runtime Test Results
 
 ### Dataset Registration Integration
+
 - ✅ Upload to storage: PASSED
 - ✅ Database registration: PASSED
 - ✅ Checksum calculation: PASSED
@@ -312,26 +342,31 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - ✅ Conflict handling: PASSED (upsert)
 
 ### Dataset Approval Workflow
+
 - ✅ Approval endpoint: PASSED
 - ✅ Training eligibility flag set: PASSED
 - ✅ Approval history created: PASSED
 - ✅ Training-eligible listing: PASSED
 
 ### Cleanup
+
 - ✅ Storage object deletion: PASSED
 - ✅ Database record deletion: PASSED
 - ✅ Test account deletion: PASSED
 
 ### Authentication
+
 - ✅ Registration: PASSED
 - ✅ Login: PASSED
 - ✅ Session management: PASSED
 
 ### CSRF Protection
+
 - ✅ Implementation: PASSED
 - ⚠️ Malicious origin test: NOT TESTED
 
 ### Avatar Download
+
 - ✅ Authentication required: PASSED
 - ⚠️ Authenticated retrieval: NOT TESTED
 
@@ -356,17 +391,20 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 ## S. Remaining Blockers
 
 ### High Priority
+
 1. **Memory API Endpoints**: Implement memory CRUD operations against nexus.memory_records
 2. **Knowledge Retrieval API**: Implement backend API to trigger Python retrieval
 3. **Ingestion API**: Implement backend API to trigger Python ingestion pipeline
 4. **Training Pipeline Connection**: Connect training pipeline to download from backend storage
 
 ### Medium Priority
+
 5. **Cross-User Runtime Testing**: Requires safe test environment with two accounts
 6. **Dataset Version Management**: Implement version selection and rollback
 7. **Frontend Integration**: Connect frontend to new API endpoints
 
 ### Low Priority
+
 8. **Checksum in file_metadata**: Add checksum field to file_metadata table
 9. **Schema Cleanup**: Remove Supabase references from migration comments
 
@@ -377,6 +415,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ✅ NO CRITICAL ISSUES
 
 **Verified**:
+
 - ✅ CSRF protection implemented (Origin header validation)
 - ✅ HTTP-only cookies
 - ✅ Secure cookie in production
@@ -390,6 +429,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 - ✅ Secrets server-side only (never exposed to frontend)
 
 **Needs Testing**:
+
 - ⚠️ Malicious CSRF origin test
 - ⚠️ Cross-user authorization runtime test
 
@@ -400,6 +440,7 @@ This task completed the critical data foundation infrastructure for NexusAI, mak
 **Status**: ✅ DATA FOUNDATION SUBSTANTIALLY COMPLETED
 
 **Success Criteria Met**:
+
 1. ✅ Existing NexusAI architecture remains unchanged
 2. ✅ Neon PostgreSQL remains the persistent database
 3. ✅ Neon Object Storage remains the file/dataset storage

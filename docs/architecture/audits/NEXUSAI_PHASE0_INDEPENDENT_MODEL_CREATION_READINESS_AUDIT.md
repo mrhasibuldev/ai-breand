@@ -12,27 +12,35 @@
 ### DIRECT ANSWERS TO CRITICAL QUESTIONS
 
 **Does NexusAI currently have its own neural model?**
+
 - **VERIFIED FACT**: YES. A genuine custom MediumTransformer neural network architecture exists with 2,468,928 trainable parameters.
 
 **Has that model actually been trained?**
+
 - **VERIFIED FACT**: YES. The production checkpoint (`final_model.pt`) contains trained weights with documented training history (3 epochs, CPU training, loss progression showing learning).
 
 **Is the current checkpoint genuine and compatible?**
+
 - **VERIFIED FACT**: YES. The checkpoint contains genuine trained weights (not randomly initialized), is compatible with the MediumTransformer architecture, and can be loaded successfully by the inference service.
 
 **Can it generate meaningful responses independently?**
+
 - **VERIFIED FACT**: NO. Direct neural inference bypassing deterministic handlers produces gibberish/incoherent text. The application's usable responses come from deterministic intent handlers, not the neural model.
 
 **Is the current model production-ready?**
+
 - **VERIFIED FACT**: NO. The neural model's generation quality is poor (gibberish). The application relies on deterministic handlers for basic functionality.
 
 **Should we improve the current model or create a new model from scratch?**
+
 - **RECOMMENDATION**: Create a NEW baseline model from scratch. The current model architecture is sound, but the training was insufficient (small dataset, CPU-only, limited epochs). Rebuilding with proper training will be cleaner than trying to fix a poorly trained checkpoint.
 
 **What is the smallest realistic first model we should build?**
+
 - **RECOMMENDATION**: 10M parameter model (d_model=256, n_layers=6, n_heads=8, d_ff=1024, max_len=512). This is 4× larger than current, with longer context, but still manageable on consumer GPU.
 
 **What must be completed before the first new training run?**
+
 1. Expand dataset to 50-100M tokens (current ~35K tokens insufficient)
 2. Acquire GPU training infrastructure (CPU-only impractical beyond 10M params)
 3. Implement experiment tracking (MLflow)
@@ -40,9 +48,11 @@
 5. Set up evaluation framework
 
 **Can we begin with our current hardware and limited budget?**
+
 - **PARTIALLY**: For 10M parameter model training: Yes, with a consumer GPU (RTX 3060/4060, ~$300-500 or cloud $0.50-1.00/hour). For larger models: No, requires significant investment.
 
 **What is the single best next action?**
+
 - **RECOMMENDATION**: Expand dataset to 50-100M tokens by integrating already-collected datasets (Dolly 15K, GSM8K, love/emotion staging, pilot dataset) while acquiring GPU hardware.
 
 ---
@@ -56,6 +66,7 @@
 **Architecture**: Custom MediumTransformer (Decoder-only Transformer)
 
 **Current Production Configuration** (from checkpoint metadata):
+
 ```python
 {
   'vocab_size': 8000,
@@ -77,6 +88,7 @@
 **Parameter Count**: 2,468,928 (VERIFIED from checkpoint tensors)
 
 **Parameter Breakdown**:
+
 - Token embedding: 1,024,000 params (8000 × 128)
 - Positional encoding: 16,384 params (1 × 128 × 128)
 - Attention (2 layers × 2 heads): 65,536 params
@@ -86,6 +98,7 @@
 - Output bias: 8,000 params
 
 **Architecture Components**:
+
 - Token embedding with √d_model scaling ✅
 - Sinusoidal positional encoding ✅
 - Multi-head self-attention with causal masking ✅
@@ -100,33 +113,39 @@
 ## VERIFIED EXISTING COMPONENTS
 
 ### Neural Network
+
 - **Status**: IMPLEMENTED AND VERIFIED
 - **Evidence**: MediumTransformer class with 2,468,928 parameters
 - **File**: `packages/ai-core/neural/medium_transformer.py`
 
 ### Tokenizer
+
 - **Status**: IMPLEMENTED AND VERIFIED
 - **Type**: SentencePiece BPE with 8K vocabulary
 - **Performance**: 0% unknown tokens for Bengali, English, Romanized Bengali ✅
 - **File**: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 
 ### Training Script
+
 - **Status**: IMPLEMENTED AND VERIFIED
 - **File**: `packages/ai-core/training/train_phase1_medium.py`
 - **Configuration**: Matches checkpoint metadata ✅
 
 ### Checkpoint
+
 - **Status**: IMPLEMENTED AND VERIFIED
 - **File**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
 - **Size**: 28.17 MB
 - **Training History**: 3 epochs, CPU device ✅
 
 ### Inference Service
+
 - **Status**: IMPLEMENTED AND VERIFIED
 - **File**: `packages/ai-core/ml-service/main.py`
 - **Architecture**: FastAPI with `/orchestrate` endpoint
 
 ### Deterministic Handlers
+
 - **Status**: IMPLEMENTED AND VERIFIED
 - **Capabilities**: Greetings, identity questions, capability questions, farewells, thanks, help requests, casual check-ins
 - **Languages**: Bengali, English, mixed
@@ -136,22 +155,27 @@
 ## MISSING COMPONENTS
 
 ### Training Infrastructure
+
 - **Status**: NOT IMPLEMENTED
 - **Missing**: GPU training, experiment tracking (MLflow), model versioning (DVC), distributed training
 
 ### Evaluation Framework
+
 - **Status**: PARTIALLY IMPLEMENTED
 - **Missing**: Automated benchmarks, human evaluation, A/B testing, red teaming
 
 ### Instruction Tuning
+
 - **Status**: NOT IMPLEMENTED
 - **Missing**: Instruction-tuning dataset, training pipeline, RLHF
 
 ### Advanced Capabilities
+
 - **Status**: NOT IMPLEMENTED
 - **Missing**: Tool calling, planning, agents, multimodal, RAG (exists but not in production)
 
 ### Knowledge Retrieval
+
 - **Status**: PARTIALLY IMPLEMENTED
 - **Missing**: RAG integration into production, vector database
 
@@ -164,6 +188,7 @@
 **File**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
 
 **Contents**:
+
 - `model_state_dict`: Trained weights ✅
 - `optimizer_state_dict`: AdamW optimizer state ✅
 - `epoch`: 2 (final epoch) ✅
@@ -178,6 +203,7 @@
 ### Training History Verification
 
 **Loss Progression**:
+
 - Epoch 1: Train 2.33, Val 1.23
 - Epoch 2: Train 1.13, Val 1.14
 - Epoch 3: Train 1.00, Val 1.09
@@ -185,6 +211,7 @@
 **Analysis**: Loss decreasing steadily, showing learning occurred. Not random initialization.
 
 **Training Parameters**:
+
 - Device: CPU ✅
 - Batch size: 4 ✅
 - Learning rate: 0.0003 ✅
@@ -198,6 +225,7 @@
 **Origin**: `train_phase1_medium.py` (VERIFIED by state dict key matching and config matching)
 
 **Evidence**:
+
 - Checkpoint state dict keys: `transformer_blocks.0.self_attention.w_q.weight` ✅
 - Training script architecture: Custom MediumTransformer ✅
 - Config values match exactly ✅
@@ -212,12 +240,14 @@
 **File**: `packages/ai-core/data/experimental/phase10/datasets/`
 
 **Actual File Counts**:
+
 - `train.json`: 40,708 lines
 - `val.json`: 5,151 lines
 - `test.json`: 4,762 lines
 - **Total**: 50,621 lines
 
 **Discrepancy Explanation**: Previous reports mentioned 1,449 samples. The actual files contain 50,621 lines. This discrepancy likely comes from:
+
 - Lines vs actual JSON records (each record may span multiple lines)
 - Different dataset versions (Phase 10 vs earlier phases)
 - Tokenized vs raw text counts
@@ -229,11 +259,13 @@
 **Status**: PARTIALLY REPRODUCIBLE
 
 **Reproducible Elements**:
+
 - Random seed set to 42 ✅
 - Configuration preserved in checkpoint ✅
 - Dataset files unchanged ✅
 
 **Not Reproducible**:
+
 - Exact training time not recorded
 - No experiment tracking (MLflow)
 - No model versioning (DVC)
@@ -246,21 +278,25 @@
 ### Dataset File Analysis
 
 **Phase 10 Dataset** (used by production training):
+
 - `train.json`: 40,708 lines
 - `val.json`: 5,151 lines
 - `test.json`: 4,762 lines
 - **Total**: 50,621 lines
 
 **Staging Datasets** (not yet integrated):
+
 - `data/staging/love_emotion/`: 69 examples (prepared, not trained)
 
 **Collected Datasets** (not yet integrated):
+
 - Dolly 15K: 15,011 examples (collected)
 - GSM8K: 8,792 math problems (collected)
 
 ### Dataset Token Count Estimate
 
 **Assumption**: Average 20 tokens per line (conservative estimate)
+
 - Phase 10: 50,621 lines × 20 tokens = ~1M tokens
 
 **Requirement for 10M parameter model**: 50-100M tokens (Chinchilla scaling)
@@ -285,13 +321,13 @@
 
 ### Tokenization Quality Test Results
 
-| Test Text | Tokens | UNK Rate | Decoded | Status |
-|-----------|--------|----------|---------|--------|
-| আমার নাম কি | 3 | 0% | আমার নাম কি | ✅ EXCELLENT |
-| What is your name | 4 | 0% | What is your name | ✅ EXCELLENT |
-| Tumi kemon acho | 9 | 0% | Tumi kemon acho | ✅ EXCELLENT |
-| আমি তোমাকে ভালোবাসি | 4 | 0% | আমি তোমাকে ভালোবাসি | ✅ EXCELLENT |
-| 2 + 2 = 4 | 5 | 0% | 2 + 2 = 4 | ✅ EXCELLENT |
+| Test Text           | Tokens | UNK Rate | Decoded             | Status       |
+| ------------------- | ------ | -------- | ------------------- | ------------ |
+| আমার নাম কি         | 3      | 0%       | আমার নাম কি         | ✅ EXCELLENT |
+| What is your name   | 4      | 0%       | What is your name   | ✅ EXCELLENT |
+| Tumi kemon acho     | 9      | 0%       | Tumi kemon acho     | ✅ EXCELLENT |
+| আমি তোমাকে ভালোবাসি | 4      | 0%       | আমি তোমাকে ভালোবাসি | ✅ EXCELLENT |
+| 2 + 2 = 4           | 5      | 0%       | 2 + 2 = 4           | ✅ EXCELLENT |
 
 **Conclusion**: Current 8K BPE tokenizer is excellent for all three language forms (Bengali, English, Romanized Bengali). No immediate tokenizer changes needed.
 
@@ -319,6 +355,7 @@
 ### Gibberish Generation Causes
 
 **Direct Inference Test Results** (bypassing handlers):
+
 - Prompt: "What is your name?" → Generated: "on the total of the 2 = $<< করা, he was a day?"
 - Prompt: "Amar nam ki" → Generated: ", and her miles and he total of the first to the amount of a first. If the she it is the total's two on each from"
 - Prompt: "Tumi kemon acho?" → Generated: ", and for a total of the first."
@@ -326,6 +363,7 @@
 - Prompt: "2 + 2 = ?" → Generated: "because in 4 + 2 = $<< years,"
 
 **Root Causes**:
+
 1. **Insufficient Training Data**: ~1M tokens vs 50-100M needed for 10M params
 2. **Too Few Epochs**: Only 3 epochs, loss still high (1.09)
 3. **CPU Training**: Limited compute prevented longer training
@@ -347,6 +385,7 @@
 ### Application Response Quality
 
 **Current Application Behavior**:
+
 - Deterministic handlers (greetings, identity, capability questions): ✅ GOOD
 - Neural model (general questions, unknown intents): ❌ POOR (gibberish)
 - Application uses deterministic handlers as fallback
@@ -360,11 +399,13 @@
 ### Option A: Improve Existing Model
 
 **Pros**:
+
 - Architecture is sound
 - Training pipeline exists
 - Tokenizer is excellent
 
 **Cons**:
+
 - Poorly trained checkpoint (gibberish)
 - Would need to retrain from scratch anyway
 - No experiment tracking
@@ -375,6 +416,7 @@
 ### Option B: Build New Baseline Model From Scratch (RECOMMENDED)
 
 **Pros**:
+
 - Clean slate with proper infrastructure
 - Can implement experiment tracking from start
 - Can set proper training objectives
@@ -382,6 +424,7 @@
 - Modern architecture improvements possible
 
 **Cons**:
+
 - Requires GPU infrastructure
 - Requires dataset expansion
 - Requires MLflow/DVC setup
@@ -391,10 +434,12 @@
 ### Option C: Hybrid Approach
 
 **Pros**:
+
 - Reuse tokenizer and architecture
 - New training pipeline
 
 **Cons**:
+
 - Same as Option B essentially
 - No clear advantage over B
 
@@ -407,6 +452,7 @@
 ### Realistic First Model: 10M Parameters
 
 **Configuration**:
+
 - `vocab_size`: 8,000 (keep existing tokenizer)
 - `d_model`: 256 (2× current)
 - `n_layers`: 6 (3× current)
@@ -418,6 +464,7 @@
 **Parameter Count**: ~10M parameters (4× current)
 
 **Rationale**:
+
 - 4× scale is manageable on consumer GPU
 - 512-token context enables multi-turn conversations
 - Still small enough for experimentation
@@ -426,6 +473,7 @@
 ### Alternative: 5M Parameters (Ultra-Conservative)
 
 **Configuration**:
+
 - `d_model`: 192
 - `n_layers`: 4
 - `n_heads`: 6
@@ -495,22 +543,26 @@
 ### Proposed Evaluation Tests
 
 **Bengali**:
+
 - Natural Bengali questions
 - Bengali conversation
 - Bengali comprehension
 - Bengali response generation
 
 **English**:
+
 - Natural English questions
 - English conversation
 - English response generation
 
 **Romanized Bengali**:
+
 - "Ami tomake bhalobashi"
 - "Tumi kemon acho?"
 - "Amar mon kharap"
 
 **General Intelligence**:
+
 - Basic factual questions
 - Simple reasoning
 - Context retention
@@ -519,6 +571,7 @@
 - Basic mathematics
 
 **Generation Quality**:
+
 - Gibberish rate
 - Repetition rate
 - Coherence
@@ -545,11 +598,13 @@
 ### Minimum Practical Requirements
 
 **For 10M Parameter Model**:
+
 - **GPU**: NVIDIA GPU with 4-8GB VRAM (RTX 3060, RTX 4060, cloud T4/L4)
 - **Cost**: $300-500 (local) or $0.50-1.00/hour (cloud)
 - **Training Time**: 6-12 hours on 50-100M token dataset
 
 **For 100M Parameter Model**:
+
 - **GPU**: 16GB VRAM (RTX 4080, A10G)
 - **Cost**: $600-1,200 (local) or $1-2/hour (cloud)
 - **Training Time**: 2-5 days on 500M-5B token dataset
@@ -557,6 +612,7 @@
 ### Budget Reality
 
 **Low-Cost Options**:
+
 - Cloud spot instances: 60-90% discount
 - Local GPU: One-time cost, pay for itself with continuous use
 - Google Colab Free Tier: Limited but usable for experimentation
@@ -570,6 +626,7 @@
 ### Current External Dependencies
 
 **ML Frameworks** (ALLOWED):
+
 - PyTorch ✅
 - NumPy ✅
 - SentencePiece ✅
@@ -577,6 +634,7 @@
 - Uvicorn ✅
 
 **Pretrained Models** (NONE):
+
 - NO external pretrained model weights ✅
 - NO external AI API integration ✅
 - NO Hugging Face pretrained models ✅
@@ -589,30 +647,30 @@
 
 ### CRITICAL Gaps
 
-| Area | Status | Missing | Priority |
-|------|--------|---------|----------|
-| Dataset Size | ~1M tokens | 50-100M tokens needed | CRITICAL |
-| Training Infrastructure | CPU-only | GPU required | CRITICAL |
-| Experiment Tracking | None | MLflow | CRITICAL |
-| Model Versioning | None | DVC | HIGH |
-| Evaluation Framework | Partial | Automated benchmarks | HIGH |
-| Context Window | 128 tokens | 512 tokens | HIGH |
+| Area                    | Status     | Missing               | Priority |
+| ----------------------- | ---------- | --------------------- | -------- |
+| Dataset Size            | ~1M tokens | 50-100M tokens needed | CRITICAL |
+| Training Infrastructure | CPU-only   | GPU required          | CRITICAL |
+| Experiment Tracking     | None       | MLflow                | CRITICAL |
+| Model Versioning        | None       | DVC                   | HIGH     |
+| Evaluation Framework    | Partial    | Automated benchmarks  | HIGH     |
+| Context Window          | 128 tokens | 512 tokens            | HIGH     |
 
 ### HIGH Priority Gaps
 
-| Area | Status | Missing | Priority |
-|------|--------|---------|----------|
-| Instruction Tuning | None | Dataset and pipeline | HIGH |
-| Distributed Training | None | Multi-GPU support | MEDIUM |
-| RAG Integration | Partial | Production integration | MEDIUM |
+| Area                 | Status  | Missing                | Priority |
+| -------------------- | ------- | ---------------------- | -------- |
+| Instruction Tuning   | None    | Dataset and pipeline   | HIGH     |
+| Distributed Training | None    | Multi-GPU support      | MEDIUM   |
+| RAG Integration      | Partial | Production integration | MEDIUM   |
 
 ### MEDIUM Priority Gaps
 
-| Area | Status | Missing | Priority |
-|------|--------|---------|----------|
-| FlashAttention | None | GPU efficiency | MEDIUM |
-| Long Context | 128 tokens | 2048+ tokens | MEDIUM |
-| Constitutional AI | None | Safety framework | MEDIUM |
+| Area              | Status     | Missing          | Priority |
+| ----------------- | ---------- | ---------------- | -------- |
+| FlashAttention    | None       | GPU efficiency   | MEDIUM   |
+| Long Context      | 128 tokens | 2048+ tokens     | MEDIUM   |
+| Constitutional AI | None       | Safety framework | MEDIUM   |
 
 ---
 
@@ -625,6 +683,7 @@
 **Status**: ✅ COMPLETED
 
 **Findings**:
+
 - Genuine neural model exists (2.47M params)
 - Trained checkpoint exists (but poor quality)
 - Tokenizer excellent (8K BPE)
@@ -639,6 +698,7 @@
 **Objective**: Choose architecture, tokenizer, dataset format, training objectives
 
 **Required Components**:
+
 - 10M parameter model configuration
 - 512-token context window
 - Existing 8K BPE tokenizer (reuse)
@@ -663,6 +723,7 @@
 **Objective**: Build legally usable, high-quality multilingual dataset
 
 **Required Components**:
+
 - Integrate Dolly 15K, GSM8K, love/emotion staging, pilot dataset
 - Verify B-CORE and Bangla LLM Data licenses
 - Implement deduplication
@@ -687,6 +748,7 @@
 **Objective**: Initialize and train 10M parameter model from scratch
 
 **Required Components**:
+
 - GPU hardware (RTX 3060/4060 or cloud T4/L4)
 - MLflow experiment tracking
 - DVC model versioning
@@ -711,6 +773,7 @@
 **Objective**: Teach model to follow instructions and generate useful responses
 
 **Required Components**:
+
 - Instruction-tuning dataset
 - Instruction training pipeline
 - Evaluation framework
@@ -734,6 +797,7 @@
 **Objective**: Measure quality and improve based on evidence
 
 **Required Components**:
+
 - Automated benchmarks
 - Human evaluation
 - Model comparison framework
@@ -757,6 +821,7 @@
 **Objective**: Integrate neural model with NexusAI's memory and reasoning architecture
 
 **Required Components**:
+
 - RAG production integration
 - Tool-use framework
 - Agent planning
@@ -837,6 +902,7 @@
 ## EXACT FILES INSPECTED
 
 ### Neural Network Files
+
 - `packages/ai-core/neural/medium_transformer.py` - Model architecture
 - `packages/ai-core/neural/small_transformer.py` - Transformer block
 - `packages/ai-core/neural/attention.py` - Attention mechanism
@@ -844,27 +910,33 @@
 - `packages/ai-core/neural/ffn.py` - Feed-forward network
 
 ### Training Files
+
 - `packages/ai-core/training/train_phase1_medium.py` - Training script
 - `packages/ai-core/training/pipeline.py` - Training pipeline
 - `packages/ai-core/training/checkpoint.py` - Checkpoint management
 
 ### Inference Files
+
 - `packages/ai-core/inference/generator.py` - Text generator
 - `packages/ai-core/ml-service/main.py` - ML service
 
 ### Dataset Files
+
 - `packages/ai-core/data/experimental/phase10/datasets/train.json` - 40,708 lines
 - `packages/ai-core/data/experimental/phase10/datasets/val.json` - 5,151 lines
 - `packages/ai-core/data/experimental/phase10/datasets/test.json` - 4,762 lines
 - `data/staging/love_emotion/` - 69 examples (staging)
 
 ### Tokenizer Files
+
 - `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model` - Production tokenizer
 
 ### Checkpoint Files
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` - Production checkpoint (28.17 MB)
 
 ### Documentation Files
+
 - `docs/architecture/audits/NEXUSAI_COMPLETE_AI_MODEL_FORENSIC_REPORT.md` - Previous audit
 - `docs/architecture/audits/NEXUSAI_2050_FUTURE_AI_BRAIN_STRATEGIC_RESEARCH.md` - Strategic research
 
@@ -898,6 +970,7 @@
 ### Decision: Build New Baseline Model From Scratch
 
 **Rationale**:
+
 - Current model architecture is sound
 - Current checkpoint is poorly trained (gibberish)
 - Retraining from scratch cleaner than fixing poor training
@@ -915,6 +988,7 @@
 ### Long-Term Vision Alignment
 
 The recommended approach maintains NexusAI's 2050 vision by:
+
 - Preserving independent architecture (no external pretrained models)
 - Building incremental capability (10M → 100M → 1B)
 - Maintaining adaptability (modular design)

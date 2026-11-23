@@ -30,17 +30,18 @@ postgresql://[user]:[password]@[host]/[database]?sslmode=require&channel_binding
 
 ### Environment Variables
 
-| Variable Name | Description | Location | Required |
-|---------------|-------------|----------|----------|
-| `DATABASE_URL` | PostgreSQL connection string | `.env` | Yes |
-| `DATABASE_PROVIDER` | Database provider type | `.env` | No (default: postgresql) |
-| `DATABASE_POOL_SIZE` | Connection pool size | `.env` | No (default: 20) |
+| Variable Name        | Description                  | Location | Required                 |
+| -------------------- | ---------------------------- | -------- | ------------------------ |
+| `DATABASE_URL`       | PostgreSQL connection string | `.env`   | Yes                      |
+| `DATABASE_PROVIDER`  | Database provider type       | `.env`   | No (default: postgresql) |
+| `DATABASE_POOL_SIZE` | Connection pool size         | `.env`   | No (default: 20)         |
 
 ### Configuration Location
 
 **Primary Configuration File**: `.env` (root of repository)
 
 **Configuration Example** (DO NOT COPY ACTUAL VALUES):
+
 ```bash
 DATABASE_URL=postgresql://[user]:[password]@[host]/[database]?sslmode=require&channel_binding=require
 DATABASE_PROVIDER=postgresql
@@ -52,6 +53,7 @@ DATABASE_POOL_SIZE=20
 **Config Module**: `packages/database-core/src/config.ts`
 
 **Implementation**:
+
 ```typescript
 export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): DatabaseConfig {
   const provider = (env.DATABASE_PROVIDER || 'postgresql') as 'supabase' | 'postgresql';
@@ -60,9 +62,9 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
   if (!connectionString) {
     throw new Error(
       `DATABASE_URL is required for provider '${provider}'. ` +
-      `For Neon, get it from the Neon dashboard. ` +
-      `For Supabase, get it from the Supabase dashboard (Settings > Database). ` +
-      `For self-hosted, provide your PostgreSQL connection string.`
+        `For Neon, get it from the Neon dashboard. ` +
+        `For Supabase, get it from the Supabase dashboard (Settings > Database). ` +
+        `For self-hosted, provide your PostgreSQL connection string.`,
     );
   }
 
@@ -80,6 +82,7 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
 **Schema Location**: `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 
 **Key Tables**:
+
 - `nexus.accounts` — User accounts
 - `nexus.auth_sessions` — Session management
 - `nexus.user_profiles` — User profiles
@@ -113,19 +116,20 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
 
 ### Environment Variables
 
-| Variable Name | Description | Location | Required |
-|---------------|-------------|----------|----------|
-| `AWS_ENDPOINT_URL_S3` | S3 endpoint URL | `.env` | Yes |
-| `AWS_ACCESS_KEY_ID` | S3 access key ID | `.env` | Yes |
-| `AWS_SECRET_ACCESS_KEY` | S3 secret access key | `.env` | Yes |
-| `AWS_REGION` | AWS region | `.env` | Yes |
-| `AWS_BUCKET` | S3 bucket name | `.env` | Yes |
+| Variable Name           | Description          | Location | Required |
+| ----------------------- | -------------------- | -------- | -------- |
+| `AWS_ENDPOINT_URL_S3`   | S3 endpoint URL      | `.env`   | Yes      |
+| `AWS_ACCESS_KEY_ID`     | S3 access key ID     | `.env`   | Yes      |
+| `AWS_SECRET_ACCESS_KEY` | S3 secret access key | `.env`   | Yes      |
+| `AWS_REGION`            | AWS region           | `.env`   | Yes      |
+| `AWS_BUCKET`            | S3 bucket name       | `.env`   | Yes      |
 
 ### Configuration Location
 
 **Primary Configuration File**: `.env` (root of repository)
 
 **Configuration Example** (DO NOT COPY ACTUAL VALUES):
+
 ```bash
 AWS_ENDPOINT_URL_S3=https://[endpoint].storage.c-6.us-east-2.aws.neon.tech
 AWS_ACCESS_KEY_ID=[access-key-id]
@@ -139,29 +143,34 @@ AWS_BUCKET=upload
 **Source**: Neon Console > Object Storage > S3 Client
 
 **Example `client.ts`** (from Neon documentation):
+
 ```typescript
-import "dotenv/config";
-import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import 'dotenv/config';
+import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 const s3 = new S3Client({ forcePathStyle: true });
-const bucket = "upload";
-const key = "uploads/file.txt";
+const bucket = 'upload';
+const key = 'uploads/file.txt';
 
-await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: "Hello World!" }));
+await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: 'Hello World!' }));
 
-const url = await getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: key }), { expiresIn: 3600 });
+const url = await getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: key }), {
+  expiresIn: 3600,
+});
 console.log(`[view] ${url}`);
 ```
 
 ### S3 Client Implementation Notes
 
 **Key Configuration**:
+
 - `forcePathStyle: true` — Required for Neon Object Storage
 - Uses environment variables for authentication (no hardcoded credentials)
 - Bucket name: `upload`
 
 **Required SDK Packages**:
+
 ```bash
 pnpm add @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 ```
@@ -178,6 +187,7 @@ pnpm add @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 **Git Status**: Ignored by `.gitignore`
 **Purpose**: Stores actual credentials for local development
 **Contents**:
+
 - Database connection string
 - Object storage credentials
 - Application configuration
@@ -192,6 +202,7 @@ pnpm add @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 **Contents**: Variable names only, NO actual values
 
 **Current Variables**:
+
 ```bash
 # Database Configuration
 DATABASE_PROVIDER=postgresql
@@ -209,6 +220,7 @@ AWS_BUCKET=
 ### `.gitignore`
 
 **Relevant Entries**:
+
 ```
 .env
 .env.*
@@ -256,6 +268,7 @@ Storage operations
 ### Database Security
 
 ✅ **IMPLEMENTED**
+
 - Credentials stored in `.env` (Git-ignored)
 - No hardcoded credentials in code
 - SSL mode: `require` or `verify-full`
@@ -265,6 +278,7 @@ Storage operations
 ### Object Storage Security
 
 ⚠️ **TO BE IMPLEMENTED**
+
 - Credentials stored in `.env` (Git-ignored) ✅
 - No hardcoded credentials in code ✅
 - S3 secret key must not be exposed in API responses (to be implemented)
@@ -287,6 +301,7 @@ Storage operations
 ### Database Configuration
 
 **Files**:
+
 - `packages/database-core/src/config.ts` — Database configuration reader
 - `packages/database-core/src/postgres-client.ts` — PostgreSQL client
 - `packages/database-core/src/index.ts` — Database module exports
@@ -297,6 +312,7 @@ Storage operations
 ### Object Storage Configuration
 
 **Files**:
+
 - None currently exist
 - Future implementation required
 
@@ -315,15 +331,18 @@ Storage operations
 ### Required Packages for Object Storage
 
 **When implementing storage layer, install**:
+
 ```bash
 pnpm add @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 ```
 
 **Installation Location**:
+
 - Option 1: `packages/storage-core/` (recommended for shared storage layer)
 - Option 2: `apps/api/` (if storage is API-specific only)
 
 **Type Definitions**:
+
 ```bash
 pnpm add -D @types/aws-sdk
 ```
@@ -350,8 +369,9 @@ Define interface for provider-independent storage operations.
 **File**: `packages/storage-core/src/s3-provider.ts`
 
 Use Neon configuration:
+
 ```typescript
-import { S3Client } from "@aws-sdk/client-s3";
+import { S3Client } from '@aws-sdk/client-s3';
 
 const s3 = new S3Client({
   forcePathStyle: true,
@@ -405,6 +425,7 @@ After configuration changes, verify:
 ## 10. Configuration Status Summary
 
 ### Database
+
 - **Environment Variables**: CONFIGURED ✅
 - **Code Integration**: EXISTING ✅
 - **Schema**: EXISTING ✅
@@ -412,6 +433,7 @@ After configuration changes, verify:
 - **SSL Configuration**: VERIFIED ✅
 
 ### Object Storage
+
 - **Environment Variables**: CONFIGURED ✅
 - **Code Integration**: NOT IMPLEMENTED ❌
 - **SDK Packages**: NOT INSTALLED ❌
@@ -419,6 +441,7 @@ After configuration changes, verify:
 - **API Endpoints**: NOT IMPLEMENTED ❌
 
 ### Documentation
+
 - **Configuration Document**: CREATED ✅
 - **Environment Variable Names**: DOCUMENTED ✅
 - **Security Requirements**: DOCUMENTED ✅
@@ -452,15 +475,18 @@ After configuration changes, verify:
 ## 12. References
 
 ### Neon Documentation
+
 - Neon PostgreSQL: https://neon.tech/docs
 - Neon Object Storage: https://neon.tech/docs/object-storage
 - Neon S3 Client: https://neon.tech/docs/object-storage/s3-client
 
 ### AWS SDK Documentation
+
 - AWS SDK for JavaScript v3: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/
 - S3 Client: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/clients/client-s3/
 
 ### Repository Documentation
+
 - Database Guide: `docs/06_DATABASE_GUIDE.md`
 - Storage and Media: `docs/09_STORAGE_AND_MEDIA.md`
 - Database Configuration Verification: `docs/ai-core/NEON_CONFIGURATION_VERIFICATION_REPORT.md`
@@ -470,6 +496,7 @@ After configuration changes, verify:
 ## 13. Change Log
 
 **2026-11-01**: Initial configuration and documentation
+
 - Added Neon PostgreSQL connection configuration to `.env`
 - Added Neon Object Storage S3 configuration to `.env`
 - Updated `.env.example` with Neon variable names

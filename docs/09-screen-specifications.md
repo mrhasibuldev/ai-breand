@@ -73,16 +73,16 @@ Always use enumeration-safe copy. Preserve no sensitive proof in URL history or 
 
 Onboarding may be a multi-step page or a focused stepper, but each step must be skippable where policy allows.
 
-| Step | Visible content | Primary action | Privacy note |
-| --- | --- | --- | --- |
-| Welcome | What NexusAI is/is not | Continue | No data collected |
-| Wellness boundary | Disclaimer and privacy summary | Continue | Clear non-doctor language |
-| Identity | Name; age/age-band per approved policy | Continue | Minimum age/age assurance TBD |
-| Goals | Select/create wellness goal | Continue | Non-clinical wording |
-| Lifestyle | Optional routines/preferences/context | Skip or continue | Do not require sensitive data |
-| Notifications | Timezone, schedule, reminder preference | Skip or continue | Channels/recurrence TBD |
-| Memory | What may be remembered and why | Enable/keep off | Separate explicit consent |
-| Review | What will be saved and current choices | Confirm | Edit before commit |
+| Step              | Visible content                         | Primary action   | Privacy note                  |
+| ----------------- | --------------------------------------- | ---------------- | ----------------------------- |
+| Welcome           | What NexusAI is/is not                  | Continue         | No data collected             |
+| Wellness boundary | Disclaimer and privacy summary          | Continue         | Clear non-doctor language     |
+| Identity          | Name; age/age-band per approved policy  | Continue         | Minimum age/age assurance TBD |
+| Goals             | Select/create wellness goal             | Continue         | Non-clinical wording          |
+| Lifestyle         | Optional routines/preferences/context   | Skip or continue | Do not require sensitive data |
+| Notifications     | Timezone, schedule, reminder preference | Skip or continue | Channels/recurrence TBD       |
+| Memory            | What may be remembered and why          | Enable/keep off  | Separate explicit consent     |
+| Review            | What will be saved and current choices  | Confirm          | Edit before commit            |
 
 Loading and save errors preserve progress without creating duplicate writes. The completion screen links to Memory and Settings.
 

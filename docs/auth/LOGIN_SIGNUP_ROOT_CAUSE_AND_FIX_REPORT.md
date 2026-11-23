@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Issue**: Login and Sign-Up Failure  
-**Status**: FIXED AND VERIFIED  
+**Status**: FIXED AND VERIFIED
 
 ---
 
@@ -10,7 +10,8 @@
 
 **Root Cause**: The API backend (Fastify/TypeScript) was not running. Port 8000 was serving the ML Service (Python), not the authentication API. The frontend was incorrectly configured to point to port 8000 instead of the correct API backend port 4000.
 
-**Fix Applied**: 
+**Fix Applied**:
+
 1. Started the API backend on port 4000
 2. Reverted frontend port changes from 8000 back to 4000
 3. Verified authentication flow with successful test registration and login
@@ -24,6 +25,7 @@
 ### Initial Findings
 
 **Service Status at Investigation**:
+
 - Port 3000: Next.js web app (running)
 - Port 4000: Not responding
 - Port 8000: ML Service (Python) - NOT the authentication API
@@ -50,26 +52,32 @@
 ### Files Changed (6 total)
 
 #### 1. apps/web/lib/backend-conversation.ts
+
 - **Change**: `http://localhost:8000` → `http://localhost:4000`
 - **Reason**: Point to correct API backend port
 
 #### 2. apps/web/lib/backend-auth.ts
+
 - **Change**: `http://localhost:8000` → `http://localhost:4000`
 - **Reason**: Point to correct API backend port
 
 #### 3. apps/web/lib/backend-profile.ts
+
 - **Change**: `http://localhost:8000` → `http://localhost:4000`
 - **Reason**: Point to correct API backend port
 
 #### 4. apps/web/lib/api-client.ts
+
 - **Change**: `http://localhost:8000` → `http://localhost:4000`
 - **Reason**: Point to correct API backend port
 
 #### 5. apps/web/app/components/ChatInterface.tsx
+
 - **Change**: 2 occurrences, `http://localhost:8000` → `http://localhost:4000`
 - **Reason**: Point to correct API backend port for AI chat
 
 #### 6. packages/ai-core/ml-service/main.py
+
 - **Change**: Import path fix for `data_endpoints`
 - **Reason**: Fix import error when starting ML service
 
@@ -113,7 +121,8 @@
 
 ### Test 3: Sign-Up with Duplicate Email
 
-**Command**: 
+**Command**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/register \
   -H "Content-Type: application/json" \
@@ -126,13 +135,15 @@ curl -X POST http://localhost:4000/api/v1/auth/register \
 ### Test 4: Sign-Up with New Account
 
 **Command**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email":"newuser@example.com","password":"testpassword123"}'
 ```
 
-**Result**: 
+**Result**:
+
 ```json
 {
   "account_id": "8bf54718-b153-4f3a-9f4b-5c1a6e149447",
@@ -146,6 +157,7 @@ curl -X POST http://localhost:4000/api/v1/auth/register \
 ### Test 5: Login with Correct Credentials
 
 **Command**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -153,6 +165,7 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 ```
 
 **Result**:
+
 ```json
 {
   "account_id": "8bf54718-b153-4f3a-9f4b-5c1a6e149447",
@@ -175,6 +188,7 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 **Password Hashing**: bcrypt  
 **Session Management**: HTTP-only cookies with 7-day expiration  
 **Routes**:
+
 - POST /api/v1/auth/register
 - POST /api/v1/auth/login
 - POST /api/v1/auth/logout
@@ -210,20 +224,21 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 
 ## Files Changed Summary
 
-| File | Change | Reason |
-|------|--------|--------|
-| apps/web/lib/backend-conversation.ts | 8000 → 4000 | Correct API port |
-| apps/web/lib/backend-auth.ts | 8000 → 4000 | Correct API port |
-| apps/web/lib/backend-profile.ts | 8000 → 4000 | Correct API port |
-| apps/web/lib/api-client.ts | 8000 → 4000 | Correct API port |
+| File                                      | Change           | Reason           |
+| ----------------------------------------- | ---------------- | ---------------- |
+| apps/web/lib/backend-conversation.ts      | 8000 → 4000      | Correct API port |
+| apps/web/lib/backend-auth.ts              | 8000 → 4000      | Correct API port |
+| apps/web/lib/backend-profile.ts           | 8000 → 4000      | Correct API port |
+| apps/web/lib/api-client.ts                | 8000 → 4000      | Correct API port |
 | apps/web/app/components/ChatInterface.tsx | 8000 → 4000 (2x) | Correct API port |
-| packages/ai-core/ml-service/main.py | Import path fix | Fix import error |
+| packages/ai-core/ml-service/main.py       | Import path fix  | Fix import error |
 
 ---
 
 ## Security Considerations
 
 **Verified**:
+
 - Password hashing with bcrypt ✅
 - HTTP-only session cookies ✅
 - 7-day session expiration ✅
@@ -249,6 +264,7 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 **FIXED AND VERIFIED** ✅
 
 **Verification Summary**:
+
 - API backend running on port 4000 ✅
 - Frontend correctly configured to port 4000 ✅
 - Sign-Up with new account: SUCCESS ✅

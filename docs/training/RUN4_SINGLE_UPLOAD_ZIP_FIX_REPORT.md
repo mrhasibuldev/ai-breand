@@ -3,6 +3,7 @@
 **Date:** 2026-11-11
 
 ## Root cause
+
 The cell the user executed expected the 4 payloads at the ZIP **root**
 (`COLAB_RUN4_PREFLIGHT_CELL.py`, `NEXUSAI_CORE01_RUN4_BUNDLE.zip`,
 `corpus_train.jsonl`, `nexusai_run4_resume_smoke_evidence.json`).
@@ -16,6 +17,7 @@ single-cell script. Fixed by updating
 the notebook.
 
 ## Fix
+
 - Payloads now discovered by **basename** across the whole archive
   (structure-agnostic), requiring **exactly one** match per file.
 - Missing → critical; duplicate/ambiguous → critical.
@@ -29,14 +31,17 @@ the notebook.
 - Run3 checkpoint full-hash check retained (not prefix-only).
 
 ## Tests: 11/11 PASS
+
 flat root · nested dirs · deep nested · missing rejected · duplicate rejected ·
 4 unsafe-path rejections · safe path accepted · real-bundle discovery (4/4).
 
 ## Files changed
+
 - `docs/notebooks/COLAB_RUN4_SINGLE_UPLOAD_CELL.py` (v2, 11,880 B)
 - `docs/notebooks/NEXUSAI_CORE01_RUN4_SINGLE_UPLOAD.ipynb` (re-embedded cell)
 
 ## Next step for user
+
 Re-run **Cell 3** of `NEXUSAI_CORE01_RUN4_SINGLE_UPLOAD.ipynb` (or paste the
 updated `COLAB_RUN4_SINGLE_UPLOAD_CELL.py`). The uploaded ZIP is already
 verified (`da4fe952…`) — it does not need re-upload unless deleted.

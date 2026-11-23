@@ -4,13 +4,13 @@
 
 ## FIX 1 — Reasoning dataset leakage
 
-| Metric | Before | After |
-|---|---|---|
-| Generated | 4,587 (v1-style loops) | 4,587 candidates → **3,711 unique** |
-| Train | 3,215 (102 dup instr, max 77×) | **3,411 unique** |
-| Held-out test | 300 (237 near-dup w/ train) | **300, near-leak = 0** |
-| test∩train exact | 61 | **0** |
-| test instructions in corpus | 237/300 | **6/300** (near-template only, see below) |
+| Metric                      | Before                         | After                                     |
+| --------------------------- | ------------------------------ | ----------------------------------------- |
+| Generated                   | 4,587 (v1-style loops)         | 4,587 candidates → **3,711 unique**       |
+| Train                       | 3,215 (102 dup instr, max 77×) | **3,411 unique**                          |
+| Held-out test               | 300 (237 near-dup w/ train)    | **300, near-leak = 0**                    |
+| test∩train exact            | 61                             | **0**                                     |
+| test instructions in corpus | 237/300                        | **6/300** (near-template only, see below) |
 
 - Generator rewritten: all examples parameterized-unique; dedupe by normalized SHA-256 (876 removed).
 - Distribution after: arithmetic 2,851 · logic 330 · decision 114 · uncertainty 67 · banglish 168 · bn 297 · mixed 59 · instruction 29 · contradiction 65 · cause_effect 15.
@@ -28,6 +28,7 @@
 ## FIX 3 — Run4 cell resume
 
 `COLAB_RUN4_TRAIN_CELL.py` patched:
+
 - Resume priority: `checkpoint_final.pt` → skip; `checkpoint_last.pt` → resume; latest step ckpt → resume; else run3 ckpt
 - Resume source verified (model+opt state_dict asserted) before training — never random init
 - Run3 untouched (separate SRC_CKPT, run4 isolated OUT_DIR)
@@ -35,11 +36,13 @@
 - Syntax verified
 
 ## Regression checks
+
 - run3 ckpt SHA-256 re-verified: **unchanged** ✅
 - Corpus manifest regenerated, counts match ✅
 - No raw/cleaned data modified ✅
 
 ## Remaining limitations
+
 - 6 near-template test items (documented)
 - english_first train/val near-dup (pre-existing gsm8k rewording)
 - Sangraha still partial; BanglaCoRe gated

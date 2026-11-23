@@ -1,6 +1,6 @@
 /**
  * API Client
- * 
+ *
  * HTTP client for backend API calls
  */
 
@@ -45,7 +45,7 @@ export class ApiClient {
     });
 
     if (!response.ok) {
-      const error = await response.json() as ApiError;
+      const error = (await response.json()) as ApiError;
       throw new Error(error.error || 'Request failed');
     }
 
@@ -60,7 +60,7 @@ export class ApiClient {
     });
 
     if (!response.ok) {
-      const error = await response.json() as ApiError;
+      const error = (await response.json()) as ApiError;
       throw new Error(error.error || 'Request failed');
     }
 
@@ -75,7 +75,7 @@ export class ApiClient {
     });
 
     if (!response.ok) {
-      const error = await response.json() as ApiError;
+      const error = (await response.json()) as ApiError;
       throw new Error(error.error || 'Request failed');
     }
 
@@ -89,7 +89,7 @@ export class ApiClient {
     });
 
     if (!response.ok) {
-      const error = await response.json() as ApiError;
+      const error = (await response.json()) as ApiError;
       throw new Error(error.error || 'Request failed');
     }
   }

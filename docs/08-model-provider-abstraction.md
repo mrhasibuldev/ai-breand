@@ -59,14 +59,14 @@ The gateway does **not** own:
 
 The exact programming language and framework remain TBD. A conceptual interface can expose operations such as:
 
-| Operation | Input | Normalized result | MVP use |
-| --- | --- | --- | --- |
-| `generateResponse` | Policy-approved context, response mode, output schema | Structured response candidate, finish reason, usage metadata | Wellness chat |
-| `analyzeIntent` | Bounded user input and product capability list | Intent class, confidence for routing only, requested capability | Chat/planning routing |
-| `createPlan` | Goal/routine/progress context and plan constraints | Structured plan proposal | Starter plan/adjustment suggestion |
-| `summarizeContext` | Approved bounded source items | Short-lived summary with provenance | Context minimization |
-| `evaluateSafety` | Minimal input/action representation | Safety mode, policy version, allowed actions | Pre/post safety gate |
-| `generateMemoryCandidates` | Allowed source reference and memory taxonomy | Bounded candidates with purpose/confidence/sensitivity hints | Consent workflow |
+| Operation                  | Input                                                 | Normalized result                                               | MVP use                            |
+| -------------------------- | ----------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------- |
+| `generateResponse`         | Policy-approved context, response mode, output schema | Structured response candidate, finish reason, usage metadata    | Wellness chat                      |
+| `analyzeIntent`            | Bounded user input and product capability list        | Intent class, confidence for routing only, requested capability | Chat/planning routing              |
+| `createPlan`               | Goal/routine/progress context and plan constraints    | Structured plan proposal                                        | Starter plan/adjustment suggestion |
+| `summarizeContext`         | Approved bounded source items                         | Short-lived summary with provenance                             | Context minimization               |
+| `evaluateSafety`           | Minimal input/action representation                   | Safety mode, policy version, allowed actions                    | Pre/post safety gate               |
+| `generateMemoryCandidates` | Allowed source reference and memory taxonomy          | Bounded candidates with purpose/confidence/sensitivity hints    | Consent workflow                   |
 
 An operation may be implemented by a deterministic rule engine, an external model, a future internal model, or a combination. The caller must not assume that every operation is model-generated.
 
@@ -118,13 +118,13 @@ The adapter cannot:
 
 Routing is an application policy decision based on operation class, safety mode, context size, latency/cost budget, and model capability—not on arbitrary model self-selection.
 
-| Route class | Example | Preferred behavior |
-| --- | --- | --- |
-| Deterministic | CRUD validation, consent, deletion, task status | Do not call a model |
-| Simple wellness | Short explanation or reflection | Lowest suitable approved capability |
-| Structured planning | Starter plan or bounded adjustment | Schema-constrained capable route |
-| Safety-sensitive | Redirect/escalation/blocked | Policy evaluator and reviewed fallback; model optional |
-| Memory candidate | Candidate extraction | Small bounded operation; candidate never auto-approved |
+| Route class         | Example                                         | Preferred behavior                                     |
+| ------------------- | ----------------------------------------------- | ------------------------------------------------------ |
+| Deterministic       | CRUD validation, consent, deletion, task status | Do not call a model                                    |
+| Simple wellness     | Short explanation or reflection                 | Lowest suitable approved capability                    |
+| Structured planning | Starter plan or bounded adjustment              | Schema-constrained capable route                       |
+| Safety-sensitive    | Redirect/escalation/blocked                     | Policy evaluator and reviewed fallback; model optional |
+| Memory candidate    | Candidate extraction                            | Small bounded operation; candidate never auto-approved |
 
 Exact provider, model, region, tier, concurrency, quota, cost budget, and fallback chain are `TBD / Pending Decision`. A routing change affecting safety or privacy requires policy/version review.
 
@@ -140,13 +140,13 @@ Exact provider, model, region, tier, concurrency, quota, cost budget, and fallba
 
 Adapters map upstream conditions to the stable API classes defined in Phase 07:
 
-| Adapter condition | Normalized outcome |
-| --- | --- |
-| Timeout | `ai_timeout`, retryable only under the operation/idempotency policy |
-| Temporary unavailable | `ai_unavailable` or `dependency_unavailable` |
-| Invalid/unsafe response | `ai_provider_invalid`, discard output |
-| Quota/throttle | `ai_quota_exceeded` or `rate_limited` with safe retry metadata |
-| Authentication/configuration error | Restricted operational alert; generic client error |
+| Adapter condition                  | Normalized outcome                                                  |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| Timeout                            | `ai_timeout`, retryable only under the operation/idempotency policy |
+| Temporary unavailable              | `ai_unavailable` or `dependency_unavailable`                        |
+| Invalid/unsafe response            | `ai_provider_invalid`, discard output                               |
+| Quota/throttle                     | `ai_quota_exceeded` or `rate_limited` with safe retry metadata      |
+| Authentication/configuration error | Restricted operational alert; generic client error                  |
 
 Retries are bounded and occur at the adapter boundary. Destructive, tool, memory, and AI-send operations require the same idempotency key for a logical retry. A timeout never results in a second blind side effect.
 
@@ -168,13 +168,13 @@ It must not emit raw user messages, prompt text, memory values, assistant conten
 
 ## 10. Future proprietary NexusAI Brain roadmap
 
-| Stage | Intelligence implementation | What remains stable |
-| --- | --- | --- |
-| 1. External model behind abstraction | One approved provider adapter handles normalized operations | API, safety, consent, memory, planning, domain services, audit |
-| 2. NexusAI orchestration | Context assembly, routing, evaluation, and planning become more application-owned | Gateway contract and user controls |
-| 3. Proprietary memory/planning/safety intelligence | Internal retrieval, ranking, planning heuristics, and safety evaluators mature | Memory lifecycle, safety modes, tool permissions, data ownership |
-| 4. Specialized internal models | Task-specific models handle classification, summaries, planning, or safety support | Provider-neutral operation schemas and release gates |
-| 5. Proprietary foundation model / NexusAI Brain | An internal foundation model becomes another gateway adapter or primary route | Product contracts, consent, deletion, authorization, and non-clinical scope |
+| Stage                                              | Intelligence implementation                                                        | What remains stable                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1. External model behind abstraction               | One approved provider adapter handles normalized operations                        | API, safety, consent, memory, planning, domain services, audit              |
+| 2. NexusAI orchestration                           | Context assembly, routing, evaluation, and planning become more application-owned  | Gateway contract and user controls                                          |
+| 3. Proprietary memory/planning/safety intelligence | Internal retrieval, ranking, planning heuristics, and safety evaluators mature     | Memory lifecycle, safety modes, tool permissions, data ownership            |
+| 4. Specialized internal models                     | Task-specific models handle classification, summaries, planning, or safety support | Provider-neutral operation schemas and release gates                        |
+| 5. Proprietary foundation model / NexusAI Brain    | An internal foundation model becomes another gateway adapter or primary route      | Product contracts, consent, deletion, authorization, and non-clinical scope |
 
 At no stage does model ownership transfer authority over user data or safety policy. A proprietary model is not automatically trusted; it must pass the same evaluations, privacy controls, and operational gates.
 

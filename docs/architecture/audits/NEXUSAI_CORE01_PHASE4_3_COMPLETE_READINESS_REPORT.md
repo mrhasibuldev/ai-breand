@@ -24,14 +24,14 @@
 
 ## 3. PHASE 4.2.2 CORRECTION RE-VERIFICATION — FIXED AND TESTED
 
-| Check | Result |
-|---|---|
+| Check                                                                                     | Result                               |
+| ----------------------------------------------------------------------------------------- | ------------------------------------ |
 | 8b/accum3, 7b/accum3, 2b/accum3, 6b/accum3, 4b/accum2 group gradients vs independent mean | allclose, maxdiff ≤7.5e-9 — VERIFIED |
-| Optimizer steps = ceil(groups) | VERIFIED |
-| Scheduler steps = optimizer steps | VERIFIED (3==3) |
-| No gradient reuse between groups (zero_grad at group start) | VERIFIED by inspection + tests |
-| SFT engine identical logic | VERIFIED (same code pattern) |
-| tokenizer_path: config field, engine arg, checkpoint save, load warning, old-ckpt compat | VERIFIED 12/12 |
+| Optimizer steps = ceil(groups)                                                            | VERIFIED                             |
+| Scheduler steps = optimizer steps                                                         | VERIFIED (3==3)                      |
+| No gradient reuse between groups (zero_grad at group start)                               | VERIFIED by inspection + tests       |
+| SFT engine identical logic                                                                | VERIFIED (same code pattern)         |
+| tokenizer_path: config field, engine arg, checkpoint save, load warning, old-ckpt compat  | VERIFIED 12/12                       |
 
 ## 4. NEW FIX THIS PHASE — SFT RESPONSE-ONLY LOSS — FIXED AND TESTED
 
@@ -40,6 +40,7 @@
 **Correction**: `mask_prompt: bool = False` param added to `InstructionDataset.__init__`. When True, instruction/response are encoded separately (`[BOS] instr resp [EOS]`), and target positions predicting instruction tokens are set to `pad_id` — which `F.cross_entropy(ignore_index=pad_id)` already ignores. Transformer untouched. Default False = exact old behavior (backward compatible).
 
 **Tests** (`test_phase43.py`, 14/14 PASS):
+
 - prompt positions == pad_id ✓
 - real targets == response tokens + EOS exactly ✓
 - targets == shifted token sequence with masked prefix ✓
@@ -52,34 +53,34 @@
 
 ## 5. CHECKPOINT & RESUME RELIABILITY
 
-| State | Saved? | Restored? | Status |
-|---|---|---|---|
-| Model weights | ✓ | ✓ bit-identical | VERIFIED |
-| Optimizer state | ✓ | ✓ | VERIFIED |
-| Scheduler state | ✓ | ✓ | VERIFIED |
-| Epoch / global step | ✓ | ✓ | VERIFIED |
-| Config (incl. precision, accum, tokenizer_path) | ✓ | via to_dict | VERIFIED |
-| Python/NumPy/torch CPU/CUDA RNG | ✓ | ✓ | VERIFIED |
-| Tokenizer path | ✓ | warning if absent | FIXED AND TESTED |
-| **DataLoader shuffle/sampler order** | ✗ | ✗ | **NOT VERIFIED — approximate resume only** |
-| Atomic write (.tmp→replace) | ✓ | — | VERIFIED |
-| Interrupted-save safety | backup rename + atomic | — | VERIFIED |
+| State                                           | Saved?                 | Restored?         | Status                                     |
+| ----------------------------------------------- | ---------------------- | ----------------- | ------------------------------------------ |
+| Model weights                                   | ✓                      | ✓ bit-identical   | VERIFIED                                   |
+| Optimizer state                                 | ✓                      | ✓                 | VERIFIED                                   |
+| Scheduler state                                 | ✓                      | ✓                 | VERIFIED                                   |
+| Epoch / global step                             | ✓                      | ✓                 | VERIFIED                                   |
+| Config (incl. precision, accum, tokenizer_path) | ✓                      | via to_dict       | VERIFIED                                   |
+| Python/NumPy/torch CPU/CUDA RNG                 | ✓                      | ✓                 | VERIFIED                                   |
+| Tokenizer path                                  | ✓                      | warning if absent | FIXED AND TESTED                           |
+| **DataLoader shuffle/sampler order**            | ✗                      | ✗                 | **NOT VERIFIED — approximate resume only** |
+| Atomic write (.tmp→replace)                     | ✓                      | —                 | VERIFIED                                   |
+| Interrupted-save safety                         | backup rename + atomic | —                 | VERIFIED                                   |
 
-**Resume limitation (honest)**: `DataLoader(shuffle=True)` order depends on torch RNG at iterator creation. RNG state IS restored, so with `num_workers=0` and identical code the order is *practically* reproducible, but it is **not guaranteed bit-exact** across PyTorch versions/GPU environments. For strict determinism, `shuffle_train=False` can be used. Dataset content changes between save/resume will shift batches — expected.
+**Resume limitation (honest)**: `DataLoader(shuffle=True)` order depends on torch RNG at iterator creation. RNG state IS restored, so with `num_workers=0` and identical code the order is _practically_ reproducible, but it is **not guaranteed bit-exact** across PyTorch versions/GPU environments. For strict determinism, `shuffle_train=False` can be used. Dataset content changes between save/resume will shift batches — expected.
 
 **Security**: `weights_only=False` retained ONLY in `CheckpointManager.load_checkpoint` for self-produced checkpoints (NumPy RNG state requires it). Never load foreign `.pt` files — pickle RCE risk documented in code comment.
 
 ## 6. TRAINING PIPELINE VERIFICATION
 
-| Component | Status |
-|---|---|
-| Causal LM (next-token, no future leak) | VERIFIED — `input=ids[:-1]`, `target=ids[1:]`, tril mask, test confirms |
-| Padding handling | VERIFIED — pad_id ignored in loss; padding_idx in embedding |
-| Attention mask | causal + optional padding mask path inspected |
-| Loss | `F.cross_entropy(ignore_index=pad_id)` VERIFIED |
-| Train/val/test separation | `split_dataset` deterministic, no overlap VERIFIED; leakage prevention = manual dedup at corpus build (future) |
-| SFT gating | SFT engine exists separately; **nothing prevents running it on random weights — operationally gated by process (pretrain first), not code-enforced**. Documented; inference engine refuses generation while UNTRAINED. |
-| UNTRAINED safeguard | inference returns warning + empty output for UNTRAINED — VERIFIED earlier |
+| Component                              | Status                                                                                                                                                                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Causal LM (next-token, no future leak) | VERIFIED — `input=ids[:-1]`, `target=ids[1:]`, tril mask, test confirms                                                                                                                                                |
+| Padding handling                       | VERIFIED — pad_id ignored in loss; padding_idx in embedding                                                                                                                                                            |
+| Attention mask                         | causal + optional padding mask path inspected                                                                                                                                                                          |
+| Loss                                   | `F.cross_entropy(ignore_index=pad_id)` VERIFIED                                                                                                                                                                        |
+| Train/val/test separation              | `split_dataset` deterministic, no overlap VERIFIED; leakage prevention = manual dedup at corpus build (future)                                                                                                         |
+| SFT gating                             | SFT engine exists separately; **nothing prevents running it on random weights — operationally gated by process (pretrain first), not code-enforced**. Documented; inference engine refuses generation while UNTRAINED. |
+| UNTRAINED safeguard                    | inference returns warning + empty output for UNTRAINED — VERIFIED earlier                                                                                                                                              |
 
 ## 7. MIXED PRECISION / T4 COMPATIBILITY — code-verified, hardware NOT TESTED
 
@@ -98,15 +99,15 @@
 
 ## 9. DATASET & LICENSE READINESS (from Phase 3.1 — unchanged, no downloads)
 
-| Dataset | Source | License | Status |
-|---|---|---|---|
-| B-CORE subset | HF nahid-hub/B-CORE | CC BY 4.0 | approved experimental; attribution required; component-level sources may add terms — NOT legal clearance |
-| IndicTalk bn | HF LingoIITGN/IndicTalk | CC BY 4.0 | approved experimental |
-| alpaca_chat_bangla | HF Mahadih534 | CC-BY-2.0 | approved experimental |
-| GSM8K | openai/gsm8k | MIT | approved |
-| Ayon128 Banglish-English | HF Ayon128 | MIT | approved experimental |
-| Dolly 15K (optional) | databricks | CC BY-SA 3.0 | conditional — share-alike obligations |
-| Project data (phase9/10 etc.) | local | owned | usable; `knowledge/` EXCLUDED always |
+| Dataset                       | Source                  | License      | Status                                                                                                   |
+| ----------------------------- | ----------------------- | ------------ | -------------------------------------------------------------------------------------------------------- |
+| B-CORE subset                 | HF nahid-hub/B-CORE     | CC BY 4.0    | approved experimental; attribution required; component-level sources may add terms — NOT legal clearance |
+| IndicTalk bn                  | HF LingoIITGN/IndicTalk | CC BY 4.0    | approved experimental                                                                                    |
+| alpaca_chat_bangla            | HF Mahadih534           | CC-BY-2.0    | approved experimental                                                                                    |
+| GSM8K                         | openai/gsm8k            | MIT          | approved                                                                                                 |
+| Ayon128 Banglish-English      | HF Ayon128              | MIT          | approved experimental                                                                                    |
+| Dolly 15K (optional)          | databricks              | CC BY-SA 3.0 | conditional — share-alike obligations                                                                    |
+| Project data (phase9/10 etc.) | local                   | owned        | usable; `knowledge/` EXCLUDED always                                                                     |
 
 Rejected (verified): Alpaca raw (NC), dailydialogue_bn (NC-SA), XL-Sum (NC-SA), bangla-alpaca-orca (GPL-3.0), Bangla-SFT-50k (unclear).
 
@@ -121,27 +122,27 @@ Rejected (verified): Alpaca raw (NC), dailydialogue_bn (NC-SA), XL-Sum (NC-SA), 
 
 ## 11. TESTS EXECUTED THIS PHASE
 
-| Suite | Command | Result |
-|---|---|---|
-| Phase 4.2.2 corrections | `python %TEMP%/test_phase422.py` | 12/12 PASS |
-| Phase 4.2 safety | `python %TEMP%/test_phase42.py` | 23/23 PASS |
-| Phase 4.3 new (SFT mask, splits, shift) | `python %TEMP%/test_phase43.py` | 14/14 PASS |
-| Core-01 regression | `python test_core01.py` | 9/9 PASS |
-| **Total** | | **58/58 PASS** |
+| Suite                                   | Command                          | Result         |
+| --------------------------------------- | -------------------------------- | -------------- |
+| Phase 4.2.2 corrections                 | `python %TEMP%/test_phase422.py` | 12/12 PASS     |
+| Phase 4.2 safety                        | `python %TEMP%/test_phase42.py`  | 23/23 PASS     |
+| Phase 4.3 new (SFT mask, splits, shift) | `python %TEMP%/test_phase43.py`  | 14/14 PASS     |
+| Core-01 regression                      | `python test_core01.py`          | 9/9 PASS       |
+| **Total**                               |                                  | **58/58 PASS** |
 
 All CPU-only, synthetic/in-memory, temp dirs. No GPU test run (impossible locally — CUDA unavailable).
 
 ## 12. FINAL VERDICTS
 
-| Question | Verdict |
-|---|---|
-| Core-01 ready for controlled GPU diagnostic? | **YES — READY** |
-| Phase 4.2.2 corrections verified? | **FIXED AND TESTED** |
-| Checkpoint/resume reliable? | **YES for state; approximate for data order** |
-| Pretraining pipeline verified? | **VERIFIED (CPU/synthetic)** |
-| SFT gated behind pretraining? | **Process-gated only — documented, not code-enforced** |
-| Kaggle diagnostic notebook ready? | **YES — owner must run it** |
-| Model still UNTRAINED? | **YES — no real checkpoints exist** |
+| Question                                     | Verdict                                                |
+| -------------------------------------------- | ------------------------------------------------------ |
+| Core-01 ready for controlled GPU diagnostic? | **YES — READY**                                        |
+| Phase 4.2.2 corrections verified?            | **FIXED AND TESTED**                                   |
+| Checkpoint/resume reliable?                  | **YES for state; approximate for data order**          |
+| Pretraining pipeline verified?               | **VERIFIED (CPU/synthetic)**                           |
+| SFT gated behind pretraining?                | **Process-gated only — documented, not code-enforced** |
+| Kaggle diagnostic notebook ready?            | **YES — owner must run it**                            |
+| Model still UNTRAINED?                       | **YES — no real checkpoints exist**                    |
 
 ## 13. REMAINING BLOCKERS / OWNER ACTIONS
 

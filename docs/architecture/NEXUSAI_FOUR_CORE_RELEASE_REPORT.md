@@ -16,14 +16,14 @@
 
 ## Release gates
 
-| Gate | Status | Evidence |
-|---|---|---|
-| A Repository safety | PASS | selective staging; no secrets (`.env` gitignored, never read); backups in `backups/` |
-| B Model integrity | PASS | strict loads 0/0 keys all cores; SHA-256 validated; params match |
-| C Functional integrity | PASS | all cores independently callable via registry; neural_only routing verified live |
-| D Quality/regression | PASS w/ disclosures | 6/6 repair tests; suite failures are model-quality limits, documented — no code regressions |
-| E Security | PASS | no secrets committed; no DB/schema changes; no external AI dependencies |
-| F Documentation | PASS | this file + 6 audit docs + README |
+| Gate                   | Status              | Evidence                                                                                    |
+| ---------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| A Repository safety    | PASS                | selective staging; no secrets (`.env` gitignored, never read); backups in `backups/`        |
+| B Model integrity      | PASS                | strict loads 0/0 keys all cores; SHA-256 validated; params match                            |
+| C Functional integrity | PASS                | all cores independently callable via registry; neural_only routing verified live            |
+| D Quality/regression   | PASS w/ disclosures | 6/6 repair tests; suite failures are model-quality limits, documented — no code regressions |
+| E Security             | PASS                | no secrets committed; no DB/schema changes; no external AI dependencies                     |
+| F Documentation        | PASS                | this file + 6 audit docs + README                                                           |
 
 ## Explicit non-claims
 

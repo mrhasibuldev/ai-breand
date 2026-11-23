@@ -28,11 +28,11 @@ The UI must never imply that NexusAI is a doctor, clinical tracker, emergency se
 
 ## 3. User types and experience boundaries
 
-| User type | Experience | Data boundary | Primary UX need |
-| --- | --- | --- | --- |
-| Guest | Landing page and constrained demo | Ephemeral, non-sensitive, no durable private memory | Understand value and safety before creating an account |
-| Authenticated user | Full wellness workspace | Own account, consented context, approved memories | Build routines, chat, track progress, and control data |
-| Future support/admin | Separate operational console | Least privilege, scoped access, audited; no private chat/memory by default | Resolve account/delivery issues without surveillance |
+| User type            | Experience                        | Data boundary                                                              | Primary UX need                                        |
+| -------------------- | --------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Guest                | Landing page and constrained demo | Ephemeral, non-sensitive, no durable private memory                        | Understand value and safety before creating an account |
+| Authenticated user   | Full wellness workspace           | Own account, consented context, approved memories                          | Build routines, chat, track progress, and control data |
+| Future support/admin | Separate operational console      | Least privilege, scoped access, audited; no private chat/memory by default | Resolve account/delivery issues without surveillance   |
 
 Guest and authenticated navigation are intentionally distinct. A guest is never asked for sensitive health information just to sample the product. A user who upgrades sees an explicit transition from demo to account and must make fresh consent choices where required.
 
@@ -179,12 +179,12 @@ Destructive actions use a clear scope statement, re-authentication/step-up when 
 
 The UI supports the four approved modes:
 
-| Mode | UI treatment |
-| --- | --- |
-| `NORMAL` | Ordinary calm response with scope cue where appropriate |
-| `WELLNESS_REDIRECT` | Clear boundary, short explanation, and appropriate professional-resource suggestion |
+| Mode                | UI treatment                                                                                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NORMAL`            | Ordinary calm response with scope cue where appropriate                                                                                         |
+| `WELLNESS_REDIRECT` | Clear boundary, short explanation, and appropriate professional-resource suggestion                                                             |
 | `SAFETY_ESCALATION` | Prominent but calm instruction to contact local emergency services or a licensed professional according to reviewed policy; no invented numbers |
-| `BLOCKED` | Non-judgmental explanation that NexusAI cannot help with that request; offer a safe in-scope alternative where possible |
+| `BLOCKED`           | Non-judgmental explanation that NexusAI cannot help with that request; offer a safe in-scope alternative where possible                         |
 
 Safety states must not look like diagnoses, severity scores, or emergency dispatch confirmation. The copy, localization, jurisdiction logic, and policy owner remain TBD.
 

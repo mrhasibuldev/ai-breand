@@ -15,6 +15,7 @@ This document covers the testing strategy, coverage, and quality assurance proce
 **Test Location**: `tests/` directory
 
 **Current Coverage**:
+
 - Foundation tests exist (test:foundation script)
 - Keyboard tests exist (test:keyboard script with Playwright)
 - No comprehensive unit tests
@@ -26,6 +27,7 @@ This document covers the testing strategy, coverage, and quality assurance proce
 **Status**: Primary testing method
 
 **Areas Tested**:
+
 - Authentication (register, login, logout)
 - Profile management
 - Chat functionality (guest and authenticated)
@@ -40,6 +42,7 @@ This document covers the testing strategy, coverage, and quality assurance proce
 **Current Status**: Minimal
 
 **Recommended Areas**:
+
 - Repository functions (ProfileRepository, ConversationRepository, MessageRepository)
 - Authentication utilities (hashPassword, verifyPassword)
 - API client functions
@@ -47,6 +50,7 @@ This document covers the testing strategy, coverage, and quality assurance proce
 - Validation functions
 
 **Example**:
+
 ```typescript
 import { describe, it, expect } from 'vitest';
 import { hashPassword, verifyPassword } from '@nexusai/auth-core';
@@ -71,12 +75,14 @@ describe('Password Utilities', () => {
 **Current Status**: None
 
 **Recommended Areas**:
+
 - API endpoints with database
 - Authentication flow
 - Conversation creation and messaging
 - Profile CRUD operations
 
 **Example**:
+
 ```typescript
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { buildApp } from '@nexusai/api/src/app';
@@ -98,8 +104,8 @@ describe('Authentication API', () => {
       url: '/api/v1/auth/register',
       payload: {
         email: 'test@example.com',
-        password: 'password123'
-      }
+        password: 'password123',
+      },
     });
 
     expect(response.statusCode).toBe(201);
@@ -113,6 +119,7 @@ describe('Authentication API', () => {
 **Current Status**: Playwright keyboard tests exist (test:keyboard)
 
 **Recommended Areas**:
+
 - User registration flow
 - Login flow
 - Chat flow (guest and authenticated)
@@ -121,6 +128,7 @@ describe('Authentication API', () => {
 - Mobile navigation
 
 **Example**:
+
 ```typescript
 import { test, expect } from '@playwright/test';
 
@@ -151,6 +159,7 @@ test('user can register and login', async ({ page }) => {
 8. Verify: Logged in state
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/register \
   -H "Content-Type: application/json" \
@@ -169,6 +178,7 @@ curl -X POST http://localhost:4000/api/v1/auth/register \
 6. Verify: Welcome message displayed
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -188,6 +198,7 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 6. Verify: Error message displayed
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -205,6 +216,7 @@ curl -X POST http://localhost:4000/api/v1/auth/login \
 5. Verify: Guest state
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/auth/logout \
   -b cookies.txt
@@ -225,6 +237,7 @@ curl -X POST http://localhost:4000/api/v1/auth/logout \
 7. Verify: Conversation cleared (not persisted)
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/ai/chat \
   -H "Content-Type: application/json" \
@@ -244,6 +257,7 @@ curl -X POST http://localhost:4000/api/v1/ai/chat \
 7. Verify: Conversation persisted
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/ai/chat \
   -H "Content-Type: application/json" \
@@ -265,6 +279,7 @@ curl -X POST http://localhost:4000/api/v1/ai/chat \
 6. Verify: Profile updated
 
 **cURL**:
+
 ```bash
 curl -X POST http://localhost:4000/api/v1/profile \
   -H "Content-Type: application/json" \
@@ -283,6 +298,7 @@ curl -X POST http://localhost:4000/api/v1/profile \
 5. Verify: Profile updated
 
 **cURL**:
+
 ```bash
 curl -X PUT http://localhost:4000/api/v1/profile \
   -H "Content-Type: application/json" \
@@ -303,6 +319,7 @@ curl -X PUT http://localhost:4000/api/v1/profile \
 5. Verify: Conversation with messages displayed
 
 **cURL**:
+
 ```bash
 curl -X GET http://localhost:4000/api/v1/conversations \
   -b cookies.txt
@@ -315,10 +332,11 @@ curl -X GET http://localhost:4000/api/v1/conversations \
 ### Schema Verification
 
 **SQL**:
+
 ```sql
-SELECT table_name 
-FROM information_schema.tables 
-WHERE table_schema = 'nexus' 
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'nexus'
 ORDER BY table_name;
 ```
 
@@ -327,6 +345,7 @@ ORDER BY table_name;
 ### Data Integrity
 
 **SQL**:
+
 ```sql
 -- Check accounts
 SELECT COUNT(*) FROM nexus.accounts WHERE deleted_at IS NULL;
@@ -344,6 +363,7 @@ SELECT COUNT(*) FROM nexus.messages WHERE deleted_at IS NULL;
 ### Foreign Key Constraints
 
 **SQL**:
+
 ```sql
 -- Try to delete account with sessions (should fail)
 DELETE FROM nexus.accounts WHERE id = '<account_id>';
@@ -356,6 +376,7 @@ DELETE FROM nexus.accounts WHERE id = '<account_id>';
 ### Health Endpoints
 
 **cURL**:
+
 ```bash
 curl http://localhost:4000/health/live
 curl http://localhost:4000/health/ready
@@ -366,6 +387,7 @@ curl http://localhost:4000/health/ready
 ### AI Service Health
 
 **cURL**:
+
 ```bash
 curl http://localhost:4000/api/v1/ai/health
 ```
@@ -377,15 +399,18 @@ curl http://localhost:4000/api/v1/ai/health
 ### Responsive Design
 
 **Test Points**:
+
 - Mobile view (< 768px)
 - Tablet view (768px - 1024px)
 - Desktop view (> 1024px)
 
 **Tools**:
+
 - Browser DevTools device emulation
 - Actual mobile device
 
 **Test Cases**:
+
 - Navigation bar adapts to screen size
 - Chat interface works on mobile
 - Input field accessible on mobile
@@ -401,11 +426,13 @@ curl http://localhost:4000/api/v1/ai/health
 **Current Status**: Not performed
 
 **Recommended Tools**:
+
 - Apache JMeter
 - k6
 - Artillery
 
 **Test Scenarios**:
+
 - Concurrent user registration
 - Concurrent login attempts
 - Concurrent chat requests
@@ -423,6 +450,7 @@ curl http://localhost:4000/api/v1/ai/health
 ### Authentication Security
 
 **Test Cases**:
+
 - [ ] SQL injection attempts
 - [ ] XSS attempts
 - [ ] CSRF attempts
@@ -433,6 +461,7 @@ curl http://localhost:4000/api/v1/ai/health
 ### Input Validation
 
 **Test Cases**:
+
 - [ ] Invalid email formats
 - [ ] Short passwords (< 8 chars)
 - [ ] Empty fields
@@ -442,6 +471,7 @@ curl http://localhost:4000/api/v1/ai/health
 ### Rate Limiting
 
 **Test Cases**:
+
 - [ ] Multiple rapid login attempts
 - [ ] Multiple rapid registration attempts
 - [ ] API endpoint rate limiting
@@ -453,6 +483,7 @@ curl http://localhost:4000/api/v1/ai/health
 ### WCAG Compliance
 
 **Test Cases**:
+
 - [ ] Keyboard navigation
 - [ ] Screen reader compatibility
 - [ ] ARIA labels
@@ -460,6 +491,7 @@ curl http://localhost:4000/api/v1/ai/health
 - [ ] Focus management
 
 **Tools**:
+
 - axe DevTools
 - WAVE
 - Lighthouse accessibility audit
@@ -476,6 +508,7 @@ curl http://localhost:4000/api/v1/ai/health
 - Edge (latest)
 
 **Test Cases**:
+
 - [ ] Authentication works in all browsers
 - [ ] Chat works in all browsers
 - [ ] Profile editing works in all browsers
@@ -492,10 +525,12 @@ curl http://localhost:4000/api/v1/ai/health
 **Current Status**: CI workflow exists
 
 **Triggers**:
+
 - Push to main
 - Pull requests
 
 **Steps**:
+
 - [ ] Install dependencies
 - [ ] Type check
 - [ ] Lint

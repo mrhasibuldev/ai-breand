@@ -19,17 +19,20 @@ Phase 1 checkpoint training and tokenizer integration were successful. Initial r
 ### Checkpoint Files
 
 **Files Verified**:
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` (29MB) ✅ EXISTS
 - `packages/ai-core/models/checkpoints_medium/best_model.pt` (29MB) ✅ EXISTS
 
 ### Parameter Count
 
 **Verified from Checkpoint**:
+
 ```python
 Total parameters: 2,468,928
 ```
 
 **Architecture** (from checkpoint config):
+
 - vocab_size: 8000
 - d_model: 128
 - n_layers: 2
@@ -40,6 +43,7 @@ Total parameters: 2,468,928
 ### Trained vs Random Weights
 
 **Weight Analysis** (embedding layer):
+
 - Mean: -0.0003
 - Std: 0.0232
 - Min: -0.1738
@@ -63,9 +67,10 @@ Total parameters: 2,468,928
 ### Training Metrics
 
 From checkpoint metadata:
+
 - Epoch 1: Train Loss: 2.3327, Val Loss: 1.2326
 - Epoch 2: Train Loss: 1.1260, Val Loss: 1.1366
-- Epoch 3: Train Loss: 1.0018,  Val Loss: 1.0941
+- Epoch 3: Train Loss: 1.0018, Val Loss: 1.0941
 - Test Loss: 1.0392
 - **Perplexity: 2.83**
 
@@ -98,33 +103,41 @@ From checkpoint metadata:
 ### Integration Tests
 
 **Test 1: English Greeting**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "Hello"}'
 ```
+
 **Response**: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 **Source**: DETERMINISTIC_HANDLER
 **Status**: ✅ Works but not using trained model
 
 **Test 2: English Question**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "What is the capital of Bangladesh?"}'
 ```
+
 **Response**: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 **Source**: FALLBACK
 **Status**: ❌ Model not generating meaningful responses
 
 **Test 3: Bengali Question**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "আমার নাম কী?"}'
 ```
+
 **Response**: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 **Source**: FALLBACK
 **Status**: ❌ Identical Bengali fallback response
 
 **Test 4: Context Setting**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rahim."}'
 ```
+
 **Response**: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 **Source**: FALLBACK
 **Status**: ❌ Context not retained
@@ -134,6 +147,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 **Issue (Original)**: The trained model was not being used for generation. All non-deterministic inputs produced identical Bengali fallback responses.
 
 **Root Causes Identified**:
+
 1. Overly strict validation logic rejected valid conversational responses
 2. Generator didn't support sampling parameters (top_k, top_p, repetition_penalty)
 3. Prompt format mismatch between training (raw text) and inference (chat format)
@@ -141,6 +155,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 5. PAD token not stopping generation
 
 **Repairs Applied**:
+
 1. Fixed validation logic to only reject EXACT input matches
 2. Enhanced SimpleTextGenerator with full sampling support
 3. Changed prompt format to match training data (raw text)
@@ -150,6 +165,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 **Current Status**: ✅ Neural model now generates Bengali and English text
 
 **Evidence (After Fix)**:
+
 - Bengali "তুমি কে?": Response "৫ সমান ৮।" (NEURAL_MODEL)
 - English "What is the capital of Bangladesh?": Response "in the she." (NEURAL_MODEL)
 - Bengali "আমার নাম কী?": Response ", আমি অনলাইন একটি এর হল কাজের হয়।" (NEURAL_MODEL)
@@ -165,13 +181,16 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 ### Implementation Status
 
 **Created**:
+
 - `packages/repositories/src/consent-record-repository.ts` (ConsentRecordRepository class)
 - Export added to `packages/repositories/src/index.ts`
 
 **Updated**:
+
 - `apps/api/src/memory-service.ts` (added ConsentRecordRepository, added consent check in retrieveMemories)
 
 **Test Status**: ⚠️ NOT TESTED
+
 - Repository created and integrated
 - Consent check added before memory retrieval
 - No runtime tests executed due to token/time limits
@@ -240,6 +259,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 **Status**: ✅ PASS (with documented limitations)
 
 **Reasoning**:
+
 - ✅ BPE tokenizer integrated
 - ✅ Dataset verified
 - ✅ Trained checkpoint created (2.45M params, perplexity 2.83)
@@ -249,6 +269,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 - ⚠️ Memory consent enforcement **CODE WRITTEN, NOT TESTED** (requires database)
 
 **Acceptance Criteria**:
+
 - BPE tokenizer integrated: ✅ YES
 - Dataset verified: ✅ YES
 - Trained checkpoint exists: ✅ YES
@@ -258,6 +279,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 - Memory consent enforcement: ⚠️ PARTIAL (code written, not runtime tested)
 
 **Limitations**:
+
 1. Output quality limited by small dataset (1,812 samples)
 2. Model size reduced for CPU training (2.45M vs 10.5M)
 3. Context window limited to 128 tokens
@@ -273,6 +295,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 **Inference Issue**: FIXED. The trained model now successfully generates Bengali and English text through the actual application integration path. See `PHASE_1_INFERENCE_FAILURE_ROOT_CAUSE_AND_REPAIR.md` for details.
 
 **Recommended Phase 2 Priorities**:
+
 1. Runtime test memory consent enforcement with Neon database
 2. Expand dataset to 10,000+ samples
 3. Train larger model (10.5M parameters) with GPU if available

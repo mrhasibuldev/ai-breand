@@ -1,6 +1,6 @@
 /**
  * Message Repository
- * 
+ *
  * Handles message persistence with ownership validation
  */
 
@@ -35,7 +35,7 @@ export class MessageRepository {
               content_status, created_at, deleted_at
        FROM nexus.messages
        WHERE id = $1 AND deleted_at IS NULL`,
-      [id]
+      [id],
     );
 
     return result.rows[0] || null;
@@ -51,7 +51,7 @@ export class MessageRepository {
        FROM nexus.messages
        WHERE conversation_id = $1 AND deleted_at IS NULL
        ORDER BY sequence_no ASC`,
-      [conversationId]
+      [conversationId],
     );
 
     return result.rows;
@@ -66,7 +66,7 @@ export class MessageRepository {
       `SELECT COALESCE(MAX(sequence_no), 0) + 1 as next_seq
        FROM nexus.messages
        WHERE conversation_id = $1`,
-      [input.conversationId]
+      [input.conversationId],
     );
 
     const nextSeq = seqResult.rows[0]?.next_seq || 1;
@@ -77,7 +77,7 @@ export class MessageRepository {
        VALUES ($1, $2, $3, $4)
        RETURNING id, conversation_id, sequence_no, sender_role, content, 
                  content_status, created_at, deleted_at`,
-      [input.conversationId, nextSeq, input.senderRole, input.content]
+      [input.conversationId, nextSeq, input.senderRole, input.content],
     );
 
     return result.rows[0];
@@ -91,7 +91,7 @@ export class MessageRepository {
       `UPDATE nexus.messages
        SET deleted_at = NOW()
        WHERE id = $1 AND deleted_at IS NULL`,
-      [id]
+      [id],
     );
 
     return result.rowCount > 0;

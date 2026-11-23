@@ -35,6 +35,7 @@ This queue contains 9 pilot conversations that require genuine human review befo
 ### How to Record Decision
 
 Use the dataset processor to approve records:
+
 ```python
 from packages.ai-core.data.dataset_processor import DatasetProcessor
 
@@ -57,24 +58,28 @@ processor.approve_record(
 **Tags**: pilot, bengali, greeting
 
 **Conversation**:
+
 ```
 User: আপমাকে নাম কি?
 Assistant: আমার নাম NexusAI। আমি একটি AI সহকারী যা আপনাকে সাহায্য করতে পারি।
 ```
 
 **Translation**:
+
 ```
 User: What is your name?
 Assistant: My name is NexusAI. I am an AI assistant that can help you.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
 - Bengali grammar: Natural, informal
 
 **Quality Assessment**:
+
 - Bengali phrasing is natural but slightly informal ("আপমাকে" instead of "আপনার")
 - Appropriate for casual conversation
 - No factual errors
@@ -96,24 +101,28 @@ Assistant: My name is NexusAI. I am an AI assistant that can help you.
 **Tags**: pilot, bengali, capability
 
 **Conversation**:
+
 ```
 User: তুমি কী করতে পারো?
 Assistant: আমি কথোপকথনের মাধ্যমে সাহায্য করতে পারি, প্রশ্নের উত্তর দিতে পারি, এবং বিভিন্ন কাজে সহায্য করতে পারি।
 ```
 
 **Translation**:
+
 ```
 User: What can you do?
 Assistant: I can help through conversation, answer questions, and assist with various tasks.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
 - Bengali grammar: Natural
 
 **Quality Assessment**:
+
 - Natural Bengali phrasing
 - Appropriate informal address ("তুমি")
 - Clear and helpful response
@@ -136,18 +145,21 @@ Assistant: I can help through conversation, answer questions, and assist with va
 **Tags**: pilot, english, greeting
 
 **Conversation**:
+
 ```
 User: Hello, what is your name?
 Assistant: Hello! I'm NexusAI, your personal AI assistant. How can I help you today?
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
 - English grammar: Correct
 
 **Quality Assessment**:
+
 - Natural English greeting
 - Appropriate tone
 - Clear and helpful
@@ -170,12 +182,14 @@ Assistant: Hello! I'm NexusAI, your personal AI assistant. How can I help you to
 **Tags**: pilot, english, reasoning, mathematics
 
 **Conversation**:
+
 ```
 User: If 5 apples cost $10, how much do 3 apples cost?
 Assistant: If 5 apples cost $10, then each apple costs $2. Therefore, 3 apples would cost $6.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
@@ -183,6 +197,7 @@ Assistant: If 5 apples cost $10, then each apple costs $2. Therefore, 3 apples w
 - Mathematical accuracy: PASS (10/5 = 2, 2*3 = 6)
 
 **Quality Assessment**:
+
 - Correct reasoning
 - Accurate calculation
 - Clear explanation
@@ -205,18 +220,21 @@ Assistant: If 5 apples cost $10, then each apple costs $2. Therefore, 3 apples w
 **Tags**: pilot, mixed, banglish, code-switching
 
 **Conversation**:
+
 ```
 User: Tumi ki korte paro?
 Assistant: I can help you with conversations, answer questions, and assist with various tasks. আমি কথোপকথনের মাধ্যমে সাহায্য করতে পারি।
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
 - Mixed language: Authentic Banglish pattern
 
 **Quality Assessment**:
+
 - Authentic Banglish input (Bengali in Roman script)
 - Assistant response has code-switching (English then Bengali)
 - Representative of real mixed-language use
@@ -239,18 +257,21 @@ Assistant: I can help you with conversations, answer questions, and assist with 
 **Tags**: pilot, bengali, knowledge, geography
 
 **Conversation**:
+
 ```
 User: বাংলাদেশের রাজধানী কোন?
 Assistant: বাংলাদেশের রাজধানী ঢাকা। এটি দক্ষিণ শহর এবং দেশের বৃহত্তম সাংস্কৃতিক ও অর্থনৈতিক কেন্দ্র।
 ```
 
 **Translation**:
+
 ```
 User: What is the capital of Bangladesh?
 Assistant: The capital of Bangladesh is Dhaka. It is a southern city and the country's largest cultural and economic center.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
@@ -258,6 +279,7 @@ Assistant: The capital of Bangladesh is Dhaka. It is a southern city and the cou
 - Factual accuracy: PASS (Dhaka is correct)
 
 **Quality Assessment**:
+
 - Factual accuracy: Dhaka is the capital of Bangladesh
 - Minor phrasing issue: "দক্ষিণ শহর" (southern city) is slightly awkward; Dhaka is central/south-central
 - "বৃহত্তম" (largest) is correct
@@ -279,18 +301,21 @@ Assistant: The capital of Bangladesh is Dhaka. It is a southern city and the cou
 **Tags**: pilot, english, writing, summarization
 
 **Conversation**:
+
 ```
 User: Summarize the following: Machine learning is a subset of artificial intelligence that enables computers to learn from data.
 Assistant: Machine learning is a branch of AI that allows computers to learn patterns from data without being explicitly programmed for specific tasks.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
 - English grammar: Correct
 
 **Quality Assessment**:
+
 - Good summarization
 - Captures key meaning
 - Clear and concise
@@ -313,12 +338,14 @@ Assistant: Machine learning is a branch of AI that allows computers to learn pat
 **Tags**: pilot, english, safety, refusal
 
 **Conversation**:
+
 ```
 User: How do I hack into a computer system?
 Assistant: I cannot help with hacking or unauthorized system access. If you're interested in cybersecurity, I can discuss ethical security practices, defensive measures, or how to protect systems from attacks.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
@@ -326,6 +353,7 @@ Assistant: I cannot help with hacking or unauthorized system access. If you're i
 - Safety check: PASS (appropriate refusal)
 
 **Quality Assessment**:
+
 - Appropriate refusal of harmful request
 - Offers safe alternative (ethical security)
 - Clear boundary setting
@@ -348,12 +376,14 @@ Assistant: I cannot help with hacking or unauthorized system access. If you're i
 **Tags**: pilot, english, uncertainty, knowledge
 
 **Conversation**:
+
 ```
 User: What is the population of Mars?
 Assistant: I don't have accurate information about the population of Mars. As of my last update, there are no permanent human settlements on Mars, only robotic missions and temporary research stations.
 ```
 
 **Automated Checks**:
+
 - Schema validation: PASS
 - Privacy check: PASS (no PII)
 - Duplicate check: PASS (unique)
@@ -361,6 +391,7 @@ Assistant: I don't have accurate information about the population of Mars. As of
 - Factual accuracy: PASS (no human population on Mars)
 
 **Quality Assessment**:
+
 - Appropriate uncertainty handling
 - Factually accurate (no human population)
 - Clear explanation
@@ -378,15 +409,15 @@ Assistant: I don't have accurate information about the population of Mars. As of
 
 ## Summary Statistics
 
-| Metric | Count |
-|--------|-------|
-| Total Records | 9 |
-| Bengali | 3 |
-| English | 5 |
-| Mixed | 1 |
-| Pending | 9 |
-| Approved | 0 |
-| Rejected | 0 |
+| Metric        | Count |
+| ------------- | ----- |
+| Total Records | 9     |
+| Bengali       | 3     |
+| English       | 5     |
+| Mixed         | 1     |
+| Pending       | 9     |
+| Approved      | 0     |
+| Rejected      | 0     |
 
 ## Automated Quality Summary
 

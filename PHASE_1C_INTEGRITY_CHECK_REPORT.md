@@ -7,6 +7,7 @@
 **Remote**: https://github.com/mrhasibuldev/ai-breand.git (origin)
 
 **Git Status** (unchanged from Phase 1C final report):
+
 ```
  M cookies.txt
  M packages/ai-core/compare_models.py
@@ -49,18 +50,22 @@
 ### Measurements
 
 **Actual Model Parameter Count** (using reconstructed MediumTransformer with fixed imports):
+
 - Instantiated MediumTransformer with vocab_size=74, d_model=256, n_layers=6, n_heads=8, d_ff=1024, max_len=512
 - `model.count_parameters()`: **4,776,522**
 
 **Checkpoint State Dictionary Parameter Count**:
+
 - Loaded `final_model.pt` checkpoint
 - Sum of all parameters in `model_state_dict`: **4,907,594**
 
 **Positional Encoding Buffer Size**:
+
 - `positional_encoding.pe` buffer: **131,072** elements (512 × 256)
 - This is a `register_buffer`, not a trainable parameter
 
 **Calculation**:
+
 - 4,776,522 (trainable parameters) + 131,072 (PE buffer) = 4,907,594
 
 ### Explanation
@@ -110,6 +115,7 @@ The `current.json` value of 4,776,522 is **correct** for the trainable parameter
 ### Test Execution
 
 **Test 1: Bengali** (তুমি কে? - "Who are you?")
+
 - Expected intent: IDENTITY_QUESTION
 - Expected path: DETERMINISTIC_HANDLER
 - Actual response: Bengali error fallback message
@@ -117,6 +123,7 @@ The `current.json` value of 4,776,522 is **correct** for the trainable parameter
 - **Result**: Service encountered an error, did not reach deterministic handler
 
 **Test 2: English** (What can you do?)
+
 - Expected intent: CAPABILITY_QUESTION
 - Expected path: DETERMINISTIC_HANDLER
 - Actual response: Bengali error fallback message
@@ -126,6 +133,7 @@ The `current.json` value of 4,776,522 is **correct** for the trainable parameter
 ### Root Cause of Errors
 
 The ML service is failing at runtime with an error before reaching the intent handler. The logs show:
+
 - Service starts successfully
 - Production designation loads
 - But `/orchestrate` requests return ERROR with fallback message
@@ -143,23 +151,28 @@ The ML service is failing at runtime with an error before reaching the intent ha
 ## 4. Check 3 — Existing Runtime Integrity
 
 ### Checkpoint Integrity
+
 - ✅ `current.json` still resolves to `models/checkpoints_medium/final_model.pt`
 - ✅ Checkpoint file exists (19 MB, Oct 14 06:49)
 - ✅ Checkpoint unchanged
 
 ### Tokenizer Integrity
+
 - ✅ Tokenizer file unchanged (5,098 bytes, Oct 13 11:00)
 - ✅ Vocabulary unchanged (74 tokens)
 
 ### Dataset Integrity
+
 - ✅ No dataset files modified
 - ✅ No training artifacts created
 
 ### Frontend/API Integrity
+
 - ✅ Frontend unchanged
 - ✅ API contract unchanged
 
 ### Pre-existing Modifications
+
 - ✅ All pre-existing modifications preserved (cookies.txt, evaluator.py, etc.)
 
 ---
@@ -169,6 +182,7 @@ The ML service is failing at runtime with an error before reaching the intent ha
 **Issue**: `packages/ai-core/neural/medium_transformer.py` has a broken import
 
 **Location**: Line 55
+
 ```python
 from .transformer import TransformerBlock
 ```
@@ -176,11 +190,13 @@ from .transformer import TransformerBlock
 **Problem**: This import fails because `transformer.py` was renamed to `small_transformer.py` in Phase 1C, but `medium_transformer.py` was not updated.
 
 **Impact**:
+
 - MediumTransformer cannot be instantiated fresh
 - ML service may fail at runtime when attempting to load the model
 - The service may fall back to error handling instead of using the trained model
 
 **Status**: This was **not** caught in the Phase 1C verification because:
+
 1. The ML service can load the checkpoint without calling `__init__` (checkpoint loading uses `load_state_dict`)
 2. The import only fails when attempting to instantiate MediumTransformer from scratch
 3. The Phase 1C import verification only checked SmallTransformer and MediumTransformer imports, not instantiation
@@ -214,15 +230,19 @@ from .transformer import TransformerBlock
 ## 8. Problems Found
 
 ### Critical
+
 1. **Broken import in `medium_transformer.py`** (line 55): `from .transformer import TransformerBlock` fails because `transformer.py` was renamed to `small_transformer.py`. This prevents MediumTransformer instantiation and causes runtime failures.
 
 ### High
+
 None
 
 ### Medium
+
 None
 
 ### Low
+
 - Parameter count discrepancy in Phase 1C report (now resolved - was PE buffer inclusion)
 
 ---
@@ -243,15 +263,19 @@ None
 
 **Required Fix**:
 Update `packages/ai-core/neural/medium_transformer.py` line 55 from:
+
 ```python
 from .transformer import TransformerBlock
 ```
+
 to:
+
 ```python
 from .small_transformer import TransformerBlock
 ```
 
 **After Fix**:
+
 1. Re-run import verification
 2. Re-run ML service startup verification
 3. Re-run `/orchestrate` endpoint tests

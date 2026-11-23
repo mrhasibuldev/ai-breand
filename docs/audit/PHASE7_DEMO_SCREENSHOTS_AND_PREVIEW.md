@@ -16,10 +16,10 @@ The application is running locally with all three services active. Browser previ
 
 ### Services Running
 
-| Service | Port | Status | URL |
-|---------|------|--------|-----|
-| Frontend (Next.js) | 3000 | ✅ RUNNING | http://localhost:3000 |
-| Backend (Fastify) | 4000 | ✅ RUNNING | http://localhost:4000 |
+| Service              | Port | Status     | URL                   |
+| -------------------- | ---- | ---------- | --------------------- |
+| Frontend (Next.js)   | 3000 | ✅ RUNNING | http://localhost:3000 |
+| Backend (Fastify)    | 4000 | ✅ RUNNING | http://localhost:4000 |
 | ML Service (FastAPI) | 8000 | ✅ RUNNING | http://127.0.0.1:8000 |
 
 ### Browser Preview
@@ -118,31 +118,37 @@ graph TB
 The following screenshots should be captured manually by the user:
 
 #### 1. Main Application Interface
+
 - URL: http://localhost:3000
 - Content: Landing page with chat interface
 - Purpose: Show main UI layout
 
 #### 2. Chat Interface (Desktop)
+
 - URL: http://localhost:3000
 - Content: Chat window with messages
 - Purpose: Show conversation interface
 
 #### 3. Authentication Modal
+
 - URL: http://localhost:3000
 - Content: Login/Signup modal
 - Purpose: Show authentication flow
 
 #### 4. Profile Interface
+
 - URL: http://localhost:3000
 - Content: User profile settings
 - Purpose: Show profile management
 
 #### 5. Mobile Responsive View
+
 - URL: http://localhost:3000
 - Content: Resize browser to mobile width
 - Purpose: Show responsive design
 
 #### 6. AI Inference Demonstration
+
 - URL: http://localhost:3000
 - Content: Chat with AI response
 - Purpose: Show actual AI inference
@@ -167,17 +173,18 @@ None - No visual assets currently exist in the repository.
 
 ### Required Assets
 
-| Asset | Status | Path | Notes |
-|-------|--------|------|-------|
-| NexusAI Banner | ❌ MISSING | docs/assets/nexusai-banner.png | Project banner image |
-| Architecture Diagram | ✅ CREATED | README.md | Mermaid diagram |
-| Desktop Preview | ❌ MISSING | docs/assets/nexusai-desktop-preview.png | Desktop screenshot |
-| Mobile Preview | ❌ MISSING | docs/assets/nexusai-mobile-preview.png | Mobile screenshot |
-| Chat Interface | ❌ MISSING | docs/assets/nexusai-chat-interface.png | Chat screenshot |
+| Asset                | Status     | Path                                    | Notes                |
+| -------------------- | ---------- | --------------------------------------- | -------------------- |
+| NexusAI Banner       | ❌ MISSING | docs/assets/nexusai-banner.png          | Project banner image |
+| Architecture Diagram | ✅ CREATED | README.md                               | Mermaid diagram      |
+| Desktop Preview      | ❌ MISSING | docs/assets/nexusai-desktop-preview.png | Desktop screenshot   |
+| Mobile Preview       | ❌ MISSING | docs/assets/nexusai-mobile-preview.png  | Mobile screenshot    |
+| Chat Interface       | ❌ MISSING | docs/assets/nexusai-chat-interface.png  | Chat screenshot      |
 
 ### How to Create Assets
 
 1. **Create `docs/assets/` directory**:
+
    ```bash
    mkdir -p docs/assets
    ```
@@ -199,6 +206,7 @@ None - No visual assets currently exist in the repository.
 ### Local Preview
 
 **Status**: ✅ AVAILABLE
+
 - **Frontend**: http://localhost:3000
 - **Backend**: http://localhost:4000
 - **ML Service**: http://127.0.0.1:8000
@@ -207,6 +215,7 @@ None - No visual assets currently exist in the repository.
 ### Public Preview
 
 **Status**: ❌ NOT DEPLOYED
+
 - No public website deployed
 - No Vercel/Netlify deployment
 - No production environment

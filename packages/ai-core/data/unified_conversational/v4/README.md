@@ -11,6 +11,7 @@ Builder: `packages/ai-core/data/build_unified_conv_v4.py` (SEED=42).
 Foreign-script corruption guard retained.
 
 ## Stats v4 (train)
+
 1223 approved / 8 rejected / train 1103 / val 60 / test 60.
 Langs: en 604 (49%), bn 290 (24%), banglish 182 (15%), mixed 27 (2%).
 Cats: math 391, everyday_help 132, qa 127, knowledge 104, tech_support 47,
@@ -19,6 +20,7 @@ logic 17, smalltalk 17, instruction 14, identity 13, self_correction 11,
 mixed_lang 27, greeting 6, farewell 6, thanks 4, refusal 4, clarification 5.
 
 ## v3 → v4 comparison
+
 - math share: 56% → 32% (capped + new non-math content)
 - multi_turn: 58 → 63 (incl. 6-8 turn deep scenarios)
 - reasoning: 13 → 23; decision: 7 → 19; uncertainty: 37 → 44
@@ -26,6 +28,7 @@ mixed_lang 27, greeting 6, farewell 6, thanks 4, refusal 4, clarification 5.
 - Deep multi-turn (6-8 turns) now present (was max 4 turns in v3)
 
 ## Honest gaps
+
 - Still below bn40/en30/banglish20/mixed10 language targets.
 - multi_turn 63 vs 500+ aspiration.
 - en remains plurality; math still largest single category.

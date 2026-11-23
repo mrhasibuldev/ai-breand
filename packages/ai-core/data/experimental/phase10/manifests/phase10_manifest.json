@@ -56,7 +56,12 @@
     "planning": false,
     "bengali_processing": false,
     "coherent_generation": false,
-    "not_evaluated": ["Mathematics reasoning", "Logical reasoning", "Multi-turn conversation", "Persistent memory"]
+    "not_evaluated": [
+      "Mathematics reasoning",
+      "Logical reasoning",
+      "Multi-turn conversation",
+      "Persistent memory"
+    ]
   },
   "limitations": {
     "data_limitations": [
@@ -70,11 +75,7 @@
       "Short context (128 tokens)",
       "Undertrained (3 epochs only)"
     ],
-    "hardware_limitations": [
-      "No GPU",
-      "Limited RAM (8 GB)",
-      "Limited disk space (2.74 GB free)"
-    ]
+    "hardware_limitations": ["No GPU", "Limited RAM (8 GB)", "Limited disk space (2.74 GB free)"]
   },
   "production_safety": {
     "production_chat_unchanged": true,

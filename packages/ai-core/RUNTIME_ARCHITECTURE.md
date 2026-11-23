@@ -54,9 +54,11 @@ JSON response to apps/web
 ## ML Service Endpoints
 
 ### /health
+
 Health check endpoint.
 
 **Response**:
+
 ```json
 {
   "status": "ok",
@@ -66,9 +68,11 @@ Health check endpoint.
 ```
 
 ### /model/status
+
 Model status endpoint.
 
 **Response**:
+
 ```json
 {
   "model_loaded": true,
@@ -83,9 +87,11 @@ Model status endpoint.
 ```
 
 ### /orchestrate
+
 Main inference endpoint with language detection and intent classification.
 
 **Request**:
+
 ```json
 {
   "message": "Hello",
@@ -97,6 +103,7 @@ Main inference endpoint with language detection and intent classification.
 ```
 
 **Response**:
+
 ```json
 {
   "response": "Hello! I'm NexusAI...",
@@ -109,6 +116,7 @@ Main inference endpoint with language detection and intent classification.
 ```
 
 **Response Sources**:
+
 - `DETERMINISTIC_HANDLER` - Handled by pattern-based logic
 - `NEURAL_MODEL` - Handled by neural generation
 - `RAG_AUGMENTED` - Handled by RAG system
@@ -120,27 +128,33 @@ Main inference endpoint with language detection and intent classification.
 The ML service handles certain intents deterministically without using the neural model:
 
 ### Greetings
+
 - English: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 - Bengali: Random selection from Bengali greetings
 - Mixed: "হ্যালো! I'm NexusAI..."
 
 ### Farewells
+
 - English: "Goodbye! Feel free to come back anytime you need assistance."
 - Bengali: "বিদায়! যখনই আপনার সাহায্য প্রয়োজন হবে, ফিরে আসুন।"
 
 ### Identity Questions
+
 - English: "I'm NexusAI, a custom AI assistant designed to help you with various tasks."
 - Bengali: "আমার নাম NexusAI। আমি একটি কাস্টম AI সহকারী..."
 
 ### Capability Questions
+
 - English: "I can help you with conversations, answer questions, and assist with various tasks. However, my current model is still learning..."
 - Bengali: "আমি কথোপকথনের মাধ্যমে সাহায্য করতে পারি..."
 
 ### Thanks
+
 - English: "You're welcome! Is there anything else I can help you with?"
 - Bengali: "স্বাগতম! আমি আপনাকে আর কীভাবে সাহায্য করতে পারি?"
 
 ### Help Requests
+
 - English: "I'm here to help! You can ask me questions, have a conversation, or tell me what you need assistance with."
 - Bengali: "আমি সাহায্য করতে প্রস্তুত! আপনি প্রশ্ন জিজ্ঞাসা করতে পারেন..."
 
@@ -149,18 +163,19 @@ The ML service handles certain intents deterministically without using the neura
 **Method**: Unicode range detection
 
 **Implementation** (ml-service/main.py):
+
 ```python
 def detect_language(text: str) -> str:
     bengali_count = 0
     latin_count = 0
-    
+
     for char in text:
         code = ord(char)
         if 0x0980 <= code <= 0x09FF:  # Bengali Unicode range
             bengali_count += 1
         elif (0x0041 <= code <= 0x005A) or (0x0061 <= code <= 0x007A):  # Latin
             latin_count += 1
-    
+
     if bengali_count > 0 and latin_count > 0:
         return 'mixed'
     elif bengali_count > 0:
@@ -178,12 +193,14 @@ def detect_language(text: str) -> str:
 The ML service validates neural output before returning it:
 
 **Rejection Conditions**:
+
 1. Empty response
 2. Response equals input (case-insensitive)
 3. Response length < 3 characters
 4. Response contains input or input contains response
 
 **Fallback Message** (Bengali):
+
 ```
 দুঃখিত, এই বিষযটি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।
 ```
@@ -195,10 +212,12 @@ The ML service validates neural output before returning it:
 **Status**: Disabled by default for safety
 
 **Activation**: Requires both:
+
 1. Environment variable: `DIAGNOSTIC_MODE_ENABLED=true`
 2. Request parameter: `diagnostic_mode=true`
 
 **Diagnostic Fields** (when enabled):
+
 - `raw_neural_output` - Raw neural output before validation
 - `rejection_reason` - Reason for rejection (EMPTY_RESPONSE, EQUALS_MESSAGE, TOO_SHORT, CONTAINMENT)
 
@@ -243,6 +262,7 @@ checkpoint_path = os.path.join(ai_core_dir, "models/checkpoints_medium/final_mod
 ```
 
 **Fallback Path** (if MediumTransformer fails):
+
 ```python
 checkpoint_path_small = os.path.join(ai_core_dir, "models/checkpoints/checkpoint_epoch_5.pt")
 ```
@@ -265,11 +285,13 @@ checkpoint_path_small = os.path.join(ai_core_dir, "models/checkpoints/checkpoint
 If changes break the ML service:
 
 1. **Revert main.py changes**:
+
    ```bash
    git checkout packages/ai-core/ml-service/main.py
    ```
 
 2. **Verify checkpoint integrity**:
+
    ```python
    import torch
    checkpoint = torch.load('models/checkpoints_medium/final_model.pt', map_location='cpu')
@@ -278,6 +300,7 @@ If changes break the ML service:
    ```
 
 3. **Test ML service startup**:
+
    ```bash
    cd packages/ai-core
    python ml-service/main.py

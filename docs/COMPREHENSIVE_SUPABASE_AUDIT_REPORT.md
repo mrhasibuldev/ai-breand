@@ -3,6 +3,7 @@
 ## EXECUTIVE SUMMARY
 
 **Architecture State: STATE B**
+
 - ❌ Direct PostgreSQL connectivity: BLOCKED (DNS failure)
 - ✅ Supabase HTTPS/API connectivity: WORKING
 - ✅ Supabase JS client: AVAILABLE
@@ -15,6 +16,7 @@
 ## PHASE 1A: SUPABASE PROJECT CONFIGURATION
 
 ### Environment Variables (.env)
+
 - ✅ **DATABASE_URL**: SET (98 chars)
   - Hostname: `db.qzfynpuvbybqgqmbaccu.supabase.co`
   - Port: 5432
@@ -32,6 +34,7 @@
   - Issuer: `supabase`
 
 ### Installed Dependencies
+
 - ✅ **@supabase/supabase-js**: v2.117.3 (installed in apps/web)
 - ✅ **Supabase client code**: Present
   - `apps/web/lib/supabase-client.ts` - Main client configuration
@@ -39,6 +42,7 @@
   - `apps/web/app/api/check-supabase/route.ts` - API endpoint
 
 ### Verification Status
+
 - **Verified by Code Inspection**: ✅ YES
 - **Verified by Runtime Test**: ⏸️ PENDING (need to test in browser context)
 
@@ -48,13 +52,14 @@
 
 ### Test Results
 
-| Hostname | Status | IP Address | Notes |
-|----------|--------|-----------|-------|
-| `db.qzfynpuvbybqgqmbaccu.supabase.co` (PostgreSQL) | ❌ FAIL | N/A | DNS resolution failed [Errno 11001] |
-| `qzfynpuvbybqgqmbaccu.supabase.co` (API) | ✅ PASS | 104.18.38.10 | DNS resolution successful |
-| `qzfynpuvbybqgqmbaccu.supabase.co` (Standard) | ✅ PASS | 104.18.38.10 | DNS resolution successful |
+| Hostname                                           | Status  | IP Address   | Notes                               |
+| -------------------------------------------------- | ------- | ------------ | ----------------------------------- |
+| `db.qzfynpuvbybqgqmbaccu.supabase.co` (PostgreSQL) | ❌ FAIL | N/A          | DNS resolution failed [Errno 11001] |
+| `qzfynpuvbybqgqmbaccu.supabase.co` (API)           | ✅ PASS | 104.18.38.10 | DNS resolution successful           |
+| `qzfynpuvbybqgqmbaccu.supabase.co` (Standard)      | ✅ PASS | 104.18.38.10 | DNS resolution successful           |
 
 ### Analysis
+
 - **Direct PostgreSQL hostname**: Cannot be resolved
 - **Supabase API hostname**: Resolves correctly to Cloudflare IP
 - **Root Cause**: DNS configuration or network restriction for `db.*` subdomain
@@ -67,13 +72,14 @@
 
 ### Test Results
 
-| Endpoint | Hostname | Port | Status | Notes |
-|---------|----------|------|--------|-------|
-| PostgreSQL Direct | `db.qzfynpuvbybqgqmbaccu.supabase.co` | 5432 | ❌ FAIL | DNS blocked (cannot connect) |
-| Supabase API | `qzfynpuvbybqgqmbaccu.supabase.co` | 443 | ✅ PASS | TCP connection successful |
-| PostgreSQL Standard | `qzfynpuvbybqgqmbaccu.supabase.co` | 5432 | ❌ FAIL | Connection refused (10035) |
+| Endpoint            | Hostname                              | Port | Status  | Notes                        |
+| ------------------- | ------------------------------------- | ---- | ------- | ---------------------------- |
+| PostgreSQL Direct   | `db.qzfynpuvbybqgqmbaccu.supabase.co` | 5432 | ❌ FAIL | DNS blocked (cannot connect) |
+| Supabase API        | `qzfynpuvbybqgqmbaccu.supabase.co`    | 443  | ✅ PASS | TCP connection successful    |
+| PostgreSQL Standard | `qzfynpuvbybqgqmbaccu.supabase.co`    | 5432 | ❌ FAIL | Connection refused (10035)   |
 
 ### Analysis
+
 - **Direct PostgreSQL**: Blocked by DNS (cannot even attempt connection)
 - **Supabase HTTPS API**: Fully accessible on port 443
 - **PostgreSQL on standard hostname**: Blocked (port 5432 not open on API endpoint)
@@ -86,11 +92,12 @@
 
 ### Test Results
 
-| Test | Endpoint | Status | HTTP Status | Notes |
-|------|----------|--------|------------|-------|
-| Auth API | `https://qzfynpuvbybqgqmbaccu.supabase.co/auth/v1/user` | ✅ PASS | 401 | Auth required (expected) |
+| Test     | Endpoint                                                | Status  | HTTP Status | Notes                    |
+| -------- | ------------------------------------------------------- | ------- | ----------- | ------------------------ |
+| Auth API | `https://qzfynpuvbybqgqmbaccu.supabase.co/auth/v1/user` | ✅ PASS | 401         | Auth required (expected) |
 
 ### Analysis
+
 - **Supabase HTTPS API**: Fully accessible
 - **Authentication endpoint**: Working (401 is expected without valid session)
 - **SSL/TLS**: Working correctly
@@ -103,6 +110,7 @@
 ## PHASE 1E: CONNECTION POOLER STATUS
 
 ### Analysis
+
 - **Pooler endpoint**: Not explicitly configured in .env
 - **Standard pooler pattern**: `pooler.supabase.com` subdomain
 - **Test**: Postgres on standard hostname (port 5432) - FAILED
@@ -115,6 +123,7 @@
 ## PHASE 1F: AUTHENTICATION ARCHITECTURE AUDIT
 
 ### Frontend Authentication
+
 - ✅ **AuthContext.tsx**: EXISTS
   - Has `getCurrentUser` function
   - Likely uses Supabase Auth
@@ -123,6 +132,7 @@
   - Uses Supabase Auth
 
 ### Backend Authentication
+
 - ✅ **API app.ts**: EXISTS
   - Uses **DevAuthService** (mock authentication)
   - Not connected to Supabase Auth
@@ -131,6 +141,7 @@
   - Currently using mock implementation
 
 ### Current Architecture
+
 ```
 Frontend: Supabase Auth (real user sessions)
      ↓
@@ -140,6 +151,7 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 ```
 
 ### Security Implications
+
 - **Frontend**: Can have real Supabase user sessions
 - **Backend**: Identity is mocked, not verified
 - **RLS Policies**: Require `auth.uid()` from Supabase
@@ -154,6 +166,7 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 ### Database Schema (from migrations)
 
 #### `nexus.conversations`
+
 ```sql
 - id (uuid, PK)
 - account_id (uuid, FK to accounts)
@@ -165,6 +178,7 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 ```
 
 **Constraints:**
+
 - UNIQUE: (account_id, id)
 - FK: account_id → accounts.id
 - Status check
@@ -172,9 +186,11 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 - Deleted state requires deleted_at
 
 **Indexes:**
+
 - (account_id, started_at DESC)
 
 #### `nexus.messages`
+
 ```sql
 - id (uuid, PK)
 - conversation_id (uuid, FK to conversations)
@@ -187,6 +203,7 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 ```
 
 **Constraints:**
+
 - UNIQUE: (conversation_id, sequence_no)
 - FK: conversation_id → conversations.id
 - Sequence_no must be > 0
@@ -195,23 +212,27 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 - Content status check
 
 **Indexes:**
+
 - (conversation_id, sequence_no)
 
 ### RLS Policies
 
 #### Conversations RLS
+
 - ✅ Users can READ own conversations (`account_id = auth.uid()`)
 - ✅ Users can INSERT own conversations (`account_id = auth.uid()`)
 - ✅ Users can UPDATE own conversations (`account_id = auth.uid()`)
 - ✅ Users can DELETE own conversations (`account_id = auth.uid()`)
 
 #### Messages RLS
+
 - ✅ Users can READ messages from own conversations (via conversation.account_id = auth.uid())
 - ✅ Users can INSERT messages to own conversations (via conversation.account_id = auth.uid())
 - ✅ Users can UPDATE own messages (via conversation.account_id = auth.uid())
 - ✅ Users can DELETE own messages (via conversation.account_id = auth.uid())
 
 ### Schema Assessment
+
 - ✅ **Adequacy**: PERFECT for chat persistence
 - ✅ **User Ownership**: account_id in conversations table
 - ✅ **Relationship**: messages → conversations → accounts
@@ -227,10 +248,12 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 ### Final Classification: **STATE B**
 
 **Definition:**
+
 - Direct PostgreSQL does not work
 - Supabase HTTPS/API + Supabase JS client works
 
 ### Evidence
+
 1. ❌ Direct PostgreSQL DNS: FAILED (db.qzfynpuvbybqgqmbaccu.supabase.co)
 2. ✅ Supabase API DNS: PASS (qzfynpuvbybqgqmbaccu.supabase.co)
 3. ❌ Direct PostgreSQL TCP: FAILED (DNS blocked)
@@ -243,11 +266,13 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 **Use Supabase JS Client/API for all database operations**
 
 **DO NOT:**
+
 - ❌ Use direct PostgreSQL connections (blocked)
 - ❌ Rely on pg node-postgres driver (won't work)
 - ❌ Use database-core package with PostgreSQL (blocked)
 
 **DO:**
+
 - ✅ Use @supabase/supabase-js client
 - ✅ Use Supabase REST API
 - ✅ Frontend uses Supabase client directly
@@ -257,6 +282,7 @@ Database: RLS uses auth.uid() (needs real Supabase session)
 ### Implementation Strategy
 
 **Frontend Chat Persistence:**
+
 ```
 ChatInterface
   ↓
@@ -270,6 +296,7 @@ conversations/messages tables (with RLS)
 ```
 
 **Authentication Flow:**
+
 ```
 User logs in via AuthModal
   ↓
@@ -283,6 +310,7 @@ RLS automatically filters by auth.uid()
 ```
 
 **Backend (if needed):**
+
 ```
 API receives request
   ↓
@@ -300,18 +328,21 @@ Enforces user_id in queries
 ## EXACT BLOCKERS
 
 ### Blocker 1: Direct PostgreSQL DNS
+
 - **Issue**: `db.qzfynpuvbybqgqmbaccu.supabase.co` cannot be resolved
 - **Impact**: Cannot use direct PostgreSQL connections
 - **Workaround**: Use Supabase API (working)
 - **Severity**: BLOCKED for direct PostgreSQL, BYPASSED via API
 
 ### Blocker 2: Backend Auth Verification
+
 - **Issue**: Backend uses DevAuthService (mock), doesn't verify Supabase JWT
 - **Impact**: Backend cannot securely identify users
 - **Workaround**: Frontend can use Supabase directly (backend not needed for chat)
 - **Severity**: PARTIAL (frontend auth works)
 
 ### Blocker 3: RLS Context
+
 - **Issue**: RLS policies require `auth.uid()` from Supabase Auth session
 - **Impact**: Must use Supabase Auth, not custom/mock auth
 - **Workaround**: Frontend already has Supabase Auth integration
@@ -322,9 +353,11 @@ Enforces user_id in queries
 ## RECOMMENDED IMPLEMENTATION PATH
 
 ### Phase 1: Frontend-Only Supabase Integration (Recommended)
+
 **Approach:** Frontend uses Supabase JS client directly for chat persistence
 
 **Pros:**
+
 - ✅ Works immediately (API is accessible)
 - ✅ Leverages existing Supabase Auth
 - ✅ RLS works automatically with auth.uid()
@@ -332,10 +365,12 @@ Enforces user_id in queries
 - ✅ Simple architecture
 
 **Cons:**
+
 - ⚠️ Anon key is client-side (standard practice for Supabase)
 - ⚠️ Cannot bypass RLS (good for security)
 
 **Implementation:**
+
 1. Create `conversation-service.ts` using Supabase client
 2. Replace in-memory `useConversationManager` with Supabase-backed version
 3. On mount: Load user's conversations from Supabase
@@ -344,14 +379,17 @@ Enforces user_id in queries
 6. RLS automatically handles user isolation
 
 ### Phase 2: Backend API Integration (Optional, Later)
+
 **Approach:** Backend validates tokens and uses Supabase service role
 
 **Pros:**
+
 - ✅ Extra security layer
 - ✅ Server-side business logic
 - ✅ Can use service role for admin operations
 
 **Cons:**
+
 - ⚠️ More complex
 - ⚠️ Requires JWT verification
 - ⚠️ Not strictly necessary for MVP
@@ -363,14 +401,17 @@ Enforces user_id in queries
 ### Immediate Next Step: Implement Frontend-Only Supabase Chat Persistence
 
 **Files to Create:**
+
 1. `apps/web/lib/conversation-service.ts` - Supabase conversation operations
 2. `apps/web/lib/message-service.ts` - Supabase message operations
 
 **Files to Modify:**
+
 1. `apps/web/app/components/useConversationManager.ts` - Replace in-memory with Supabase
 2. `apps/web/app/components/ChatInterface.tsx` - Use new persistence
 
 **Implementation Order:**
+
 1. Create Supabase service functions (createConversation, loadConversations, addMessage, etc.)
 2. Test service functions independently
 3. Integrate into useConversationManager
@@ -384,15 +425,18 @@ Enforces user_id in queries
 ## FILES CHANGED IN THIS AUDIT
 
 ### Environment Configuration
+
 - ✅ `.env` - Added NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 ### Diagnostic Scripts Created
+
 - ✅ `test_db_connection.py` - PostgreSQL connection test
 - ✅ `test_db_connection_v2.py` - Windows-compatible PostgreSQL test
 - ✅ `comprehensive_diagnostic.py` - Full connectivity audit
 - ✅ `auth_audit.py` - Authentication architecture audit
 
 ### Documentation Created
+
 - ✅ `docs/PHASE1_CHAT_AUDIT.md` - Chat architecture audit
 - ✅ This report - Comprehensive connectivity audit
 
@@ -400,38 +444,41 @@ Enforces user_id in queries
 
 ## VERIFICATION STATUS
 
-| Component | Verification Method | Status |
-|----------|-------------------|--------|
-| DATABASE_URL format | Code inspection | ✅ VERIFIED |
-| NEXT_PUBLIC_SUPABASE_URL | Code inspection | ✅ VERIFIED |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | Code inspection | ✅ VERIFIED |
-| Direct PostgreSQL DNS | Runtime test | ❌ FAILED |
-| Supabase API DNS | Runtime test | ✅ PASS |
-| Direct PostgreSQL TCP | Runtime test | ❌ FAILED |
-| Supabase API TCP | Runtime test | ✅ PASS |
-| Supabase HTTPS | Runtime test | ✅ PASS |
-| Supabase JS client | Code inspection | ✅ VERIFIED |
-| Auth architecture | Code inspection | ✅ VERIFIED |
-| Chat schema | Code inspection | ✅ VERIFIED |
-| RLS policies | Code inspection | ✅ VERIFIED |
+| Component                     | Verification Method | Status      |
+| ----------------------------- | ------------------- | ----------- |
+| DATABASE_URL format           | Code inspection     | ✅ VERIFIED |
+| NEXT_PUBLIC_SUPABASE_URL      | Code inspection     | ✅ VERIFIED |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | Code inspection     | ✅ VERIFIED |
+| Direct PostgreSQL DNS         | Runtime test        | ❌ FAILED   |
+| Supabase API DNS              | Runtime test        | ✅ PASS     |
+| Direct PostgreSQL TCP         | Runtime test        | ❌ FAILED   |
+| Supabase API TCP              | Runtime test        | ✅ PASS     |
+| Supabase HTTPS                | Runtime test        | ✅ PASS     |
+| Supabase JS client            | Code inspection     | ✅ VERIFIED |
+| Auth architecture             | Code inspection     | ✅ VERIFIED |
+| Chat schema                   | Code inspection     | ✅ VERIFIED |
+| RLS policies                  | Code inspection     | ✅ VERIFIED |
 
 ---
 
 ## REMAINING PROBLEMS
 
 ### Problem 1: Direct PostgreSQL Blocked
+
 - **Status**: BLOCKED by DNS
 - **Impact**: Cannot use direct PostgreSQL connections
 - **Solution**: Use Supabase API (already working)
 - **Priority**: RESOLVED (workaround available)
 
 ### Problem 2: Backend Auth Mock
+
 - **Status**: Backend uses DevAuthService
 - **Impact**: Backend cannot verify Supabase users
 - **Solution**: Not needed for frontend-only approach
 - **Priority**: LOW (can be addressed later)
 
 ### Problem 3: DATABASE_URL Loading
+
 - **Status**: Not loaded by pnpm dev (Windows environment issue)
 - **Impact**: Backend cannot use PostgreSQL (but not needed)
 - **Solution**: Not needed for frontend-only approach
@@ -444,6 +491,7 @@ Enforces user_id in queries
 **Proceed with FRONTEND-ONLY SUPABASE CHAT PERSISTENCE**
 
 **Architecture:**
+
 ```
 Frontend (React)
   ↓
@@ -459,6 +507,7 @@ RLS (auth.uid() for user isolation)
 ```
 
 **Why This Works:**
+
 1. ✅ Supabase API is accessible (tested and confirmed)
 2. ✅ Supabase Auth is available (AuthContext, AuthModal exist)
 3. ✅ RLS policies are in place (user isolation guaranteed)
@@ -467,6 +516,7 @@ RLS (auth.uid() for user isolation)
 6. ✅ Works immediately (no network fixes required)
 
 **Do NOT:**
+
 - ❌ Try to fix DNS for direct PostgreSQL (waste of time)
 - ❌ Use localStorage as persistence (not production-ready)
 - ❌ Create hybrid architecture (unnecessary complexity)

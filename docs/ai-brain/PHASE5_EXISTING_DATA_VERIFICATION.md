@@ -19,11 +19,13 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ### A.1 Disk Space
 
 **C Drive**:
+
 - Total: 119 GB
 - Free: 3.3 GB (improved from 2.8 GB)
 - Available for data: ~3 GB (safety margin)
 
 **D Drive**:
+
 - Total: 29.7 GB
 - Free: 50 MB (critically low, unusable)
 
@@ -51,6 +53,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 **Actual License**: CC BY-NC 4.0 (Attribution-NonCommercial 4.0)
 
 **Evidence**:
+
 1. **DATA_LICENSE file**: https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/main/DATA_LICENSE
    - Explicitly states: "Creative Commons Attribution-NonCommercial 4.0 International"
    - Section 2(a)(1): "reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only"
@@ -69,6 +72,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 **License Classification**: CATEGORY C - NOT APPROVED FOR COMMERCIAL USE
 
 **Reasoning**:
+
 - DATA_LICENSE file explicitly states CC BY-NC 4.0
 - CC BY-NC 4.0 prohibits commercial use
 - Datasheet states dataset should not be used for commercial purposes
@@ -99,6 +103,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ### C.2 Content Verification
 
 **English Articles**:
+
 1. Artificial intelligence
 2. Machine learning
 3. Deep learning
@@ -115,6 +120,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 14. Algorithm
 
 **Bengali Articles**:
+
 1. বাংলাদেশ (Bangladesh)
 2. ঢাকা (Dhaka)
 3. বিজ্ঞান (Science)
@@ -141,6 +147,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 **Location**: `packages/ai-core/data/public_datasets/v1.0/`
 
 **Records**:
+
 - train.json: 19 samples
 - validation.json: 2 samples
 - test.json: 3 samples
@@ -154,6 +161,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 **Location**: `packages/ai-core/data/collected/wikipedia/`
 
 **Records**:
+
 - English: 14 articles
 - Bengali: 5 articles
 - **Total**: 19 articles
@@ -185,12 +193,12 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 
 ## E. DATASET SUMMARY
 
-| Dataset | Records | Words | Size | License | Commercial Eligibility |
-|---------|---------|-------|------|---------|-------------------------|
-| Production v1.0 | 24 | 19 | ~1 KB | Internal | ✅ YES |
-| Wikipedia | 19 articles | 1,380 | ~9 KB | CC BY-SA 3.0 | ✅ YES (attribution) |
-| Alpaca | 52,002 | ~500K est | 23 MB | CC BY-NC 4.0 | ❌ NO (non-commercial) |
-| **Commercially Eligible Total** | **43** | **1,399** | **~10 KB** | - | - |
+| Dataset                         | Records     | Words     | Size       | License      | Commercial Eligibility |
+| ------------------------------- | ----------- | --------- | ---------- | ------------ | ---------------------- |
+| Production v1.0                 | 24          | 19        | ~1 KB      | Internal     | ✅ YES                 |
+| Wikipedia                       | 19 articles | 1,380     | ~9 KB      | CC BY-SA 3.0 | ✅ YES (attribution)   |
+| Alpaca                          | 52,002      | ~500K est | 23 MB      | CC BY-NC 4.0 | ❌ NO (non-commercial) |
+| **Commercially Eligible Total** | **43**      | **1,399** | **~10 KB** | -            | -                      |
 
 ---
 
@@ -199,6 +207,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ### F.1 Wikipedia Data
 
 **Quality**: ✅ HIGH
+
 - No empty documents
 - No duplicates
 - Valid UTF-8 encoding
@@ -209,6 +218,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ### F.2 Alpaca Data
 
 **Quality**: ✅ HIGH (structure), ❌ LICENSE INCOMPATIBLE
+
 - 52,002 records confirmed
 - Valid JSON structure
 - Required fields present
@@ -244,6 +254,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ### H.2 Database Persistence
 
 **Status**: ❌ NOT EXECUTED
+
 - Neon database credentials available
 - Dataset registry tables exist
 - Not registered due to session scope
@@ -251,6 +262,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ### H.3 Object Storage
 
 **Status**: ❌ NOT EXECUTED
+
 - Neon Object Storage credentials available
 - Not needed for 23 MB dataset
 
@@ -283,12 +295,14 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ## J. FILES VERIFIED
 
 **Files Inspected**:
+
 - `packages/ai-core/data/collected/small_datasets/alpaca_data.json` (52,002 records confirmed)
 - `packages/ai-core/data/collected/wikipedia/en/` (14 files confirmed)
 - `packages/ai-core/data/collected/wikipedia/bn/` (5 files confirmed)
 - `packages/ai-core/data/collected/wikipedia/collection_manifest.json` (confirmed)
 
 **License Sources Verified**:
+
 - https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/main/DATA_LICENSE
 - https://github.com/tatsu-lab/stanford_alpaca/blob/main/datasheet.md
 - https://github.com/tatsu-lab/stanford_alpaca
@@ -298,6 +312,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 ## K. PRODUCTION SAFETY
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer (SimpleTokenizer, 74 tokens)
 - ✅ Production model (MediumTransformer, 4.7M parameters)
 - ✅ Production checkpoint
@@ -307,6 +322,7 @@ Verified all existing collected datasets. CRITICAL LICENSE DISCREPANCY FOUND: Al
 - ✅ Authentication system
 
 **Experimental Artifacts**:
+
 - Alpaca dataset (isolated, marked as non-commercial)
 - Wikipedia data (isolated)
 - BPE tokenizer v1.1.0 (isolated)

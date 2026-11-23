@@ -13,12 +13,14 @@ This report documents a comprehensive READ-ONLY investigation of the NexusAI mob
 ### Key Findings
 
 **Issues Identified**:
+
 1. **Mobile Settings Navigation Text Visibility** - Navigation items may have poor text contrast in certain states
 2. **Mobile Profile Action Item CSS Conflict** - Duplicate `border` declarations
 3. **Mobile Settings Navigation Active State** - Active state lacks visual distinction on mobile
 4. **Missing Text Color on Mobile Nav Items** - No explicit text color for navigation item text spans
 
 **Positive Findings**:
+
 - Profile Edit component is properly implemented and reused
 - Mobile Profile Screen has complete implementation
 - Settings detail navigation is properly structured
@@ -26,6 +28,7 @@ This report documents a comprehensive READ-ONLY investigation of the NexusAI mob
 - All component handlers are correctly wired
 
 ### Status
+
 - **Investigation**: COMPLETE
 - **Implementation**: NOT STARTED (awaiting approval)
 - **Runtime Testing**: NOT PERFORMED (no browser automation)
@@ -42,12 +45,14 @@ This report documents a comprehensive READ-ONLY investigation of the NexusAI mob
 
 **Root Cause**:
 On mobile (`@media (max-width: 768px)`), the `.settings-nav-item` has:
+
 - `background: var(--surface)` (white on light mode, dark gray on dark mode)
 - `color: var(--text-secondary)` (medium gray)
 - No explicit text color for the `<span>` element inside the button
 
 **Problem**:
 The Settings component renders navigation items as:
+
 ```tsx
 <button className="settings-nav-item">
   <Icon size={18} />
@@ -56,22 +61,25 @@ The Settings component renders navigation items as:
 ```
 
 However, the CSS only sets color on the button itself, not on the span. In some theme states, this could result in:
+
 - Text not inheriting the button's color properly
 - Poor contrast if theme variables are not properly applied
 
 **Evidence**:
+
 - File: `apps/web/app/globals.css` lines 2056-2069
 - File: `apps/web/app/components/Settings.tsx` lines 117-131
 
 **Proposed Fix**:
 Add explicit text color inheritance or direct color for the span element:
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item {
     /* existing styles */
     color: var(--text-primary); /* Ensure primary text color */
   }
-  
+
   .settings-nav-item span {
     color: inherit; /* Explicitly inherit parent color */
   }
@@ -90,31 +98,35 @@ Add explicit text color inheritance or direct color for the span element:
 
 **Root Cause**:
 The `.mobile-profile-action-item` has duplicate and conflicting `border` declarations:
+
 ```css
 .mobile-profile-action-item {
   /* ... */
   background: var(--surface);
-  border: 1px solid var(--border-color);  /* Line 2285 */
+  border: 1px solid var(--border-color); /* Line 2285 */
   border-radius: var(--radius-md);
   margin-bottom: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
   width: 100%;
   text-align: left;
-  border: none;  /* Line 2292 - CONFLICTS WITH LINE 2285 */
+  border: none; /* Line 2292 - CONFLICTS WITH LINE 2285 */
 }
 ```
 
 **Problem**:
+
 - Line 2285 sets `border: 1px solid var(--border-color)`
 - Line 2292 sets `border: none`
 - The second declaration overrides the first, resulting in no border
 
 **Evidence**:
+
 - File: `apps/web/app/globals.css` lines 2279-2293
 
 **Proposed Fix**:
 Remove the conflicting `border: none` declaration (line 2292):
+
 ```css
 .mobile-profile-action-item {
   display: flex;
@@ -145,6 +157,7 @@ Remove the conflicting `border: none` declaration (line 2292):
 
 **Root Cause**:
 On mobile, the active state for Settings navigation items has minimal visual distinction:
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item.active {
@@ -154,17 +167,20 @@ On mobile, the active state for Settings navigation items has minimal visual dis
 ```
 
 **Problem**:
+
 - Desktop active state: Purple background (`--accent-primary`) with white text and shadow
 - Mobile active state: Same background as hover (`--bg-primary`) with no visual distinction
 
 This makes it difficult for users to know which Settings section is currently active on mobile.
 
 **Evidence**:
+
 - File: `apps/web/app/globals.css` lines 1803-1807 (desktop)
 - File: `apps/web/app/globals.css` lines 2075-2077 (mobile)
 
 **Proposed Fix**:
 Add better visual distinction for mobile active state:
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item.active {
@@ -172,7 +188,7 @@ Add better visual distinction for mobile active state:
     color: white;
     font-weight: 600;
   }
-  
+
   .settings-nav-item.active span {
     color: white;
   }
@@ -191,6 +207,7 @@ Add better visual distinction for mobile active state:
 
 **Root Cause**:
 The mobile Settings navigation items don't have explicit text color for the icon and span:
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item {
@@ -207,21 +224,23 @@ The mobile Settings navigation items don't have explicit text color for the icon
 While text should inherit from the button, explicit colors ensure better control and prevent theme inheritance issues.
 
 **Evidence**:
+
 - File: `apps/web/app/globals.css` lines 2056-2069
 
 **Proposed Fix**:
 Add explicit colors:
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item {
     /* ... */
     color: var(--text-primary);
   }
-  
+
   .settings-nav-item svg {
     color: var(--text-secondary);
   }
-  
+
   .settings-nav-item span {
     color: var(--text-primary);
   }
@@ -239,6 +258,7 @@ Add explicit colors:
 **Status**: ✅ CORRECTLY IMPLEMENTED
 
 **Analysis**:
+
 - Desktop: Fixed position dropdown menu above profile card
 - Mobile: Positioned as bottom sheet above navigation bar
 - Proper handlers: `onSettings`, `onLogout`, `onClose`
@@ -246,6 +266,7 @@ Add explicit colors:
 - No Profile Edit button in menu (intentional - Profile Edit is in Settings)
 
 **Integration**:
+
 - Called from `page.tsx` when profile card is clicked
 - Desktop: Opens with calculated position
 - Mobile: Replaced by `MobileProfileScreen` (full-screen)
@@ -259,6 +280,7 @@ Add explicit colors:
 **Status**: ✅ CORRECTLY IMPLEMENTED
 
 **Analysis**:
+
 - Avatar upload with optimization
 - Form fields: Name (editable), Email (disabled)
 - Save/Cancel handlers
@@ -267,6 +289,7 @@ Add explicit colors:
 - Used by both Settings and Mobile Profile Screen
 
 **Integration**:
+
 - Called from Settings (Account & Profile section)
 - Called from Mobile Profile Screen (Edit Profile button)
 - Page-level state management in `page.tsx`
@@ -281,6 +304,7 @@ Add explicit colors:
 **Status**: ✅ CORRECTLY IMPLEMENTED
 
 **Analysis**:
+
 - Six sections: Account, Appearance, AI, Privacy, Notifications, About
 - Desktop: Sidebar navigation + detail panel
 - Mobile: Vertical navigation list + full-screen detail pages
@@ -289,6 +313,7 @@ Add explicit colors:
 - Mobile detail screen via `MobileSettingsDetailScreen`
 
 **Integration**:
+
 - Called from Profile Menu (desktop)
 - Called from Mobile Profile Screen (mobile)
 - Proper section navigation
@@ -303,6 +328,7 @@ Add explicit colors:
 **Status**: ✅ CORRECTLY IMPLEMENTED
 
 **Analysis**:
+
 - Full-screen profile interface
 - Profile card with avatar, name, email
 - Edit Profile button
@@ -312,6 +338,7 @@ Add explicit colors:
 - Facebook-inspired design
 
 **Integration**:
+
 - Called from `page.tsx` when profile clicked on mobile
 - Proper handlers: `onBack`, `onSettings`, `onLogout`, `onEditProfile`
 - Opens Settings and Profile Edit correctly
@@ -325,12 +352,14 @@ Add explicit colors:
 **Status**: ✅ CORRECTLY IMPLEMENTED
 
 **Analysis**:
+
 - Full-screen detail page for each Settings section
 - Back navigation
 - Section title mapping
 - Content rendering
 
 **Integration**:
+
 - Called from Settings when mobile section clicked
 - Renders appropriate section content
 - Back button returns to Settings list
@@ -346,6 +375,7 @@ Add explicit colors:
 **Location**: `globals.css` lines 25-63
 
 **Variables**:
+
 - `--bg-primary: #f8f9fa` (light gray)
 - `--bg-secondary: #ffffff` (white)
 - `--surface: #ffffff` (white)
@@ -363,6 +393,7 @@ Add explicit colors:
 **Location**: `globals.css` lines 66-81
 
 **Variables**:
+
 - `--bg-primary: #111827` (dark gray)
 - `--bg-secondary: #1f2937` (darker gray)
 - `--surface: #1f2937` (darker gray)
@@ -380,6 +411,7 @@ Add explicit colors:
 **Location**: `ThemeProvider.tsx`
 
 **Analysis**:
+
 - Centralized theme management
 - localStorage persistence
 - System theme detection
@@ -451,6 +483,7 @@ Add explicit colors:
 **Definition**: `@media (max-width: 768px)`
 
 **Affected Components**:
+
 - Settings dialog (full-screen)
 - Settings navigation (vertical)
 - Profile menu (bottom sheet)
@@ -466,6 +499,7 @@ Add explicit colors:
 **Definition**: `@media (min-width: 769px)`
 
 **Affected Components**:
+
 - Settings dialog (right panel)
 - Settings navigation (sidebar)
 - Profile menu (dropdown)
@@ -510,6 +544,7 @@ Add explicit colors:
 ### H.1 Backend
 
 **Status**: ✅ NOT MODIFIED
+
 - No API endpoint changes
 - No Fastify changes
 - No database changes
@@ -519,6 +554,7 @@ Add explicit colors:
 ### H.2 Database
 
 **Status**: ✅ NOT MODIFIED
+
 - No schema changes
 - No migration changes
 - No data structure changes
@@ -528,6 +564,7 @@ Add explicit colors:
 ### H.3 Authentication
 
 **Status**: ✅ NOT MODIFIED
+
 - No AuthContext changes
 - No session management changes
 - No cookie handling changes
@@ -537,6 +574,7 @@ Add explicit colors:
 ### H.4 AI Brain
 
 **Status**: ✅ NOT MODIFIED
+
 - No model changes
 - No training changes
 - No inference changes
@@ -546,6 +584,7 @@ Add explicit colors:
 ### H.5 Storage
 
 **Status**: ✅ NOT MODIFIED
+
 - No S3/Neon changes
 - No avatar path changes
 - No bucket changes
@@ -557,12 +596,14 @@ Add explicit colors:
 ### I.1 CSS Fixes (globals.css)
 
 **Fix 1**: Remove duplicate border declaration
+
 ```css
 /* Line 2292 - REMOVE THIS */
 border: none;
 ```
 
 **Fix 2**: Improve mobile active state
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item.active {
@@ -570,7 +611,7 @@ border: none;
     color: white;
     font-weight: 600;
   }
-  
+
   .settings-nav-item.active span {
     color: white;
   }
@@ -578,16 +619,17 @@ border: none;
 ```
 
 **Fix 3**: Add explicit text colors
+
 ```css
 @media (max-width: 768px) {
   .settings-nav-item {
     color: var(--text-primary);
   }
-  
+
   .settings-nav-item svg {
     color: var(--text-secondary);
   }
-  
+
   .settings-nav-item span {
     color: var(--text-primary);
   }
@@ -612,6 +654,7 @@ border: none;
 ### J.2 Runtime Testing (After Implementation)
 
 **Mobile Profile**:
+
 - [ ] Open mobile Profile screen
 - [ ] Verify profile information displays
 - [ ] Tap Edit Profile
@@ -626,6 +669,7 @@ border: none;
 - [ ] Verify session cleared
 
 **Mobile Settings**:
+
 - [ ] Open Settings on mobile
 - [ ] Verify vertical navigation
 - [ ] Tap each section
@@ -636,6 +680,7 @@ border: none;
 - [ ] Verify icons visible
 
 **Responsive Testing**:
+
 - [ ] Test at 320px
 - [ ] Test at 360px
 - [ ] Test at 375px
@@ -645,6 +690,7 @@ border: none;
 - [ ] Test at 1024px+
 
 **Desktop Regression**:
+
 - [ ] Verify Profile Menu works
 - [ ] Verify Settings works
 - [ ] Verify Profile Edit works
@@ -675,6 +721,7 @@ border: none;
 ### L.1 globals.css
 
 **Lines to Modify**:
+
 - Line 2292: Remove `border: none;`
 - Lines 2075-2077: Enhance `.settings-nav-item.active`
 - Lines 2056-2069: Add explicit text colors

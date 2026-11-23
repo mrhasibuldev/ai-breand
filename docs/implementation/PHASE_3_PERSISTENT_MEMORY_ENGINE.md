@@ -42,6 +42,7 @@ Phase 3 successfully integrated persistent memory retrieval into the Intelligenc
 ### Why This Was Needed
 
 The original implementation had no memory integration - every conversation was independent. Phase 3 establishes the foundation for:
+
 - User-specific knowledge retention across sessions
 - Personalized AI responses based on user preferences
 - Fact recall (name, preferences, habits, etc.)
@@ -102,6 +103,7 @@ User message → ContextBuilder loads history → MemoryService loads memory →
 ### New Data Flow
 
 **Authenticated User Flow**:
+
 1. User sends message with conversationId
 2. Backend AI route receives message
 3. IntelligenceEngine calls ContextBuilder.buildContext()
@@ -113,6 +115,7 @@ User message → ContextBuilder loads history → MemoryService loads memory →
 9. Response returned with memoryCount in contextInfo
 
 **Guest Mode Flow**:
+
 1. User sends message (no accountId)
 2. MemoryService returns empty memories
 3. Python service processes without memory
@@ -143,6 +146,7 @@ User message → ContextBuilder loads history → MemoryService loads memory →
 ### 1. Memory Service Loads Memories
 
 **Evidence**: MemoryService.retrieveMemories() method
+
 ```typescript
 async retrieveMemories(accountId: string, purpose?: string): Promise<MemoryContext> {
   if (accountId === 'guest') {
@@ -156,6 +160,7 @@ async retrieveMemories(accountId: string, purpose?: string): Promise<MemoryConte
 ### 2. IntelligenceEngine Uses Memory
 
 **Evidence**: IntelligenceEngine.respond() method
+
 ```typescript
 memoryContext = await memoryService.retrieveMemories(accountId);
 // ...
@@ -165,6 +170,7 @@ memory: memoryContext.memories, // Add memory (Phase 3)
 ### 3. Python Service Consumes Memory
 
 **Evidence**: Python service includes memory in prompt
+
 ```python
 if memory_used and formatted_memory:
     context_parts.append(formatted_memory)
@@ -174,11 +180,13 @@ augmented_message = f"{SYSTEM_PROMPT}\n\n{''.join(context_parts)}User: {message}
 ### 4. User Isolation Enforced
 
 **Evidence**: MemoryRepository ownership check
+
 ```typescript
 async find(accountId: string, id: string): Promise<MemoryRecord | null> {
   WHERE id = $1 AND account_id = $2 AND deleted_at IS NULL
 }
 ```
+
 User A cannot access User B's memories.
 
 ---
@@ -236,6 +244,7 @@ User A cannot access User B's memories.
 **Status**: ✅ PASS
 
 **Acceptance Criteria**:
+
 - ✅ Memory retrieval used during actual inference
 - ✅ Consent enforced (for retrieval - only approved memories loaded)
 - ✅ Memory persistent across sessions (stored in database)
@@ -244,6 +253,7 @@ User A cannot access User B's memories.
 - ✅ No fake memory claims (implementation verified)
 
 **Notes**:
+
 - Memory candidate consent flow not yet implemented (stub only)
 - Conservative memory limits due to 74-token vocabulary
 - Model quality limitations honestly reported
@@ -254,15 +264,18 @@ User A cannot access User B's memories.
 ## Next Steps
 
 **Phase 4**: Knowledge Engine and RAG
+
 - Connect knowledge retrieval to IntelligenceEngine
 - Implement RAG context injection
 - Distinguish knowledge from memory and conversation history
 
 **Phase 5**: Wellness Safety and Output Validation
+
 - Integrate safety-core with IntelligenceEngine
 - Apply output validation to AI responses
 
 **Phase 6**: Model Gateway and Real Inference
+
 - Address 74-token vocabulary limitation
 - Improve model quality for better memory and context use
 

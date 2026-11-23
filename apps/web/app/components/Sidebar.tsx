@@ -24,6 +24,8 @@ import {
   Clock,
   MessageSquare,
   ChevronDown,
+  Pin,
+  Plus,
 } from 'lucide-react';
 
 /**
@@ -58,6 +60,8 @@ interface SidebarProps {
   onProfileClick?: () => void;
   /** Ref callback for profile card positioning */
   profileCardRef?: React.RefObject<HTMLDivElement | null>;
+  /** Callback when New Chat is clicked */
+  onNewChat?: () => void;
 }
 
 /**
@@ -86,6 +90,7 @@ export default function Sidebar({
   isAuthenticated = false,
   onProfileClick,
   profileCardRef,
+  onNewChat,
 }: SidebarProps) {
   // State for search input
   const [searchQuery, setSearchQuery] = useState('');
@@ -106,10 +111,21 @@ export default function Sidebar({
 
   return (
     <aside className="sidebar">
-      {/* Logo Section */}
+      {/* Logo Section with New Chat Button */}
       <div className="sidebar-header">
         <img src="/images/logo.png" alt="Nexus AI Logo" className="logo-image" />
         <span className="brand-name">Nexus AI</span>
+        <button
+          className="new-chat-icon-button"
+          onClick={() => {
+            onNewChat?.();
+            onNavChange('chat');
+          }}
+          aria-label="New Chat"
+          title="New Chat"
+        >
+          <Plus size={18} />
+        </button>
       </div>
 
       {/* Search Bar */}
@@ -123,11 +139,7 @@ export default function Sidebar({
           aria-label="Search"
         />
         {searchQuery && (
-          <button
-            className="search-clear"
-            onClick={clearSearch}
-            aria-label="Clear search"
-          >
+          <button className="search-clear" onClick={clearSearch} aria-label="Clear search">
             <X size={16} />
           </button>
         )}
@@ -165,6 +177,17 @@ export default function Sidebar({
               <span>Scheduled</span>
             </button>
           </li>
+          <li>
+            <button
+              className={`nav-item ${activeNav === 'pinned' ? 'active' : ''}`}
+              onClick={() => onNavChange('pinned')}
+              aria-label="Pinned conversations"
+              aria-current={activeNav === 'pinned' ? 'page' : undefined}
+            >
+              <Pin />
+              <span>Pinned</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -187,7 +210,9 @@ export default function Sidebar({
           </div>
           <div className="profile-info">
             <div className="profile-name">{profileName}</div>
-            <div className="profile-email">{profileEmail || (isAuthenticated ? 'Logged in' : 'Click to sign in')}</div>
+            <div className="profile-email">
+              {profileEmail || (isAuthenticated ? 'Logged in' : 'Click to sign in')}
+            </div>
           </div>
           <div className="profile-action">
             <ChevronDown size={16} />

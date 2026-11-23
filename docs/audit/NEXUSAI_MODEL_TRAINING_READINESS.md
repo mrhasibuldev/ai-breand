@@ -11,6 +11,7 @@
 **Training Readiness**: ⚠️ NOT READY - REQUIRES ACTION
 
 **Status of Verification**:
+
 1. ✅ Architecture and checkpoint compatibility: VERIFIED
 2. ✅ Tokenizer correctness: VERIFIED
 3. ⚠️ Dataset quality: REQUIRES CLEANING
@@ -20,6 +21,7 @@
 7. ❌ Evaluation baseline: NOT ESTABLISHED
 
 **Blocking Issues**:
+
 1. Dataset requires cleaning (28.6% math content needs controlled experiment)
 2. Evaluation baseline not established (no current model evaluation)
 3. Training pipeline requires implementation (NexusAI Brain not yet implemented)
@@ -35,12 +37,14 @@
 **Status**: ✅ VERIFIED
 
 **Findings**:
+
 - Current checkpoint: PyTorch TransformerEncoder (2 layers, 128 d_model)
 - ML Service loads: Correctly loads checkpoint config (overrides MediumTransformer defaults)
 - No loading errors
 - Parameter count: 2,468,928 (matches expected)
 
 **Evidence**:
+
 ```
 Checkpoint config:
   vocab_size: 8000
@@ -67,6 +71,7 @@ Model state dict:
 **Status**: ✅ VERIFIED
 
 **Findings**:
+
 - Tokenizer: SentencePiece BPE 8K
 - Vocabulary size: 8,000
 - Bengali support: 0% unknown tokens ✅
@@ -75,6 +80,7 @@ Model state dict:
 - Math symbols: Correct encoding ✅
 
 **Evidence**:
+
 ```
 Bengali test (আমার নাম কি): 0/3 unknown tokens (0.0%)
 English test (What is your name?): 0/5 unknown tokens (0.0%)
@@ -93,6 +99,7 @@ Math test (2 + 2 = 4): Correct decode ✅
 **Status**: ⚠️ REQUIRES CLEANING
 
 **Findings**:
+
 - Total samples: 1,449
 - Duplicates: 0 ✅
 - Empty samples: 0 ✅
@@ -101,12 +108,14 @@ Math test (2 + 2 = 4): Correct decode ✅
 - Bengali: 40.8%, English: 54.9%, Mixed: 1.2%
 
 **Issues**:
+
 1. Small dataset size (1,449 samples is insufficient)
 2. High math content (28.6%) - may affect conversational quality
 3. Train/validation split not verified for leakage
 4. Limited conversational format (mostly single sentences)
 
 **Evidence**:
+
 ```
 Total samples: 1449
 Math content: 415 (28.6%)
@@ -116,6 +125,7 @@ Language distribution: Bengali 40.8%, English 54.9%, Mixed 1.2%
 **Conclusion**: Dataset requires cleaning and expansion before training.
 
 **Action Required**:
+
 1. Verify train/validation split for leakage
 2. Perform controlled experiment on math content impact
 3. Increase dataset size to 10,000+ samples
@@ -128,12 +138,14 @@ Language distribution: Bengali 40.8%, English 54.9%, Mixed 1.2%
 **Status**: ✅ VERIFIED
 
 **Findings**:
+
 - Current training script uses: Causal language modeling (next-token prediction)
 - Loss function: Cross-entropy
 - Attention mask: Causal masking (autoregressive)
 - Label shifting: Targets shifted by 1 for next-token prediction
 
 **Evidence**:
+
 ```python
 # From training pipeline
 loss = nn.functional.cross_entropy(
@@ -154,6 +166,7 @@ loss = nn.functional.cross_entropy(
 **Status**: ✅ VERIFIED
 
 **Findings**:
+
 - ML Service loads model correctly
 - Tokenizer wraps SentencePiece correctly
 - Generator supports sampling parameters
@@ -161,6 +174,7 @@ loss = nn.functional.cross_entropy(
 - Temperature, top-k, top-p available (though not used in current config)
 
 **Evidence**:
+
 ```
 ML Service logs:
 [ML Service] Loaded SentencePiece tokenizer from .../sp_bpe_8k.model
@@ -180,12 +194,14 @@ ML Service logs:
 **Status**: ✅ VERIFIED
 
 **Findings**:
+
 - CPU available: ✅
 - RAM: 8-16GB (estimated sufficient for MEDIUM architecture)
 - Training time estimate: 40-60 hours for 20 epochs (MEDIUM)
 - Memory footprint: ~6GB for training (MEDIUM)
 
 **Evidence**:
+
 ```
 Current model (2.4M params): Training completed successfully
 Proposed model (9M params): Estimated 40-60 hours on CPU
@@ -203,12 +219,14 @@ Memory footprint: ~6GB for training
 **Status**: ❌ NOT ESTABLISHED
 
 **Findings**:
+
 - Current model not systematically evaluated
 - No evaluation suite exists
 - No baseline metrics recorded
 - No human evaluation performed
 
 **Evidence**:
+
 - Current reports show informal testing only
 - No standardized evaluation protocol
 - No quantitative baseline (perplexity, coherence score, etc.)
@@ -216,6 +234,7 @@ Memory footprint: ~6GB for training
 **Conclusion**: Evaluation baseline must be established before training.
 
 **Action Required**:
+
 1. Build evaluation suite with Bengali/English tests
 2. Evaluate current model for baseline
 3. Record baseline metrics (loss, perplexity, human evaluation)
@@ -232,6 +251,7 @@ Memory footprint: ~6GB for training
 **Status**: ✅ WORKING BUT INCONSISTENT
 
 **Issues**:
+
 1. Uses PyTorch TransformerEncoder (not custom implementation)
 2. Architecture naming inconsistent (TransformerModel vs SmallTransformer vs MediumTransformer)
 3. Limited checkpoint management
@@ -239,6 +259,7 @@ Memory footprint: ~6GB for training
 5. No learning rate scheduling
 
 **Correct Components**:
+
 - Causal language modeling objective ✅
 - Train/validation split ✅
 - Gradient clipping ✅
@@ -251,6 +272,7 @@ Memory footprint: ~6GB for training
 ### C.2 Proposed Training Pipeline
 
 **Required Components**:
+
 1. Dataset preprocessing
 2. Tokenization
 3. Train/validation split (with leakage check)
@@ -325,6 +347,7 @@ Memory footprint: ~6GB for training
 **Verdict**: DO NOT START TRAINING YET
 
 **Reasoning**:
+
 1. Dataset requires cleaning and expansion
 2. Evaluation baseline not established
 3. NEXUSAI-MEDIUM architecture not implemented
@@ -333,21 +356,25 @@ Memory footprint: ~6GB for training
 ### E.2 Readiness Timeline
 
 **Immediate (0-2 hours)**:
+
 - Implement NEXUSAI-MEDIUM architecture
 - Build evaluation suite
 - Evaluate current model for baseline
 
 **Short-term (2-8 hours)**:
+
 - Clean dataset (increase to 10,000+ samples)
 - Perform controlled experiment on math content
 - Implement improved training pipeline
 
 **Medium-term (8-16 hours)**:
+
 - Train initial NEXUSAI-MEDIUM model (20 epochs)
 - Evaluate against baseline
 - Iterate hyperparameters if needed
 
 **Long-term (16-60 hours)**:
+
 - Full training (50 epochs if needed)
 - Integration into ML service
 - Deployment testing
@@ -398,6 +425,7 @@ config = {
 ### F.2 Training Configuration
 
 **Optimizer**: AdamW
+
 ```python
 optimizer = torch.optim.AdamW(
     model.parameters(),
@@ -408,6 +436,7 @@ optimizer = torch.optim.AdamW(
 ```
 
 **Learning Rate Schedule**:
+
 ```python
 # Warmup + Cosine Decay
 def get_lr_schedule(step, total_steps, warmup_steps):
@@ -419,6 +448,7 @@ def get_lr_schedule(step, total_steps, warmup_steps):
 ```
 
 **Early Stopping**:
+
 ```python
 # Stop if validation loss doesn't improve for 5 epochs
 if val_loss < best_val_loss:
@@ -438,18 +468,21 @@ else:
 ### G.1 Phase 1: Preparation (0-8 hours)
 
 **Tasks**:
+
 1. Implement NEXUSAI-MEDIUM architecture (2 hours)
 2. Build evaluation suite (2 hours)
 3. Evaluate current model for baseline (1 hour)
 4. Clean dataset (increase to 10,000+ samples) (3 hours)
 
 **Deliverables**:
+
 - `nexusai_brain.py` implemented
 - Evaluation suite with 100 test prompts
 - Baseline metrics recorded
 - Cleaned dataset (10,000+ samples)
 
 **Success Criteria**:
+
 - NEXUSAI-MEDIUM architecture compiles
 - Evaluation suite runs successfully
 - Baseline metrics recorded
@@ -460,18 +493,21 @@ else:
 ### G.2 Phase 2: Initial Training (8-16 hours)
 
 **Tasks**:
+
 1. Implement improved training pipeline (2 hours)
 2. Train initial model (20 epochs) (10-14 hours)
 3. Save checkpoints (every 5 epochs)
 4. Monitor training logs
 
 **Deliverables**:
+
 - `train_nexusai.py` implemented
 - 4 checkpoints saved (epochs 5, 10, 15, 20)
 - Training logs recorded
 - Validation loss curve
 
 **Success Criteria**:
+
 - Training completes without errors
 - Validation loss decreases (not increases)
 - Checkpoints save successfully
@@ -481,6 +517,7 @@ else:
 ### G.3 Phase 3: Evaluation and Iteration (16-24 hours)
 
 **Tasks**:
+
 1. Evaluate trained model (1 hour)
 2. Compare with baseline (1 hour)
 3. Analyze failure cases (2 hours)
@@ -488,12 +525,14 @@ else:
 5. Retrain if necessary (10-18 hours)
 
 **Deliverables**:
+
 - Evaluation metrics (loss, perplexity, human score)
 - Comparison report vs baseline
 - Failure case analysis
 - Final trained model
 
 **Success Criteria**:
+
 - Validation loss < 3.0
 - Human evaluation score > 3.5/5.0
 - Bengali score > 3.0/5.0
@@ -504,18 +543,21 @@ else:
 ### G.4 Phase 4: Integration (24-32 hours)
 
 **Tasks**:
+
 1. Update ML service to load NEXUSAI-MEDIUM (1 hour)
 2. Test inference (1 hour)
 3. Deploy to staging (1 hour)
 4. Monitor for issues (5 hours)
 
 **Deliverables**:
+
 - ML service updated
 - Inference tested
 - Deployment complete
 - Monitoring in place
 
 **Success Criteria**:
+
 - ML service loads new model
 - Inference works correctly
 - No critical errors in logs
@@ -528,6 +570,7 @@ else:
 ### H.1 Risks
 
 **High Risk**:
+
 1. **Dataset quality** - May still be insufficient even after cleaning
    - Mitigation: Collect more data, perform data augmentation
 
@@ -538,6 +581,7 @@ else:
    - Mitigation: Iterative hyperparameter tuning, consider larger architecture
 
 **Medium Risk**:
+
 1. **Memory constraints** - May run out of RAM during training
    - Mitigation: Reduce batch size, use gradient accumulation
 
@@ -545,6 +589,7 @@ else:
    - Mitigation: Optimize inference, consider model distillation
 
 **Low Risk**:
+
 1. **Checkpoint corruption** - Checkpoints may not load correctly
    - Mitigation: Test checkpoint loading during training
 
@@ -560,11 +605,13 @@ else:
 **Training Readiness**: ⚠️ NOT READY
 
 **Blocking Issues**:
+
 1. Dataset requires cleaning and expansion
 2. Evaluation baseline not established
 3. NEXUSAI-MEDIUM architecture not implemented
 
 **Non-Blocking**:
+
 - Tokenizer is excellent ✅
 - Training objective is correct ✅
 - Inference pipeline is correct ✅
@@ -573,16 +620,19 @@ else:
 ### I.2 Next Steps
 
 **Immediate** (DO THIS FIRST):
+
 1. Implement NEXUSAI-MEDIUM architecture
 2. Build evaluation suite
 3. Evaluate current model for baseline
 
 **Short-term**:
+
 1. Clean dataset (increase to 10,000+ samples)
 2. Perform controlled experiment on math content
 3. Implement improved training pipeline
 
 **Medium-term**:
+
 1. Train initial NEXUSAI-MEDIUM model
 2. Evaluate and iterate
 3. Integrate into ML service
@@ -592,6 +642,7 @@ else:
 We are NOT ready to start training yet. The dataset is too small and has high math content. We have no evaluation baseline. The NEXUSAI-MEDIUM architecture is not yet implemented.
 
 However, the foundation is solid:
+
 - Tokenizer is excellent
 - Training objective is correct
 - Inference pipeline works

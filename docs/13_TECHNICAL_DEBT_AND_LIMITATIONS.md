@@ -16,6 +16,7 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Impact**: If credential is compromised, unauthorized access to database is possible.
 
 **Action Required**:
+
 - Rotate the Neon database credential via the Neon dashboard
 - Update DATABASE_URL in .env
 - Check for any leaked credentials in logs or version control
@@ -34,6 +35,7 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Impact**: Session security depends on this secret. Default secret is insecure.
 
 **Action Required**:
+
 - Generate a secure random string: `openssl rand -base64 32`
 - Set COOKIE_SECRET in .env
 - Restart backend
@@ -54,11 +56,13 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Impact**: Vulnerable to brute force attacks on authentication endpoints.
 
 **Current State**:
+
 - Implementation exists in `apps/api/src/rate-limit.ts`
 - Configured in `apps/api/src/app.ts`
 - Not tested under production load
 
 **Action Required**:
+
 - Test rate limiting under load
 - Verify rate limit headers are set correctly
 - Monitor rate limit effectiveness
@@ -76,6 +80,7 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Issue**: Profile images stored in localStorage (development only).
 
 **Impact**:
+
 - Device-specific (not cross-device)
 - No cloud backup
 - Browser quota limits (5-10MB)
@@ -83,11 +88,13 @@ This document lists known technical debt, limitations, and areas requiring impro
 - No CDN distribution
 
 **Current Implementation**:
+
 - Service: `apps/web/lib/avatar-service.ts`
 - Key: `nexusai_avatar_{userId}`
 - Format: Data URLs (base64)
 
 **Action Required**:
+
 - Implement cloud storage (Supabase Storage, AWS S3, or Cloudflare R2)
 - Update avatar-service.ts to upload to cloud
 - Store public URL in database (file_metadata table)
@@ -106,16 +113,19 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Issue**: Accounts created without email verification.
 
 **Impact**:
+
 - Users can register with fake emails
 - No email ownership verification
 - Potential for spam accounts
 
 **Current State**:
+
 - Registration creates account immediately
 - No verification email sent
 - No verification flow
 
 **Action Required**:
+
 - Implement email verification flow
 - Add email_verified_at field (already exists in schema)
 - Send verification email on registration
@@ -132,16 +142,19 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Issue**: Users cannot reset forgotten passwords.
 
 **Impact**:
+
 - Users locked out if password forgotten
 - No self-service password recovery
 - Requires manual intervention
 
 **Current State**:
+
 - No password reset flow
 - No reset token mechanism
 - No email sending for password reset
 
 **Action Required**:
+
 - Implement password reset flow
 - Add reset token mechanism
 - Send reset email
@@ -160,22 +173,26 @@ This document lists known technical debt, limitations, and areas requiring impro
 **Issue**: Expired sessions not automatically cleaned up.
 
 **Impact**:
+
 - Database bloat over time
 - Slower session validation queries
 - Manual cleanup required
 
 **Current State**:
+
 - Sessions have expires_at field
 - No automated cleanup job
 - Manual cleanup required via SQL
 
 **Action Required**:
+
 - Implement scheduled job to clean expired sessions
 - Clean sessions older than 30 days
 - Clean revoked sessions
 - Consider using worker package for scheduled jobs
 
 **SQL for Manual Cleanup**:
+
 ```sql
 DELETE FROM nexus.auth_sessions
 WHERE expires_at < NOW()
@@ -192,16 +209,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Guest conversations are not persisted to database.
 
 **Impact**:
+
 - Conversation lost on page refresh
 - No conversation history for guests
 - Inconsistent experience between guest and authenticated
 
 **Current State**:
+
 - Guest mode uses in-memory storage (Map)
 - No database persistence
 - By design for privacy/anonymity
 
 **Action Required**:
+
 - Document this behavior clearly
 - Consider offering "save this conversation" for guests
 - Prompt guests to sign up to save conversations
@@ -216,17 +236,20 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No automatic retry logic for failed AI requests.
 
 **Impact**:
+
 - Users must manually retry failed requests
 - Poor user experience on transient failures
 - No exponential backoff
 
 **Current State**:
+
 - Single attempt per request
 - 10-second timeout
 - Error displayed to user
 - No retry mechanism
 
 **Action Required**:
+
 - Implement retry logic with exponential backoff
 - Retry on 502, 504, and network errors
 - Max retry limit (e.g., 3 attempts)
@@ -242,16 +265,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: AI service is external and must be running separately.
 
 **Impact**:
+
 - Application unusable if AI service down
 - No fallback mechanism
 - No built-in AI model
 
 **Current State**:
+
 - AI service at http://127.0.0.1:8000
 - Backend proxies requests to AI service
 - No fallback if AI service unavailable
 
 **Action Required**:
+
 - Implement health checks with circuit breaker
 - Add fallback to simpler model or canned responses
 - Consider embedding minimal AI model for emergency
@@ -269,16 +295,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Password only requires 8 characters, no complexity requirements.
 
 **Impact**:
+
 - Weak passwords allowed
 - Increased risk of password guessing
 - No complexity enforcement
 
 **Current State**:
+
 - Minimum 8 characters
 - No uppercase, number, or special character requirements
 - No password strength meter
 
 **Action Required**:
+
 - Add complexity requirements (uppercase, number, special character)
 - Implement password strength meter
 - Check against common passwords
@@ -294,16 +323,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No audit logging for authentication and sensitive operations.
 
 **Impact**:
+
 - No audit trail for security events
 - Difficult to investigate issues
 - Compliance concerns (GDPR, HIPAA, etc.)
 
 **Current State**:
+
 - audit_logs table exists but not used
 - No logging of auth events
 - No logging of data changes
 
 **Action Required**:
+
 - Implement audit logging for auth events
 - Log data changes (profile, conversations)
 - Use audit_logs table
@@ -319,15 +351,18 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No two-factor authentication support.
 
 **Impact**:
+
 - Increased risk of account compromise
 - No additional security layer
 
 **Current State**:
+
 - Password-only authentication
 - No 2FA implementation
 - No TOTP or SMS support
 
 **Action Required**:
+
 - Implement TOTP-based 2FA
 - Add 2FA setup flow
 - Add backup codes
@@ -343,15 +378,18 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No automatic account lockout after failed login attempts.
 
 **Impact**:
+
 - Vulnerable to brute force attacks (despite rate limiting)
 - No account protection
 
 **Current State**:
+
 - Rate limiting exists but not production-tested
 - No account lockout mechanism
 - No notification of suspicious activity
 
 **Action Required**:
+
 - Implement account lockout after N failed attempts
 - Add lockout duration
 - Send email notification on lockout
@@ -367,15 +405,18 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Generic error messages in some areas.
 
 **Impact**:
+
 - Difficult for users to understand issues
 - Harder to debug problems
 
 **Current State**:
+
 - Some specific error messages (AI service errors in Bangla)
 - Some generic error messages
 - No error codes for client handling
 
 **Action Required**:
+
 - Standardize error messages
 - Add error codes for client handling
 - Provide actionable error messages
@@ -395,6 +436,7 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Current State**: Fixed in NEXUSAI_FULL_REPAIR_REPORT.md
 
 **Files Fixed**:
+
 - apps/web/app/page.tsx
 - apps/web/app/components/ChatInterface.tsx
 - apps/web/app/components/AuthModal.tsx
@@ -411,16 +453,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Console.log statements throughout codebase for debugging.
 
 **Impact**:
+
 - Performance impact (minimal)
 - Information leakage in production
 - Cluttered console
 
 **Current State**:
+
 - Console.log statements present
 - Intentional for debugging
 - Not removed in production builds
 
 **Action Required**:
+
 - Replace with proper logging library (Winston, Pino)
 - Add log levels (debug, info, warn, error)
 - Remove or disable debug logs in production
@@ -437,16 +482,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Session validation queries up to 100 recent sessions and compares hash against each.
 
 **Impact**:
+
 - O(n) complexity where n = number of recent sessions
 - Slower as session count grows
 - bcrypt comparison is expensive
 
 **Current State**:
+
 - Queries up to 100 sessions
 - Compares token hash against each using bcrypt
 - No caching of validation results
 
 **Action Required**:
+
 - Implement Redis caching for session validation
 - Add session ID to cookie (lookup by ID instead of hash comparison)
 - Consider JWT with session ID reference
@@ -461,16 +509,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No caching layer for frequently accessed data.
 
 **Impact**:
+
 - All requests hit database
 - Slower response times
 - Increased database load
 
 **Current State**:
+
 - No Redis or other caching
 - No CDN for static assets
 - No query result caching
 
 **Action Required**:
+
 - Implement Redis for session caching
 - Implement Redis for query result caching
 - Add CDN for static assets
@@ -488,16 +539,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: ai-core package exists but is not actively used.
 
 **Impact**:
+
 - Unused code
 - Confusion about architecture
 - Maintenance burden
 
 **Current State**:
+
 - packages/ai-core/ exists with abstractions
 - Backend directly proxies to AI service
 - No use of ai-core abstractions
 
 **Action Required**:
+
 - Either use ai-core abstractions or remove package
 - If using: Implement bridge, orchestrator, safety modules
 - If removing: Delete packages/ai-core/
@@ -512,16 +566,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Single Fastify instance (no horizontal scaling).
 
 **Impact**:
+
 - Cannot scale horizontally
 - Single point of failure
 - Limited capacity
 
 **Current State**:
+
 - Single Fastify instance
 - No load balancer
 - No horizontal scaling
 
 **Action Required**:
+
 - Implement horizontal scaling with load balancer
 - Add health checks for load balancer
 - Consider containerization (Docker)
@@ -541,6 +598,7 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Current State**: Being addressed with this documentation suite
 
 **Action Required**:
+
 - Keep documentation up to date
 - Add API documentation for all endpoints
 - Add architecture decision records (ADRs)
@@ -558,11 +616,13 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Minimal automated testing coverage.
 
 **Impact**:
+
 - Reliance on manual testing
 - Higher risk of regressions
 - Slower development cycle
 
 **Current State**:
+
 - Foundation tests exist
 - Keyboard tests exist (Playwright)
 - No comprehensive unit tests
@@ -570,6 +630,7 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 - No E2E tests for main flows
 
 **Action Required**:
+
 - Add unit tests for repositories
 - Add integration tests for API endpoints
 - Add E2E tests for critical user flows
@@ -590,16 +651,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No content filtering before sending to AI service.
 
 **Impact**:
+
 - Potential for inappropriate content
 - No PII redaction
 - No input sanitization
 
 **Current State**:
+
 - Messages sent directly to AI service
 - No content filtering
 - No PII redaction
 
 **Action Required**:
+
 - Implement content filtering before AI service
 - Add PII redaction
 - Add input sanitization
@@ -615,16 +679,19 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: No rate limiting on AI chat endpoint.
 
 **Impact**:
+
 - Vulnerable to abuse
 - Potential for high AI service costs
 - No protection against spam
 
 **Current State**:
+
 - AI endpoint supports guest mode
 - No rate limiting
 - No usage tracking
 
 **Action Required**:
+
 - Implement rate limiting on AI endpoint
 - Track usage per user/IP
 - Implement quota system
@@ -642,15 +709,18 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 **Issue**: Dependencies may become outdated over time.
 
 **Impact**:
+
 - Security vulnerabilities
 - Missing features
 - Compatibility issues
 
 **Current State**:
+
 - Dependencies not regularly updated
 - No automated dependency updates
 
 **Action Required**:
+
 - Implement Dependabot or Renovate
 - Regular dependency audits
 - Update dependencies regularly
@@ -661,14 +731,17 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 ## Summary
 
 ### Critical (Action Required)
+
 1. Database URL exposure - Rotate credential
 2. Insecure cookie secret - Generate secure secret
 
 ### High Priority
+
 3. Rate limiting not production-tested
 4. Profile images use localStorage (not production-ready)
 
 ### Medium Priority
+
 5. No email verification
 6. No password reset
 7. No session cleanup automation
@@ -680,6 +753,7 @@ OR (revoked_at IS NOT NULL AND revoked_at < NOW() - INTERVAL '30 days');
 13. No rate limiting on AI endpoint
 
 ### Low Priority
+
 14. Simple password requirements
 15. No two-factor authentication
 16. No account lockout

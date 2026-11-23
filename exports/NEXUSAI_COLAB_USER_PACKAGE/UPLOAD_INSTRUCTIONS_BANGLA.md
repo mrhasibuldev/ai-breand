@@ -6,21 +6,23 @@
 
 `exports\NEXUSAI_COLAB_USER_PACKAGE\` ফোল্ডারের ভিতরে ৪টা file:
 
-| File | কীসের |
-|---|---|
+| File                       | কীসের                                           |
+| -------------------------- | ----------------------------------------------- |
 | `COLAB_SMOKE_TEST_CELL.py` | smoke test cell (পুরোটা copy করে Colab-এ paste) |
-| `transformer.py` | repaired model file (Colab-এ upload) |
-| `TRANSFER_MANIFEST.json` | SHA-256 hashes (verify করতে) |
-| `SMOKE_TEST_README.md` | quick info |
+| `transformer.py`           | repaired model file (Colab-এ upload)            |
+| `TRANSFER_MANIFEST.json`   | SHA-256 hashes (verify করতে)                    |
+| `SMOKE_TEST_README.md`     | quick info                                      |
 
 ---
 
 ## Step A — File গুলো খুঁজে নিন
 
 File Explorer-এ যান:
+
 ```
 C:\Users\Nusaiba\Desktop\Ai Breand\exports\NEXUSAI_COLAB_USER_PACKAGE\
 ```
+
 এই ফোল্ডারটাই আপনার **package** — 여기 থেকে file upload করবেন।
 
 ## Step B — Google Colab খুলুন
@@ -72,6 +74,7 @@ print("mask fix present:", "pad = attention_mask[:, None, :]" in s)
 ```
 
 **যা দেখবেন:**
+
 - `MATCH: True` → ঠিক আছে ✅
 - `MATCH: False` বা `mask fix present: False` → **STOP** — ভুল file upload হয়েছে, আমাকে বলুন ❌
 
@@ -81,6 +84,7 @@ print("mask fix present:", "pad = attention_mask[:, None, :]" in s)
 from google.colab import drive
 drive.mount("/content/drive")
 ```
+
 Popup-এ **Connect** click করুন (Google permission)।
 
 ## Step G — Smoke test cell চালান
@@ -96,10 +100,12 @@ Cell নিজেই stage A→H পর্যন্ত সব check করবে
 ## Step H — Result দেখুন
 
 শেষে এইরকম দেখাবেন:
+
 ```
 ===== SMOKE TEST PASSED =====
 peak VRAM bs2x256: x.xx GB
 ```
+
 অথবা `FAILED` + error message।
 
 **Report file location:** Google Drive → `MyDrive/NexusAI/audit_reports/` → `core01_smoke_<time>.json`

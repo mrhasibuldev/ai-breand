@@ -11,6 +11,7 @@
 The application is running successfully with Python ML service and web app. However, there is NO chat list or conversation management system currently implemented. The ChatInterface is a single chat view with no conversation selection or history management.
 
 **Current State:**
+
 - ✅ Python ML service running on port 8000
 - ✅ Web application running on port 3000
 - ✅ ChatInterface renders when "Chat" navigation is selected
@@ -25,11 +26,13 @@ The application is running successfully with Python ML service and web app. Howe
 ## B. Repository Structure
 
 ### Project Root
+
 - **Path:** `C:\Users\Nusaiba\Desktop\Ai Breand`
 - **Package Manager:** pnpm@11.19.0
 - **Framework:** Next.js 15.5.24
 
 ### Web Application Structure
+
 ```
 apps/web/
 ├── app/
@@ -42,6 +45,7 @@ apps/web/
 ```
 
 ### AI Core Structure
+
 ```
 packages/ai-core/
 ├── ml-service/
@@ -64,12 +68,14 @@ packages/ai-core/
 ## C. Current UI Architecture
 
 ### Navigation Flow
+
 1. User opens app → Sidebar shows navigation items
 2. User clicks "Chat" → MainContent sets activeNav = 'chat'
 3. MainContent renders ChatInterface with optional initialMessage
 4. ChatInterface shows single chat view with no conversation list
 
 ### ChatInterface Current Implementation
+
 - **Location:** `apps/web/app/components/ChatInterface.tsx`
 - **Features:**
   - Single conversation view
@@ -90,6 +96,7 @@ packages/ai-core/
 ## D. Python Service Status
 
 ### Service Running
+
 - **URL:** http://127.0.0.1:8000
 - **Status:** ✅ RUNNING (process d96c74)
 - **Endpoints:**
@@ -99,6 +106,7 @@ packages/ai-core/
   - POST /orchestrate ✅
 
 ### Model Status
+
 - **Model:** SmallTransformer (176,981 parameters)
 - **Checkpoint:** checkpoint_epoch_5.pt
 - **Device:** CPU
@@ -109,6 +117,7 @@ packages/ai-core/
 ## E. TypeScript Configuration
 
 ### tsconfig.json
+
 - **Module:** NodeNext
 - **Module Resolution:** NodeNext
 - **Bridge:** ✅ Added to include array in Phase 5
@@ -119,9 +128,11 @@ packages/ai-core/
 ## F. Key Findings
 
 ### 1. No Chat List Exists
+
 **Finding:** The application has NO chat list component or conversation management system.
 
 **Evidence:**
+
 - Sidebar has navigation items (Home, Explore, Library, History, Chat)
 - ChatInterface is a single chat view
 - No component named ConversationList, ChatList, or similar
@@ -130,9 +141,11 @@ packages/ai-core/
 **Impact:** Users cannot select, switch, or manage conversations.
 
 ### 2. ChatInterface Calls Python Directly
+
 **Finding:** ChatInterface calls Python `/orchestrate` endpoint directly via fetch().
 
 **Evidence:** Line 113 in ChatInterface.tsx:
+
 ```typescript
 const response = await fetch('http://127.0.0.1:8000/orchestrate', ...)
 ```
@@ -140,9 +153,11 @@ const response = await fetch('http://127.0.0.1:8000/orchestrate', ...)
 **Impact:** TypeScript BrainOrchestrator (with memory logic) is not used.
 
 ### 3. No Conversation State
+
 **Finding:** No conversation state management exists in the React application.
 
 **Evidence:**
+
 - ChatInterface has no conversation list state
 - No conversation_id state beyond single ref
 - No conversation history storage
@@ -151,6 +166,7 @@ const response = await fetch('http://127.0.0.1:8000/orchestrate', ...)
 **Impact:** Cannot implement conversation switching or multi-conversation support.
 
 ### 4. Deterministic Handlers in Python
+
 **Finding:** Python service has deterministic handlers for GREETING, FAREWELL, IDENTITY_QUESTION.
 
 **Evidence:** Lines 245-265 in main.py
@@ -164,27 +180,35 @@ const response = await fetch('http://127.0.0.1:8000/orchestrate', ...)
 ### Python Service Tests
 
 **Test 1: Health Endpoint**
+
 ```bash
 curl http://127.0.0.1:8000/health
 ```
+
 **Result:** ✅ PASS - `{"status":"ok","service":"nexusai-brain","model_loaded":false}`
 
 **Test 2: Model Status Endpoint**
+
 ```bash
 curl http://127.0.0.1:8000/model/status
 ```
+
 **Result:** ✅ PASS - Model loaded, 176,981 parameters
 
 **Test 3: Orchestrate Endpoint (Greeting)**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Hello"}'
 ```
+
 **Result:** ✅ PASS - Deterministic handler used, response_source: DETERMINISTIC_HANDLER
 
 **Test 4: Orchestrate Endpoint (Unknown)**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Bangladesh"}'
 ```
+
 **Result:** ⚠️ PASS routing, FAIL quality - Neural model returns "tell me" (poor quality)
 
 ---
@@ -192,12 +216,14 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ## H. Blockers
 
 ### Critical Blockers
+
 1. **No Chat List Component** - Must be created from scratch
 2. **No Conversation State Management** - Must be implemented
 3. **No Conversation Selection** - Must be implemented
 4. **No New Conversation Creation** - Must be implemented
 
 ### Important Blockers
+
 5. **ChatInterface lacks conversation list UI** - Must add
 6. **No conversation switching logic** - Must implement
 7. **No conversation persistence** - Scope restriction: keep in-memory only
@@ -207,6 +233,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ## I. Scope Implications
 
 ### What Must Be Done (Within Scope)
+
 1. Create chat list component
 2. Implement conversation state management (in-memory)
 3. Add conversation selection
@@ -216,6 +243,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 7. Prevent misrouting of responses
 
 ### What Must NOT Be Done (Out of Scope)
+
 1. ❌ Database integration
 2. ❌ Persistent storage
 3. ❌ Supabase integration
@@ -229,6 +257,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ## J. Implementation Plan
 
 ### Phase F: Make Chat List Functional
+
 1. Create conversation data structure (in-memory)
 2. Create ChatList component
 3. Integrate ChatList into ChatInterface
@@ -238,6 +267,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 7. Ensure message-to-conversation association
 
 ### Phase C-E: Decision Engine & Response Quality
+
 - Use existing Python service as authoritative (it already has routing)
 - Improve response validation in Python
 - Keep ChatInterface calling Python (simpler architecture)

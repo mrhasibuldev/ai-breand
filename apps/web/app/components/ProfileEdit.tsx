@@ -15,6 +15,7 @@ import { useState, useRef } from 'react';
 import { X, Camera, Save } from 'lucide-react';
 import { uploadAvatar } from '../../lib/avatar-service';
 import { useAuth } from './AuthContext';
+import Skeleton from './Skeleton';
 
 interface ProfileEditProps {
   /** Current profile data */
@@ -66,10 +67,11 @@ export default function ProfileEdit({
 
         // Display optimization info if available
         if (optimizationResult) {
-          const sizeSaved = (optimizationResult.originalSize - optimizationResult.optimizedSize) / 1024;
+          const sizeSaved =
+            (optimizationResult.originalSize - optimizationResult.optimizedSize) / 1024;
           const percentSaved = ((1 - 1 / optimizationResult.compressionRatio) * 100).toFixed(0);
           setOptimizationInfo(
-            `Optimized: Saved ${sizeSaved.toFixed(0)} KB (${percentSaved}% reduction)`
+            `Optimized: Saved ${sizeSaved.toFixed(0)} KB (${percentSaved}% reduction)`,
           );
         }
       } catch (error) {
@@ -114,11 +116,7 @@ export default function ProfileEdit({
         {/* Header */}
         <div className="profile-edit-header">
           <h2>Edit Profile</h2>
-          <button
-            className="profile-edit-close"
-            onClick={onClose}
-            aria-label="Close"
-          >
+          <button className="profile-edit-close" onClick={onClose} aria-label="Close">
             <X size={20} />
           </button>
         </div>
@@ -132,9 +130,7 @@ export default function ProfileEdit({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photoUrl} alt="Profile" className="profile-photo-image" />
               ) : (
-                <div className="profile-photo-placeholder">
-                  {name.charAt(0).toUpperCase()}
-                </div>
+                <div className="profile-photo-placeholder">{name.charAt(0).toUpperCase()}</div>
               )}
               <button
                 className="profile-photo-upload"
@@ -143,23 +139,21 @@ export default function ProfileEdit({
                 aria-label="Change photo"
               >
                 {isOptimizing ? (
-                  <span className="uploading-text">Optimizing...</span>
+                  <div className="uploading-text">
+                    <Skeleton className="h-4 w-24" />
+                  </div>
                 ) : isUploading ? (
-                  <span className="uploading-text">Uploading...</span>
+                  <div className="uploading-text">
+                    <Skeleton className="h-4 w-20" />
+                  </div>
                 ) : (
                   <Camera size={20} />
                 )}
               </button>
             </div>
-            {uploadError && (
-              <div className="profile-upload-error">
-                {uploadError}
-              </div>
-            )}
+            {uploadError && <div className="profile-upload-error">{uploadError}</div>}
             {optimizationInfo && (
-              <div className="profile-optimization-info">
-                {optimizationInfo}
-              </div>
+              <div className="profile-optimization-info">{optimizationInfo}</div>
             )}
             <input
               ref={fileInputRef}
@@ -170,11 +164,7 @@ export default function ProfileEdit({
               aria-label="Upload photo"
             />
             {photoUrl && (
-              <button
-                className="profile-photo-remove"
-                onClick={handleRemovePhoto}
-                type="button"
-              >
+              <button className="profile-photo-remove" onClick={handleRemovePhoto} type="button">
                 Remove photo
               </button>
             )}
@@ -211,11 +201,7 @@ export default function ProfileEdit({
 
         {/* Footer */}
         <div className="profile-edit-footer">
-          <button
-            className="profile-edit-cancel"
-            onClick={onClose}
-            type="button"
-          >
+          <button className="profile-edit-cancel" onClick={onClose} type="button">
             Cancel
           </button>
           <button
@@ -223,7 +209,7 @@ export default function ProfileEdit({
             onClick={handleSave}
             disabled={!name.trim() || isUploading}
             type="button"
-            style={{ opacity: (!name.trim() || isUploading) ? 0.5 : 1 }}
+            style={{ opacity: !name.trim() || isUploading ? 0.5 : 1 }}
           >
             <Save size={16} />
             Save Changes

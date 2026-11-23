@@ -2,16 +2,16 @@
 
 ## Configuration (conservative)
 
-| Item | Value |
-|---|---|
-| GPU | 1× Tesla T4 (sm_75, ~14.56 GB) |
-| Precision | FP16 autocast + GradScaler |
-| Stage D probe | batch 2 × seq 256, 1 optimizer step |
-| Stage D2 (optional) | batch 4 × seq 256 — only if >6 GB headroom |
-| Driver run | `-m core01.pretraining_driver`, bs8, seq 512 (config), `--max-steps 2`, fp16 |
-| Resume test | `--resume <ckpt>` + `--max-steps 3` |
-| Checkpoints | `/content/drive/MyDrive/NexusAI/checkpoints_smoke/` |
-| Report | `/content/drive/MyDrive/NexusAI/audit_reports/core01_smoke_<ts>.json` |
+| Item                | Value                                                                        |
+| ------------------- | ---------------------------------------------------------------------------- |
+| GPU                 | 1× Tesla T4 (sm_75, ~14.56 GB)                                               |
+| Precision           | FP16 autocast + GradScaler                                                   |
+| Stage D probe       | batch 2 × seq 256, 1 optimizer step                                          |
+| Stage D2 (optional) | batch 4 × seq 256 — only if >6 GB headroom                                   |
+| Driver run          | `-m core01.pretraining_driver`, bs8, seq 512 (config), `--max-steps 2`, fp16 |
+| Resume test         | `--resume <ckpt>` + `--max-steps 3`                                          |
+| Checkpoints         | `/content/drive/MyDrive/NexusAI/checkpoints_smoke/`                          |
+| Report              | `/content/drive/MyDrive/NexusAI/audit_reports/core01_smoke_<ts>.json`        |
 
 ## Stages
 

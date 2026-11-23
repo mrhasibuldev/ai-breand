@@ -84,15 +84,15 @@ flowchart LR
 
 ### 3.1 Public versus internal boundaries
 
-| Boundary | Intended caller | Allowed behavior | Not exposed |
-| --- | --- | --- | --- |
-| `/api/v1/public/*` | Browser/guest | Public policy copy and non-sensitive product information | Account data, private content |
-| `/api/v1/guest/*` | Ephemeral guest session | Constrained demo only | Durable profile, memory, reminders, sensitive free text |
-| `/api/v1/auth/*` | Browser | Registration, verification, sign-in, recovery, session control | Password storage, identity-provider secrets |
-| `/api/v1/me/*` | Authenticated user | Own profile, wellness, planning, chat, memory, reminders, lifecycle | Other accounts, privileged operations |
-| `/api/v1/support/*` | Approved support/admin identity | Least-privilege account status, consent status, usage/abuse signals, audit review | Full chat/memory by default |
-| `/internal/v1/*` | Authenticated service/worker | Safety evaluation, worker callbacks, provider adapter operations | Browser access, arbitrary user impersonation |
-| `/health/*` | Load balancer/operator | Liveness/readiness only | User data and dependency secrets |
+| Boundary            | Intended caller                 | Allowed behavior                                                                  | Not exposed                                             |
+| ------------------- | ------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `/api/v1/public/*`  | Browser/guest                   | Public policy copy and non-sensitive product information                          | Account data, private content                           |
+| `/api/v1/guest/*`   | Ephemeral guest session         | Constrained demo only                                                             | Durable profile, memory, reminders, sensitive free text |
+| `/api/v1/auth/*`    | Browser                         | Registration, verification, sign-in, recovery, session control                    | Password storage, identity-provider secrets             |
+| `/api/v1/me/*`      | Authenticated user              | Own profile, wellness, planning, chat, memory, reminders, lifecycle               | Other accounts, privileged operations                   |
+| `/api/v1/support/*` | Approved support/admin identity | Least-privilege account status, consent status, usage/abuse signals, audit review | Full chat/memory by default                             |
+| `/internal/v1/*`    | Authenticated service/worker    | Safety evaluation, worker callbacks, provider adapter operations                  | Browser access, arbitrary user impersonation            |
+| `/health/*`         | Load balancer/operator          | Liveness/readiness only                                                           | User data and dependency secrets                        |
 
 ## 4. Protocol and representation conventions
 
@@ -132,7 +132,7 @@ The normative error structure is in [`07-api-error-handling.md`](07-api-error-ha
   "error": {
     "code": "validation_failed",
     "message": "One or more fields are invalid.",
-    "details": [{"field": "timezone", "issue": "invalid_timezone"}],
+    "details": [{ "field": "timezone", "issue": "invalid_timezone" }],
     "request_id": "req_opaque",
     "retryable": false
   }
@@ -167,21 +167,21 @@ Detailed flows and MFA hook are in [`07-api-authentication.md`](07-api-authentic
 
 The full operation-level contract is in [`07-api-contract.md`](07-api-contract.md). The catalog covers 13 domains and 77 route operations; CRUD rows may share one resource contract.
 
-| Domain | Route family | Main database entities / boundary |
-| --- | --- | --- |
-| Public/policy | `/api/v1/public/*` | Published policy artifacts; no MVP business table |
-| Guest demo | `/api/v1/guest/*` | Ephemeral cache only; no durable guest entity |
-| Auth/session | `/api/v1/auth/*` | `accounts`, `auth_sessions`, external identity boundary |
-| Account/profile | `/api/v1/me`, `/api/v1/me/profile`, `/api/v1/me/wellness-profile` | `accounts`, `user_profiles`, `wellness_profiles` |
-| Consent | `/api/v1/me/consents/*` | `consent_records` append-only history |
-| Goals/routines | `/api/v1/me/goals*`, `/api/v1/me/routines*` | `goals`, `routines` |
-| Plans/tasks | `/api/v1/me/daily-plans*`, `/api/v1/me/tasks*` | `daily_plans`, `tasks` |
-| Check-ins/progress | `/api/v1/me/check-ins*`, `/api/v1/me/progress` | `check_ins`, derived progress read model |
-| Conversations/messages | `/api/v1/me/conversations*` | `conversations`, `messages`, `safety_events`, `ai_usage_events` |
-| Memory | `/api/v1/me/memories*`, `/api/v1/me/memory-controls/*` | `memory_records`, `consent_records`, lifecycle requests |
-| Reminders/notifications | `/api/v1/me/reminders*`, `/api/v1/me/notification-preferences` | `reminders`, `notification_preferences`, `notification_deliveries` |
-| Privacy lifecycle | `/api/v1/me/data-requests*` | `data_lifecycle_requests`, protected export store |
-| Usage/support | `/api/v1/me/usage`, `/api/v1/support/*` | `ai_usage_events`, `support_access_events`, `audit_events` |
+| Domain                  | Route family                                                      | Main database entities / boundary                                  |
+| ----------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Public/policy           | `/api/v1/public/*`                                                | Published policy artifacts; no MVP business table                  |
+| Guest demo              | `/api/v1/guest/*`                                                 | Ephemeral cache only; no durable guest entity                      |
+| Auth/session            | `/api/v1/auth/*`                                                  | `accounts`, `auth_sessions`, external identity boundary            |
+| Account/profile         | `/api/v1/me`, `/api/v1/me/profile`, `/api/v1/me/wellness-profile` | `accounts`, `user_profiles`, `wellness_profiles`                   |
+| Consent                 | `/api/v1/me/consents/*`                                           | `consent_records` append-only history                              |
+| Goals/routines          | `/api/v1/me/goals*`, `/api/v1/me/routines*`                       | `goals`, `routines`                                                |
+| Plans/tasks             | `/api/v1/me/daily-plans*`, `/api/v1/me/tasks*`                    | `daily_plans`, `tasks`                                             |
+| Check-ins/progress      | `/api/v1/me/check-ins*`, `/api/v1/me/progress`                    | `check_ins`, derived progress read model                           |
+| Conversations/messages  | `/api/v1/me/conversations*`                                       | `conversations`, `messages`, `safety_events`, `ai_usage_events`    |
+| Memory                  | `/api/v1/me/memories*`, `/api/v1/me/memory-controls/*`            | `memory_records`, `consent_records`, lifecycle requests            |
+| Reminders/notifications | `/api/v1/me/reminders*`, `/api/v1/me/notification-preferences`    | `reminders`, `notification_preferences`, `notification_deliveries` |
+| Privacy lifecycle       | `/api/v1/me/data-requests*`                                       | `data_lifecycle_requests`, protected export store                  |
+| Usage/support           | `/api/v1/me/usage`, `/api/v1/support/*`                           | `ai_usage_events`, `support_access_events`, `audit_events`         |
 
 No payment, clinical, wearable, location, social, household, or organization API is part of V1.
 
@@ -253,15 +253,15 @@ The public API exposes provider-neutral fields (`model_class`, `response_mode`, 
 
 Exact numeric limits are `TBD / Pending Decision` pending abuse testing, beta scale, and cost budgets. The contract uses named classes so the values can change without changing paths.
 
-| Class | Applies to | Required behavior |
-| --- | --- | --- |
-| `public-low` | Policy/product pages | Cache-safe; protect against scraping |
-| `guest-strict` | Demo session creation/interactions | Per-IP + per-ephemeral-session; no persistence bypass |
-| `auth-strict` | Register/login/verify/recovery | Per-IP + account/email signal; generic failure messages |
-| `user-standard` | Profile, goals, routines, plans, check-ins | Per-account and per-IP; return `429` with retry metadata |
-| `ai-interactive` | Chat message send | Per-account, IP, and cost budget; circuit breaker on provider failure |
-| `expensive-lifecycle` | Export/delete/memory-clear | Strong per-account serialization; idempotency required |
-| `support-restricted` | Support/admin routes | Role, operator, and anomaly limits; every action audited |
+| Class                 | Applies to                                 | Required behavior                                                     |
+| --------------------- | ------------------------------------------ | --------------------------------------------------------------------- |
+| `public-low`          | Policy/product pages                       | Cache-safe; protect against scraping                                  |
+| `guest-strict`        | Demo session creation/interactions         | Per-IP + per-ephemeral-session; no persistence bypass                 |
+| `auth-strict`         | Register/login/verify/recovery             | Per-IP + account/email signal; generic failure messages               |
+| `user-standard`       | Profile, goals, routines, plans, check-ins | Per-account and per-IP; return `429` with retry metadata              |
+| `ai-interactive`      | Chat message send                          | Per-account, IP, and cost budget; circuit breaker on provider failure |
+| `expensive-lifecycle` | Export/delete/memory-clear                 | Strong per-account serialization; idempotency required                |
+| `support-restricted`  | Support/admin routes                       | Role, operator, and anomaly limits; every action audited              |
 
 ## 13. Observability requirements
 

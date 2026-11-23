@@ -4,13 +4,13 @@
 
 ## 1. Dataset inventory
 
-| Dataset | Location | Status |
-|---|---|---|
-| `english_train.jsonl` (~103,846 docs / ~99M tok) | Drive `NexusAI/data/` (ex-Kaggle) | **NOT locally auditable** — use `COLAB_DATASET_AUDIT_CELL.py` |
-| `english_val.jsonl` (~1,581 docs / ~1.49M tok) | same | same |
-| `manifest.json` + reports | same | same |
-| FineWeb `sample-10BT` shard0 (source) | Colab temp / re-downloadable | provenance ODC-By 1.0 |
-| Bengali repo files (phase9_1 cleaned, phase9_2 corpus, phase7) | local repo | **~220KB total — tiny** |
+| Dataset                                                        | Location                          | Status                                                        |
+| -------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------- |
+| `english_train.jsonl` (~103,846 docs / ~99M tok)               | Drive `NexusAI/data/` (ex-Kaggle) | **NOT locally auditable** — use `COLAB_DATASET_AUDIT_CELL.py` |
+| `english_val.jsonl` (~1,581 docs / ~1.49M tok)                 | same                              | same                                                          |
+| `manifest.json` + reports                                      | same                              | same                                                          |
+| FineWeb `sample-10BT` shard0 (source)                          | Colab temp / re-downloadable      | provenance ODC-By 1.0                                         |
+| Bengali repo files (phase9_1 cleaned, phase9_2 corpus, phase7) | local repo                        | **~220KB total — tiny**                                       |
 
 ## 2. Measured tokenizer stats (local, real SentencePiece)
 
@@ -21,12 +21,12 @@
 
 ## 3. Language coverage — HONEST VERDICT
 
-| Language | Data available | Sufficiency |
-|---|---|---|
-| English | ~100M tokens (FineWeb) | ✅ good for pretraining |
-| Bengali | ~220KB jsonl/txt (~tens of K tokens) | ❌ **~0.05% of corpus — insufficient** |
-| Banglish | essentially none dedicated | ❌ gap |
-| Mixed BN-EN | minimal | ❌ gap |
+| Language    | Data available                       | Sufficiency                            |
+| ----------- | ------------------------------------ | -------------------------------------- |
+| English     | ~100M tokens (FineWeb)               | ✅ good for pretraining                |
+| Bengali     | ~220KB jsonl/txt (~tens of K tokens) | ❌ **~0.05% of corpus — insufficient** |
+| Banglish    | essentially none dedicated           | ❌ gap                                 |
+| Mixed BN-EN | minimal                              | ❌ gap                                 |
 
 **Conclusion:** English-only pretraining will produce an English-leaning model. Bengali input→Bengali output, Banglish understanding, and identity ("Hasibul") will NOT be reliably learned from current data. A separate Bengali/Banglish acquisition + SFT phase is required — documented, not fabricated.
 
@@ -54,11 +54,11 @@
 
 ## 6. Readiness classification
 
-| Scope | Status |
-|---|---|
+| Scope                      | Status                                                                                                          |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | English pretraining corpus | **READY WITH LIMITATIONS** — pending Colab audit cell execution to confirm counts/leakage on actual Drive files |
-| Bengali/Banglish/mixed | **NOT READY** — dedicated data absent (~220KB repo files); separate acquisition phase required |
-| Tokenizer | **READY** (vocab 8000, Bengali script covered, UNK ~1%) |
-| Overall multilingual goal | **NOT READY** |
+| Bengali/Banglish/mixed     | **NOT READY** — dedicated data absent (~220KB repo files); separate acquisition phase required                  |
+| Tokenizer                  | **READY** (vocab 8000, Bengali script covered, UNK ~1%)                                                         |
+| Overall multilingual goal  | **NOT READY**                                                                                                   |
 
 **Final: `READY WITH LIMITATIONS` for English-only pretraining; `NOT READY` for multilingual objectives.**

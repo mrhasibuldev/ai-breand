@@ -42,17 +42,17 @@ The graph represents relationships, not an instruction to generate all nodes for
 
 ## 3. Planning responsibilities by layer
 
-| Layer | Responsibility | Authority boundary |
-| --- | --- | --- |
-| Goal service | Validate, store, and lifecycle-manage user goals | User/API authorization is required |
-| Routine service | Validate repeatable habit structure and preferences | No clinical schedule or passive monitoring |
-| Plan builder | Create or revise a proposed daily plan | Proposal until user confirmation or approved product action |
-| Task service | Persist task instances, status, ordering, and ownership | Database/domain rules are authoritative |
-| Check-in service | Record completion, skip, snooze, or reflection | User action remains source of truth |
-| Progress service | Derive bounded aggregates from check-ins/tasks | Never infer diagnosis or clinical risk |
-| Reminder service | Validate reminder intent, quiet hours, consent, and delivery | In-app MVP; external channels TBD |
-| Planning intelligence | Suggest prioritization, decomposition, and adjustments | Cannot bypass domain services or permission checks |
-| Tool gateway | Expose typed capabilities to the intelligence layer | No arbitrary system access |
+| Layer                 | Responsibility                                               | Authority boundary                                          |
+| --------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| Goal service          | Validate, store, and lifecycle-manage user goals             | User/API authorization is required                          |
+| Routine service       | Validate repeatable habit structure and preferences          | No clinical schedule or passive monitoring                  |
+| Plan builder          | Create or revise a proposed daily plan                       | Proposal until user confirmation or approved product action |
+| Task service          | Persist task instances, status, ordering, and ownership      | Database/domain rules are authoritative                     |
+| Check-in service      | Record completion, skip, snooze, or reflection               | User action remains source of truth                         |
+| Progress service      | Derive bounded aggregates from check-ins/tasks               | Never infer diagnosis or clinical risk                      |
+| Reminder service      | Validate reminder intent, quiet hours, consent, and delivery | In-app MVP; external channels TBD                           |
+| Planning intelligence | Suggest prioritization, decomposition, and adjustments       | Cannot bypass domain services or permission checks          |
+| Tool gateway          | Expose typed capabilities to the intelligence layer          | No arbitrary system access                                  |
 
 ## 4. Planning lifecycle
 
@@ -71,14 +71,14 @@ The graph represents relationships, not an instruction to generate all nodes for
 
 The approved database statuses remain authoritative. The intelligence layer must work with, not replace, them:
 
-| Object | Approved state examples | AI behavior |
-| --- | --- | --- |
-| Goal | Draft, active, paused, completed, archived, deleted | Suggest wording or next steps; never mark completed from inference alone |
-| Routine | Draft/active/paused/completed/archived/deleted according to approved model | Suggest cadence or simplification; user/domain service controls state |
-| Daily plan | Draft, active, completed, archived, deleted | Generate or revise a bounded plan; enforce one active plan/date rule |
-| Task | Pending, completed, skipped, snoozed, cancelled, deleted | Propose ordering/timing; user action or authorized service changes status |
-| Check-in | Completed, skipped, not recorded, snoozed | Treat recorded user check-in as truth; use reflection only for wellness context |
-| Reminder | Active/paused/cancelled/deleted according to approved model | Request reminder creation/update; notification service validates consent/channel |
+| Object     | Approved state examples                                                    | AI behavior                                                                      |
+| ---------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Goal       | Draft, active, paused, completed, archived, deleted                        | Suggest wording or next steps; never mark completed from inference alone         |
+| Routine    | Draft/active/paused/completed/archived/deleted according to approved model | Suggest cadence or simplification; user/domain service controls state            |
+| Daily plan | Draft, active, completed, archived, deleted                                | Generate or revise a bounded plan; enforce one active plan/date rule             |
+| Task       | Pending, completed, skipped, snoozed, cancelled, deleted                   | Propose ordering/timing; user action or authorized service changes status        |
+| Check-in   | Completed, skipped, not recorded, snoozed                                  | Treat recorded user check-in as truth; use reflection only for wellness context  |
+| Reminder   | Active/paused/cancelled/deleted according to approved model                | Request reminder creation/update; notification service validates consent/channel |
 
 The exact routine status vocabulary and recurrence model are approved database/API constraints; any implementation must follow those artifacts rather than inventing a second state machine.
 
@@ -110,18 +110,18 @@ The engine has a bounded step count, timeout, context budget, and tool budget. I
 
 Each capability has a stable name, typed input/output, scope, confirmation policy, and audit event. A conceptual registry is:
 
-| Capability | MVP status | Permission boundary | Result validation |
-| --- | --- | --- | --- |
-| `suggest_plan` | In scope | Read approved user context; no side effect | Plan schema, task count, wellness scope |
-| `create_task` | In scope | User-owned plan/goal/routine; confirmation as product policy requires | Same-account FK and task constraints |
-| `update_task_status` | In scope | User-owned task; user action or explicit confirmation | Allowed status transition and timestamp rules |
-| `create_reminder` | In scope | User-owned task/routine plus reminder consent/preferences | Channel, quiet hours, schedule, and ownership checks |
-| `record_check_in` | In scope | Current user; explicit user submission | Check-in schema and task ownership |
-| `adjust_plan` | Suggestion first | Existing user plan; confirmation before material change | Diff review, active-date uniqueness, audit |
-| `search` | Future | Separate data/source/privacy policy | Source allow-list, citation and prompt-injection controls |
-| `calendar_write` | Future | Explicit integration consent and per-action confirmation | Event scope, timezone, idempotency, revocation |
-| `wearable_read` | Future | Separate health-data consent and provider review | Field allow-list, freshness, deletion propagation |
-| `external_message_send` | Future/high risk | Explicit recipient/content/authorization policy | Preview, confirmation, delivery audit |
+| Capability              | MVP status       | Permission boundary                                                   | Result validation                                         |
+| ----------------------- | ---------------- | --------------------------------------------------------------------- | --------------------------------------------------------- |
+| `suggest_plan`          | In scope         | Read approved user context; no side effect                            | Plan schema, task count, wellness scope                   |
+| `create_task`           | In scope         | User-owned plan/goal/routine; confirmation as product policy requires | Same-account FK and task constraints                      |
+| `update_task_status`    | In scope         | User-owned task; user action or explicit confirmation                 | Allowed status transition and timestamp rules             |
+| `create_reminder`       | In scope         | User-owned task/routine plus reminder consent/preferences             | Channel, quiet hours, schedule, and ownership checks      |
+| `record_check_in`       | In scope         | Current user; explicit user submission                                | Check-in schema and task ownership                        |
+| `adjust_plan`           | Suggestion first | Existing user plan; confirmation before material change               | Diff review, active-date uniqueness, audit                |
+| `search`                | Future           | Separate data/source/privacy policy                                   | Source allow-list, citation and prompt-injection controls |
+| `calendar_write`        | Future           | Explicit integration consent and per-action confirmation              | Event scope, timezone, idempotency, revocation            |
+| `wearable_read`         | Future           | Separate health-data consent and provider review                      | Field allow-list, freshness, deletion propagation         |
+| `external_message_send` | Future/high risk | Explicit recipient/content/authorization policy                       | Preview, confirmation, delivery audit                     |
 
 No tool may expose filesystem, shell, database, credential, provider-secret, or arbitrary network access to the model.
 

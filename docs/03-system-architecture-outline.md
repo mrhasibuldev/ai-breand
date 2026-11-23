@@ -197,21 +197,21 @@ flowchart TB
 
 ## 6. Container responsibilities and boundaries
 
-| Container | Owns | Must not own / do |
-| --- | --- | --- |
-| Web app | Presentation, client-side validation hints, accessibility, safe copy | Authorization, secrets, final validation, direct provider calls |
-| WAF/gateway | TLS termination, request limits, correlation IDs, coarse abuse controls | Business authorization or sensitive content logging |
-| Auth/session | Registration, verification, sign-in, recovery, session lifecycle, MFA hook | Wellness interpretation or memory decisions |
-| Profile/onboarding | Basic profile, goals, preferences, consent capture | Implicitly enabling memory without current consent |
-| Wellness | Goals, routines, check-ins, reminder intent | Diagnosis, clinical claims, provider credentials |
-| Progress | Aggregations and user-facing trends | New sensitive facts not originating in approved domain events |
-| Reminder | Schedule intent, quiet hours, delivery preferences | Sending sensitive content by default or bypassing opt-out |
-| Chat orchestration | Context assembly, prompt policy, model adapter call, response labeling | Direct persistence of candidate memories without approval |
-| Memory control | Candidate memory, confirmation, retrieval eligibility, edit/delete/revoke | Unbounded conversation recall or hidden profile inference |
-| Safety/consent policy | Scope checks, high-risk routing, consent/retention decisions | Storing full chat or becoming an unreviewed clinical engine |
-| Privacy coordinator | Export, deletion, revocation workflows and status | Ad-hoc destructive deletion without audit and retry handling |
-| Audit writer | Structured security/privacy/admin events | Sensitive raw payloads or mutable event history |
-| Worker/queue | Retryable AI, notification, export, deletion work | Unbounded retries, bypassing policy or authorization |
+| Container             | Owns                                                                       | Must not own / do                                               |
+| --------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Web app               | Presentation, client-side validation hints, accessibility, safe copy       | Authorization, secrets, final validation, direct provider calls |
+| WAF/gateway           | TLS termination, request limits, correlation IDs, coarse abuse controls    | Business authorization or sensitive content logging             |
+| Auth/session          | Registration, verification, sign-in, recovery, session lifecycle, MFA hook | Wellness interpretation or memory decisions                     |
+| Profile/onboarding    | Basic profile, goals, preferences, consent capture                         | Implicitly enabling memory without current consent              |
+| Wellness              | Goals, routines, check-ins, reminder intent                                | Diagnosis, clinical claims, provider credentials                |
+| Progress              | Aggregations and user-facing trends                                        | New sensitive facts not originating in approved domain events   |
+| Reminder              | Schedule intent, quiet hours, delivery preferences                         | Sending sensitive content by default or bypassing opt-out       |
+| Chat orchestration    | Context assembly, prompt policy, model adapter call, response labeling     | Direct persistence of candidate memories without approval       |
+| Memory control        | Candidate memory, confirmation, retrieval eligibility, edit/delete/revoke  | Unbounded conversation recall or hidden profile inference       |
+| Safety/consent policy | Scope checks, high-risk routing, consent/retention decisions               | Storing full chat or becoming an unreviewed clinical engine     |
+| Privacy coordinator   | Export, deletion, revocation workflows and status                          | Ad-hoc destructive deletion without audit and retry handling    |
+| Audit writer          | Structured security/privacy/admin events                                   | Sensitive raw payloads or mutable event history                 |
+| Worker/queue          | Retryable AI, notification, export, deletion work                          | Unbounded retries, bypassing policy or authorization            |
 
 ## 7. Trust boundaries and data classification
 
@@ -230,13 +230,13 @@ flowchart LR
 
 ### 7.2 Data classes (conceptual; no schema implied)
 
-| Class | Examples | Required handling |
-| --- | --- | --- |
-| Restricted health/wellness content | Check-in text, chat content, memory items, goal context | Strong encryption, narrow access, minimized prompt/log exposure, explicit retention/deletion |
-| Personal account data | Email, timezone, preferences, consent records | Encryption, access control, export/delete support |
-| Operational data | Job status, delivery status, feature flags, quotas | Integrity, retries, limited retention |
-| Security/audit data | Login events, consent changes, admin access, deletion events | Append-only/tamper evidence, controlled access, retention policy |
-| Aggregate telemetry | Counts, latency, error categories, safety evaluation outcomes | De-identify/minimize; never use raw content by default |
+| Class                              | Examples                                                      | Required handling                                                                            |
+| ---------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Restricted health/wellness content | Check-in text, chat content, memory items, goal context       | Strong encryption, narrow access, minimized prompt/log exposure, explicit retention/deletion |
+| Personal account data              | Email, timezone, preferences, consent records                 | Encryption, access control, export/delete support                                            |
+| Operational data                   | Job status, delivery status, feature flags, quotas            | Integrity, retries, limited retention                                                        |
+| Security/audit data                | Login events, consent changes, admin access, deletion events  | Append-only/tamper evidence, controlled access, retention policy                             |
+| Aggregate telemetry                | Counts, latency, error categories, safety evaluation outcomes | De-identify/minimize; never use raw content by default                                       |
 
 ### 7.3 Prompt/data minimization rule
 
@@ -450,16 +450,16 @@ Deployment requirements to validate later:
 
 ## 11. Failure modes and graceful degradation
 
-| Failure | User-visible behavior | Required protection |
-| --- | --- | --- |
-| AI provider timeout/outage | Explain temporary unavailability; preserve check-in/routine functions | Timeout, bounded retry, circuit breaker, no duplicate charge/request |
-| Notification provider outage | Show in-app reminder status; retry later | Queue durability, idempotent delivery, opt-out honored |
-| Queue backlog | Show pending status, never claim work completed | Backpressure, age alert, dead-letter review |
-| Cache loss | Recompute or reject safely; never treat cache as source of truth | Short TTL, fail-closed rate-limit fallback where needed |
-| Audit write failure | Block security-sensitive mutations or use protected fallback | Audit integrity policy, operator alert |
-| Data-store partial failure | Read-only or limited mode; preserve user clarity | Transactions/consistency plan deferred to database phase |
-| Policy service unavailable | Fail closed for memory writes and high-risk AI calls | Versioned local safe defaults |
-| Account deletion job failure | Clearly show pending/failed status and support path | Idempotent retries, reconciliation report, audit trail |
+| Failure                      | User-visible behavior                                                 | Required protection                                                  |
+| ---------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| AI provider timeout/outage   | Explain temporary unavailability; preserve check-in/routine functions | Timeout, bounded retry, circuit breaker, no duplicate charge/request |
+| Notification provider outage | Show in-app reminder status; retry later                              | Queue durability, idempotent delivery, opt-out honored               |
+| Queue backlog                | Show pending status, never claim work completed                       | Backpressure, age alert, dead-letter review                          |
+| Cache loss                   | Recompute or reject safely; never treat cache as source of truth      | Short TTL, fail-closed rate-limit fallback where needed              |
+| Audit write failure          | Block security-sensitive mutations or use protected fallback          | Audit integrity policy, operator alert                               |
+| Data-store partial failure   | Read-only or limited mode; preserve user clarity                      | Transactions/consistency plan deferred to database phase             |
+| Policy service unavailable   | Fail closed for memory writes and high-risk AI calls                  | Versioned local safe defaults                                        |
+| Account deletion job failure | Clearly show pending/failed status and support path                   | Idempotent retries, reconciliation report, audit trail               |
 
 ## 12. Architecture decisions deferred to later phases
 

@@ -17,6 +17,7 @@ Audit of existing image upload and Settings implementation. Most Settings option
 ### 1.1 Current Implementation
 
 **Frontend**: `apps/web/lib/avatar-service.ts`
+
 - ✅ uploadAvatar function exists
 - ✅ File validation (5MB max, JPEG/PNG/WebP/GIF)
 - ✅ Image optimization (Canvas API, WebP conversion)
@@ -25,6 +26,7 @@ Audit of existing image upload and Settings implementation. Most Settings option
 - ✅ API_BASE_URL: `http://localhost:4000` (corrected from 127.0.0.1)
 
 **Backend**: `apps/api/src/routes/storage.ts`
+
 - ✅ POST `/api/storage/avatar` endpoint
 - ✅ authMiddleware for authentication
 - ✅ Validates file type and size
@@ -33,6 +35,7 @@ Audit of existing image upload and Settings implementation. Most Settings option
 - ✅ Returns success with key, url, metadata
 
 **Storage**: `packages/storage-core/src/dataset-storage-service.ts`
+
 - ✅ Key format: `avatars/{userId}/{timestamp}.{ext}`
 - ✅ Uses Neon Object Storage
 - ✅ Bucket: `upload`
@@ -40,12 +43,14 @@ Audit of existing image upload and Settings implementation. Most Settings option
 ### 1.2 Known Issue (From Previous Investigation)
 
 **Server Log Evidence**:
+
 ```
 [Storage] Avatar storage path updated in user profile: avatars/00bb1fa7-2e8b-4e87-b1e6-1c747ca21689/1793896280435.webp
 Avatar download failed: S3 download failed: The specified key does not exist.
 ```
 
 **Root Cause** (From previous investigation):
+
 - Database updates succeed (S3 upload likely succeeds)
 - S3 download fails with "The specified key does not exist"
 - Likely timestamp mismatch between upload and download key generation
@@ -133,6 +138,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 ### 2.2 Current Settings Navigation
 
 **Implementation**:
+
 - Single-page interface with tab-based navigation
 - Left sidebar navigation (desktop) or horizontal scroll (mobile)
 - Click nav item changes activeSection state
@@ -150,6 +156,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 **Strategy**: Add diagnostic logging to identify exact S3 issue
 
 **Changes Required**:
+
 1. Add detailed logging to `apps/api/src/routes/storage.ts`
 2. Log exact upload key and download key
 3. Compare keys in logs
@@ -170,6 +177,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 6. **About & Support**: Keep "Coming Soon" for dynamic content, enhance version display if possible
 
 **Changes Required**:
+
 1. Add theme state to Settings component
 2. Add theme persistence to localStorage
 3. Apply theme to document/body
@@ -182,6 +190,7 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 ## Phase 1 - Audit Complete
 
 **Findings**:
+
 - Image upload has S3 download issue (needs diagnostic logging)
 - 1 of 6 Settings sections is fully functional (Account & Profile)
 - 1 of 6 Settings sections is partially functional (Appearance - theme selector exists but not connected)
@@ -189,12 +198,14 @@ Avatar download failed: S3 download failed: The specified key does not exist.
 - Current Settings navigation is single-page, not Facebook-style separate screens
 
 **Constraints**:
+
 - Cannot modify database/schema
 - Cannot modify backend architecture
 - Cannot add new API endpoints
 - Cannot implement settings without backend support
 
 **Recommendation**:
+
 1. Add diagnostic logging for image upload (safe, non-breaking)
 2. Make theme selector functional with local storage (frontend-only, safe)
 3. Keep "Coming Soon" options as-is (cannot implement without backend)

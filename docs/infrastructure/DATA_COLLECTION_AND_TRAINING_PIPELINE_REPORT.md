@@ -62,6 +62,7 @@ The workspace contains numerous pre-existing uncommitted changes from prior work
 **File**: `apps/api/src/routes/dataset-registry.ts`
 
 **Endpoints Implemented**:
+
 - `POST /api/datasets/register` - Placeholder (returns 501 - requires upload integration)
 - `GET /api/datasets` - List datasets
 - `GET /api/datasets/:id` - Get specific dataset
@@ -75,6 +76,7 @@ The workspace contains numerous pre-existing uncommitted changes from prior work
 **File**: `apps/api/src/services/DatasetAggregationService.ts`
 
 **Functionality**:
+
 - Aggregates processed documents from `nexus.document_chunks`
 - Filters by quality score, collection job, source
 - Prepares JSONL dataset format with metadata
@@ -83,6 +85,7 @@ The workspace contains numerous pre-existing uncommitted changes from prior work
 - Creates immutable version record in `dataset_versions`
 
 **API Endpoints**:
+
 - `POST /api/datasets/aggregate` - Create dataset from documents
 - `GET /api/datasets/aggregate/stats` - Preview aggregation statistics
 
@@ -95,6 +98,7 @@ The workspace contains numerous pre-existing uncommitted changes from prior work
 **File**: `apps/api/src/services/TrainingDataGenerationService.ts`
 
 **Functionality**:
+
 - Verifies dataset is approved and training-eligible
 - Downloads dataset from Object Storage
 - Parses JSONL format
@@ -106,11 +110,13 @@ The workspace contains numerous pre-existing uncommitted changes from prior work
 - Returns training/validation keys and checksums
 
 **API Endpoint**:
+
 - `POST /api/datasets/:id/training-data` - Generate training data
 
 **Build Status**: PASSED
 
 **Safety Enforcements**:
+
 - Only approved datasets allowed
 - Only training-eligible datasets allowed
 - Explicit train/validation split
@@ -121,6 +127,7 @@ The workspace contains numerous pre-existing uncommitted changes from prior work
 **File**: `apps/api/src/routes/training.ts`
 
 **Functionality**:
+
 - `POST /api/v1/training/start` - Create training run (verifies eligibility)
 - `POST /api/v1/training/:id/update` - Update run status/metrics
 - `GET /api/v1/training/runs` - List training runs
@@ -191,6 +198,7 @@ EVALUATION → metrics recorded
 ### Unit Tests
 
 **Phase 3 Processing Tests**: 10/10 PASSED
+
 - Valid document acceptance ✅
 - Empty document rejection ✅
 - Too-short document rejection ✅
@@ -207,6 +215,7 @@ EVALUATION → metrics recorded
 **File**: `test-data-training-pipeline.mjs`
 
 **Results**:
+
 - Authentication: ✅ PASSED
 - Source Registration: ✅ PASSED
 - Collection Job Creation: ❌ FAILED (Internal error - source URL likely invalid)
@@ -288,6 +297,7 @@ EVALUATION → metrics recorded
 ## Database Migrations
 
 **No new migrations created**. Existing migration 018 provides all required tables:
+
 - `dataset_registry`
 - `dataset_versions`
 - `dataset_approval_history`
@@ -302,6 +312,7 @@ EVALUATION → metrics recorded
 **Impact**: Cannot demonstrate full pipeline from source → training without actual collected data.
 
 **Resolution Required**:
+
 - Configure a valid, accessible source URL
 - Ensure source returns HTTP 200 with content
 - Verify collection adapter can parse the source
@@ -314,6 +325,7 @@ EVALUATION → metrics recorded
 **Impact**: Cannot demonstrate actual model weight updates without manual Python training execution.
 
 **Resolution Required**:
+
 - Manual trigger of Python training pipeline using generated training data
 - Use existing `packages/ai-core/training/pipeline.py`
 - Ensure new checkpoint path does not overwrite existing
@@ -325,6 +337,7 @@ EVALUATION → metrics recorded
 **Impact**: Cannot demonstrate comprehensive evaluation results.
 
 **Resolution Required**:
+
 - Implement evaluation service if needed
 - Or document that evaluation is manual inspection of training metrics
 
@@ -416,6 +429,7 @@ The data-to-training pipeline infrastructure is substantially complete. All nece
 **No user-facing features were created**. All work is internal infrastructure.
 
 **Next Steps** (if required):
+
 1. Configure a valid, accessible source URL
 2. Execute successful collection job
 3. Demonstrate end-to-end pipeline with actual data

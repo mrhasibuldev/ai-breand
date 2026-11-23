@@ -30,24 +30,31 @@ Built from scratch for NexusAI.
 ## Components
 
 ### Configuration
+
 - `config/model_config.py` - Centralized model configuration
 
 ### Neural Network
+
 - `transformer.py` - Core Transformer architecture
 
 ### Tokenizer
+
 - `tokenizer_interface.py` - Tokenizer wrapper and compatibility checks
 
 ### Dataset
+
 - `dataset.py` - Dataset loading, validation, and preprocessing
 
 ### Training
+
 - `training.py` - Pretraining and instruction fine-tuning engines
 
 ### Inference
+
 - `inference.py` - Text generation engine with model state warnings
 
 ### Evaluation
+
 - `evaluation.py` - Model evaluation and testing framework
 
 ## Important Notes
@@ -98,6 +105,7 @@ print(results["summary"])
 ## Training (Future)
 
 Training infrastructure is implemented but NOT executed. Training will require:
+
 1. Expanded dataset (50-100M tokens)
 2. GPU hardware
 3. Owner approval
@@ -105,13 +113,16 @@ Training infrastructure is implemented but NOT executed. Training will require:
 ## Checkpoint Management
 
 Checkpoints are stored in:
+
 - `packages/ai-core/models/nexusai_core_01/checkpoints/`
 
 Separate from legacy model checkpoints in:
+
 - `packages/ai-core/models/checkpoints_medium/`
 
 ## Documentation
 
 See:
+
 - PHASE 0 Audit: `docs/architecture/audits/NEXUSAI_PHASE0_INDEPENDENT_MODEL_CREATION_READINESS_AUDIT.md`
 - Strategic Research: `docs/architecture/audits/NEXUSAI_2050_FUTURE_AI_BRAIN_STRATEGIC_RESEARCH.md`

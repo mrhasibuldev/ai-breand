@@ -53,11 +53,16 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
          WHERE s.id = $1
          AND s.revoked_at IS NULL
          AND s.expires_at > NOW()`,
-        [sessionId]
+        [sessionId],
       );
 
       if (sessionResult.rows.length > 0) {
-        const sessionRow = sessionResult.rows[0] as { id: string; account_id: string; session_token_hash: string; status: string };
+        const sessionRow = sessionResult.rows[0] as {
+          id: string;
+          account_id: string;
+          session_token_hash: string;
+          status: string;
+        };
         const isValid = await verifySessionToken(sessionToken, sessionRow.session_token_hash);
         if (isValid) {
           session = sessionRow;
@@ -74,11 +79,16 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
          WHERE s.revoked_at IS NULL
          AND s.expires_at > NOW()
          ORDER BY s.created_at DESC
-         LIMIT 100`
+         LIMIT 100`,
       );
 
       for (const sessionRow of sessionsResult.rows) {
-        const row = sessionRow as { id: string; account_id: string; session_token_hash: string; status: string };
+        const row = sessionRow as {
+          id: string;
+          account_id: string;
+          session_token_hash: string;
+          status: string;
+        };
         const isValid = await verifySessionToken(sessionToken, row.session_token_hash);
         if (isValid) {
           session = row;
@@ -106,7 +116,7 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
       `UPDATE nexus.auth_sessions
        SET last_seen_at = NOW()
        WHERE id = $1`,
-      [sessionData.id]
+      [sessionData.id],
     );
   } catch (error) {
     console.error('[Auth Middleware] Error:', error);
@@ -140,11 +150,16 @@ export async function optionalAuthMiddleware(request: FastifyRequest, reply: Fas
          WHERE s.id = $1
          AND s.revoked_at IS NULL
          AND s.expires_at > NOW()`,
-        [sessionId]
+        [sessionId],
       );
 
       if (sessionResult.rows.length > 0) {
-        const sessionRow = sessionResult.rows[0] as { id: string; account_id: string; session_token_hash: string; status: string };
+        const sessionRow = sessionResult.rows[0] as {
+          id: string;
+          account_id: string;
+          session_token_hash: string;
+          status: string;
+        };
         const isValid = await verifySessionToken(sessionToken, sessionRow.session_token_hash);
         if (isValid && sessionRow.status === 'active') {
           request.accountId = sessionRow.account_id;
@@ -161,11 +176,16 @@ export async function optionalAuthMiddleware(request: FastifyRequest, reply: Fas
        WHERE s.revoked_at IS NULL
        AND s.expires_at > NOW()
        ORDER BY s.created_at DESC
-       LIMIT 100`
+       LIMIT 100`,
     );
 
     for (const sessionRow of sessionsResult.rows) {
-      const row = sessionRow as { id: string; account_id: string; session_token_hash: string; status: string };
+      const row = sessionRow as {
+        id: string;
+        account_id: string;
+        session_token_hash: string;
+        status: string;
+      };
       const isValid = await verifySessionToken(sessionToken, row.session_token_hash);
       if (isValid && row.status === 'active') {
         request.accountId = row.account_id;

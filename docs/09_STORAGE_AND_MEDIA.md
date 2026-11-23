@@ -24,17 +24,20 @@ NexusAI currently implements file storage using localStorage for profile images 
 Upload avatar to localStorage.
 
 **Validation**:
+
 - Maximum file size: 5MB
 - Allowed types: JPEG, PNG, WebP, GIF
 - File must be a valid image
 
 **Process**:
+
 1. Validate file size and type
 2. Convert file to Data URL (base64)
 3. Store in localStorage with key `nexusai_avatar_{userId}`
 4. Return Data URL as publicUrl
 
 **Returns**:
+
 ```typescript
 {
   publicUrl: string,  // Data URL
@@ -47,6 +50,7 @@ Upload avatar to localStorage.
 Load avatar from localStorage.
 
 **Process**:
+
 1. Retrieve from localStorage with key `nexusai_avatar_{userId}`
 2. Return Data URL or null if not found
 
@@ -57,6 +61,7 @@ Load avatar from localStorage.
 Delete avatar from localStorage.
 
 **Process**:
+
 1. If storagePath is 'local', remove from localStorage
 2. Otherwise, log warning (not implemented for cloud storage)
 
@@ -87,25 +92,27 @@ Delete avatar from localStorage.
 
 **Columns**:
 
-| Column | Type | Constraints | Description |
-|--------|------|-------------|-------------|
-| id | uuid | PRIMARY KEY, DEFAULT gen_random_uuid() | File ID |
-| account_id | uuid | NOT NULL, FK → accounts.id | Account ID |
-| storage_provider | text | NOT NULL, DEFAULT 'supabase', CHECK | Storage provider |
-| storage_key | varchar(500) | NOT NULL | Storage key/path |
-| mime_type | varchar(100) | NOT NULL | MIME type |
-| size_bytes | bigint | NOT NULL, CHECK | File size in bytes |
-| file_name | varchar(255) | NULL | Original file name |
-| created_at | timestamptz | NOT NULL, DEFAULT clock_timestamp() | Creation timestamp |
-| deleted_at | timestamptz | NULL | Soft delete timestamp |
+| Column           | Type         | Constraints                            | Description           |
+| ---------------- | ------------ | -------------------------------------- | --------------------- |
+| id               | uuid         | PRIMARY KEY, DEFAULT gen_random_uuid() | File ID               |
+| account_id       | uuid         | NOT NULL, FK → accounts.id             | Account ID            |
+| storage_provider | text         | NOT NULL, DEFAULT 'supabase', CHECK    | Storage provider      |
+| storage_key      | varchar(500) | NOT NULL                               | Storage key/path      |
+| mime_type        | varchar(100) | NOT NULL                               | MIME type             |
+| size_bytes       | bigint       | NOT NULL, CHECK                        | File size in bytes    |
+| file_name        | varchar(255) | NULL                                   | Original file name    |
+| created_at       | timestamptz  | NOT NULL, DEFAULT clock_timestamp()    | Creation timestamp    |
+| deleted_at       | timestamptz  | NULL                                   | Soft delete timestamp |
 
 **Constraints**:
+
 - `file_metadata_account_fk`: FOREIGN KEY (account_id) REFERENCES nexus.accounts(id) ON DELETE RESTRICT
 - `file_metadata_account_id_uk`: UNIQUE (account_id, id)
 - `file_metadata_provider_ck`: CHECK (storage_provider IN ('supabase', 's3', 'local'))
 - `file_metadata_size_ck`: CHECK (size_bytes >= 0)
 
 **Indexes**:
+
 - `file_metadata_account_created_idx`: (account_id, created_at DESC)
 
 **Current Status**: Table exists but is not actively used. Prepared for future cloud storage integration.
@@ -127,18 +134,21 @@ For production, implement cloud storage integration:
 ### Option 1: Supabase Storage
 
 **Pros**:
+
 - Integrated with Neon (same provider)
 - Easy setup
 - Built-in CDN
 - Row-level security
 
 **Implementation**:
+
 1. Update avatar-service.ts to upload to Supabase Storage
 2. Store public URL in file_metadata table
 3. Update user_profiles.avatar_storage_path
 4. Handle upload errors gracefully
 
 **Example**:
+
 ```typescript
 import { createClient } from '@supabase/supabase-js';
 
@@ -146,16 +156,14 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function uploadAvatar(userId: string, file: File) {
   const fileName = `${userId}/${Date.now()}_${file.name}`;
-  const { data, error } = await supabase.storage
-    .from('avatars')
-    .upload(fileName, file);
-  
+  const { data, error } = await supabase.storage.from('avatars').upload(fileName, file);
+
   if (error) throw error;
-  
-  const { data: { publicUrl } } = supabase.storage
-    .from('avatars')
-    .getPublicUrl(fileName);
-  
+
+  const {
+    data: { publicUrl },
+  } = supabase.storage.from('avatars').getPublicUrl(fileName);
+
   return { publicUrl, storagePath: fileName };
 }
 ```
@@ -163,18 +171,21 @@ async function uploadAvatar(userId: string, file: File) {
 ### Option 2: AWS S3
 
 **Pros**:
+
 - Industry standard
 - Highly scalable
 - Global CDN (CloudFront)
 - Cost-effective
 
 **Implementation**:
+
 1. Configure AWS SDK
 2. Upload to S3 bucket
 3. Generate signed URLs or use public bucket
 4. Store metadata in file_metadata table
 
 **Example**:
+
 ```typescript
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 
@@ -182,18 +193,18 @@ const s3 = new S3Client({ region: 'us-east-1' });
 
 async function uploadAvatar(userId: string, file: File) {
   const fileName = `avatars/${userId}/${Date.now()}_${file.name}`;
-  
+
   const command = new PutObjectCommand({
     Bucket: 'nexusai-avatars',
     Key: fileName,
     Body: file,
     ContentType: file.type,
   });
-  
+
   await s3.send(command);
-  
+
   const publicUrl = `https://nexusai-avatars.s3.amazonaws.com/${fileName}`;
-  
+
   return { publicUrl, storagePath: fileName };
 }
 ```
@@ -201,6 +212,7 @@ async function uploadAvatar(userId: string, file: File) {
 ### Option 3: Cloudflare R2
 
 **Pros**:
+
 - S3-compatible API
 - No egress fees
 - Global CDN
@@ -266,6 +278,7 @@ sequenceDiagram
 **Current**: JPEG, PNG, WebP, GIF
 
 **Validation**:
+
 ```typescript
 const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 ```
@@ -279,6 +292,7 @@ const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 **Maximum**: 5MB
 
 **Validation**:
+
 ```typescript
 if (file.size > 5 * 1024 * 1024) {
   throw new Error('File size exceeds 5MB limit');

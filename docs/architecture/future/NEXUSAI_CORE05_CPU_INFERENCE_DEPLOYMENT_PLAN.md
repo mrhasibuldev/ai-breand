@@ -9,6 +9,7 @@
 ## 2. Speed estimate (honest, unmeasured)
 
 `generate()` recomputes the **full forward pass per generated token** (no KV cache) at growing sequence length. Rough expectation on a modern CPU:
+
 - Short prompts (<200 tokens), ~50 new tokens: seconds to low-tens-of-seconds.
 - Long contexts (1024) + 100+ tokens: tens of seconds to minutes.
 - Interactive chat: usable but not snappy. **KV cache is the top inference optimization** (future mission).
@@ -17,11 +18,11 @@ These are estimates, not measurements — no model exists yet to benchmark.
 
 ## 3. Precision options
 
-| Format | Size | Speed | Notes |
-|---|---|---|---|
-| FP32 | ~184MB | baseline | safest |
-| FP16 | ~92MB | similar/faster on CPU w/ AVX512 | minor quality risk |
-| INT8 quantization | ~46MB | faster | needs `torch.quantization` work — future |
+| Format            | Size   | Speed                           | Notes                                    |
+| ----------------- | ------ | ------------------------------- | ---------------------------------------- |
+| FP32              | ~184MB | baseline                        | safest                                   |
+| FP16              | ~92MB  | similar/faster on CPU w/ AVX512 | minor quality risk                       |
+| INT8 quantization | ~46MB  | faster                          | needs `torch.quantization` work — future |
 
 CPU inference in fp32 is fine to start; quantization is an optimization, not a requirement.
 

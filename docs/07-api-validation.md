@@ -20,52 +20,52 @@ Result labels:
 
 ## 2. Cross-document consistency check — 2026-08-29
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| Canonical product | Pass | All active Phase 00–07 documents identify NexusAI — Personal AI Health & Wellness Companion. |
-| Current phase | Pass | **HISTORICAL SNAPSHOT — NOT CURRENT PROJECT STATUS**: Phase 04 through Phase 11 are approved; Phase 12 is approved; Phase 13 is not started and pending explicit user approval. Current authorization is stated in the document header. |
-| Historical concept | Pass | Operations-copilot language is historical only and is not an active API requirement. |
-| Wellness-only boundary | Pass | No diagnosis, medication, treatment, emergency-dispatch, or clinical endpoint is exposed. |
-| Database source of truth | Pass | API projections map to the approved 21-entity model and Phase 06 DDL. |
-| Unresolved decisions | Pass | Geography, age, auth/MFA, provider, deletion, support roles, safety ownership, retention, and limits remain TBD. |
+| Check                    | Result | Evidence                                                                                                                                                                                                                                |
+| ------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical product        | Pass   | All active Phase 00–07 documents identify NexusAI — Personal AI Health & Wellness Companion.                                                                                                                                            |
+| Current phase            | Pass   | **HISTORICAL SNAPSHOT — NOT CURRENT PROJECT STATUS**: Phase 04 through Phase 11 are approved; Phase 12 is approved; Phase 13 is not started and pending explicit user approval. Current authorization is stated in the document header. |
+| Historical concept       | Pass   | Operations-copilot language is historical only and is not an active API requirement.                                                                                                                                                    |
+| Wellness-only boundary   | Pass   | No diagnosis, medication, treatment, emergency-dispatch, or clinical endpoint is exposed.                                                                                                                                               |
+| Database source of truth | Pass   | API projections map to the approved 21-entity model and Phase 06 DDL.                                                                                                                                                                   |
+| Unresolved decisions     | Pass   | Geography, age, auth/MFA, provider, deletion, support roles, safety ownership, retention, and limits remain TBD.                                                                                                                        |
 
 ## 3. PRD → Architecture → Database → API traceability
 
-| Product requirement | Architecture boundary | Database entity/capability | API contract | Result |
-| --- | --- | --- | --- | --- |
-| Public website and guest demo | Web/edge + guest demo boundary | Ephemeral cache; no guest table | Public policy + guest session/interaction/delete routes | Pass |
-| Registration, verification, sign-in, recovery | Auth/session container | `accounts`, `auth_sessions`, identity abstraction | `/auth/register`, verify, login, logout, sessions, recovery | Pass with service/runtime control |
-| Account/profile/onboarding | Profile + policy containers | `user_profiles`, `wellness_profiles`, `consent_records` | `/me`, profile, wellness profile, consents | Pass |
-| Goals/routines | Wellness container | `goals`, `routines` | Goal/routine CRUD routes | Pass |
-| Daily plans/tasks | Wellness + async worker | `daily_plans`, `tasks` | Plan/task routes and starter-plan async status | Pass |
-| Check-ins/progress | Progress container/read model | `check_ins`; derived progress | Check-in CRUD + `/me/progress` | Pass |
-| AI wellness chat | Chat orchestration + provider adapter | `conversations`, `messages`, `safety_events`, `ai_usage_events` | Conversation/message/report routes | Pass with service/runtime control |
-| Consent-based Minimal Memory | Memory control + policy | `memory_records`, `consent_records`, lifecycle requests | List/approve/edit/delete/clear/revoke routes | Pass with deletion-runtime control |
-| In-app reminders | Reminder orchestration + queue | `notification_preferences`, `reminders`, `notification_deliveries` | Preferences/reminder/delivery routes | Pass |
-| Safety and non-diagnostic guidance | Safety/consent policy | `safety_events` metadata | Chat response modes + internal safety evaluate | Pass with policy/runtime control |
-| Export/account deletion | Privacy coordinator + worker | `data_lifecycle_requests`, protected artifact store | Data-request create/list/status | Pass with retention/runtime control |
-| Admin/support minimum | Support boundary + audit | `support_access_events`, `audit_events` | Narrow support routes + access-event creation | Pass with role-matrix TBD |
-| AI usage/limits | Observability/operations | `ai_usage_events` | `/me/usage`, internal metrics | Pass |
-| Backup/restore/security | Protected data + operations | Database/backup boundary | No public backup endpoint; health only | Pass |
+| Product requirement                           | Architecture boundary                 | Database entity/capability                                         | API contract                                                | Result                              |
+| --------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------- | ----------------------------------- |
+| Public website and guest demo                 | Web/edge + guest demo boundary        | Ephemeral cache; no guest table                                    | Public policy + guest session/interaction/delete routes     | Pass                                |
+| Registration, verification, sign-in, recovery | Auth/session container                | `accounts`, `auth_sessions`, identity abstraction                  | `/auth/register`, verify, login, logout, sessions, recovery | Pass with service/runtime control   |
+| Account/profile/onboarding                    | Profile + policy containers           | `user_profiles`, `wellness_profiles`, `consent_records`            | `/me`, profile, wellness profile, consents                  | Pass                                |
+| Goals/routines                                | Wellness container                    | `goals`, `routines`                                                | Goal/routine CRUD routes                                    | Pass                                |
+| Daily plans/tasks                             | Wellness + async worker               | `daily_plans`, `tasks`                                             | Plan/task routes and starter-plan async status              | Pass                                |
+| Check-ins/progress                            | Progress container/read model         | `check_ins`; derived progress                                      | Check-in CRUD + `/me/progress`                              | Pass                                |
+| AI wellness chat                              | Chat orchestration + provider adapter | `conversations`, `messages`, `safety_events`, `ai_usage_events`    | Conversation/message/report routes                          | Pass with service/runtime control   |
+| Consent-based Minimal Memory                  | Memory control + policy               | `memory_records`, `consent_records`, lifecycle requests            | List/approve/edit/delete/clear/revoke routes                | Pass with deletion-runtime control  |
+| In-app reminders                              | Reminder orchestration + queue        | `notification_preferences`, `reminders`, `notification_deliveries` | Preferences/reminder/delivery routes                        | Pass                                |
+| Safety and non-diagnostic guidance            | Safety/consent policy                 | `safety_events` metadata                                           | Chat response modes + internal safety evaluate              | Pass with policy/runtime control    |
+| Export/account deletion                       | Privacy coordinator + worker          | `data_lifecycle_requests`, protected artifact store                | Data-request create/list/status                             | Pass with retention/runtime control |
+| Admin/support minimum                         | Support boundary + audit              | `support_access_events`, `audit_events`                            | Narrow support routes + access-event creation               | Pass with role-matrix TBD           |
+| AI usage/limits                               | Observability/operations              | `ai_usage_events`                                                  | `/me/usage`, internal metrics                               | Pass                                |
+| Backup/restore/security                       | Protected data + operations           | Database/backup boundary                                           | No public backup endpoint; health only                      | Pass                                |
 
 ## 4. API domain coverage
 
-| Domain | Contract operations | Main data/boundary | Coverage |
-| --- | ---: | --- | --- |
-| Public policy | 1 | Published policy artifacts | Pass |
-| Guest demo | 3 | Ephemeral cache | Pass |
-| Authentication/session | 9 | Auth abstraction, accounts, sessions | Pass; MFA hook TBD |
-| Account/profile/wellness/consent/preferences | 9 | Profile, wellness, consent, notification preferences | Pass |
-| Goals/routines | 10 | Goals and routines | Pass |
-| Plans/tasks/check-ins/progress | 13 | Plans, tasks, check-ins, derived progress | Pass |
-| Conversations/messages/feedback | 8 | Conversations, messages, audit metadata | Pass |
-| Memory | 6 | Memories, consent, lifecycle | Pass |
-| Reminders/deliveries | 6 | Reminders, preferences, deliveries | Pass |
-| Lifecycle | 3 | Data lifecycle requests and export store | Pass |
-| Usage | 1 | AI usage events | Pass |
-| Support/admin | 5 | Support access and audit events | Pass with role TBD |
-| Internal safety/health | 3 | Safety service boundary and infrastructure | Pass |
-| **Total** | **77** | 13 API domains | **Pass (design)** |
+| Domain                                       | Contract operations | Main data/boundary                                   | Coverage           |
+| -------------------------------------------- | ------------------: | ---------------------------------------------------- | ------------------ |
+| Public policy                                |                   1 | Published policy artifacts                           | Pass               |
+| Guest demo                                   |                   3 | Ephemeral cache                                      | Pass               |
+| Authentication/session                       |                   9 | Auth abstraction, accounts, sessions                 | Pass; MFA hook TBD |
+| Account/profile/wellness/consent/preferences |                   9 | Profile, wellness, consent, notification preferences | Pass               |
+| Goals/routines                               |                  10 | Goals and routines                                   | Pass               |
+| Plans/tasks/check-ins/progress               |                  13 | Plans, tasks, check-ins, derived progress            | Pass               |
+| Conversations/messages/feedback              |                   8 | Conversations, messages, audit metadata              | Pass               |
+| Memory                                       |                   6 | Memories, consent, lifecycle                         | Pass               |
+| Reminders/deliveries                         |                   6 | Reminders, preferences, deliveries                   | Pass               |
+| Lifecycle                                    |                   3 | Data lifecycle requests and export store             | Pass               |
+| Usage                                        |                   1 | AI usage events                                      | Pass               |
+| Support/admin                                |                   5 | Support access and audit events                      | Pass with role TBD |
+| Internal safety/health                       |                   3 | Safety service boundary and infrastructure           | Pass               |
+| **Total**                                    |              **77** | 13 API domains                                       | **Pass (design)**  |
 
 The exact route inventory is normative in [`07-api-contract.md`](07-api-contract.md). Numeric rate values and implementation-specific pagination limits remain undecided.
 
@@ -129,16 +129,16 @@ No PRD-required MVP endpoint was identified as missing. The published-policy end
 
 ## 10. Security findings and mitigations
 
-| Finding | Severity | Treatment in this phase |
-| --- | --- | --- |
-| Auth provider/MFA/session baseline unresolved | High | Provider-neutral abstraction; step-up hook; decision required before implementation |
-| Role/break-glass matrix unresolved | High | Separate support API, narrow scopes, reason/expiry/audit; exact matrix TBD |
-| Memory deletion propagation unresolved | High | Immediate fail-closed retrieval, async lifecycle status, no premature completion claim |
-| Provider retention/training/deletion unresolved | High | Minimized provider-neutral adapter and no raw payload persistence |
-| Numeric rate limits/beta scale unresolved | Medium | Named classes and retry semantics; load/abuse testing required |
-| Message ownership inherited through conversation | Medium | Service-level same-account validation and negative tests required |
-| Durable idempotency storage for non-lifecycle mutations unresolved | Medium | Gateway/cache enforcement is permitted by the contract; durable replay guarantees and retention remain TBD, so implementation must not claim exactly-once behavior |
-| Retention/partition/RTO/RPO unresolved | Medium | Lifecycle status and migration-safe boundaries; operations decision required |
+| Finding                                                            | Severity | Treatment in this phase                                                                                                                                            |
+| ------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Auth provider/MFA/session baseline unresolved                      | High     | Provider-neutral abstraction; step-up hook; decision required before implementation                                                                                |
+| Role/break-glass matrix unresolved                                 | High     | Separate support API, narrow scopes, reason/expiry/audit; exact matrix TBD                                                                                         |
+| Memory deletion propagation unresolved                             | High     | Immediate fail-closed retrieval, async lifecycle status, no premature completion claim                                                                             |
+| Provider retention/training/deletion unresolved                    | High     | Minimized provider-neutral adapter and no raw payload persistence                                                                                                  |
+| Numeric rate limits/beta scale unresolved                          | Medium   | Named classes and retry semantics; load/abuse testing required                                                                                                     |
+| Message ownership inherited through conversation                   | Medium   | Service-level same-account validation and negative tests required                                                                                                  |
+| Durable idempotency storage for non-lifecycle mutations unresolved | Medium   | Gateway/cache enforcement is permitted by the contract; durable replay guarantees and retention remain TBD, so implementation must not claim exactly-once behavior |
+| Retention/partition/RTO/RPO unresolved                             | Medium   | Lifecycle status and migration-safe boundaries; operations decision required                                                                                       |
 
 No blocker requiring a change to the approved database/domain model was found.
 

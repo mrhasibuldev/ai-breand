@@ -51,6 +51,7 @@ Authentication context provider that manages user authentication state.
 **Location**: `apps/web/app/components/AuthContext.tsx`
 
 **Key Features**:
+
 - Manages user authentication state
 - Handles session validation
 - Refreshes session on visibility change (not polling)
@@ -58,16 +59,19 @@ Authentication context provider that manages user authentication state.
 - Supports guest mode
 
 **State**:
+
 - `user`: Current user object or null
 - `isAuthenticated`: Boolean authentication status
 - `initialized`: Boolean initialization status
 
 **Functions**:
+
 - `login(email, password)`: Authenticate user
 - `logout()`: Clear session
 - `refreshUser()`: Refresh session from backend
 
 **Usage**:
+
 ```tsx
 import { useAuth } from './components/AuthContext';
 
@@ -84,6 +88,7 @@ Modal component for user registration and login.
 **Location**: `apps/web/app/components/AuthModal.tsx`
 
 **Key Features**:
+
 - Tab-based UI (Login/Register)
 - Email/password form
 - Validation (8 character minimum password)
@@ -91,10 +96,12 @@ Modal component for user registration and login.
 - Loading states
 
 **Props**:
+
 - `isOpen`: Boolean - Modal open state
 - `onClose`: Function - Close handler
 
 **Validation**:
+
 - Email: Required
 - Password: Minimum 8 characters (matches backend)
 
@@ -105,6 +112,7 @@ Main chat interface component.
 **Location**: `apps/web/app/components/ChatInterface.tsx`
 
 **Key Features**:
+
 - Message display with user/assistant roles
 - Input field with send button
 - Typing indicator
@@ -116,18 +124,21 @@ Main chat interface component.
 - Request cancellation
 
 **State**:
+
 - `inputValue`: Current input text
 - `isTyping`: AI typing state
 - `activeRequestId`: Current request ID
 - `guestConversations`: In-memory guest conversations
 
 **Functions**:
+
 - `handleSubmit()`: Send message
 - `handleGuestMessage()`: Handle guest mode message
 - `handleSendMessage()`: Handle authenticated message
 - `handleCancelRequest()`: Cancel active request
 
 **Error Messages (Bangla)**:
+
 - AI service unavailable: "দুঃখিত, AI সার্ভিসটি বর্তমানে উপলব্ধ নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 - AI service timeout: "দুঃখিত, AI সার্ভিসটি সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 - Backend server error: "দুঃখিত, সার্ভারে একটি ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
@@ -140,6 +151,7 @@ Sidebar navigation component.
 **Location**: `apps/web/app/components/Sidebar.tsx`
 
 **Key Features**:
+
 - Profile display with avatar
 - Navigation items (Home, History, Settings)
 - Mobile bottom navigation
@@ -147,6 +159,7 @@ Sidebar navigation component.
 - Responsive design
 
 **Props**:
+
 - `activeNav`: Current active navigation
 - `onNavChange`: Navigation change handler
 - `profileName`: User's display name
@@ -163,6 +176,7 @@ Main content area that routes based on active navigation.
 **Location**: `apps/web/app/components/MainContent.tsx`
 
 **Key Features**:
+
 - Routes to Home, History, or Settings
 - Contains ChatInterface for Home
 - Contains HistoryPage for History
@@ -170,6 +184,7 @@ Main content area that routes based on active navigation.
 - Handles auth-required prompts
 
 **Props**:
+
 - `activeNav`: Current active navigation
 - `onNavChange`: Navigation change handler
 - `profileName`: User's display name
@@ -186,6 +201,7 @@ Conversation history page.
 **Location**: `apps/web/app/components/HistoryPage.tsx`
 
 **Key Features**:
+
 - Lists user's conversations
 - Pagination (10 items at a time)
 - Relative time formatting
@@ -195,6 +211,7 @@ Conversation history page.
 - Requires authentication
 
 **State**:
+
 - `conversations`: Array of conversations
 - `loading`: Loading state
 - `error`: Error state
@@ -206,12 +223,14 @@ Profile edit modal.
 **Location**: `apps/web/app/components/ProfileEdit.tsx`
 
 **Key Features**:
+
 - Edit display name
 - Upload avatar
 - Save to backend
 - localStorage for avatar (dev only)
 
 **Props**:
+
 - `isOpen`: Modal open state
 - `onClose`: Close handler
 - `profileName`: Current profile name
@@ -226,6 +245,7 @@ Custom hook for conversation management.
 **Location**: `apps/web/app/components/useConversationManager.ts`
 
 **Key Features**:
+
 - Loads conversations from backend
 - Creates new conversations
 - Adds messages to conversations
@@ -233,11 +253,13 @@ Custom hook for conversation management.
 - Requires authentication
 
 **State**:
+
 - `conversations`: Map of conversations
 - `activeConversationId`: Active conversation ID
 - `loading`: Loading state
 
 **Functions**:
+
 - `loadConversations()`: Load from backend
 - `createConversation()`: Create new conversation
 - `addMessage()`: Add message to conversation
@@ -252,12 +274,14 @@ HTTP client for backend API calls.
 **Location**: `apps/web/lib/api-client.ts`
 
 **Key Features**:
+
 - GET, POST, PUT, DELETE methods
 - Error handling
 - Account ID header support
 - Base URL configuration
 
 **Usage**:
+
 ```typescript
 import { apiClient } from '../lib/api-client';
 
@@ -272,6 +296,7 @@ Authentication API calls.
 **Location**: `apps/web/lib/backend-auth.ts`
 
 **Functions**:
+
 - `register(email, password)`: Register new account
 - `login(email, password)`: Login with credentials
 - `logout()`: Logout current session
@@ -284,6 +309,7 @@ Conversation API calls.
 **Location**: `apps/web/lib/backend-conversation.ts`
 
 **Functions**:
+
 - `listConversations()`: List user's conversations
 - `createConversation(title)`: Create new conversation
 - `addMessage(conversationId, message)`: Add message to conversation
@@ -295,6 +321,7 @@ Profile API calls.
 **Location**: `apps/web/lib/backend-profile.ts`
 
 **Functions**:
+
 - `getProfile()`: Get user profile
 - `createProfile(data)`: Create new profile
 - `updateProfile(data)`: Update user profile
@@ -308,6 +335,7 @@ Avatar upload service using localStorage (development only).
 **Location**: `apps/web/lib/avatar-service.ts`
 
 **Key Features**:
+
 - localStorage implementation
 - File validation (5MB max)
 - Supported formats: JPEG, PNG, WebP, GIF
@@ -315,11 +343,13 @@ Avatar upload service using localStorage (development only).
 - Key: nexusai_avatar_{userId}
 
 **Functions**:
+
 - `uploadAvatar(userId, file)`: Upload avatar
 - `loadAvatarFromLocalStorage(userId)`: Load avatar
 - `deleteAvatar(storagePath, userId)`: Delete avatar
 
 **Limitations**:
+
 - Device-specific (not cross-device)
 - No cloud storage
 - Browser localStorage quota limits
@@ -336,6 +366,7 @@ Global CSS styles with CSS variables.
 **Location**: `apps/web/app/globals.css`
 
 **CSS Variables**:
+
 ```css
 :root {
   --bg-primary: #f5f5f5;
@@ -346,12 +377,13 @@ Global CSS styles with CSS variables.
   --accent-primary: #6366f1;
   --accent-hover: #4f46e5;
   --border-color: #e5e5e5;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 ```
 
 **Key Features**:
+
 - Responsive design with media queries
 - Mobile-specific styles
 - Loading overlay styles
@@ -368,6 +400,7 @@ Type definitions for conversations.
 **Location**: `apps/web/app/components/conversation-types.ts`
 
 **Types**:
+
 ```typescript
 export interface Conversation {
   id: string;

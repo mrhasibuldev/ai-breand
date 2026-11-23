@@ -26,10 +26,13 @@ This report provides verified evidence for several unresolved claims from the pr
 ## INVESTIGATION 1: REAL NEURAL MODEL INFERENCE
 
 ### Objective
+
 Test the neural model directly, bypassing all deterministic handlers, greeting patterns, and fallback mechanisms.
 
 ### Method
+
 Created a temporary Python script that:
+
 1. Loads the actual checkpoint: `packages/ai-core/models/checkpoints_medium/final_model.pt`
 2. Instantiates MediumTransformer with checkpoint config
 3. Uses the same generator implementation as the ML service
@@ -38,42 +41,49 @@ Created a temporary Python script that:
 ### Test Results
 
 **Test 1: Bengali**
+
 - **Input**: "তুমি কেমন আছো?"
 - **Output**: "ের কিছু আমি নতুন প্রিয় সিনেমা করতে পছন্দ করি। তুমি জানো?"
 - **Classification**: VERIFIED neural inference (gibberish, no deterministic handler)
 - **Observation**: Starts with malformed Bengali character, then contains coherent Bengali words but meaningless context
 
 **Test 2: Bengali**
+
 - **Input**: "বাংলাদেশের রাজধানীর নাম কী?"
 - **Output**: "- + the 2 = $<< করতে পছন্দ করো?"
 - **Classification**: VERIFIED neural inference (math symbol contamination)
 - **Observation**: Contains math symbols (<<, =, $) mixed with Bengali words
 
 **Test 3: Bengali**
+
 - **Input**: "তুমি কীভাবে আমাকে সাহায্য করতে পারো?"
 - **Output**: "হল হল একটি গুরুত্বপূর্ণ পছন্দ করি। তুমি কি পুনর্ব্যবহার জানো?"
 - **Classification**: VERIFIED neural inference (gibberish)
 - **Observation**: Contains Bengali words but meaningless repetition and structure
 
 **Test 4: English**
+
 - **Input**: "How are you?"
 - **Output**: "?"
 - **Classification**: VERIFIED neural inference (extremely poor)
 - **Observation**: Only generated a question mark
 
 **Test 5: English**
+
 - **Input**: "What is the capital of Bangladesh?"
 - **Output**: ", আমি গাণিতিক = $<< = <<69=60>>60"
 - **Classification**: VERIFIED neural inference (math symbol contamination, mixed language)
 - **Observation**: Contains Bengali "আমি" mixed with math symbols and numbers
 
 **Test 6: English**
+
 - **Input**: "How can you help me?"
 - **Output**: "in the total"
 - **Classification**: VERIFIED neural inference (gibberish)
 - **Observation**: English fragment, meaningless
 
 ### Evidence
+
 - **Model Checkpoint**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
 - **Model Class**: MediumTransformer (instantiated with checkpoint config)
 - **Parameters**: 2,452,544 (ML service reported) vs 2,468,928 (manual count)
@@ -82,6 +92,7 @@ Created a temporary Python script that:
 - **Status**: VERIFIED - Neural model was genuinely used (no deterministic handlers)
 
 ### Conclusion
+
 The neural model generates gibberish with clear math symbol contamination. This confirms the poor quality is due to the model itself, not external APIs or deterministic handlers.
 
 ---
@@ -89,10 +100,13 @@ The neural model generates gibberish with clear math symbol contamination. This 
 ## INVESTIGATION 2: DATASET COUNT VERIFICATION
 
 ### Objective
+
 Recalculate dataset statistics to resolve the 45 "unexplained" samples discrepancy.
 
 ### Method
+
 Created a temporary Python script that:
+
 1. Loads the full dataset: `packages/ai-core/data/experimental/phase10/datasets/train.json`
 2. Classifies each sample using Unicode range detection
 3. Classifies math content using symbol detection
@@ -101,12 +115,14 @@ Created a temporary Python script that:
 ### Classification Rules
 
 **Language Classification**:
+
 - **Bengali-only**: Contains Bengali characters (Unicode U+0980 to U+09FF) but no English letters
 - **English-only**: Contains English letters but no Bengali characters
 - **Mixed**: Contains both Bengali and English characters
 - **Other**: Contains neither Bengali nor English characters
 
 **Math Classification**:
+
 - **Math symbols**: <<, >>, =, *, /, +, -, ^, <, >, ≤, ≥, ≠, ≈, √, ∑, ∫, π, ∞
 - **Detection**: Check if any math symbol is present in the text
 
@@ -115,43 +131,53 @@ Created a temporary Python script that:
 **Total Samples**: 1,449
 
 **Language Distribution**:
+
 - Bengali-only: 591 (40.8%)
 - English-only: 796 (54.9%)
 - Mixed: 17 (1.2%)
 - **Other: 45 (3.1%)** ← EXPLAINS THE DISCREPANCY
 
 **Math Content Distribution**:
+
 - Total with math symbols: 415 (28.6%)
 - Math + Bengali-only: 21
 - Math + English-only: 389
 - Math + Mixed: 3
 
 ### Explanation of the 45 "Other" Samples
+
 The 45 samples contain neither Bengali characters nor English letters. These likely contain:
+
 - Numbers only
 - Special characters only
 - Empty or near-empty text
 - Non-Latin/non-Bengali scripts
 
 ### Math Classification Method
+
 The 28.6% math content classification uses a simple symbol-based approach:
+
 - Checks for presence of any math symbol in the text
 - Does NOT analyze semantic meaning
 - Does NOT distinguish between actual math problems and ordinary text containing numbers
 - May classify ordinary text with numbers as "math"
 
 ### Overlap Analysis
+
 Math classification overlaps with language classification:
+
 - 389 math samples are English-only (93.7% of math samples)
 - 21 math samples are Bengali-only (5.1% of math samples)
 - 3 math samples are mixed (0.7% of math samples)
 
 ### Evidence
+
 - **Dataset File**: `packages/ai-core/data/experimental/phase10/datasets/train.json`
 - **Classification Method**: Unicode range detection for language, symbol detection for math
 - **Status**: VERIFIED - All 1,449 samples accounted for
 
 ### Conclusion
+
 The 45 "unexplained" samples are "Other" (no Bengali or English characters). The math classification is symbol-based and may overcount ordinary text with numbers as "math content".
 
 ---
@@ -159,20 +185,24 @@ The 45 "unexplained" samples are "Other" (no Bengali or English characters). The
 ## INVESTIGATION 3: MODEL ARCHITECTURE VERIFICATION
 
 ### Objective
+
 Resolve architecture naming inconsistencies and verify the actual implementation used.
 
 ### Findings
 
 #### 1. Class Instantiation at Runtime
+
 **File**: `packages/ai-core/ml-service/main.py` (lines 292-334)
 
 **ML Service Loading Process**:
+
 1. Loads checkpoint from `packages/ai-core/models/checkpoints_medium/final_model.pt`
 2. Extracts config from checkpoint
 3. Instantiates `MediumTransformer` class with checkpoint config
 4. Loads `model_state_dict` from checkpoint
 
 **Checkpoint Config** (from `final_model.pt`):
+
 ```python
 {
   'vocab_size': 8000,
@@ -186,6 +216,7 @@ Resolve architecture naming inconsistencies and verify the actual implementation
 ```
 
 **MediumTransformer Defaults** (from `packages/ai-core/neural/medium_transformer.py`):
+
 ```python
 def __init__(
     self,
@@ -202,9 +233,11 @@ def __init__(
 **Status**: VERIFIED - The class is named "MediumTransformer" but instantiated with SMALL checkpoint config (2 layers, 128 d_model). This is a naming inconsistency but does not cause loading errors.
 
 #### 2. Forward-Pass Implementation
+
 **File**: `packages/ai-core/neural/medium_transformer.py` (lines 91-132)
 
 **Forward Pass**:
+
 1. Token embedding → positional encoding
 2. Generate causal mask: `torch.tril(torch.ones(seq_len, seq_len))`
 3. Pass through N transformer blocks (imports TransformerBlock from small_transformer.py)
@@ -213,7 +246,9 @@ def __init__(
 **Status**: VERIFIED - Standard decoder-only transformer forward pass
 
 #### 3. Decoder-Only Architecture
+
 **Files**:
+
 - `packages/ai-core/neural/medium_transformer.py` (lines 14-18: "decoder-only Transformer")
 - `packages/ai-core/neural/small_transformer.py` (lines 1-5: "Decoder-only Transformer architecture")
 
@@ -222,9 +257,11 @@ def __init__(
 **Status**: VERIFIED - Genuinely decoder-only architecture
 
 #### 4. Causal Attention Masking
+
 **File**: `packages/ai-core/neural/medium_transformer.py` (lines 77-89)
 
 **Implementation**:
+
 ```python
 def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tensor:
     mask = torch.tril(torch.ones(seq_len, seq_len, device=device))
@@ -234,6 +271,7 @@ def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tens
 **Status**: VERIFIED - Causal masking is correctly applied (lower-triangular matrix)
 
 #### 5. Future Token Prevention
+
 **File**: `packages/ai-core/neural/attention.py` (referenced by small_transformer.py)
 
 **Evidence**: The causal mask is passed to MultiHeadAttention. Lower-triangular masking prevents future tokens from influencing earlier token predictions.
@@ -241,6 +279,7 @@ def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tens
 **Status**: VERIFIED - Future tokens are prevented from influencing earlier predictions
 
 #### 6. Padding Mask Handling
+
 **File**: `packages/ai-core/neural/medium_transformer.py` (line 128)
 
 **Implementation**: `ignore_index=-100` in loss calculation
@@ -250,12 +289,15 @@ def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tens
 **Status**: PARTIALLY VERIFIED - Padding is ignored in loss but not in attention masking
 
 #### 7. Training vs Inference Architecture
+
 **Training Architecture** (`packages/ai-core/data/train_phase10.py`):
+
 - Uses PyTorch `nn.TransformerEncoder` (lines 40-44)
 - Uses `nn.TransformerEncoderLayer` with `batch_first=True`
 - Custom `TransformerModel` class (lines 34-64)
 
 **Inference Architecture** (`packages/ai-core/neural/medium_transformer.py`):
+
 - Uses custom `MediumTransformer` class
 - Imports `TransformerBlock` from `small_transformer.py`
 - Custom multi-head attention implementation
@@ -263,6 +305,7 @@ def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tens
 **Status**: VERIFIED - **ARCHITECTURE MISMATCH** between training and inference
 
 ### Conclusion
+
 The runtime model uses MediumTransformer class with SMALL checkpoint config. The architecture is genuinely decoder-only with correct causal masking. However, there is a CRITICAL ARCHITECTURE MISMATCH: training used PyTorch TransformerEncoder, while inference uses custom MediumTransformer. The checkpoint was likely trained with the custom architecture, but the training script shown uses a different architecture.
 
 ---
@@ -270,14 +313,17 @@ The runtime model uses MediumTransformer class with SMALL checkpoint config. The
 ## INVESTIGATION 4: TRAINING OBJECTIVE AND LOSS VERIFICATION
 
 ### Objective
+
 Verify that the training pipeline is technically correct for next-token prediction.
 
 ### Findings
 
 #### 1. Input Token Construction
+
 **File**: `packages/ai-core/data/train_phase10.py` (lines 119-130)
 
 **Collate Function**:
+
 ```python
 def collate_fn(batch):
     max_len = max(len(item['tokens']) for item in batch)
@@ -296,11 +342,13 @@ def collate_fn(batch):
 **Status**: VERIFIED - Correctly shifts tokens: input = all but last, target = all but first
 
 #### 2. Target Labels
+
 **Evidence**: `target_ids = torch.tensor([seq[1:] for seq in padded])`
 
 **Status**: VERIFIED - Target labels are correctly shifted for next-token prediction
 
 #### 3. Causal Mask Application
+
 **File**: `packages/ai-core/data/train_phase10.py` (line 59)
 
 **Implementation**: `x = self.transformer(x, mask=mask)`
@@ -310,6 +358,7 @@ def collate_fn(batch):
 **Status**: UNVERIFIED - Causal mask application is unclear (may rely on PyTorch defaults)
 
 #### 4. PAD Token Handling
+
 **File**: `packages/ai-core/data/train_phase10.py` (line 115)
 
 **Implementation**: `criterion = nn.CrossEntropyLoss(ignore_index=0)`
@@ -317,9 +366,11 @@ def collate_fn(batch):
 **Status**: VERIFIED - PAD tokens (ID 0) are correctly ignored in loss calculation
 
 #### 5. Loss Calculation
+
 **File**: `packages/ai-core/data/train_phase10.py` (lines 167-171)
 
 **Implementation**:
+
 ```python
 outputs = model(input_ids)
 outputs = outputs.reshape(-1, config['vocab_size'])
@@ -330,11 +381,13 @@ loss = criterion(outputs, target_ids)
 **Status**: VERIFIED - Loss is calculated over all token positions (except PAD)
 
 #### 6. Output Logits Alignment
+
 **Evidence**: `outputs.reshape(-1, config['vocab_size])` aligns with `target_ids.reshape(-1)`
 
 **Status**: VERIFIED - Output logits align with target labels
 
 #### 7. Validation Objective
+
 **File**: `packages/ai-core/data/train_phase10.py` (lines 186-203)
 
 **Implementation**: Same collate function, same loss calculation as training
@@ -342,11 +395,13 @@ loss = criterion(outputs, target_ids)
 **Status**: VERIFIED - Validation follows the same objective
 
 #### 8. Data Leakage
+
 **Analysis**: The script uses separate train.json and val.json files. No evidence of data leakage in the code.
 
 **Status**: UNVERIFIED - No systematic train/val overlap check performed
 
 ### Conclusion
+
 The training objective is technically correct for next-token prediction (input/target shifting, PAD ignoring). However, there is uncertainty about causal mask application in the PyTorch TransformerEncoder implementation.
 
 ---
@@ -354,6 +409,7 @@ The training objective is technically correct for next-token prediction (input/t
 ## INVESTIGATION 5: CHECKPOINT HISTORY
 
 ### Objective
+
 Clarify which checkpoints belong to the same training run and resolve metadata discrepancies.
 
 ### Findings
@@ -361,6 +417,7 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 #### Checkpoint Metadata Analysis
 
 **final_model.pt** (Production Checkpoint):
+
 - Epoch: 2
 - Validation Loss: 1.0940707656352415
 - Training Loss: 1.001769835832362
@@ -371,6 +428,7 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 - Date: Nov 5 02:20
 
 **best_model.pt**:
+
 - Epoch: 2
 - Validation Loss: 1.0940707656352415 (identical to final_model.pt)
 - Training Loss: 1.001769835832362 (identical to final_model.pt)
@@ -380,6 +438,7 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 - **Status**: Duplicate of final_model.pt
 
 **checkpoint_epoch_1.pt** through **checkpoint_epoch_5.pt**:
+
 - Epochs: 1, 2, 3, 4, 5
 - Validation Loss: N/A (not stored)
 - Training Loss: N/A (not stored)
@@ -393,6 +452,7 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 #### Training Log Comparison
 
 **Phase 10 Training Log** (`packages/ai-core/data/experimental/phase10/logs/training_log.json`):
+
 - Epoch 1: train_loss=7.79, val_loss=7.35
 - Epoch 2: train_loss=6.85, val_loss=6.69
 - Epoch 3: train_loss=6.04, val_loss=6.01
@@ -400,6 +460,7 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 - Config: vocab_size=8000, d_model=128, n_layers=2, n_heads=2
 
 **Production Checkpoint** (`final_model.pt`):
+
 - Epoch: 2
 - Validation Loss: 1.09
 - Training Loss: 1.00
@@ -408,11 +469,13 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 #### MAJOR DISCREPANCY
 
 **Training Log vs Production Checkpoint**:
+
 - Training log shows 3 epochs completed, final val_loss=6.01
 - Production checkpoint shows epoch 2, val_loss=1.09
 - These do NOT match
 
 **Possible Explanations**:
+
 1. The training log is from a different training run
 2. The production checkpoint was manually copied or moved
 3. The training log was not updated after the final training run
@@ -421,10 +484,12 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 #### Tokenizer Compatibility
 
 **Production Checkpoint**:
+
 - Vocab Size: 8000
 - Tokenizer Path: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 
 **ML Service Loads**:
+
 - Same tokenizer path
 - Vocab size matches (8000)
 
@@ -435,6 +500,7 @@ Clarify which checkpoints belong to the same training run and resolve metadata d
 **File**: `packages/ai-core/ml-service/main.py` (lines 311-317)
 
 **Implementation**:
+
 ```python
 checkpoint_path = "packages/ai-core/models/checkpoints_medium/final_model.pt"
 ```
@@ -442,6 +508,7 @@ checkpoint_path = "packages/ai-core/models/checkpoints_medium/final_model.pt"
 **Status**: VERIFIED - Production loads `final_model.pt`
 
 ### Conclusion
+
 The production checkpoint (`final_model.pt`) does NOT match the Phase 10 training log. The checkpoint shows epoch 2 with val_loss 1.09, while the training log shows epoch 3 with val_loss 6.01. The `checkpoint_epoch_1.pt` through `checkpoint_epoch_5.pt` files belong to an older experiment with different config (vocab_size=74, not 8000). This is a CRITICAL METADATA DISCREPANCY that requires investigation.
 
 ---
@@ -525,6 +592,7 @@ The production checkpoint (`final_model.pt`) does NOT match the Phase 10 trainin
 ## FILES INSPECTED
 
 ### Model Architecture
+
 - `packages/ai-core/neural/small_transformer.py` (VERIFIED)
 - `packages/ai-core/neural/medium_transformer.py` (VERIFIED)
 - `packages/ai-core/neural/attention.py` (VERIFIED)
@@ -532,13 +600,16 @@ The production checkpoint (`final_model.pt`) does NOT match the Phase 10 trainin
 - `packages/ai-core/neural/ffn.py` (VERIFIED)
 
 ### Training
+
 - `packages/ai-core/data/train_phase10.py` (VERIFIED)
 - `packages/ai-core/data/experimental/phase10/logs/training_log.json` (VERIFIED)
 
 ### Dataset
+
 - `packages/ai-core/data/experimental/phase10/datasets/train.json` (VERIFIED)
 
 ### Checkpoints
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` (VERIFIED)
 - `packages/ai-core/models/checkpoints_medium/best_model.pt` (VERIFIED)
 - `packages/ai-core/models/checkpoints_medium/checkpoint_epoch_1.pt` (VERIFIED)
@@ -548,6 +619,7 @@ The production checkpoint (`final_model.pt`) does NOT match the Phase 10 trainin
 - `packages/ai-core/models/checkpoints_medium/checkpoint_epoch_5.pt` (VERIFIED)
 
 ### ML Service
+
 - `packages/ai-core/ml-service/main.py` (VERIFIED)
 
 ---

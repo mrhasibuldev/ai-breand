@@ -15,25 +15,25 @@ The response plan must not imply a legal notification deadline or regulatory dut
 
 ## 2. Incident categories
 
-| Category | Examples | Primary owner |
-| --- | --- | --- |
-| Security incident | Account takeover, credential leak, session theft, XSS/injection, privilege escalation, secret/key exposure | Security incident commander |
-| Privacy incident | Unauthorized disclosure, cross-user exposure, memory leakage, export abuse, provider retention breach | Privacy lead with Security |
-| AI safety incident | Diagnosis/treatment claim, unsafe escalation, prompt injection causing unsafe action, policy/model drift | Safety owner with Security |
-| Data integrity incident | Corrupt plan/task/check-in state, deletion failure/resurrection, audit tampering | Data/platform lead |
-| Provider incident | AI/identity/notification provider compromise, outage, retention/deletion failure | Provider/platform lead |
-| Availability/continuity incident | DoS, queue exhaustion, database failure, backup restore failure | Platform/operations lead |
+| Category                         | Examples                                                                                                   | Primary owner               |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Security incident                | Account takeover, credential leak, session theft, XSS/injection, privilege escalation, secret/key exposure | Security incident commander |
+| Privacy incident                 | Unauthorized disclosure, cross-user exposure, memory leakage, export abuse, provider retention breach      | Privacy lead with Security  |
+| AI safety incident               | Diagnosis/treatment claim, unsafe escalation, prompt injection causing unsafe action, policy/model drift   | Safety owner with Security  |
+| Data integrity incident          | Corrupt plan/task/check-in state, deletion failure/resurrection, audit tampering                           | Data/platform lead          |
+| Provider incident                | AI/identity/notification provider compromise, outage, retention/deletion failure                           | Provider/platform lead      |
+| Availability/continuity incident | DoS, queue exhaustion, database failure, backup restore failure                                            | Platform/operations lead    |
 
 One event may have multiple categories and owners. Severity is based on user impact, data sensitivity, scope, duration, exploitability, and safety consequences.
 
 ## 3. Severity model
 
-| Severity | Example | Initial posture |
-| --- | --- | --- |
+| Severity       | Example                                                                                                                                          | Initial posture                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
 | SEV-0 Critical | Active cross-user/highly restricted data exposure, compromised privileged/key boundary, unsafe autonomous action, or widespread account takeover | Immediate containment, executive/security/privacy/safety escalation |
-| SEV-1 High | Confirmed restricted-data incident, material AI safety failure, provider compromise affecting users, or major integrity/availability loss | Rapid incident command and affected-flow disablement |
-| SEV-2 Medium | Limited account/data exposure, repeated unsafe output with containment, or bounded service degradation | Assigned response and monitored remediation |
-| SEV-3 Low | Near miss, isolated control weakness, or low-impact event | Ticket, root-cause analysis, and scheduled fix |
+| SEV-1 High     | Confirmed restricted-data incident, material AI safety failure, provider compromise affecting users, or major integrity/availability loss        | Rapid incident command and affected-flow disablement                |
+| SEV-2 Medium   | Limited account/data exposure, repeated unsafe output with containment, or bounded service degradation                                           | Assigned response and monitored remediation                         |
+| SEV-3 Low      | Near miss, isolated control weakness, or low-impact event                                                                                        | Ticket, root-cause analysis, and scheduled fix                      |
 
 Final severity thresholds, on-call coverage, and communication authority remain TBD.
 

@@ -14,6 +14,7 @@ NexusAI is a Personal AI Health & Wellness Companion with a well-structured mono
 **Overall Assessment**: The project has a solid architectural foundation but the AI Brain is currently a hybrid system combining rule-based responses with a small experimental Transformer model. The frontend Chat UI is connected to the backend AI proxy, which calls the Python ML service. Real intelligence capabilities (reasoning, planning, memory integration) are primarily contract-based rather than fully implemented.
 
 **Key Findings**:
+
 - ✅ Architecture: Well-structured monorepo with clear package boundaries
 - ✅ Database: Neon PostgreSQL fully configured with comprehensive schema
 - ✅ Authentication: Self-managed with bcrypt and HTTP-only cookies
@@ -24,6 +25,7 @@ NexusAI is a Personal AI Health & Wellness Companion with a well-structured mono
 - ❌ Chat UI Integration: Connected to backend proxy, but AI service quality is limited
 
 **Critical Issues**:
+
 1. Production model has 74-token vocabulary (critically small for bilingual use)
 2. Model trained on only 19 samples
 3. Word-level tokenization inadequate for Bengali morphology
@@ -41,6 +43,7 @@ NexusAI is a Personal AI Health & Wellness Companion with a well-structured mono
 **Status**: Ahead of origin/main by 1 commit
 
 **Modified Files** (must be preserved):
+
 - apps/api/src/app.ts
 - apps/api/src/middleware/auth.ts
 - apps/api/src/routes/auth.ts
@@ -49,6 +52,7 @@ NexusAI is a Personal AI Health & Wellness Companion with a well-structured mono
 - packages/database-core/migrations/COMPLETE_SCHEMA.sql
 
 **Untracked Files** (historical/experimental artifacts):
+
 - 43 documentation files in docs/ai-brain/
 - Multiple experimental Python scripts in packages/ai-core/data/
 - Virtual environment in packages/ai-core/data/.venv/
@@ -59,10 +63,12 @@ NexusAI is a Personal AI Health & Wellness Companion with a well-structured mono
 ### 1.2 Repository Structure
 
 **Monorepo Configuration**: pnpm workspace
+
 - Apps: web (Next.js), api (Fastify), worker (background)
 - Packages: ai-core, app-core, auth-core, config, contracts, database-core, domain, memory-core, observability, policy, repositories, safety-core, storage-core, worker-core
 
 **Architecture**: Modular TypeScript packages with clear boundaries
+
 - ✅ Database abstraction in database-core
 - ✅ Authentication in auth-core
 - ✅ Repositories for data access
@@ -87,6 +93,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 2.2 Component Responsibilities
 
 **Frontend (apps/web)**:
+
 - Next.js 15.5.24 with React 19
 - ChatInterface component for user interaction
 - AuthContext for authentication state
@@ -94,6 +101,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - localStorage for guest mode (in-memory only)
 
 **Backend API (apps/api)**:
+
 - Fastify 5.12.5
 - Routes: auth, conversations, ai, profile, storage, memory, knowledge, dataset-registry, ingestion, collection, training
 - HTTP-only cookie session management
@@ -102,12 +110,14 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - Idempotency handling
 
 **Database (Neon PostgreSQL)**:
+
 - Schema: nexus (18 tables)
 - Tables: accounts, auth_sessions, user_profiles, conversations, messages, memory_records, consent_records, knowledge sources, dataset registry, etc.
 - Connection: PostgreSQL connection string via DATABASE_URL
 - Migrations: 20 SQL migration files
 
 **AI Service (packages/ai-core/ml-service)**:
+
 - Python FastAPI on port 8000
 - Model: MediumTransformer (6-layer, 4.78M parameters)
 - Tokenizer: SimpleTokenizer (word-level, 74 vocab)
@@ -124,17 +134,20 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 
 **Service**: Python FastAPI (packages/ai-core/ml-service/main.py)
 **Model**: MediumTransformer
+
 - Parameters: 4,776,522
 - Architecture: 6-layer Transformer decoder
 - d_model: 256, n_layers: 6, n_heads: 8, d_ff: 1024, max_len: 512
 - Context length: 512 tokens
 
 **Tokenizer**: SimpleTokenizer
+
 - Type: Word-level whitespace splitting
 - Vocabulary: 74 tokens (critically small)
 - Special tokens: PAD (0), UNK (1), BOS (2), EOS (3)
 
 **Training Metadata**:
+
 - Epochs: 5
 - Samples: 19 (extremely small)
 - Dataset: data/public_datasets/v1.0_cleaned/train_cleaned.json
@@ -146,6 +159,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 3.2 AI Response Pipeline
 
 **Request Flow**:
+
 1. Frontend sends message to backend POST /api/v1/ai/chat
 2. Backend proxies to AI service POST /orchestrate
 3. AI service performs:
@@ -158,6 +172,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 7. Fallback to Bengali error message if validation fails
 
 **Response Sources**:
+
 - DETERMINISTIC_HANDLER: Hardcoded responses for common intents
 - NEURAL_MODEL: Transformer generation (limited quality)
 - SIMPLE_RETRIEVAL: Direct retrieval from knowledge base
@@ -168,17 +183,17 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 
 ### 3.3 Capabilities Classification
 
-| Capability | Status | Evidence |
-|------------|--------|----------|
-| Language understanding | Contract only | No runtime intent classification beyond simple keyword matching |
-| Context assembly | Partial | Conversation history passed but not used meaningfully |
-| Memory retrieval | Contract only | Memory system exists but not integrated with AI inference |
-| Knowledge retrieval | Partial | Simple retrieval exists but not systematically used |
-| Safety evaluation | Input only | Wellness input validation exists, but not applied to AI outputs |
-| Reasoning | Not implemented | No reasoning engine or planning |
-| Planning | Not implemented | No planning system |
-| Tool calling | Not implemented | No tool registry or execution |
-| Decision-making | Not implemented | No decision engine |
+| Capability             | Status          | Evidence                                                        |
+| ---------------------- | --------------- | --------------------------------------------------------------- |
+| Language understanding | Contract only   | No runtime intent classification beyond simple keyword matching |
+| Context assembly       | Partial         | Conversation history passed but not used meaningfully           |
+| Memory retrieval       | Contract only   | Memory system exists but not integrated with AI inference       |
+| Knowledge retrieval    | Partial         | Simple retrieval exists but not systematically used             |
+| Safety evaluation      | Input only      | Wellness input validation exists, but not applied to AI outputs |
+| Reasoning              | Not implemented | No reasoning engine or planning                                 |
+| Planning               | Not implemented | No planning system                                              |
+| Tool calling           | Not implemented | No tool registry or execution                                   |
+| Decision-making        | Not implemented | No decision engine                                              |
 
 **Assessment**: Most AI capabilities are contract-based rather than runtime-verified implementations.
 
@@ -189,6 +204,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 4.1 Decision-Making Architecture
 
 **Contracts**: Defined in packages/ai-core/src/index.ts
+
 - IntelligenceEngine
 - ContextBuilder
 - IntentClassifier
@@ -199,6 +215,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - ActionDispatcher
 
 **Implementation Status**:
+
 - ✅ Contracts defined in TypeScript
 - ❌ Actual implementations not found in runtime code
 - ❌ No evidence of planning or decision-making in Python ML service
@@ -209,11 +226,13 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 4.2 Intent Classification
 
 **Current Implementation**: Simple keyword matching in Python ML service
+
 - Bengali patterns: greetings, farewells, identity, capability, thanks, help, casual check-in
 - English patterns: same categories
 - Mixed language: limited patterns
 
 **Limitations**:
+
 - No machine learning-based intent classification
 - No confidence scoring
 - No intent disambiguation
@@ -228,11 +247,13 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 5.1 Model Checkpoints
 
 **Production Model**: models/checkpoints_medium/final_model.pt
+
 - Size: 18.76 MB
 - Parameters: 4,776,522
 - Status: production (designated)
 
 **Experimental Models**:
+
 - Phase 8: models/checkpoints/ (small transformer)
 - Phase 10: data/experimental/phase10/checkpoints/best_model.pt (2.47M parameters, experimental)
 - Checkpoints: 5 epoch checkpoints available
@@ -244,6 +265,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 5.2 Training Infrastructure
 
 **Scripts**: Multiple training scripts in packages/ai-core/data/
+
 - train_phase8_experimental.py
 - train_phase8_minimal.py
 - train_phase10.py
@@ -251,12 +273,14 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - train_tokenizers_phase9_2.py
 
 **Datasets**:
+
 - public_datasets/v1.0_cleaned/train_cleaned.json (19 samples)
 - experimental/phase10/ (1,812 examples, experimental)
 - Phase 9.1 Bengali datasets (741 records)
 - Phase 9.2 corpus (1,867 lines)
 
 **Training Evaluation**:
+
 - Phase 10.1 audit completed (training integrity verified)
 - Phase 9.3 tokenizer validation completed (100% round-trip with NFC normalization)
 
@@ -265,12 +289,14 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 5.3 Model Quality
 
 **Production Model Limitations** (from current.json):
+
 - 74-token vocabulary is critically small for bilingual use
 - Word-level tokenization inadequate for Bengali morphology
 - Trained on only 19 samples
 - Poor generation quality due to limited data and vocabulary
 
 **Phase 10 Experimental Model**:
+
 - 2.47M parameters (smaller than production)
 - 1,812 examples (larger dataset)
 - BPE 8K tokenizer (8,000 vocab, better for Bengali)
@@ -287,16 +313,19 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 
 **Package**: packages/memory-core
 **Implementation**: ConsentRequiredMemoryService
+
 - Interfaces: MemoryConsentBoundary, MemoryRepository, MemoryService
 - Status: candidate, approved, rejected, revoked, deleted
 - Consent enforcement: Required before memory operations
 
 **Database Schema**: nexus.memory_records
+
 - Purpose, value, status
 - FK to accounts
 - Consent tracking via nexus.consent_records
 
 **Integration Status**:
+
 - ✅ Database schema exists
 - ✅ Repository layer exists
 - ✅ Service implementation exists
@@ -308,16 +337,19 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 6.2 Knowledge and Dataset Audit
 
 **Knowledge System**:
+
 - Simple retrieval system exists (packages/ai-core/knowledge/store/simple_retrieval.py)
 - RAG system exists (packages/ai-core/knowledge/)
 - Integration: Attempted in ML service but not consistently used
 
 **Dataset Registry**:
+
 - Database table: nexus.dataset_registry
 - API route: /api/v1/dataset-registry
 - Metadata tracking: dataset version, license, provenance
 
 **Acquisition History**:
+
 - Phase 5B: Dataset collection (1,851 records)
 - Phase 9.1: Bengali dataset acquisition (741 records)
 - Phase 9.2: Corpus preparation (1,867 lines)
@@ -332,32 +364,38 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 7.1 Request Flow Trace
 
 **User Message → Chat UI**:
+
 - Component: ChatInterface.tsx
 - Event: Form submission (handleSubmit)
 - State: inputValue, isTyping, activeRequestId
 
 **Chat UI → Backend API**:
+
 - Endpoint: POST http://localhost:4000/api/v1/ai/chat
 - Headers: Content-Type: application/json, credentials: include
 - Body: { message, conversationId, context }
 - Timeout: 10 seconds (AbortController)
 
 **Backend API → AI Service**:
+
 - Route: POST /api/v1/ai/chat (apps/api/src/routes/ai.ts)
 - Proxy: POST {AI_SERVICE_URL}/orchestrate
 - AI Service URL: http://127.0.0.1:8000 (configurable)
 - Timeout: 10 seconds
 
 **AI Service → Response**:
+
 - Endpoint: POST /orchestrate (packages/ai-core/ml-service/main.py)
 - Processing: Language detection, intent classification, routing
 - Response: { response, latency_ms, intent, response_source, language, diagnostics }
 
 **Backend → Frontend**:
+
 - Response: { response, conversationId, messageId }
 - Error handling: 502 (unavailable), 504 (timeout), 500 (server error), 401 (auth)
 
 **Frontend → Display**:
+
 - State update: setGuestConversations or useConversationManager
 - Display: Message list with role, content, timestamp
 - Error display: Bengali error messages for different error types
@@ -365,6 +403,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 7.2 Integration Status
 
 **Connected Components**:
+
 - ✅ Frontend Chat UI → Backend API
 - ✅ Backend API → AI Service
 - ✅ Backend API → Database (conversations, messages)
@@ -372,6 +411,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - ✅ Guest mode → Backend API
 
 **Disconnected Components**:
+
 - ❌ Memory system → AI inference
 - ❌ Knowledge retrieval → AI inference (inconsistent)
 - ❌ Safety output validation → AI inference
@@ -392,12 +432,14 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 **Tables**: 18 tables
 
 **Connection Management**:
+
 - Package: packages/database-core
 - Client: Custom PostgreSQL client
 - Configuration: readDatabaseConfig()
 - Pool size: 20 (configurable)
 
 **Migrations**:
+
 - 20 SQL migration files (001_bootstrap.sql through 020_fix_storage_provider_default.sql)
 - Migration runner: packages/database-core/src/migration-runner.ts
 - Status: Schema appears complete
@@ -405,6 +447,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 8.2 Storage Configuration
 
 **Object Storage**: Neon Object Storage (S3-compatible)
+
 - Endpoint: https://br-round-thunder-b4sivnc5.storage.c-6.us-east-2.aws.neon.tech
 - Access Key: AWS_ACCESS_KEY_ID
 - Secret Key: AWS_SECRET_ACCESS_KEY
@@ -412,6 +455,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - Bucket: upload
 
 **Integration**: apps/api/src/routes/storage.ts
+
 - Avatar upload endpoint
 - File upload/download
 - Storage adapter abstraction
@@ -425,18 +469,21 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 9.1 API Inventory
 
 **Authentication**:
+
 - POST /api/v1/auth/register
 - POST /api/v1/auth/login
 - POST /api/v1/auth/logout
 - GET /api/v1/auth/session
 
 **Profile**:
+
 - GET /api/v1/me/profile
 - PATCH /api/v1/me/profile
 - GET /api/v1/me/wellness-profile
 - PATCH /api/v1/me/wellness-profile
 
 **Conversations**:
+
 - GET /api/v1/conversations
 - POST /api/v1/conversations
 - GET /api/v1/conversations/:id
@@ -444,28 +491,34 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - DELETE /api/v1/conversations/:id
 
 **AI**:
+
 - POST /api/v1/ai/chat
 - GET /api/v1/ai/health
 
 **Storage**:
+
 - POST /api/v1/storage/upload
 - GET /api/v1/storage/:path
 
 **Memory**:
+
 - GET /api/v1/memory
 - POST /api/v1/memory
 - PATCH /api/v1/memory/:id
 - DELETE /api/v1/memory/:id
 
 **Knowledge**:
+
 - GET /api/v1/knowledge
 - POST /api/v1/knowledge/ingest
 
 **Dataset Registry**:
+
 - GET /api/v1/dataset-registry
 - POST /api/v1/dataset-registry
 
 **Training**:
+
 - POST /api/v1/training/jobs
 - GET /api/v1/training/jobs/:id
 
@@ -486,6 +539,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 **Idempotency**: In-memory idempotency store for register/login
 
 **Security Headers**:
+
 - x-content-type-options: nosniff
 - x-frame-options: DENY
 - referrer-policy: no-referrer
@@ -496,18 +550,21 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 10.2 Safety Implementation
 
 **Wellness Input Validation**: packages/safety-core/src/index.ts
+
 - Function: evaluateWellnessFreeText()
 - Prohibited patterns: diagnosis, prescription, medication directions, medical claims
 - Policy version: wellness-input-v1
 - Applied to: wellness profile free text fields
 
 **Safety Decision**: SafetyDecision interface in ai-core
+
 - Mode: strict, standard, permissive
 - Allow model: boolean
 - Allow action: boolean
 - Policy version tracking
 
 **AI Output Safety**:
+
 - ❌ Not applied to AI responses
 - ❌ No wellness boundary enforcement in AI service
 - ❌ No medical content filtering in AI responses
@@ -521,22 +578,26 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 11.1 Current Architecture Capacity
 
 **Database**: Neon PostgreSQL (managed service)
+
 - Connection pooling: 20 connections (configurable)
 - Schema: Normalized with indexes
 - Read replicas: Not configured
 
 **Backend**: Fastify (single process)
+
 - No horizontal scaling
 - No load balancing
 - In-memory rate limiting (not distributed)
 
 **AI Service**: Python FastAPI (single process)
+
 - No horizontal scaling
 - No load balancing
 - In-memory conversation context (not distributed)
 - CPU-only inference (no GPU)
 
 **Frontend**: Next.js (single process)
+
 - No horizontal scaling
 - Static generation: Not used
 - CDN: Not configured
@@ -544,17 +605,20 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 11.2 Growth Stages
 
 **100 Users**: ✅ Current architecture can support
+
 - Single database instance sufficient
 - Single backend process sufficient
 - Single AI service process sufficient
 
 **1,000 Users**: ⚠️ Requires improvements
+
 - Database connection pooling optimization
 - Horizontal scaling for backend and AI service
 - Load balancing
 - Distributed caching (Redis)
 
 **10,000 Users**: ❌ Requires significant rework
+
 - Database read replicas
 - Microservices architecture
 - Dedicated AI inference cluster with GPUs
@@ -563,6 +627,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - CDN for static assets
 
 **100,000 Users**: ❌ Requires major architectural changes
+
 - Database sharding
 - Geographic distribution
 - Dedicated AI infrastructure
@@ -578,6 +643,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 12.1 Current Foundation
 
 **Strengths**:
+
 - ✅ Modular architecture with clear package boundaries
 - ✅ Database and storage infrastructure
 - ✅ Training infrastructure (scripts, datasets, checkpoints)
@@ -586,6 +652,7 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 - ✅ Memory and knowledge infrastructure (contracts)
 
 **Weaknesses**:
+
 - ❌ Production model has fundamental limitations (74 vocab, 19 samples)
 - ❌ Tokenizer inadequate for Bengali morphology
 - ❌ No GPU infrastructure
@@ -596,23 +663,27 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 12.2 Path to Proprietary Brain
 
 **Phase 1**: Data Foundation
+
 - Acquire 100K+ training samples (Bengali, English, mixed)
 - Implement subword tokenization (SentencePiece BPE)
 - Create diverse training datasets (conversational, instructional, reasoning)
 
 **Phase 2**: Model Development
+
 - Increase model size (10-50M parameters)
 - Implement GPU infrastructure
 - Train on diverse datasets
 - Evaluate with comprehensive benchmarks
 
 **Phase 3**: Integration
+
 - Integrate memory retrieval with inference
 - Implement decision-making and planning
 - Implement tool execution
 - Apply safety validation to AI outputs
 
 **Phase 4**: Optimization
+
 - Model quantization for CPU inference
 - Batch processing
 - Caching strategies
@@ -654,25 +725,25 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 
 ## 14. Completion Matrix
 
-| Component | Status | Notes |
-|----------|--------|-------|
-| Architecture | ✅ VERIFIED | Well-structured monorepo |
-| Database | ✅ VERIFIED | Neon PostgreSQL, comprehensive schema |
-| Authentication | ✅ VERIFIED | bcrypt, HTTP-only cookies, CSRF protection |
-| Storage | ✅ VERIFIED | Neon Object Storage, S3-compatible |
-| Frontend | ✅ VERIFIED | Next.js, ChatInterface connected |
-| Backend API | ✅ VERIFIED | Fastify, comprehensive routes |
-| AI Service | ⚠️ PARTIAL | Python FastAPI, but model limited |
-| AI Model | ❌ LIMITED | 74 vocab, 19 samples, poor quality |
-| Tokenizer | ❌ LIMITED | Word-level, inadequate for Bengali |
-| Memory | ⚠️ CONTRACT | Implementation exists, not integrated |
-| Knowledge | ⚠️ PARTIAL | Retrieval exists, inconsistent use |
-| Safety | ⚠️ PARTIAL | Input validation exists, not on outputs |
-| Decision-Making | ❌ CONTRACT | Contracts exist, not implemented |
-| Planning | ❌ CONTRACT | Contracts exist, not implemented |
-| Tool Execution | ❌ CONTRACT | Contracts exist, not implemented |
-| Training Infrastructure | ✅ VERIFIED | Scripts, datasets, checkpoints |
-| Scalability | ⚠️ LIMITED | Suitable for small scale only |
+| Component               | Status      | Notes                                      |
+| ----------------------- | ----------- | ------------------------------------------ |
+| Architecture            | ✅ VERIFIED | Well-structured monorepo                   |
+| Database                | ✅ VERIFIED | Neon PostgreSQL, comprehensive schema      |
+| Authentication          | ✅ VERIFIED | bcrypt, HTTP-only cookies, CSRF protection |
+| Storage                 | ✅ VERIFIED | Neon Object Storage, S3-compatible         |
+| Frontend                | ✅ VERIFIED | Next.js, ChatInterface connected           |
+| Backend API             | ✅ VERIFIED | Fastify, comprehensive routes              |
+| AI Service              | ⚠️ PARTIAL  | Python FastAPI, but model limited          |
+| AI Model                | ❌ LIMITED  | 74 vocab, 19 samples, poor quality         |
+| Tokenizer               | ❌ LIMITED  | Word-level, inadequate for Bengali         |
+| Memory                  | ⚠️ CONTRACT | Implementation exists, not integrated      |
+| Knowledge               | ⚠️ PARTIAL  | Retrieval exists, inconsistent use         |
+| Safety                  | ⚠️ PARTIAL  | Input validation exists, not on outputs    |
+| Decision-Making         | ❌ CONTRACT | Contracts exist, not implemented           |
+| Planning                | ❌ CONTRACT | Contracts exist, not implemented           |
+| Tool Execution          | ❌ CONTRACT | Contracts exist, not implemented           |
+| Training Infrastructure | ✅ VERIFIED | Scripts, datasets, checkpoints             |
+| Scalability             | ⚠️ LIMITED  | Suitable for small scale only              |
 
 ---
 
@@ -733,33 +804,39 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 16.1 Verified Evidence
 
 **Repository Structure**: ✅
+
 - Monorepo with apps and packages verified
 - Git status examined
 - Package dependencies verified
 
 **Database Schema**: ✅
+
 - COMPLETE_SCHEMA.sql examined
 - 18 tables verified
 - Neon connection verified
 
 **Authentication**: ✅
+
 - bcrypt implementation verified
 - HTTP-only cookie implementation verified
 - CSRF protection verified
 - Rate limiting verified
 
 **AI Service**: ✅
+
 - Python FastAPI service verified
 - Model loading code verified
 - Inference pipeline verified
 - Response generation verified
 
 **Model Checkpoints**: ✅
+
 - Production checkpoint verified (18.76 MB)
 - Phase 10 checkpoint verified (28.29 MB)
 - Parameter counts verified
 
 **Training Scripts**: ✅
+
 - Multiple training scripts verified
 - Dataset scripts verified
 - Evaluation scripts verified
@@ -767,26 +844,32 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 16.2 Unverified Claims
 
 **Decision-Making**: ❌
+
 - Contracts exist but implementation not verified
 - No evidence of runtime decision-making
 
 **Planning**: ❌
+
 - Contracts exist but implementation not verified
 - No evidence of planning in AI service
 
 **Tool Execution**: ❌
+
 - Contracts exist but implementation not verified
 - No evidence of tool registry execution
 
 **Memory Integration**: ❌
+
 - Memory system exists but integration with AI not verified
 - No evidence of memory retrieval in AI inference
 
 **Knowledge Integration**: ⚠️
+
 - Retrieval system exists but inconsistent use verified
 - Not systematically integrated
 
 **Safety Output Validation**: ❌
+
 - Input validation exists but output validation not verified
 - No evidence of safety filtering on AI outputs
 
@@ -797,28 +880,33 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 17.1 Overall Status
 
 **Architecture**: ✅ SOLID
+
 - Well-structured monorepo
 - Clear package boundaries
 - Comprehensive database schema
 - Proper authentication and security
 
 **AI Brain**: ⚠️ HYBRID
+
 - Rule-based handlers + small experimental model
 - Not genuine intelligence
 - Fundamental limitations (vocab, data, tokenization)
 
 **Integration**: ⚠️ PARTIAL
+
 - Chat UI connected to backend proxy
 - Backend proxy connected to AI service
 - Memory, knowledge, safety not integrated with AI
 
 **Scalability**: ⚠️ LIMITED
+
 - Suitable for small scale (up to 100 users)
 - Significant work required for larger scale
 
 ### 17.2 Production Readiness
 
 **Current State**: NOT PRODUCTION READY for AI Brain
+
 - Frontend: ✅ Production ready
 - Backend: ✅ Production ready
 - Database: ✅ Production ready
@@ -828,12 +916,14 @@ User → Frontend (Next.js 3000) → Backend API (Fastify 4000) → Database (Ne
 ### 17.3 Recommendations
 
 **Immediate Actions**:
+
 1. Replace production model with Phase 10 experimental model (better tokenizer)
 2. Integrate memory retrieval with AI inference
 3. Apply safety validation to AI outputs
 4. Acquire larger training datasets
 
 **Strategic Direction**:
+
 1. Continue modular architecture approach
 2. Invest in GPU infrastructure
 3. Focus on data acquisition and quality

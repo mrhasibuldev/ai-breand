@@ -259,16 +259,16 @@ The MVP is product-ready for a controlled beta only when:
 
 ## 13. Risks and mitigations
 
-| Risk | Impact | Initial mitigation | Owner/gate |
-| --- | --- | --- | --- |
-| Users interpret guidance as diagnosis | High | Persistent disclaimer, constrained scope, refusal/redirection tests, human-reviewed safety policy | Product + Safety review before beta |
-| Sensitive data exposure | High | Data minimization, encryption, RBAC, tenant isolation, audit logs, secure deletion/export tests | Security review before implementation approval |
-| AI saves unwanted memories | High | Memory off by default, explicit candidate confirmation, per-item controls, deletion audit | Product + Privacy review |
-| Reminder fatigue or shame | Medium | Quiet hours, snooze/pause, neutral language, frequency caps, opt-out | UX review |
-| Incorrect or overconfident AI output | High | Grounding boundaries, uncertainty language, evaluation set, report-response control | AI safety gate |
-| Low retention/value | Medium | Narrow goals, fast onboarding, weekly progress feedback, interviews and beta analytics | Product discovery |
-| Abuse, bots, or cost spikes | Medium | Rate limits, quotas, anomaly monitoring, guest restrictions | Engineering/security phase |
-| Legal/regulatory misclassification | High | Keep V1 wellness-only, obtain qualified legal/privacy review, document data practices | Legal gate before public launch |
+| Risk                                  | Impact | Initial mitigation                                                                                | Owner/gate                                     |
+| ------------------------------------- | ------ | ------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Users interpret guidance as diagnosis | High   | Persistent disclaimer, constrained scope, refusal/redirection tests, human-reviewed safety policy | Product + Safety review before beta            |
+| Sensitive data exposure               | High   | Data minimization, encryption, RBAC, tenant isolation, audit logs, secure deletion/export tests   | Security review before implementation approval |
+| AI saves unwanted memories            | High   | Memory off by default, explicit candidate confirmation, per-item controls, deletion audit         | Product + Privacy review                       |
+| Reminder fatigue or shame             | Medium | Quiet hours, snooze/pause, neutral language, frequency caps, opt-out                              | UX review                                      |
+| Incorrect or overconfident AI output  | High   | Grounding boundaries, uncertainty language, evaluation set, report-response control               | AI safety gate                                 |
+| Low retention/value                   | Medium | Narrow goals, fast onboarding, weekly progress feedback, interviews and beta analytics            | Product discovery                              |
+| Abuse, bots, or cost spikes           | Medium | Rate limits, quotas, anomaly monitoring, guest restrictions                                       | Engineering/security phase                     |
+| Legal/regulatory misclassification    | High   | Keep V1 wellness-only, obtain qualified legal/privacy review, document data practices             | Legal gate before public launch                |
 
 ## 14. Open decisions required before later phases
 

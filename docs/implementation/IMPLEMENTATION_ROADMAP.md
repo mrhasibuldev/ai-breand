@@ -11,6 +11,7 @@
 This roadmap defines a phased implementation plan to transform NexusAI from its current state (Phase 1 PARTIAL acceptance) into a complete independent AI technology platform with a public Model API platform. Each phase is designed to be dependency-aware, technically ordered, and achievable with clear acceptance criteria.
 
 **Phase Sequence**:
+
 - **Phase A**: Architecture and Repository Foundation
 - **Phase B**: Codebase Boundary and Infrastructure Stabilization
 - **Phase C**: Independent AI Core Stabilization
@@ -28,24 +29,28 @@ This roadmap defines a phased implementation plan to transform NexusAI from its 
 ## Phase A: Architecture and Repository Foundation
 
 ### Objective
+
 Establish a clean, modular monorepo structure with clear boundaries and documentation that accurately reflects the current implementation state.
 
 ### Prerequisites
+
 - None (starting point)
 
 ### Files/Modules Affected
+
 - Root directory structure
 - docs/ directory organization
 - README.md
 - Package boundaries (no code changes, only documentation)
 
 ### Database Migrations
+
 - None
 
 ### Implementation Tasks
 
 1. **Repository Structure Documentation**
-   - Document actual monorepo structure (apps/*, packages/*)
+   - Document actual monorepo structure (apps/_, packages/_)
    - Document package responsibilities and dependencies
    - Document dependency direction rules
    - Create `docs/development/MONOREPO_STRUCTURE.md`
@@ -76,9 +81,11 @@ Establish a clean, modular monorepo structure with clear boundaries and document
    - Create `docs/architecture/DATABASE_ARCHITECTURE.md`
 
 ### Test Requirements
+
 - None (documentation only)
 
 ### Acceptance Criteria
+
 - ✅ README accurately describes current state
 - ✅ Package boundaries documented
 - ✅ Dependency direction rules documented
@@ -87,12 +94,15 @@ Establish a clean, modular monorepo structure with clear boundaries and document
 - ✅ No code changes
 
 ### Risks
+
 - Low (documentation only)
 
 ### Rollback Strategy
+
 - Git revert of documentation changes
 
 ### Estimated Complexity
+
 - LOW
 
 ---
@@ -100,18 +110,22 @@ Establish a clean, modular monorepo structure with clear boundaries and document
 ## Phase B: Codebase Boundary and Infrastructure Stabilization
 
 ### Objective
+
 Stabilize the codebase by enforcing package boundaries, removing deprecated code, and establishing clean separation of concerns.
 
 ### Prerequisites
+
 - Phase A complete
 
 ### Files/Modules Affected
+
 - packages/ai-core/bridge/ (removed - deprecated)
 - packages/ai-core/src/bridge/ (removed - deprecated)
 - apps/api/src/routes/ (version prefix addition)
 - packages/repositories/src/ (consolidation if needed)
 
 ### Database Migrations
+
 - None
 
 ### Implementation Tasks
@@ -147,12 +161,14 @@ Stabilize the codebase by enforcing package boundaries, removing deprecated code
    - Add configuration validation
 
 ### Test Requirements
+
 - Boundary tests (dependency direction)
 - Repository interface tests
 - API versioning tests
 - Configuration validation tests
 
 ### Acceptance Criteria
+
 - ✅ Deprecated code removed
 - ✅ All routes versioned (/api/v1/*)
 - ✅ No circular dependencies
@@ -161,14 +177,17 @@ Stabilize the codebase by enforcing package boundaries, removing deprecated code
 - ✅ Configuration validation working
 
 ### Risks
+
 - Medium (route changes may break frontend)
 - Medium (removing deprecated code may have hidden dependencies)
 
 ### Rollback Strategy
+
 - Git revert
 - Keep backup of removed code in temporary branch
 
 ### Estimated Complexity
+
 - MEDIUM
 
 ---
@@ -176,18 +195,22 @@ Stabilize the codebase by enforcing package boundaries, removing deprecated code
 ## Phase C: Independent AI Core Stabilization
 
 ### Objective
+
 Stabilize the AI core by fixing architecture/config discrepancies, adding GPU support, and ensuring tokenizer compatibility.
 
 ### Prerequisites
+
 - Phase B complete
 
 ### Files/Modules Affected
+
 - packages/ai-core/neural/medium_transformer.py
 - packages/ai-core/models/production/current.json
 - packages/ai-core/ml-service/main.py
 - packages/ai-core/tokenizer/
 
 ### Database Migrations
+
 - None
 
 ### Implementation Tasks
@@ -223,12 +246,14 @@ Stabilize the AI core by fixing architecture/config discrepancies, adding GPU su
    - Document configuration options
 
 ### Test Requirements
+
 - GPU device selection tests
 - Tokenizer compatibility tests
 - Config validation tests
 - Inference parameter validation tests
 
 ### Acceptance Criteria
+
 - ✅ Architecture config discrepancy resolved
 - ✅ GPU support added (with CPU fallback)
 - ✅ Tokenizer versioning implemented
@@ -236,14 +261,17 @@ Stabilize the AI core by fixing architecture/config discrepancies, adding GPU su
 - ✅ Model configuration centralized
 
 ### Risks
+
 - Medium (config changes may affect inference)
 - Low (GPU support is additive)
 
 ### Rollback Strategy
+
 - Git revert
 - Keep previous config as backup
 
 ### Estimated Complexity
+
 - MEDIUM
 
 ---
@@ -251,17 +279,21 @@ Stabilize the AI core by fixing architecture/config discrepancies, adding GPU su
 ## Phase D: Data and Training Pipeline Improvement
 
 ### Objective
+
 Improve the training pipeline by expanding the dataset, adding experiment tracking, and improving reproducibility.
 
 ### Prerequisites
+
 - Phase C complete
 
 ### Files/Modules Affected
+
 - packages/ai-core/data/
 - packages/ai-core/training/
 - packages/ai-core/ml-service/data_endpoints.py
 
 ### Database Migrations
+
 - None (dataset metadata in JSON/files for now)
 
 ### Implementation Tasks
@@ -300,12 +332,14 @@ Improve the training pipeline by expanding the dataset, adding experiment tracki
    - Add gradient checkpointing for large models
 
 ### Test Requirements
+
 - Dataset cleaning tests
 - Dataset versioning tests
 - Training reproducibility tests
 - Experiment tracking tests
 
 ### Acceptance Criteria
+
 - ✅ Dataset expanded to 10,000+ samples
 - ✅ Dataset versioning implemented
 - ✅ Training pipeline improved
@@ -313,14 +347,17 @@ Improve the training pipeline by expanding the dataset, adding experiment tracki
 - ✅ Hardware-aware training working
 
 ### Risks
+
 - High (dataset acquisition may be difficult)
 - Medium (training pipeline changes may affect reproducibility)
 
 ### Rollback Strategy
+
 - Keep previous dataset version
 - Git revert of training pipeline changes
 
 ### Estimated Complexity
+
 - HIGH
 
 ---
@@ -328,17 +365,21 @@ Improve the training pipeline by expanding the dataset, adding experiment tracki
 ## Phase E: Model Quality and Evaluation
 
 ### Objective
+
 Improve model quality by training a larger model and implementing a comprehensive evaluation framework.
 
 ### Prerequisites
+
 - Phase D complete (expanded dataset)
 
 ### Files/Modules Affected
+
 - packages/ai-core/training/
 - packages/ai-core/models/
 - packages/ai-core/evaluation/ (new)
 
 ### Database Migrations
+
 - None
 
 ### Implementation Tasks
@@ -379,12 +420,14 @@ Improve model quality by training a larger model and implementing a comprehensiv
    - Select best model for production
 
 ### Test Requirements
+
 - Evaluation framework tests
 - Benchmark tests
 - Latency measurement tests
 - Model comparison tests
 
 ### Acceptance Criteria
+
 - ✅ Larger model trained (10M+ params)
 - ✅ Context window increased (256-512 tokens)
 - ✅ Evaluation framework complete
@@ -393,15 +436,18 @@ Improve model quality by training a larger model and implementing a comprehensiv
 - ✅ Model comparison documented
 
 ### Risks
+
 - High (training may fail or produce poor results)
 - High (may require GPU hardware)
 - Medium (evaluation metrics may be difficult to define)
 
 ### Rollback Strategy
+
 - Keep Phase 1 model as fallback
 - Git revert of evaluation changes
 
 ### Estimated Complexity
+
 - HIGH
 
 ---
@@ -409,18 +455,22 @@ Improve model quality by training a larger model and implementing a comprehensiv
 ## Phase F: Knowledge and Memory Engine
 
 ### Objective
+
 Complete the knowledge engine with chunking, embeddings, and retrieval. Verify memory consent enforcement at runtime.
 
 ### Prerequisites
+
 - Phase E complete (model quality improved)
 
 ### Files/Modules Affected
+
 - packages/ai-core/knowledge/ (new)
 - apps/api/src/routes/knowledge.ts
 - apps/api/src/memory-service.ts
 - packages/database-core/migrations/
 
 ### Database Migrations
+
 - Add embedding column to knowledge_chunks (pgvector)
 - Add retrieval indexes
 
@@ -473,6 +523,7 @@ Complete the knowledge engine with chunking, embeddings, and retrieval. Verify m
    - Add source metadata extraction
 
 ### Test Requirements
+
 - Memory consent runtime tests (all 9 scenarios)
 - Chunking tests
 - Embedding generation tests
@@ -480,6 +531,7 @@ Complete the knowledge engine with chunking, embeddings, and retrieval. Verify m
 - Ingestion tests
 
 ### Acceptance Criteria
+
 - ✅ Memory consent runtime verified (all 9 scenarios)
 - ✅ Document chunking implemented
 - ✅ Embedding generation working
@@ -488,15 +540,18 @@ Complete the knowledge engine with chunking, embeddings, and retrieval. Verify m
 - ✅ Knowledge ingestion complete
 
 ### Risks
+
 - CRITICAL (memory consent verification BLOCKED without isolated test environment)
 - Medium (embedding model selection)
 - Medium (retrieval quality)
 
 ### Rollback Strategy
+
 - Git revert
 - Database migration rollback
 
 ### Estimated Complexity
+
 - HIGH (due to memory consent blocker)
 
 ---
@@ -504,17 +559,21 @@ Complete the knowledge engine with chunking, embeddings, and retrieval. Verify m
 ## Phase G: AI Orchestration and Reasoning Framework
 
 ### Objective
+
 Implement a reasoning framework with multi-step planning, tool selection, and execution.
 
 ### Prerequisites
+
 - Phase F complete (memory consent verified, knowledge engine complete)
 
 ### Files/Modules Affected
+
 - packages/ai-orchestration/ (new)
 - apps/api/src/intelligence-engine.ts
 - apps/api/src/context-builder.ts
 
 ### Database Migrations
+
 - Add tool_execution_history table
 - Add reasoning_traces table
 
@@ -557,6 +616,7 @@ Implement a reasoning framework with multi-step planning, tool selection, and ex
    - Implement safety escalation
 
 ### Test Requirements
+
 - Orchestration service tests
 - Reasoning framework tests
 - Tool framework tests
@@ -564,6 +624,7 @@ Implement a reasoning framework with multi-step planning, tool selection, and ex
 - Safety enforcement tests
 
 ### Acceptance Criteria
+
 - ✅ AI orchestration service created
 - ✅ Reasoning framework implemented
 - ✅ Tool framework implemented
@@ -571,14 +632,17 @@ Implement a reasoning framework with multi-step planning, tool selection, and ex
 - ✅ Safety enforcement enhanced
 
 ### Risks
+
 - High (reasoning framework complexity)
 - Medium (tool execution security)
 
 ### Rollback Strategy
+
 - Git revert
 - Database migration rollback
 
 ### Estimated Complexity
+
 - HIGH
 
 ---
@@ -586,17 +650,21 @@ Implement a reasoning framework with multi-step planning, tool selection, and ex
 ## Phase H: Model Registry and Model Serving
 
 ### Objective
+
 Implement a model registry with version management, approval workflow, and dedicated serving infrastructure.
 
 ### Prerequisites
+
 - Phase G complete (orchestration stable)
 
 ### Files/Modules Affected
+
 - packages/model-serving/ (new)
 - packages/database-core/migrations/
 - packages/ai-core/ml-service/main.py
 
 ### Database Migrations
+
 - Create model_registry table
 - Create model_versions table
 - Add model lifecycle fields
@@ -638,6 +706,7 @@ Implement a model registry with version management, approval workflow, and dedic
    - Implement dependency health checks
 
 ### Test Requirements
+
 - Model registry tests
 - Approval workflow tests
 - Model serving tests
@@ -645,6 +714,7 @@ Implement a model registry with version management, approval workflow, and dedic
 - Health check tests
 
 ### Acceptance Criteria
+
 - ✅ Model registry implemented
 - ✅ Approval workflow working
 - ✅ Model serving layer created
@@ -652,14 +722,17 @@ Implement a model registry with version management, approval workflow, and dedic
 - ✅ Health checks implemented
 
 ### Risks
+
 - Medium (model registry complexity)
 - Medium (serving layer performance)
 
 ### Rollback Strategy
+
 - Git revert
 - Database migration rollback
 
 ### Estimated Complexity
+
 - MEDIUM
 
 ---
@@ -667,18 +740,22 @@ Implement a model registry with version management, approval workflow, and dedic
 ## Phase I: Public Model API Platform
 
 ### Objective
+
 Implement a public API platform with versioned routes, API key management, rate limiting, and usage tracking.
 
 ### Prerequisites
+
 - Phase H complete (model registry and serving stable)
 
 ### Files/Modules Affected
+
 - apps/api/src/routes/v1/public/ (new)
 - apps/api/src/middleware/api-key-auth.ts (new)
 - apps/api/src/middleware/rate-limit.ts (enhanced)
 - packages/database-core/migrations/
 
 ### Database Migrations
+
 - Create developer_accounts table
 - Create api_keys table
 - Create api_key_permissions table
@@ -732,6 +809,7 @@ Implement a public API platform with versioned routes, API key management, rate 
    - Implement correlation IDs
 
 ### Test Requirements
+
 - Public API route tests
 - API key management tests
 - API key authentication tests
@@ -740,6 +818,7 @@ Implement a public API platform with versioned routes, API key management, rate 
 - Error standard tests
 
 ### Acceptance Criteria
+
 - ✅ Public API routes implemented
 - ✅ API key management working
 - ✅ API key authentication working
@@ -748,15 +827,18 @@ Implement a public API platform with versioned routes, API key management, rate 
 - ✅ Standard error responses implemented
 
 ### Risks
+
 - High (API security)
 - Medium (rate limiting performance)
 - Medium (usage tracking scalability)
 
 ### Rollback Strategy
+
 - Git revert
 - Database migration rollback
 
 ### Estimated Complexity
+
 - HIGH
 
 ---
@@ -764,16 +846,20 @@ Implement a public API platform with versioned routes, API key management, rate 
 ## Phase J: Developer Dashboard and Documentation
 
 ### Objective
+
 Implement a developer dashboard with account management, API key UI, usage analytics, and API documentation.
 
 ### Prerequisites
+
 - Phase I complete (public API platform working)
 
 ### Files/Modules Affected
+
 - apps/developer-dashboard/ (new)
 - docs/api/ (new)
 
 ### Database Migrations
+
 - None (uses existing developer tables)
 
 ### Implementation Tasks
@@ -820,12 +906,14 @@ Implement a developer dashboard with account management, API key UI, usage analy
    - Create integration guides
 
 ### Test Requirements
+
 - Developer dashboard tests
 - API key UI tests
 - Usage analytics tests
 - API documentation tests
 
 ### Acceptance Criteria
+
 - ✅ Developer dashboard created
 - ✅ API key management UI working
 - ✅ Usage analytics working
@@ -834,13 +922,16 @@ Implement a developer dashboard with account management, API key UI, usage analy
 - ✅ Integration examples provided
 
 ### Risks
+
 - Medium (dashboard complexity)
 - Low (documentation)
 
 ### Rollback Strategy
+
 - Git revert
 
 ### Estimated Complexity
+
 - MEDIUM
 
 ---
@@ -848,17 +939,21 @@ Implement a developer dashboard with account management, API key UI, usage analy
 ## Phase K: Security, Performance, and Production Readiness
 
 ### Objective
+
 Implement security hardening, performance optimization, monitoring, and production deployment readiness.
 
 ### Prerequisites
+
 - Phase J complete (developer platform working)
 
 ### Files/Modules Affected
+
 - apps/api/src/
 - packages/observability/
 - infrastructure/ (new)
 
 ### Database Migrations
+
 - Create audit_logs table
 - Add security-related indexes
 
@@ -913,6 +1008,7 @@ Implement security hardening, performance optimization, monitoring, and producti
    - Create incident response procedures
 
 ### Test Requirements
+
 - Security tests
 - Performance tests
 - Load tests
@@ -920,6 +1016,7 @@ Implement security hardening, performance optimization, monitoring, and producti
 - Deployment tests
 
 ### Acceptance Criteria
+
 - ✅ Security hardening complete
 - ✅ Performance optimized
 - ✅ Monitoring and observability working
@@ -928,16 +1025,19 @@ Implement security hardening, performance optimization, monitoring, and producti
 - ✅ Operations documentation complete
 
 ### Risks
+
 - High (security vulnerabilities)
 - Medium (performance bottlenecks)
 - Medium (monitoring complexity)
 
 ### Rollback Strategy
+
 - Git revert
 - Database migration rollback
 - Infrastructure rollback
 
 ### Estimated Complexity
+
 - HIGH
 
 ---
@@ -971,6 +1071,7 @@ Phase K (Production Readiness)
 **Critical Path**: A → B → C → D → E → F → G → H → I → J → K
 
 **Parallel Opportunities**:
+
 - None (sequential dependency chain is intentional)
 
 ---
@@ -979,45 +1080,46 @@ Phase K (Production Readiness)
 
 **Note**: These are rough estimates for planning purposes only. Actual timelines will depend on resource availability, complexity, and unforeseen issues.
 
-| Phase | Estimated Effort | Dependencies |
-|-------|-----------------|-------------|
-| Phase A | 1-2 weeks | None |
-| Phase B | 2-3 weeks | Phase A |
-| Phase C | 2-3 weeks | Phase B |
-| Phase D | 4-6 weeks | Phase C |
-| Phase E | 6-8 weeks | Phase D |
-| Phase F | 4-6 weeks | Phase E |
-| Phase G | 4-6 weeks | Phase F |
-| Phase H | 3-4 weeks | Phase G |
-| Phase I | 4-6 weeks | Phase H |
-| Phase J | 3-4 weeks | Phase I |
-| Phase K | 4-6 weeks | Phase J |
-| **TOTAL** | **37-54 weeks** | **~9-13 months** |
+| Phase     | Estimated Effort | Dependencies     |
+| --------- | ---------------- | ---------------- |
+| Phase A   | 1-2 weeks        | None             |
+| Phase B   | 2-3 weeks        | Phase A          |
+| Phase C   | 2-3 weeks        | Phase B          |
+| Phase D   | 4-6 weeks        | Phase C          |
+| Phase E   | 6-8 weeks        | Phase D          |
+| Phase F   | 4-6 weeks        | Phase E          |
+| Phase G   | 4-6 weeks        | Phase F          |
+| Phase H   | 3-4 weeks        | Phase G          |
+| Phase I   | 4-6 weeks        | Phase H          |
+| Phase J   | 3-4 weeks        | Phase I          |
+| Phase K   | 4-6 weeks        | Phase J          |
+| **TOTAL** | **37-54 weeks**  | **~9-13 months** |
 
 ---
 
 ## Risk Summary
 
-| Phase | High Risk | Medium Risk | Low Risk |
-|-------|-----------|-------------|----------|
-| Phase A | 0 | 0 | 0 |
-| Phase B | 0 | 2 | 0 |
-| Phase C | 0 | 1 | 1 |
-| Phase D | 1 | 1 | 0 |
-| Phase E | 2 | 1 | 0 |
-| Phase F | 1 | 2 | 0 |
-| Phase G | 1 | 1 | 0 |
-| Phase H | 0 | 2 | 0 |
-| Phase I | 1 | 2 | 0 |
-| Phase J | 0 | 1 | 0 |
-| Phase K | 1 | 2 | 0 |
-| **TOTAL** | **7** | **15** | **1** |
+| Phase     | High Risk | Medium Risk | Low Risk |
+| --------- | --------- | ----------- | -------- |
+| Phase A   | 0         | 0           | 0        |
+| Phase B   | 0         | 2           | 0        |
+| Phase C   | 0         | 1           | 1        |
+| Phase D   | 1         | 1           | 0        |
+| Phase E   | 2         | 1           | 0        |
+| Phase F   | 1         | 2           | 0        |
+| Phase G   | 1         | 1           | 0        |
+| Phase H   | 0         | 2           | 0        |
+| Phase I   | 1         | 2           | 0        |
+| Phase J   | 0         | 1           | 0        |
+| Phase K   | 1         | 2           | 0        |
+| **TOTAL** | **7**     | **15**      | **1**    |
 
 ---
 
 ## Founder Decisions Required
 
 ### Before Phase D (Data and Training)
+
 1. **Dataset Acquisition Strategy**
    - How to acquire 10,000+ samples?
    - Data sources?
@@ -1030,6 +1132,7 @@ Phase K (Production Readiness)
    - Budget for training?
 
 ### Before Phase I (Public API)
+
 3. **API Pricing Strategy**
    - Free tier limits?
    - Paid tiers?
@@ -1042,6 +1145,7 @@ Phase K (Production Readiness)
    - KYC requirements?
 
 ### Before Phase K (Production)
+
 5. **Deployment Strategy**
    - Cloud provider?
    - Region selection?

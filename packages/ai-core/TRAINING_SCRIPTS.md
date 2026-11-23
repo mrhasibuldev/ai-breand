@@ -16,6 +16,7 @@ This document describes the training scripts in the NexusAI ai-core package.
 **Output**: Training checkpoints in `models/checkpoints_medium/`
 
 **Usage**:
+
 ```bash
 cd packages/ai-core
 python train_medium_model.py
@@ -47,6 +48,7 @@ python train_medium_model.py
 
 **Location**: `packages/ai-core/training/`  
 **Contents**:
+
 - `__init__.py` - Module initialization
 - `checkpoint.py` - Checkpoint saving/loading utilities
 - `dataset.py` - Dataset classes (TextDataset, load_json_dataset)
@@ -84,11 +86,11 @@ Before running any training script:
 
 ## Training Script Inventory
 
-| Script | Model | Status | Data | Checkpoint |
-|--------|-------|--------|------|------------|
-| train_medium_model.py | MediumTransformer | CANONICAL | v1.0_cleaned (19 samples) | checkpoints_medium/final_model.pt |
-| train_with_v2.py | MediumTransformer | EXPERIMENTAL | train_v2.json (502 conv) | Not verified |
-| retrain_model.py | SmallTransformer | LEGACY | train_final.json | checkpoints/ |
+| Script                | Model             | Status       | Data                      | Checkpoint                        |
+| --------------------- | ----------------- | ------------ | ------------------------- | --------------------------------- |
+| train_medium_model.py | MediumTransformer | CANONICAL    | v1.0_cleaned (19 samples) | checkpoints_medium/final_model.pt |
+| train_with_v2.py      | MediumTransformer | EXPERIMENTAL | train_v2.json (502 conv)  | Not verified                      |
+| retrain_model.py      | SmallTransformer  | LEGACY       | train_final.json          | checkpoints/                      |
 
 ---
 

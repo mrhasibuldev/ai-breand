@@ -1,4 +1,5 @@
 # NEXUSAI - PHASE 2: SQL VERIFICATION REPORT
+
 **Date:** 2026-10-15
 **Status:** SQL FILES VERIFIED - READY FOR EXECUTION
 
@@ -40,6 +41,7 @@ All SQL files have been inspected and verified. No duplicates, no conflicts, no 
 ### Individual Migrations (13 files)
 
 **Status:** Included in COMPLETE_SCHEMA.sql
+
 - 001_bootstrap.sql - Included
 - 002_core_identity.sql - Included
 - 003_user_profiles.sql - Included
@@ -58,16 +60,19 @@ All SQL files have been inspected and verified. No duplicates, no conflicts, no 
 ## VERIFICATION RESULTS
 
 ### ✅ NO DUPLICATE TABLES
+
 - COMPLETE_SCHEMA.sql uses CREATE TABLE IF NOT EXISTS
 - Individual migrations use CREATE TABLE IF NOT EXISTS
 - No duplicate table definitions found
 
 ### ✅ NO DUPLICATE POLICIES
+
 - RLS_POLICIES.sql uses DROP POLICY IF EXISTS before CREATE
 - STORAGE-SETUP.sql uses DROP POLICY IF EXISTS before CREATE
 - No duplicate policy conflicts
 
 ### ✅ NO MISSING COLUMNS
+
 - user_profiles table includes:
   - id ✅
   - account_id ✅
@@ -81,28 +86,33 @@ All SQL files have been inspected and verified. No duplicates, no conflicts, no 
   - deleted_at ✅
 
 ### ✅ CORRECT SCHEMA NAMES
+
 - All tables use `nexus` schema
 - All RLS policies reference `nexus` schema
 - No incorrect schema references
 
 ### ✅ CORRECT RLS REFERENCES
+
 - All policies use `auth.uid()` for ownership
 - All policies scoped to `TO authenticated`
 - No unrestricted `USING (true)` policies
 
 ### ✅ CORRECT STORAGE POLICY REFERENCES
+
 - Storage policies reference correct bucket names:
   - `avatars` ✅
   - `g-media` ✅
 - No incorrect bucket names
 
 ### ✅ NO DESTRUCTIVE SQL
+
 - No DROP TABLE statements
 - No TRUNCATE statements
 - No DELETE FROM without WHERE
 - All operations use IF NOT EXISTS or IF EXISTS
 
 ### ✅ NO CONFLICTING MIGRATIONS
+
 - Migration list in COMPLETE_SCHEMA.sql is consistent
 - No circular dependencies
 - No conflicting table definitions
@@ -112,7 +122,9 @@ All SQL files have been inspected and verified. No duplicates, no conflicts, no 
 ## PROFILE STRUCTURE VERIFICATION
 
 ### Expected by Application Code
+
 From `apps/web/lib/profile-service.ts`:
+
 ```typescript
 export interface UserProfile {
   id: string;
@@ -125,7 +137,9 @@ export interface UserProfile {
 ```
 
 ### Defined in Database Schema
+
 From `COMPLETE_SCHEMA.sql` line 93-108:
+
 ```sql
 CREATE TABLE IF NOT EXISTS nexus.user_profiles (
     id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -143,6 +157,7 @@ CREATE TABLE IF NOT EXISTS nexus.user_profiles (
 ```
 
 ### Verification Result: ✅ MATCH
+
 - All required fields present
 - Types compatible
 - avatar_storage_path included
@@ -155,13 +170,15 @@ CREATE TABLE IF NOT EXISTS nexus.user_profiles (
 ### Code References
 
 **From `apps/web/lib/avatar-service.ts`:**
+
 ```typescript
 const { data, error } = await supabaseStorage.storage
-  .from('avatars')  // ✅ CORRECT NAME
+  .from('avatars') // ✅ CORRECT NAME
   .upload(filePath, file);
 ```
 
 **From codebase search:**
+
 - No references to `avatar`
 - No references to `profile-images`
 - No references to `user-avatars`
@@ -170,11 +187,13 @@ const { data, error } = await supabaseStorage.storage
 ### G-Media Bucket
 
 **From `011_create_g_media_table.sql`:**
+
 - Table: `nexus.g_media`
 - Storage path: stored in `storage_path` column
 - Expected bucket: `g-media` ✅
 
 ### Verification Result: ✅ CORRECT
+
 - Bucket names match code expectations
 - No duplicate or similar bucket names
 - Architecture is consistent
@@ -184,10 +203,12 @@ const { data, error } = await supabaseStorage.storage
 ## SAFE EXECUTION ORDER
 
 ### Step 1: Apply Database Schema (1 minute)
+
 **File:** `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 **Location:** Supabase SQL Editor
 **Safe to rerun:** ✅ YES
 **Creates:**
+
 - nexus schema
 - 11 tables:
   - accounts
@@ -204,11 +225,13 @@ const { data, error } = await supabaseStorage.storage
   - schema_migrations
 
 ### Step 2: Apply Database RLS Policies (30 seconds)
+
 **File:** `packages/database-core/migrations/RLS_POLICIES.sql`
 **Location:** Supabase SQL Editor
 **Prerequisite:** COMPLETE_SCHEMA.sql must be applied first
 **Safe to rerun:** ✅ YES
 **Creates:**
+
 - 28 RLS policies for 7 tables:
   - user_profiles: 3 policies (SELECT, INSERT, UPDATE)
   - conversations: 4 policies (SELECT, INSERT, UPDATE, DELETE)
@@ -219,9 +242,11 @@ const { data, error } = await supabaseStorage.storage
   - notification_preferences: 3 policies (SELECT, INSERT, UPDATE)
 
 ### Step 3: Create Storage Buckets (5 minutes)
+
 **Location:** Supabase Dashboard > Storage
 **Action:** Manual (cannot be done via SQL)
 **Buckets to create:**
+
 1. **avatars**
    - Public: No
    - File size limit: 5MB
@@ -229,14 +254,16 @@ const { data, error } = await supabaseStorage.storage
 2. **g-media**
    - Public: No
    - File size limit: 100MB
-   - Allowed MIME types: image/*, video/*, audio/*, application/pdf
+   - Allowed MIME types: image/_, video/_, audio/*, application/pdf
 
 ### Step 4: Apply Storage Policies (30 seconds)
+
 **File:** `docs/STORAGE-SETUP.sql`
 **Location:** Supabase SQL Editor
 **Prerequisite:** Buckets must be created first (Step 3)
 **Safe to rerun:** ✅ YES
 **Creates:**
+
 - 16 Storage policies:
   - avatars: 4 policies (INSERT, SELECT, UPDATE, DELETE)
   - g-media: 4 policies (INSERT, SELECT, UPDATE, DELETE)
@@ -246,18 +273,21 @@ const { data, error } = await supabaseStorage.storage
 ## IMPORTANT NOTES
 
 ### Migration 010_add_avatar_storage_path.sql
+
 **Status:** ✅ REDUNDANT
 **Reason:** Column already included in COMPLETE_SCHEMA.sql (line 97)
 **Action:** No need to run separately
 **Impact:** None
 
 ### Individual Migrations (001-009)
+
 **Status:** ✅ INCLUDED
 **Reason:** All tables from these migrations are in COMPLETE_SCHEMA.sql
 **Action:** No need to run separately
 **Impact:** None
 
 ### G-Media Table (011, 012)
+
 **Status:** ✅ INCLUDED
 **Reason:** Migration IDs in COMPLETE_SCHEMA.sql list (lines 329-330)
 **Action:** Table and RLS will be created by COMPLETE_SCHEMA.sql
@@ -268,6 +298,7 @@ const { data, error } = await supabaseStorage.storage
 ## VERIFICATION QUERIES
 
 ### After Step 1 (COMPLETE_SCHEMA.sql)
+
 ```sql
 -- Verify nexus schema exists
 SELECT schema_name FROM information_schema.schemata WHERE schema_name = 'nexus';
@@ -276,30 +307,31 @@ SELECT schema_name FROM information_schema.schemata WHERE schema_name = 'nexus';
 SELECT table_name FROM information_schema.tables WHERE table_schema = 'nexus' ORDER BY table_name;
 
 -- Expected: 11 tables
--- accounts, auth_sessions, user_profiles, conversations, messages, 
--- consent_records, memory_records, notification_preferences, 
+-- accounts, auth_sessions, user_profiles, conversations, messages,
+-- consent_records, memory_records, notification_preferences,
 -- library_items, file_metadata, g_media, schema_migrations
 
 -- Verify avatar_storage_path column exists
-SELECT column_name, data_type 
-FROM information_schema.columns 
-WHERE table_schema = 'nexus' 
-AND table_name = 'user_profiles' 
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'nexus'
+AND table_name = 'user_profiles'
 AND column_name = 'avatar_storage_path';
 ```
 
 ### After Step 2 (RLS_POLICIES.sql)
+
 ```sql
 -- Verify RLS enabled
-SELECT tablename, rowsecurity 
-FROM pg_tables 
+SELECT tablename, rowsecurity
+FROM pg_tables
 WHERE schemaname = 'nexus';
 
 -- Expected: rowsecurity = true for user data tables
 
 -- Verify policies exist
-SELECT schemaname, tablename, policyname, cmd 
-FROM pg_policies 
+SELECT schemaname, tablename, policyname, cmd
+FROM pg_policies
 WHERE schemaname = 'nexus'
 ORDER BY tablename, policyname;
 
@@ -307,20 +339,22 @@ ORDER BY tablename, policyname;
 ```
 
 ### After Step 3 (Storage Buckets)
+
 ```sql
 -- Verify buckets exist
-SELECT name, public, file_size_limit 
-FROM storage.buckets 
+SELECT name, public, file_size_limit
+FROM storage.buckets
 WHERE name IN ('avatars', 'g-media');
 
 -- Expected: 2 buckets
 ```
 
 ### After Step 4 (STORAGE-SETUP.sql)
+
 ```sql
 -- Verify Storage policies exist
-SELECT bucket_id, policyname, allowed_operation 
-FROM storage.policies 
+SELECT bucket_id, policyname, allowed_operation
+FROM storage.policies
 WHERE bucket_id IN ('avatars', 'g-media')
 ORDER BY bucket_id, policyname;
 
@@ -332,6 +366,7 @@ ORDER BY bucket_id, policyname;
 ## SUPABASE ARCHITECTURE CONFIRMATION
 
 ### ✅ Database
+
 - Provider: Supabase PostgreSQL
 - Schema: nexus
 - Tables: 11
@@ -339,18 +374,21 @@ ORDER BY bucket_id, policyname;
 - No separate PostgreSQL server needed
 
 ### ✅ Authentication
+
 - Provider: Supabase Auth
 - Integration: auth.uid() mapping
 - No NextAuth
 - No separate auth provider
 
 ### ✅ Storage
+
 - Provider: Supabase Storage
 - Buckets: avatars, g-media
 - Policies: 16 Storage policies
 - No S3 or other storage
 
 ### ✅ RLS
+
 - Database RLS: 28 policies
 - Storage RLS: 16 policies
 - Ownership: auth.uid()
@@ -361,6 +399,7 @@ ORDER BY bucket_id, policyname;
 ## CONCLUSION
 
 ### SQL Files: ✅ VERIFIED
+
 - No duplicates
 - No conflicts
 - No destructive operations
@@ -369,18 +408,21 @@ ORDER BY bucket_id, policyname;
 - Correct bucket names
 
 ### Schema: ✅ CORRECT
+
 - Profile structure matches code expectations
 - avatar_storage_path included
 - g_media table included
 - All required columns present
 
 ### Architecture: ✅ SUPABASE-BASED
+
 - Database: Supabase PostgreSQL
 - Auth: Supabase Auth
 - Storage: Supabase Storage
 - RLS: Supabase RLS
 
 ### Ready for Execution: ✅ YES
+
 - Safe execution order defined
 - Verification queries provided
 - No manual changes needed to SQL files

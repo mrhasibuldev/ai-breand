@@ -17,7 +17,13 @@ const MAX_DATASET_SIZE = 100 * 1024 * 1024; // 100MB
 
 // Allowed file types
 const ALLOWED_AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const ALLOWED_DATASET_TYPES = ['application/json', 'application/jsonl', 'text/csv', 'application/parquet', 'text/plain'];
+const ALLOWED_DATASET_TYPES = [
+  'application/json',
+  'application/jsonl',
+  'text/csv',
+  'application/parquet',
+  'text/plain',
+];
 
 /**
  * Register storage routes
@@ -82,7 +88,9 @@ export async function storageRoutes(fastify: FastifyInstance) {
 
       // Validate file type
       if (!ALLOWED_AVATAR_TYPES.includes(data.mimetype)) {
-        return reply.status(400).send({ error: 'Invalid file type. Allowed: JPEG, PNG, WebP, GIF' });
+        return reply
+          .status(400)
+          .send({ error: 'Invalid file type. Allowed: JPEG, PNG, WebP, GIF' });
       }
 
       // Validate file size
@@ -101,7 +109,12 @@ export async function storageRoutes(fastify: FastifyInstance) {
       }
 
       // Upload to storage
-      const result = await storageService.uploadAvatar(userId, buffer, data.mimetype, fileExtension);
+      const result = await storageService.uploadAvatar(
+        userId,
+        buffer,
+        data.mimetype,
+        fileExtension,
+      );
 
       console.log('[Storage] Avatar upload completed:');
       console.log('[Storage] - Key:', result.key);
@@ -115,7 +128,7 @@ export async function storageRoutes(fastify: FastifyInstance) {
             `UPDATE nexus.user_profiles
              SET avatar_storage_path = $1
              WHERE account_id = $2`,
-            [result.key, userId]
+            [result.key, userId],
           );
           console.log('[Storage] Avatar storage path updated in user profile:', result.key);
         } catch (dbError) {
@@ -155,107 +168,118 @@ export async function storageRoutes(fastify: FastifyInstance) {
    * GET /api/storage/avatar/:userId/:timestamp
    * Requires authentication (private avatar access)
    */
-  fastify.get('/api/storage/avatar/:userId/:timestamp', { preHandler: authMiddleware }, async (request, reply) => {
-    if (!storageService) {
-      return reply.status(503).send({ error: 'Storage service not available' });
-    }
+  fastify.get(
+    '/api/storage/avatar/:userId/:timestamp',
+    { preHandler: authMiddleware },
+    async (request, reply) => {
+      if (!storageService) {
+        return reply.status(503).send({ error: 'Storage service not available' });
+      }
 
-    const requestUserId = request.accountId;
-    const { userId, timestamp } = request.params as { userId: string; timestamp: string };
+      const requestUserId = request.accountId;
+      const { userId, timestamp } = request.params as { userId: string; timestamp: string };
 
-    if (!requestUserId) {
-      return reply.status(401).send({ error: 'Authentication required' });
-    }
+      if (!requestUserId) {
+        return reply.status(401).send({ error: 'Authentication required' });
+      }
 
-    // Users can retrieve their own avatars
-    if (requestUserId !== userId) {
-      return reply.status(403).send({ error: 'Forbidden' });
-    }
+      // Users can retrieve their own avatars
+      if (requestUserId !== userId) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
 
-    try {
-      // Determine file extension from query or default to jpg
-      const ext = (request.query as { ext?: string }).ext || 'jpg';
+      try {
+        // Determine file extension from query or default to jpg
+        const ext = (request.query as { ext?: string }).ext || 'jpg';
 
-      // Log the download attempt
-      const expectedKey = `avatars/${userId}/${timestamp}.${ext}`;
-      console.log('[Storage] Avatar download requested:');
-      console.log('[Storage] - User ID:', userId);
-      console.log('[Storage] - Timestamp:', timestamp);
-      console.log('[Storage] - Extension:', ext);
-      console.log('[Storage] - Expected key:', expectedKey);
+        // Log the download attempt
+        const expectedKey = `avatars/${userId}/${timestamp}.${ext}`;
+        console.log('[Storage] Avatar download requested:');
+        console.log('[Storage] - User ID:', userId);
+        console.log('[Storage] - Timestamp:', timestamp);
+        console.log('[Storage] - Extension:', ext);
+        console.log('[Storage] - Expected key:', expectedKey);
 
-      const buffer = await storageService.downloadAvatar(userId, parseInt(timestamp), ext);
+        const buffer = await storageService.downloadAvatar(userId, parseInt(timestamp), ext);
 
-      console.log('[Storage] Avatar download successful for key:', expectedKey);
+        console.log('[Storage] Avatar download successful for key:', expectedKey);
 
-      // Set correct content type based on file extension
-      const contentTypeMap: Record<string, string> = {
-        'jpg': 'image/jpeg',
-        'jpeg': 'image/jpeg',
-        'png': 'image/png',
-        'webp': 'image/webp',
-        'gif': 'image/gif',
-      };
-      reply.type(contentTypeMap[ext.toLowerCase()] || 'image/jpeg');
-      return reply.send(buffer);
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error('[Storage] Avatar download failed:', errorMessage);
-      const ext = (request.query as { ext?: string }).ext || 'jpg';
-      console.error(`[Storage] Requested key: avatars/${userId}/${timestamp}.${ext}`);
-      return reply.status(404).send({ error: 'Avatar not found' });
-    }
-  });
+        // Set correct content type based on file extension
+        const contentTypeMap: Record<string, string> = {
+          jpg: 'image/jpeg',
+          jpeg: 'image/jpeg',
+          png: 'image/png',
+          webp: 'image/webp',
+          gif: 'image/gif',
+        };
+        reply.type(contentTypeMap[ext.toLowerCase()] || 'image/jpeg');
+        // Avatar URLs are content-addressed (timestamp in path) and auth-scoped.
+        // Cache privately so repeat views don't re-download through auth+storage.
+        reply.header('Cache-Control', 'private, max-age=86400, immutable');
+        return reply.send(buffer);
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('[Storage] Avatar download failed:', errorMessage);
+        const ext = (request.query as { ext?: string }).ext || 'jpg';
+        console.error(`[Storage] Requested key: avatars/${userId}/${timestamp}.${ext}`);
+        return reply.status(404).send({ error: 'Avatar not found' });
+      }
+    },
+  );
 
   /**
    * Delete avatar
    * DELETE /api/storage/avatar/:userId/:timestamp
    * Requires authentication
    */
-  fastify.delete('/api/storage/avatar/:userId/:timestamp', { preHandler: authMiddleware }, async (request, reply) => {
-    if (!storageService) {
-      return reply.status(503).send({ error: 'Storage service not available' });
-    }
-
-    const requestUserId = request.accountId;
-    const { userId, timestamp } = request.params as { userId: string; timestamp: string };
-
-    if (!requestUserId) {
-      return reply.status(401).send({ error: 'Authentication required' });
-    }
-
-    // User can only delete their own avatars
-    if (requestUserId !== userId) {
-      return reply.status(403).send({ error: 'Forbidden' });
-    }
-
-    try {
-      const ext = (request.query as { ext?: string }).ext || 'jpg';
-      await storageService.deleteAvatar(userId, parseInt(timestamp), ext);
-
-      // Clear avatar storage path from user profile
-      if (db) {
-        try {
-          await db.query(
-            `UPDATE nexus.user_profiles
-             SET avatar_storage_path = NULL
-             WHERE account_id = $1`,
-            [userId]
-          );
-          console.log('[Storage] Avatar storage path cleared from user profile');
-        } catch (dbError) {
-          console.error('[Storage] Failed to clear avatar storage path:', dbError);
-          // Continue even if database update fails (storage deletion succeeded)
-        }
+  fastify.delete(
+    '/api/storage/avatar/:userId/:timestamp',
+    { preHandler: authMiddleware },
+    async (request, reply) => {
+      if (!storageService) {
+        return reply.status(503).send({ error: 'Storage service not available' });
       }
 
-      return { success: true };
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error('Avatar deletion failed:', errorMessage);
-      return reply.status(500).send({ error: 'Avatar deletion failed' });
-    }
-  });
+      const requestUserId = request.accountId;
+      const { userId, timestamp } = request.params as { userId: string; timestamp: string };
+
+      if (!requestUserId) {
+        return reply.status(401).send({ error: 'Authentication required' });
+      }
+
+      // User can only delete their own avatars
+      if (requestUserId !== userId) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      try {
+        const ext = (request.query as { ext?: string }).ext || 'jpg';
+        await storageService.deleteAvatar(userId, parseInt(timestamp), ext);
+
+        // Clear avatar storage path from user profile
+        if (db) {
+          try {
+            await db.query(
+              `UPDATE nexus.user_profiles
+             SET avatar_storage_path = NULL
+             WHERE account_id = $1`,
+              [userId],
+            );
+            console.log('[Storage] Avatar storage path cleared from user profile');
+          } catch (dbError) {
+            console.error('[Storage] Failed to clear avatar storage path:', dbError);
+            // Continue even if database update fails (storage deletion succeeded)
+          }
+        }
+
+        return { success: true };
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('Avatar deletion failed:', errorMessage);
+        return reply.status(500).send({ error: 'Avatar deletion failed' });
+      }
+    },
+  );
 
   /**
    * Upload dataset
@@ -291,12 +315,16 @@ export async function storageRoutes(fastify: FastifyInstance) {
       const taskType = query.taskType;
 
       if (!datasetId || !version) {
-        return reply.status(400).send({ error: 'Missing required query parameters: datasetId, version' });
+        return reply
+          .status(400)
+          .send({ error: 'Missing required query parameters: datasetId, version' });
       }
 
       // Validate file format
       if (!DatasetStorageService.validateDatasetFileFormat(fileFormat)) {
-        return reply.status(400).send({ error: 'Invalid file format. Allowed: json, jsonl, csv, parquet, txt' });
+        return reply
+          .status(400)
+          .send({ error: 'Invalid file format. Allowed: json, jsonl, csv, parquet, txt' });
       }
 
       // Validate file type
@@ -360,8 +388,8 @@ export async function storageRoutes(fastify: FastifyInstance) {
               'private',
               'valid',
               'pending_review',
-              false
-            ]
+              false,
+            ],
           );
           console.log('[Storage] Dataset registered in database:', datasetId);
         } catch (dbError) {
@@ -387,84 +415,101 @@ export async function storageRoutes(fastify: FastifyInstance) {
    * Download dataset
    * GET /api/storage/dataset/:datasetId/:version
    */
-  fastify.get('/api/storage/dataset/:datasetId/:version', { preHandler: authMiddleware }, async (request, reply) => {
-    if (!storageService) {
-      return reply.status(503).send({ error: 'Storage service not available' });
-    }
+  fastify.get(
+    '/api/storage/dataset/:datasetId/:version',
+    { preHandler: authMiddleware },
+    async (request, reply) => {
+      if (!storageService) {
+        return reply.status(503).send({ error: 'Storage service not available' });
+      }
 
-    const userId = request.accountId;
-    if (!userId) {
-      return reply.status(401).send({ error: 'Authentication required' });
-    }
+      const userId = request.accountId;
+      if (!userId) {
+        return reply.status(401).send({ error: 'Authentication required' });
+      }
 
-    const { datasetId, version } = request.params as { datasetId: string; version: string };
-    const fileFormat = (request.query as { format?: string }).format || 'json';
+      const { datasetId, version } = request.params as { datasetId: string; version: string };
+      const fileFormat = (request.query as { format?: string }).format || 'json';
 
-    try {
-      const buffer = await storageService.downloadDataset(userId, datasetId, version, fileFormat);
+      try {
+        const buffer = await storageService.downloadDataset(userId, datasetId, version, fileFormat);
 
-      reply.type('application/json');
-      return reply.send(buffer);
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error('Dataset download failed:', errorMessage);
-      return reply.status(404).send({ error: 'Dataset not found' });
-    }
-  });
+        reply.type('application/json');
+        return reply.send(buffer);
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('Dataset download failed:', errorMessage);
+        return reply.status(404).send({ error: 'Dataset not found' });
+      }
+    },
+  );
 
   /**
    * Get dataset metadata
    * GET /api/storage/dataset/:datasetId/:version/metadata
    */
-  fastify.get('/api/storage/dataset/:datasetId/:version/metadata', { preHandler: authMiddleware }, async (request, reply) => {
-    if (!storageService) {
-      return reply.status(503).send({ error: 'Storage service not available' });
-    }
+  fastify.get(
+    '/api/storage/dataset/:datasetId/:version/metadata',
+    { preHandler: authMiddleware },
+    async (request, reply) => {
+      if (!storageService) {
+        return reply.status(503).send({ error: 'Storage service not available' });
+      }
 
-    const userId = request.accountId;
-    if (!userId) {
-      return reply.status(401).send({ error: 'Authentication required' });
-    }
+      const userId = request.accountId;
+      if (!userId) {
+        return reply.status(401).send({ error: 'Authentication required' });
+      }
 
-    const { datasetId, version } = request.params as { datasetId: string; version: string };
-    const fileFormat = (request.query as { format?: string }).format || 'json';
+      const { datasetId, version } = request.params as { datasetId: string; version: string };
+      const fileFormat = (request.query as { format?: string }).format || 'json';
 
-    try {
-      const metadata = await storageService.getDatasetMetadata(userId, datasetId, version, fileFormat);
-      return metadata;
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error('Dataset metadata retrieval failed:', errorMessage);
-      return reply.status(404).send({ error: 'Dataset not found' });
-    }
-  });
+      try {
+        const metadata = await storageService.getDatasetMetadata(
+          userId,
+          datasetId,
+          version,
+          fileFormat,
+        );
+        return metadata;
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('Dataset metadata retrieval failed:', errorMessage);
+        return reply.status(404).send({ error: 'Dataset not found' });
+      }
+    },
+  );
 
   /**
    * Delete dataset
    * DELETE /api/storage/dataset/:datasetId/:version
    * Requires authentication
    */
-  fastify.delete('/api/storage/dataset/:datasetId/:version', { preHandler: authMiddleware }, async (request, reply) => {
-    if (!storageService) {
-      return reply.status(503).send({ error: 'Storage service not available' });
-    }
+  fastify.delete(
+    '/api/storage/dataset/:datasetId/:version',
+    { preHandler: authMiddleware },
+    async (request, reply) => {
+      if (!storageService) {
+        return reply.status(503).send({ error: 'Storage service not available' });
+      }
 
-    const userId = request.accountId;
+      const userId = request.accountId;
 
-    if (!userId) {
-      return reply.status(401).send({ error: 'Authentication required' });
-    }
+      if (!userId) {
+        return reply.status(401).send({ error: 'Authentication required' });
+      }
 
-    const { datasetId, version } = request.params as { datasetId: string; version: string };
-    const fileFormat = (request.query as { format?: string }).format || 'json';
+      const { datasetId, version } = request.params as { datasetId: string; version: string };
+      const fileFormat = (request.query as { format?: string }).format || 'json';
 
-    try {
-      await storageService.deleteDataset(userId, datasetId, version, fileFormat);
-      return { success: true };
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error('Dataset deletion failed:', errorMessage);
-      return reply.status(500).send({ error: 'Dataset deletion failed' });
-    }
-  });
+      try {
+        await storageService.deleteDataset(userId, datasetId, version, fileFormat);
+        return { success: true };
+      } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('Dataset deletion failed:', errorMessage);
+        return reply.status(500).send({ error: 'Dataset deletion failed' });
+      }
+    },
+  );
 }

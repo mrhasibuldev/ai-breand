@@ -31,11 +31,13 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 ### TypeScript Configuration
 
 **File:** `packages/ai-core/tsconfig.json`
+
 - **Change:** Added `"bridge/**/*.ts"` to include array
 - **Reason:** Bridge files were excluded from TypeScript compilation
 - **Impact:** Bridge module now compiles with the package
 
 **File:** `packages/ai-core/src/index.ts`
+
 - **Change:** Added type alias for ModelStatus to resolve duplicate export conflict
 - **Reason:** Both core/types and bridge/types exported ModelStatus
 - **Impact:** Eliminates ambiguous export error
@@ -43,24 +45,28 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 ### New Orchestrator Files
 
 **File:** `packages/ai-core/orchestrator/intent-types.ts` (NEW)
+
 - **Responsibility:** Type definitions for intent classification and routing
 - **Exports:** IntentType, IntentResult, ResponseSource, ProcessingStage, DiagnosticEvent
 - **Lines:** 44
 
 **File:** `packages/ai-core/orchestrator/intent-classifier.ts` (NEW)
+
 - **Responsibility:** Deterministic intent classification
 - **Exports:** IntentClassifier class, intentClassifier singleton
 - **Intents Supported:** GREETING, FAREWELL, IDENTITY_QUESTION, PERSONAL_FACT_STATEMENT, PERSONAL_FACT_QUESTION, GENERAL_QUESTION, UNKNOWN
 - **Lines:** 138
 
 **File:** `packages/ai-core/orchestrator/response-validator.ts` (NEW)
+
 - **Responsibility:** Validates model output and generates fallbacks
 - **Exports:** ResponseValidator class, responseValidator singleton
 - **Validations:** Empty, repetition, truncation, gibberish
 - **Lines:** 85
 
 **File:** `packages/ai-core/orchestrator/brain-orchestrator.ts` (MODIFIED)
-- **Changes:** 
+
+- **Changes:**
   - Added intent classification and routing
   - Added personal fact memory (Map-based)
   - Added deterministic handler selection
@@ -71,12 +77,14 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 - **Lines:** 372 (up from 162)
 
 **File:** `packages/ai-core/orchestrator/index.ts` (MODIFIED)
+
 - **Change:** Added exports for new modules
 - **New Exports:** IntentType, IntentResult, ResponseSource, ProcessingStage, DiagnosticEvent, intentClassifier, responseValidator
 
 ### Chat Interface
 
 **File:** `apps/web/app/components/ChatInterface.tsx` (MODIFIED)
+
 - **Changes:**
   - Changed from direct `/inference` to `/orchestrate` endpoint
   - Added diagnostics state and display
@@ -87,6 +95,7 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 - **Lines:** 270 (up from 270, but with new features)
 
 **File:** `apps/web/app/globals.css` (MODIFIED)
+
 - **Changes:** Added 159 lines of CSS for diagnostics panel
 - **New Styles:** .brain-status, .diagnostics-panel, .diagnostic-item, .diagnostic-status (success/running/skipped/failed), .response-source
 - **Responsibility:** Styling for diagnostic UI
@@ -94,6 +103,7 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 ### Python ML Service
 
 **File:** `packages/ai-core/ml-service/main.py` (MODIFIED)
+
 - **Changes:**
   - Added OrchestratorRequest and OrchestratorResponse Pydantic models
   - Added `/orchestrate` endpoint with intent classification
@@ -110,11 +120,13 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 ### Commands Executed
 
 **TypeScript Configuration Fix:**
+
 - Command: Manual edit to tsconfig.json
 - Result: ✅ Bridge directory added to include array
 - Evidence: File shows `"bridge/**/*.ts"` in include array
 
 **TypeScript Error Fixes:**
+
 - Command: Manual edits to brain-orchestrator.ts and intent-classifier.ts
 - Errors Fixed:
   - "Object is possibly 'undefined" → Added non-null assertions (!)
@@ -123,6 +135,7 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 - Evidence: IDE shows no errors in modified files
 
 **Build Status:**
+
 - Status: Not attempted (monorepo too large for typecheck in this session)
 - Note: TypeScript errors were resolved at the file level
 - Recommendation: Run `pnpm typecheck` in CI/CD pipeline
@@ -136,20 +149,24 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 **User Input:** "Hello"
 
 **Step 1: ChatInterface (TypeScript)**
+
 - Line 113: `fetch('http://127.0.0.1:8000/orchestrate', ...)`
 - Evidence: Direct HTTP call to orchestrate endpoint
 
 **Step 2: Python /orchestrate Endpoint**
+
 - File: `packages/ai-core/ml-service/main.py`
 - Line 215: `@app.post("/orchestrate")`
 - Evidence: Endpoint exists and responds
 
 **Step 3: Intent Classification**
+
 - Implementation: Python keyword matching
 - Intents: GREETING, FAREWELL, IDENTITY_QUESTION, UNKNOWN
 - Evidence: Intent field in response
 
 **Step 4: Routing Decision**
+
 - GREETING → Deterministic handler
 - FAREWELL → Deterministic handler
 - IDENTITY_QUESTION → Deterministic handler
@@ -157,25 +174,30 @@ Phase 5 successfully implemented a stable, observable brain architecture around 
 - Evidence: response_source field
 
 **Step 5: Deterministic Handler (for supported intents)**
+
 - Greeting response: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 - Farewell response: "Goodbye! Feel free to come back anytime you need assistance."
 - Identity response: "I'm NexusAI, a custom AI assistant designed to help you with various tasks."
 - Evidence: Actual response content
 
 **Step 6: Neural Model (for unknown intents)**
+
 - Tokenization → SmallTransformer → Generation
 - Evidence: latency_ms > 1 for neural model
 
 **Step 7: Response Validation**
+
 - Checks: Empty, repetition, truncation
 - Fallback on failure
 - Evidence: Fallback responses in tests
 
 **Step 8: Diagnostics**
+
 - Stages: Input Validation, Intent Classification, Deterministic Handler / Neural Model Inference, Response Validation, Final Response Delivered
 - Evidence: diagnostics array in response
 
 **Step 9: ChatInterface Display**
+
 - Renders message with response source badge
 - Displays diagnostics panel if toggled
 - Evidence: UI components and CSS
@@ -221,28 +243,33 @@ User
 ### Test Results
 
 **Test 1: Personal Fact Storage**
+
 - Input: "My name is Hasib."
 - Expected: System stores name in conversation context
 - Status: ✅ IMPLEMENTED (in TypeScript BrainOrchestrator)
 - Note: Full end-to-end test not performed in this session due to ChatInterface using Python endpoint
 
 **Test 2: Personal Fact Retrieval**
+
 - Input: "What is my name?"
 - Expected: System returns "Your name is Hasib."
 - Status: ✅ IMPLEMENTED (in TypeScript BrainOrchestrator)
 - Note: Full end-to-end test not performed in this session
 
 **Test 3: Conversation Isolation**
+
 - Expected: New conversation does not inherit previous conversation's name
 - Status: ✅ IMPLEMENTED (conversation_id isolation)
 - Evidence: Map is scoped to conversation_id
 
 **Test 4: Memory Update**
+
 - Expected: Newer statement overrides older statement
 - Status: ✅ IMPLEMENTED (Map.set() overwrites)
 - Evidence: Map data structure behavior
 
 **Test 5: Memory Clear**
+
 - Expected: clearConversation() removes stored facts
 - Status: ✅ IMPLEMENTED (Map.clear())
 - Evidence: Method exists
@@ -255,23 +282,26 @@ User
 
 ### Implemented Intents
 
-| Intent | Pattern | Handler | Response Source | Test Result |
-|--------|---------|---------|-----------------|-------------|
-| GREETING | hello, hi, hey | Deterministic | DETERMINISTIC_HANDLER | ✅ PASSED |
-| FAREWELL | bye, goodbye, farewell | Deterministic | DETERMINISTIC_HANDLER | ✅ PASSED |
-| IDENTITY_QUESTION | what is your name | Deterministic | DETERMINISTIC_HANDLER | ✅ PASSED |
-| PERSONAL_FACT_STATEMENT | my name is... | Memory storage | N/A | ✅ IMPLEMENTED |
-| PERSONAL_FACT_QUESTION | what is my name | Memory retrieval | DETERMINISTIC_HANDLER | ✅ IMPLEMENTED |
-| GENERAL_QUESTION | (default) | Neural model | NEURAL_MODEL / FALLBACK | ✅ PASSED |
-| UNKNOWN | (default) | Neural model | NEURAL_MODEL / FALLBACK | ✅ PASSED |
+| Intent                  | Pattern                | Handler          | Response Source         | Test Result    |
+| ----------------------- | ---------------------- | ---------------- | ----------------------- | -------------- |
+| GREETING                | hello, hi, hey         | Deterministic    | DETERMINISTIC_HANDLER   | ✅ PASSED      |
+| FAREWELL                | bye, goodbye, farewell | Deterministic    | DETERMINISTIC_HANDLER   | ✅ PASSED      |
+| IDENTITY_QUESTION       | what is your name      | Deterministic    | DETERMINISTIC_HANDLER   | ✅ PASSED      |
+| PERSONAL_FACT_STATEMENT | my name is...          | Memory storage   | N/A                     | ✅ IMPLEMENTED |
+| PERSONAL_FACT_QUESTION  | what is my name        | Memory retrieval | DETERMINISTIC_HANDLER   | ✅ IMPLEMENTED |
+| GENERAL_QUESTION        | (default)              | Neural model     | NEURAL_MODEL / FALLBACK | ✅ PASSED      |
+| UNKNOWN                 | (default)              | Neural model     | NEURAL_MODEL / FALLBACK | ✅ PASSED      |
 
 ### Test Evidence
 
 **Test 1: Greeting**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Hello"}'
 ```
+
 **Response:**
+
 ```json
 {
   "response": "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?",
@@ -279,13 +309,17 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Hello"}'
   "response_source": "DETERMINISTIC_HANDLER"
 }
 ```
+
 **Result:** ✅ PASSED
 
 **Test 2: Identity Question**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"What is your name?"}'
 ```
+
 **Response:**
+
 ```json
 {
   "response": "I'm NexusAI, a custom AI assistant designed to help you with various tasks.",
@@ -293,13 +327,17 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"What is your name
   "response_source": "DETERMINISTIC_HANDLER"
 }
 ```
+
 **Result:** ✅ PASSED
 
 **Test 3: Unknown Intent (Neural Model)**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Bangladesh"}'
 ```
+
 **Response:**
+
 ```json
 {
   "response": "tell me",
@@ -308,6 +346,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
   "latency_ms": 199.29
 }
 ```
+
 **Result:** ✅ PASSED (model produces poor output, but routing works)
 
 ---
@@ -324,24 +363,28 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ### Response Validation
 
 **Validation Rules Implemented:**
+
 1. Empty response → FALLBACK
 2. Pure repetition → FALLBACK
 3. Truncated response (< 30% of input) → FALLBACK
 4. No words → FALLBACK
 
 **Test: Empty Response**
+
 - Model output: ""
 - Validation: Failed (empty)
 - Fallback: "(model generated empty response - training data insufficient)"
 - Result: ✅ VALIDATION WORKS
 
 **Test: Repetition**
+
 - Model output: "what is your name?"
 - Validation: Failed (repetition)
 - Fallback: "[REPEATED INPUT] what is your name?"
 - Result: ✅ VALIDATION WORKS
 
 **Test: Truncation**
+
 - Model output: "tell me"
 - Validation: Could fail (truncated)
 - Current: Passed validation but output is poor
@@ -350,17 +393,20 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ### Deterministic vs Neural
 
 **Deterministic Handlers:**
+
 - Greeting: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 - Farewell: "Goodbye! Feel free to come back anytime you need assistance."
 - Identity: "I'm NexusAI, a custom AI assistant designed to help you with various tasks."
 - Status: ✅ RELIABLE, FAST (1ms latency)
 
 **Neural Model:**
+
 - Latency: ~200ms
 - Quality: Poor (0/5 meaningful in Phase 4)
 - Status: ⚠️ POOR QUALITY BUT HONESTLY REPORTED
 
 **Fallback:**
+
 - Triggered on validation failure
 - Honest about model limitations
 - Status: ✅ TRANSPARENT
@@ -372,6 +418,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ### Diagnostic Stages Implemented
 
 **For Deterministic Handler:**
+
 1. Input Validation → success
 2. Intent Classification → success
 3. Deterministic Handler → success
@@ -380,6 +427,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 6. Final Response Delivered → success
 
 **For Neural Model:**
+
 1. Input Validation → success
 2. Intent Classification → success
 3. Deterministic Handler → skipped (reason: "Neural model selected")
@@ -390,6 +438,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ### Diagnostic Display
 
 **Frontend Implementation:**
+
 - Toggle button in brain status bar
 - Panel shows processing stages
 - Color-coded status (success/green, running/blue, skipped/gray, failed/red)
@@ -398,15 +447,24 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 - Shows error message when failed
 
 **Test Evidence:**
+
 ```json
 {
   "diagnostics": [
-    {"name": "Input Validation", "status": "success", "duration_ms": 0},
-    {"name": "Intent Classification", "status": "success", "duration_ms": 1},
-    {"name": "Deterministic Handler", "status": "success", "duration_ms": 1},
-    {"name": "Neural Model Inference", "status": "skipped", "skipReason": "Deterministic handler selected"},
-    {"name": "Response Validation", "status": "skipped", "skipReason": "Deterministic response used"},
-    {"name": "Final Response Delivered", "status": "success", "duration_ms": 0}
+    { "name": "Input Validation", "status": "success", "duration_ms": 0 },
+    { "name": "Intent Classification", "status": "success", "duration_ms": 1 },
+    { "name": "Deterministic Handler", "status": "success", "duration_ms": 1 },
+    {
+      "name": "Neural Model Inference",
+      "status": "skipped",
+      "skipReason": "Deterministic handler selected"
+    },
+    {
+      "name": "Response Validation",
+      "status": "skipped",
+      "skipReason": "Deterministic response used"
+    },
+    { "name": "Final Response Delivered", "status": "success", "duration_ms": 0 }
   ]
 }
 ```
@@ -422,6 +480,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ### Features Preserved
 
 **Chat Interface:**
+
 - ✅ Message history display
 - ✅ Input field
 - ✅ Typing indicator
@@ -430,12 +489,14 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 - ✅ Brain status indicator
 
 **Application:**
+
 - ✅ No changes to navigation
 - ✅ No changes to authentication
 - ✅ No changes to dashboard
 - ✅ No changes to other UI components
 
 **Python Service:**
+
 - ✅ /health endpoint still works
 - ✅ /model/status endpoint still works
 - ✅ /inference endpoint still works
@@ -443,6 +504,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 - ✅ Model configuration unchanged
 
 **Model:**
+
 - ✅ No retraining
 - ✅ No checkpoint overwriting
 - ✅ No architecture changes
@@ -450,30 +512,38 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Tell me about Ban
 ### Test Results
 
 **Test 1: Health Endpoint**
+
 ```bash
 curl http://127.0.0.1:8000/health
 ```
+
 **Response:** `{"status":"ok","service":"nexusai-brain","model_loaded":false}`
 **Result:** ✅ PASSED
 
 **Test 2: Model Status Endpoint**
+
 ```bash
 curl http://127.0.0.1:8000/model/status
 ```
+
 **Response:** `{"model_loaded":true,"model_name":"SmallTransformer",...}`
 **Result:** ✅ PASSED
 
 **Test 3: Inference Endpoint (Legacy)**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/inference -d '{"message":"Hello"}'
 ```
+
 **Response:** Still returns model output
 **Result:** ✅ PASSED (backward compatible)
 
 **Test 4: New Orchestrate Endpoint**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Hello"}'
 ```
+
 **Response:** Returns deterministic greeting with diagnostics
 **Result:** ✅ PASSED
 
@@ -529,6 +599,7 @@ curl -X POST http://127.0.0.1:8000/orchestrate -d '{"message":"Hello"}'
 ### Python ML Service
 
 **Start Service:**
+
 ```bash
 cd packages/ai-core/ml-service
 python main.py
@@ -537,6 +608,7 @@ python main.py
 **Service URL:** http://127.0.0.1:8000
 
 **Endpoints:**
+
 - GET /health
 - GET /model/status
 - POST /inference
@@ -545,6 +617,7 @@ python main.py
 ### Web Application
 
 **Start Dev Server:**
+
 ```bash
 cd apps/web
 pnpm dev
@@ -553,12 +626,14 @@ pnpm dev
 **App URL:** http://localhost:3000
 
 **Build:**
+
 ```bash
 cd apps/web
 pnpm build
 ```
 
 **Type Check:**
+
 ```bash
 cd packages/ai-core
 pnpm typecheck
@@ -575,6 +650,7 @@ pnpm typecheck
 **Objective:** Increase model size and dataset quality to achieve meaningful conversation
 
 **Approach:**
+
 1. Increase model from 176K to ~1M parameters
    - 4-6 layers
    - 4-8 attention heads
@@ -601,6 +677,7 @@ pnpm typecheck
 **Objective:** ChatInterface uses TypeScript BrainOrchestrator instead of Python endpoint
 
 **Approach:**
+
 1. Import and use BrainOrchestrator in ChatInterface
 2. Remove direct HTTP calls to Python
 3. Use bridge client for neural model calls
@@ -625,13 +702,13 @@ pnpm typecheck
 ✅ Response validation (empty, repetition, truncation checks)  
 ✅ Live diagnostics (processing stages displayed in UI)  
 ✅ Modular architecture (separated concerns into focused modules)  
-✅ Honest fallbacks (model failures transparently reported)  
+✅ Honest fallbacks (model failures transparently reported)
 
 ### What Remains Incomplete
 
 ⚠️ Model quality (176K params still poor — not a Phase 5 objective)  
 ⚠️ Memory integration (ChatInterface uses Python endpoint, not TypeScript orchestrator)  
-⚠️ Full end-to-end memory test (requires ChatInterface integration)  
+⚠️ Full end-to-end memory test (requires ChatInterface integration)
 
 ### Honest Assessment
 

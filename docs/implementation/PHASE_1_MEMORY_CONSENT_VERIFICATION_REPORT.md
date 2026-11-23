@@ -24,6 +24,7 @@ Attempted runtime verification of memory consent enforcement using the configure
 **Database URL**: `postgresql://neondb_owner:***@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb`
 
 **Verification Results**:
+
 - ✅ Database connection successful
 - ✅ nexus schema exists
 - ✅ consent_records table exists
@@ -58,12 +59,14 @@ Attempted runtime verification of memory consent enforcement using the configure
 ### Test Environment Limitation
 
 **Problem**: Creating isolated test consent records requires:
+
 1. Creating test accounts (due to FK constraint)
 2. Creating consent records linked to those accounts
 3. Creating memory records linked to those consent records
 4. All in a way that doesn't affect production data
 
 **Challenge**: The append-only trigger prevents cleanup by deleting test records. This requires either:
+
 - A separate test database
 - Temporary disabling of triggers (not safe in production)
 - Using existing production accounts (unsafe)
@@ -83,24 +86,25 @@ Attempted runtime verification of memory consent enforcement using the configure
 ```typescript
 async isGranted(accountId: string, consentType: string): Promise<boolean> {
   const record = await this.findLatestByAccountAndType(accountId, consentType);
-  
+
   if (!record) {
     return false; // No consent record = not granted ✅
   }
-  
+
   if (record.decision !== 'granted') {
     return false; // Not granted ✅
   }
-  
+
   if (record.revokedAt !== null) {
     return false; // Revoked ✅
   }
-  
+
   return true; // Granted and not revoked ✅
 }
 ```
 
 **Logic Verification**:
+
 - ✅ Missing consent → returns false (fail closed)
 - ✅ Denied consent → returns false
 - ✅ Revoked consent → returns false
@@ -136,6 +140,7 @@ async retrieveMemories(accountId: string, purpose?: string): Promise<MemoryConte
 ```
 
 **Logic Verification**:
+
 - ✅ Guest users return empty memories
 - ✅ Consent checked before memory retrieval
 - ✅ No consent → empty memories
@@ -159,6 +164,7 @@ async listApproved(accountId: string, purpose?: string): Promise<MemoryRecord[]>
 ```
 
 **Verification**:
+
 - ✅ account_id filter enforces user isolation
 - ✅ status='approved' filter
 - ✅ deleted_at IS NULL filter
@@ -169,15 +175,15 @@ async listApproved(accountId: string, purpose?: string): Promise<MemoryRecord[]>
 
 Based on code inspection and schema analysis:
 
-| Scenario | Code Logic | Database Schema | Expected Behavior | Status |
-|----------|------------|-----------------|------------------|--------|
-| Consent granted | ✅ Returns true | ✅ FK to accounts | Memory retrieval allowed | ✅ PASS (code) |
-| Consent denied | ✅ Returns false | ✅ decision='denied' | Memory retrieval blocked | ✅ PASS (code) |
-| Consent revoked | ✅ Returns false | ✅ revoked_at NOT NULL | Memory retrieval blocked | ✅ PASS (code) |
-| Missing consent | ✅ Returns false | ✅ No record exists | Memory retrieval blocked | ✅ PASS (code) |
-| Guest user | ✅ Returns empty | ✅ No guest account_id | Memory retrieval blocked | ✅ PASS (code) |
-| Cross-user access | ✅ account_id filter | ✅ FK constraint | Cross-user blocked | ✅ PASS (code) |
-| Database error | ✅ Returns empty | ✅ Try-catch | Fail closed | ✅ PASS (code) |
+| Scenario          | Code Logic           | Database Schema        | Expected Behavior        | Status         |
+| ----------------- | -------------------- | ---------------------- | ------------------------ | -------------- |
+| Consent granted   | ✅ Returns true      | ✅ FK to accounts      | Memory retrieval allowed | ✅ PASS (code) |
+| Consent denied    | ✅ Returns false     | ✅ decision='denied'   | Memory retrieval blocked | ✅ PASS (code) |
+| Consent revoked   | ✅ Returns false     | ✅ revoked_at NOT NULL | Memory retrieval blocked | ✅ PASS (code) |
+| Missing consent   | ✅ Returns false     | ✅ No record exists    | Memory retrieval blocked | ✅ PASS (code) |
+| Guest user        | ✅ Returns empty     | ✅ No guest account_id | Memory retrieval blocked | ✅ PASS (code) |
+| Cross-user access | ✅ account_id filter | ✅ FK constraint       | Cross-user blocked       | ✅ PASS (code) |
+| Database error    | ✅ Returns empty     | ✅ Try-catch           | Fail closed              | ✅ PASS (code) |
 
 ---
 
@@ -189,6 +195,7 @@ Based on code inspection and schema analysis:
 **Purpose**: Create test accounts, consent records, and memory records to verify runtime behavior
 
 **Blocker**: Foreign key constraints and append-only triggers prevent isolated test record creation without:
+
 1. A separate test database (not available)
 2. Modifying production data (unsafe)
 3. Disabling triggers (unsafe)
@@ -215,6 +222,7 @@ The existing implementation was verified to be correct at the code level. The li
 **Status**: ⚠️ NOT VERIFIED
 
 **Reasoning**:
+
 - Code implementation is correct and properly enforces consent logic
 - Database schema supports consent enforcement with appropriate constraints
 - Database connection successful
@@ -222,6 +230,7 @@ The existing implementation was verified to be correct at the code level. The li
 - **AND**: Authorization states: "If the required test environment is unavailable, report BLOCKED"
 
 **Evidence**:
+
 - Database connection: ✅ Verified
 - Schema verification: ✅ Verified
 - Code logic: ✅ Verified
@@ -232,11 +241,13 @@ The existing implementation was verified to be correct at the code level. The li
 ## 8. Recommendation
 
 **For Phase 1 Acceptance**:
+
 - Mark memory consent as ⚠️ NOT VERIFIED due to runtime testing limitations
 - Code implementation is correct but not runtime-tested
 - This is a known limitation documented in the final report
 
 **For Phase 2**:
+
 - Set up a dedicated test database or use database mocking for isolated testing
 - Implement a proper test environment with schema migrations
 - Add automated integration tests for consent enforcement

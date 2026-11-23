@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 0 — Read-Only Repository and Resource Audit  
-**Purpose**: Baseline audit before human review and dataset expansion  
+**Purpose**: Baseline audit before human review and dataset expansion
 
 ---
 
@@ -26,6 +26,7 @@ Repository is in a stable state with no training processes running. Engineering 
 ### Git Status Summary
 
 **Modified Files** (from earlier phases):
+
 - M cookies.txt (protected, not inspected)
 - M packages/ai-core/compare_models.py
 - M packages/ai-core/evaluation/evaluator.py
@@ -33,9 +34,10 @@ Repository is in a stable state with no training processes running. Engineering 
 - M packages/ai-core/neural/medium_transformer.py
 - D packages/ai-core/neural/transformer.py (renamed to small_transformer.py)
 - Multiple training/evaluation scripts
-- Various __pycache__ files
+- Various **pycache** files
 
 **Untracked Files** (from Stage 2):
+
 - 14 Stage 2 reports
 - packages/ai-core/data/dataset_schema.py (modified)
 - packages/ai-core/data/dataset_processor.py (modified)
@@ -99,6 +101,7 @@ Repository is in a stable state with no training processes running. Engineering 
 **File**: `packages/ai-core/train_medium_model.py`
 
 **Lines 74-78**:
+
 ```python
 with open(data_file, 'r', encoding='utf-8') as f:
     texts = json.load(f)
@@ -120,7 +123,8 @@ with open(data_file, 'r', encoding='utf-8') as f:
 **Review Date**: "2026-10-29" (simulated)  
 **Content Hash**: None (missing)
 
-**Validator Behavior**: 
+**Validator Behavior**:
+
 - Would fail validation (missing content_hash - warning)
 - Would pass validation if content_hash manually added (limitation)
 

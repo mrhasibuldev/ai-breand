@@ -15,16 +15,16 @@ LOCAL REPO (code+data) → ZIP BUNDLE → COLAB/KAGGLE GPU → TRAIN
    → core01 InferenceEngine (CPU) → CHAT (EN/BN/Banglish)
 ```
 
-| Stage | Status | Evidence |
-|---|---|---|
-| Bundle export | ✅ | `exports/NEXUSAI_CORE01_COLAB_TRAINING_BUNDLE.zip` |
-| GPU train (Colab T4) | 🧪 | runs 1–3 completed (steps 447/894/1341) |
-| Checkpoint save/resume | ✅ | driver `--resume`, ckpt every 100 steps |
-| Checkpoint download | 📋 manual step | Drive → local path |
-| CPU model load | 🧪 | 8.8M model builds in 0.3s, 252MB RAM |
-| CPU generation | 🧪 | ~40 tok/s, 32 tokens in 0.81s (random weights — speed only) |
-| Offline inference | 📋 | needs ckpt local + no API calls in path |
-| Bengali conversation | ⛔ | model never trained on BN data yet |
+| Stage                  | Status         | Evidence                                                    |
+| ---------------------- | -------------- | ----------------------------------------------------------- |
+| Bundle export          | ✅             | `exports/NEXUSAI_CORE01_COLAB_TRAINING_BUNDLE.zip`          |
+| GPU train (Colab T4)   | 🧪             | runs 1–3 completed (steps 447/894/1341)                     |
+| Checkpoint save/resume | ✅             | driver `--resume`, ckpt every 100 steps                     |
+| Checkpoint download    | 📋 manual step | Drive → local path                                          |
+| CPU model load         | 🧪             | 8.8M model builds in 0.3s, 252MB RAM                        |
+| CPU generation         | 🧪             | ~40 tok/s, 32 tokens in 0.81s (random weights — speed only) |
+| Offline inference      | 📋             | needs ckpt local + no API calls in path                     |
+| Bengali conversation   | ⛔             | model never trained on BN data yet                          |
 
 ## 3. Verified file paths
 

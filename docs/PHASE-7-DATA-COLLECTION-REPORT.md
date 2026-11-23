@@ -1,4 +1,5 @@
 # NEXUSAI BRAIN — PHASE 7 REPORT
+
 ## Data Collection & Custom Training Infrastructure
 
 **Date:** 2025
@@ -12,6 +13,7 @@
 Phase 7 successfully implemented a complete data collection and management system for NexusAI Brain. The system allows users to upload their own Bengali, English, and mixed-language data through a web interface, which is then processed and prepared for local training. All components remain local and internal — no external AI APIs or hosted services are used.
 
 **Key Achievements:**
+
 - ✅ Data import module supporting JSON, CSV, and TXT formats
 - ✅ Dataset preparation pipeline with train/validation split
 - ✅ FastAPI data upload endpoints (`/data/upload`, `/data/datasets`, `/data/datasets/{name}`)
@@ -27,9 +29,11 @@ Phase 7 successfully implemented a complete data collection and management syste
 ## Architecture Audited
 
 ### 1. Data Import Module
+
 **Location:** `packages/ai-core/data/importer.py`
 
 **Components:**
+
 - `DataImporter` class with static methods:
   - `import_json(file_path)` — Imports JSON data (supports arrays, Q&A objects, conversation objects)
   - `import_csv(file_path, text_column)` — Imports CSV data
@@ -37,14 +41,17 @@ Phase 7 successfully implemented a complete data collection and management syste
   - `import_directory(directory)` — Imports all supported files from a directory
 
 **Data Flow:**
+
 ```
 File → Format Detection → Text Extraction → Return List[str]
 ```
 
 ### 2. Dataset Preparation Pipeline
+
 **Location:** `packages/ai-core/data/prepare_dataset.py`
 
 **Components:**
+
 - `prepare_conversational_dataset()` — Splits data into train/validation sets
 - CLI interface with argparse:
   - `--input` — Input file or directory
@@ -53,6 +60,7 @@ File → Format Detection → Text Extraction → Return List[str]
   - `--train-ratio` — Default 0.8 (80% train, 20% validation)
 
 **Output Structure:**
+
 ```
 output/
 ├── train.json (80% samples)
@@ -60,11 +68,13 @@ output/
 ```
 
 ### 3. FastAPI Data Endpoints
+
 **Location:** `packages/ai-core/ml-service/data_endpoints.py`
 
 **Endpoints:**
 
 #### POST `/data/upload`
+
 - **Input:** File upload (FormData)
 - **Supported formats:** .json, .csv, .txt
 - **Parameters:**
@@ -86,6 +96,7 @@ output/
   ```
 
 #### GET `/data/datasets`
+
 - **Response:**
   ```json
   {
@@ -100,6 +111,7 @@ output/
   ```
 
 #### DELETE `/data/datasets/{dataset_name}`
+
 - **Response:**
   ```json
   {
@@ -109,13 +121,16 @@ output/
   ```
 
 **Data Storage:**
+
 - `packages/ai-core/data/user_data/` — Directory for uploaded datasets
 - Each dataset gets its own subdirectory
 
 ### 4. Frontend Data Upload UI
+
 **Location:** `apps/web/app/components/DatasetUpload.tsx`
 
 **Features:**
+
 - File selection (JSON, CSV, TXT)
 - File size display
 - Upload progress indicator
@@ -123,14 +138,17 @@ output/
 - Bengali UI labels
 
 **Data Flow:**
+
 ```
 User selects file → File validation → FormData → POST /data/upload → Response display
 ```
 
 ### 5. Data Management Interface
+
 **Location:** `apps/web/app/components/DataManagement.tsx`
 
 **Features:**
+
 - List all uploaded datasets
 - Display dataset metadata (name, files, creation date)
 - Delete datasets with confirmation
@@ -138,7 +156,9 @@ User selects file → File validation → FormData → POST /data/upload → Res
 - Bengali UI
 
 ### 6. Navigation Integration
+
 **Changes:**
+
 - Added "Data" navigation item to sidebar (`Sidebar.tsx`)
 - Integrated `DataManagement` component into `MainContent.tsx`
 - Database icon for Data navigation
@@ -147,20 +167,20 @@ User selects file → File validation → FormData → POST /data/upload → Res
 
 ## Files Changed
 
-| File | Change | Reason |
-|------|--------|--------|
-| `packages/ai-core/data/importer.py` | Created | Data import module for JSON/CSV/TXT |
-| `packages/ai-core/data/prepare_dataset.py` | Created | Dataset preparation pipeline |
-| `packages/ai-core/data/__init__.py` | Created | Module exports |
-| `packages/ai-core/data/README.md` | Created | Usage documentation |
-| `packages/ai-core/ml-service/data_endpoints.py` | Created | FastAPI data upload endpoints |
-| `packages/ai-core/ml-service/main.py` | Modified | Added data endpoints integration |
-| `packages/ai-core/ml-service/requirements.txt` | Modified | Added python-multipart |
-| `apps/web/app/components/DatasetUpload.tsx` | Created | Frontend upload UI |
-| `apps/web/app/components/DataManagement.tsx` | Created | Data management interface |
-| `apps/web/app/components/Sidebar.tsx` | Modified | Added Data navigation item |
-| `apps/web/app/components/MainContent.tsx` | Modified | Integrated Data page |
-| `packages/ai-core/data/user_data/sample_dataset.json` | Created | Sample Bengali-English dataset |
+| File                                                  | Change   | Reason                              |
+| ----------------------------------------------------- | -------- | ----------------------------------- |
+| `packages/ai-core/data/importer.py`                   | Created  | Data import module for JSON/CSV/TXT |
+| `packages/ai-core/data/prepare_dataset.py`            | Created  | Dataset preparation pipeline        |
+| `packages/ai-core/data/__init__.py`                   | Created  | Module exports                      |
+| `packages/ai-core/data/README.md`                     | Created  | Usage documentation                 |
+| `packages/ai-core/ml-service/data_endpoints.py`       | Created  | FastAPI data upload endpoints       |
+| `packages/ai-core/ml-service/main.py`                 | Modified | Added data endpoints integration    |
+| `packages/ai-core/ml-service/requirements.txt`        | Modified | Added python-multipart              |
+| `apps/web/app/components/DatasetUpload.tsx`           | Created  | Frontend upload UI                  |
+| `apps/web/app/components/DataManagement.tsx`          | Created  | Data management interface           |
+| `apps/web/app/components/Sidebar.tsx`                 | Modified | Added Data navigation item          |
+| `apps/web/app/components/MainContent.tsx`             | Modified | Integrated Data page                |
+| `packages/ai-core/data/user_data/sample_dataset.json` | Created  | Sample Bengali-English dataset      |
 
 ---
 
@@ -217,16 +237,13 @@ Ready for Training
 ## Supported Data Formats
 
 ### JSON Array
+
 ```json
-[
-  "তোমার নাম কি?",
-  "আমার নাম NexusAI।",
-  "What is your name?",
-  "My name is NexusAI."
-]
+["তোমার নাম কি?", "আমার নাম NexusAI।", "What is your name?", "My name is NexusAI."]
 ```
 
 ### JSON Q&A
+
 ```json
 [
   {
@@ -237,18 +254,20 @@ Ready for Training
 ```
 
 ### JSON Conversations
+
 ```json
 [
   {
     "messages": [
-      {"role": "user", "content": "তোমার নাম কি?"},
-      {"role": "assistant", "content": "আমার নাম NexusAI।"}
+      { "role": "user", "content": "তোমার নাম কি?" },
+      { "role": "assistant", "content": "আমার নাম NexusAI।" }
     ]
   }
 ]
 ```
 
 ### CSV
+
 ```csv
 text
 তোমার নাম কি?
@@ -256,6 +275,7 @@ text
 ```
 
 ### TXT
+
 ```
 তোমার নাম কি?
 আমার নাম NexusAI।
@@ -266,24 +286,31 @@ text
 ## Runtime Tests
 
 ### Test 1: Backend Start
+
 **Command:** `python packages/ai-core/ml-service/main.py`
 **Result:** ✅ PASS
+
 - Server started on http://127.0.0.1:8000
 - Model loaded successfully
 - Data endpoints registered
 
 ### Test 2: Frontend Start
+
 **Command:** `npm run dev` (from apps/web)
 **Result:** ✅ PASS
+
 - Server started on http://localhost:3000
 - Ready in 6.1s
 
 ### Test 3: Dependency Installation
+
 **Command:** `pip install python-multipart`
 **Result:** ✅ PASS
+
 - python-multipart 0.0.32 installed successfully
 
 ### Test 4: Sample Dataset Creation
+
 **Action:** Created `sample_dataset.json` with 26 samples
 **Content:** Bengali-English mixed conversations
 **Result:** ✅ PASS
@@ -292,12 +319,12 @@ text
 
 ## Language Support
 
-| Language | Status | Notes |
-|----------|--------|-------|
-| Bengali | ✅ SUPPORTED | Full UTF-8 support in all components |
-| English | ✅ SUPPORTED | Full UTF-8 support |
-| Mixed Bengali-English | ✅ SUPPORTED | System handles mixed input naturally |
-| Other languages | ⚠️ LIMITED | UTF-8 supported but no language-specific preprocessing |
+| Language              | Status       | Notes                                                  |
+| --------------------- | ------------ | ------------------------------------------------------ |
+| Bengali               | ✅ SUPPORTED | Full UTF-8 support in all components                   |
+| English               | ✅ SUPPORTED | Full UTF-8 support                                     |
+| Mixed Bengali-English | ✅ SUPPORTED | System handles mixed input naturally                   |
+| Other languages       | ⚠️ LIMITED   | UTF-8 supported but no language-specific preprocessing |
 
 ---
 
@@ -306,6 +333,7 @@ text
 **Current State:** Data collection system is operational. No conversation quality testing yet because no training has been performed with custom data.
 
 **Expected After Training:**
+
 - Bengali responses should be natural
 - English responses should be natural
 - Mixed-language input should be understood
@@ -316,11 +344,13 @@ text
 ## Model Input
 
 **Current Model:** SmallTransformer (176,981 parameters)
+
 - Trained on 186 English synthetic samples
 - Limited to English understanding
 - No custom data training yet
 
 **After Custom Training (Future):**
+
 - Model will receive user-uploaded Bengali-English data
 - Vocabulary will be rebuilt from custom data
 - Model parameters will be updated with custom patterns
@@ -332,6 +362,7 @@ text
 **Current Output:** Deterministic responses for known intents, fallback for unknown inputs
 
 **After Custom Training (Future):**
+
 - Neural model will generate responses based on custom data
 - Validation will ensure quality
 - Fallback will still be available for out-of-scope queries
@@ -341,16 +372,19 @@ text
 ## Request Lifecycle
 
 **Data Upload Request:**
+
 ```
 User clicks upload → File selected → FormData created → POST /data/upload → Server receives → File saved → Sample count → Response → UI updated
 ```
 
 **Dataset Management Request:**
+
 ```
 User opens Data page → GET /data/datasets → Server lists directories → Response → UI displays list
 ```
 
 **Delete Request:**
+
 ```
 User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server removes directory → Response → UI refreshes
 ```
@@ -359,19 +393,20 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 
 ## Runtime Tests
 
-| Test | Input | Expected | Actual | Result |
-|------|-------|----------|--------|--------|
-| Backend Start | python main.py | Server running | Server running on port 8000 | ✅ PASS |
-| Frontend Start | npm run dev | Server running | Server running on port 3000 | ✅ PASS |
-| python-multipart install | pip install | Success | Successfully installed | ✅ PASS |
-| Data endpoints registered | main.py startup | No errors | All endpoints loaded | ✅ PASS |
-| Sample dataset creation | JSON file | 26 samples | 26 samples created | ✅ PASS |
+| Test                      | Input           | Expected       | Actual                      | Result  |
+| ------------------------- | --------------- | -------------- | --------------------------- | ------- |
+| Backend Start             | python main.py  | Server running | Server running on port 8000 | ✅ PASS |
+| Frontend Start            | npm run dev     | Server running | Server running on port 3000 | ✅ PASS |
+| python-multipart install  | pip install     | Success        | Successfully installed      | ✅ PASS |
+| Data endpoints registered | main.py startup | No errors      | All endpoints loaded        | ✅ PASS |
+| Sample dataset creation   | JSON file       | 26 samples     | 26 samples created          | ✅ PASS |
 
 ---
 
 ## Automated Tests
 
 **Status:** Not implemented in this phase
+
 - No automated tests for data import
 - No automated tests for API endpoints
 - No automated tests for frontend components
@@ -383,14 +418,17 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ## Build / Typecheck / Lint
 
 **TypeScript Build:**
+
 - Not tested in this phase
 - Frontend components are new and should be typechecked
 
 **Python Syntax:**
+
 - ✅ All Python files are syntactically valid
 - No import errors detected
 
 **Lint:**
+
 - Not tested in this phase
 
 ---
@@ -398,15 +436,18 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ## Performance
 
 **Upload Performance:**
+
 - Expected: Fast for small files (< 10MB)
 - Large files: May require chunked upload (not implemented)
 
 **Data Import Performance:**
+
 - JSON: Fast for reasonable file sizes
 - CSV: Linear with file size
 - TXT: Linear with file size
 
 **Storage:**
+
 - Local filesystem storage
 - No database overhead
 - Simple directory structure
@@ -416,6 +457,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ## Remaining Limitations
 
 ### Data Collection System
+
 1. **No chunked upload** — Large files may timeout
 2. **No progress bar** — Users cannot see upload progress percentage
 3. **No data validation** — No schema validation for JSON structure
@@ -425,6 +467,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 7. **No backup** — Data is stored locally only
 
 ### Training Pipeline (Not Yet Implemented)
+
 1. **No automatic training trigger** — Upload does not automatically start training
 2. **No training UI** — Users must run training manually via CLI
 3. **No model versioning** — New checkpoints overwrite old ones unless manually managed
@@ -432,6 +475,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 5. **No hyperparameter tuning** — Fixed training parameters
 
 ### Model Architecture (Not Yet Upgraded)
+
 1. **Current model too small** — 176K parameters insufficient for complex conversations
 2. **Vocabulary limited** — 597 tokens (English-only)
 3. **No attention scaling** — 2 heads, 2 layers — very limited capacity
@@ -442,6 +486,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ## Scope Confirmation
 
 ### What Was Implemented
+
 ✅ Data collection system (import, upload, management)
 ✅ Multiple data format support (JSON, CSV, TXT)
 ✅ Bengali-English mixed language support
@@ -452,6 +497,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ✅ Complete documentation
 
 ### What Was NOT Implemented
+
 ❌ Model architecture upgrade (still 176K parameters)
 ❌ Model retraining with custom data
 ❌ Automatic training trigger after upload
@@ -464,6 +510,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ❌ Pretrained models (as required)
 
 ### Requirements Compliance
+
 ✅ NO external paid AI APIs used
 ✅ NO persistent database memory added
 ✅ NO pretrained models used
@@ -477,6 +524,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
 ## Next Steps
 
 ### Immediate (Phase 7.1 - Model Upgrade)
+
 1. Upgrade model architecture:
    - Increase parameters to 1M+ range
    - Add more layers (4-6)
@@ -491,6 +539,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
    - Allow hyperparameter configuration
 
 ### Short-term (Phase 7.2 - Custom Training)
+
 1. Retrain model with uploaded data:
    - Use custom dataset builder
    - Train for 10-20 epochs
@@ -504,6 +553,7 @@ User clicks delete → Confirmation → DELETE /data/datasets/{name} → Server 
    - Measure response quality
 
 ### Long-term (Phase 7.3 - Advanced Features)
+
 1. Data validation and quality checks
 2. Deduplication system
 3. Dataset versioning
@@ -522,6 +572,7 @@ The next critical step is to upgrade the model architecture and retrain with cus
 **System Status:** Data collection infrastructure is operational and ready for model training integration.
 
 **User Action Required:** The user should now:
+
 1. Navigate to the "Data" tab in the web interface
 2. Upload their Bengali-English mixed data
 3. Wait for model architecture upgrade (next phase)

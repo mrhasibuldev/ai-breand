@@ -12,6 +12,7 @@
 This investigation reveals a CRITICAL finding: the production checkpoint (`final_model.pt`) was NOT trained by the Phase 10 training script (`train_phase10.py`). The checkpoint uses a custom `MediumTransformer` architecture, while `train_phase10.py` uses PyTorch's `nn.TransformerEncoder`. The production checkpoint was likely trained by `train_phase1_medium.py` or a similar script using the custom architecture.
 
 **Key Findings**:
+
 - **Checkpoint Origin**: Production checkpoint state dict uses custom architecture keys (`transformer_blocks.0.self_attention`), not PyTorch TransformerEncoder keys (`transformer.layers.0.self_attn`)
 - **Architecture Match**: Production checkpoint is COMPATIBLE with inference (both use MediumTransformer), but INCOMPATIBLE with train_phase10.py
 - **Validation Loss Discrepancy**: Production checkpoint (val_loss 1.09) is from a different training run than Phase 10 (val_loss 6.01)
@@ -39,10 +40,12 @@ This investigation reveals a CRITICAL finding: the production checkpoint (`final
 **Tokenizer Path**: `C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\data\experimental\phase9_2\tokenizers\bpe_8k\sp_bpe_8k.model`
 
 **Training History** (explicitly stored):
+
 - Train Losses: [2.3327488487909647, 1.1259887036623706, 1.001769835832362]
 - Val Losses: [1.2325634632421576, 1.1366085410118103, 1.0940707656352415]
 
 **Configuration** (explicitly stored):
+
 ```python
 {
   'vocab_size': 8000,
@@ -67,6 +70,7 @@ This investigation reveals a CRITICAL finding: the production checkpoint (`final
 **Total Parameters (from tensors)**: 2,468,928
 
 **State Dict Keys (Architecture Fingerprint)**:
+
 ```
 token_embedding.embedding.weight
 positional_encoding.pe
@@ -115,12 +119,14 @@ output_layer.bias
 **File**: `packages/ai-core/data/experimental/phase10/logs/training_log.json`
 
 **Phase 10 Training Results**:
+
 - Epoch 1: train_loss=7.79, val_loss=7.35
 - Epoch 2: train_loss=6.85, val_loss=6.69
 - Epoch 3: train_loss=6.04, val_loss=6.01
 - Num Parameters: 2,468,928
 
 **Comparison with Production Checkpoint**:
+
 - Phase 10 Epoch 3 val_loss: 6.01
 - Production Epoch 2 val_loss: 1.09
 - **DISCREPANCY**: These do NOT match
@@ -130,11 +136,13 @@ output_layer.bias
 **File**: `packages/ai-core/data/experimental/phase10/checkpoints/best_model.pt`
 
 **Phase 10 Checkpoint Metadata**:
+
 - Epoch: 2
 - Validation Loss: 6.009209760030111
 - Config: Same as production (d_model=128, n_layers=2, etc.)
 
 **Phase 10 State Dict Keys** (Architecture Fingerprint):
+
 ```
 embedding.weight
 pos_embedding.weight
@@ -149,9 +157,11 @@ transformer.layers.0.self_attn.out_proj.weight
 ### CRITICAL DISCOVERY: Architecture Mismatch
 
 **Production Checkpoint State Dict Keys**:
+
 - `transformer_blocks.0.self_attention.w_q.weight` (Custom MediumTransformer)
 
 **Phase 10 Checkpoint State Dict Keys**:
+
 - `transformer.layers.0.self_attn.in_proj_weight` (PyTorch TransformerEncoder)
 
 **Conclusion**: Production checkpoint was NOT trained by `train_phase10.py`
@@ -161,6 +171,7 @@ transformer.layers.0.self_attn.out_proj.weight
 **Found**: `packages/ai-core/training/train_phase1_medium.py`
 
 **Script Characteristics**:
+
 - Uses `MediumTransformer` class (custom architecture)
 - Uses Phase 9.2 BPE 8K tokenizer (same as production checkpoint)
 - Uses Phase 10 dataset (same as production checkpoint)
@@ -168,6 +179,7 @@ transformer.layers.0.self_attn.out_proj.weight
 - Saves checkpoint to `models/checkpoints_medium/final_model.pt` (same path)
 
 **Evidence from train_phase1_medium.py** (lines 225-237):
+
 ```python
 final_checkpoint_path = os.path.join(checkpoint_dir, "final_model.pt")
 checkpoint = {
@@ -199,21 +211,21 @@ checkpoint = {
 
 ### Architecture Comparison Table
 
-| Property | train_phase10.py | train_phase1_medium.py | Production Checkpoint | Inference (ML Service) |
-|----------|------------------|------------------------|----------------------|------------------------|
-| Model Class | PyTorch `nn.TransformerEncoder` | Custom `MediumTransformer` | Custom `MediumTransformer` | Custom `MediumTransformer` |
-| Embedding Dimension | 128 | 128 | 128 | 128 |
-| Number of Layers | 2 | 2 | 2 | 2 |
-| Attention Heads | 2 | 2 | 2 | 2 |
-| FFN Dimension | 512 | 512 | 512 | 512 |
-| Vocabulary Size | 8000 | 8000 | 8000 | 8000 |
-| Positional Encoding | Learned | Learned | Learned | Learned |
-| Max Context Length | 128 | 128 | 128 | 128 |
-| Attention Type | PyTorch MultiHeadAttention | Custom MultiHeadAttention | Custom MultiHeadAttention | Custom MultiHeadAttention |
-| Causal Masking | UNCERTAIN | VERIFIED (torch.tril) | VERIFIED (from architecture) | VERIFIED (torch.tril) |
-| Padding Masking | Loss ignore only | Loss ignore only | Loss ignore only | Loss ignore only |
-| Output Projection | Linear to vocab | Linear to vocab | Linear to vocab | Linear to vocab |
-| State Dict Keys | `transformer.layers...` | `transformer_blocks...` | `transformer_blocks...` | `transformer_blocks...` |
+| Property            | train_phase10.py                | train_phase1_medium.py     | Production Checkpoint        | Inference (ML Service)     |
+| ------------------- | ------------------------------- | -------------------------- | ---------------------------- | -------------------------- |
+| Model Class         | PyTorch `nn.TransformerEncoder` | Custom `MediumTransformer` | Custom `MediumTransformer`   | Custom `MediumTransformer` |
+| Embedding Dimension | 128                             | 128                        | 128                          | 128                        |
+| Number of Layers    | 2                               | 2                          | 2                            | 2                          |
+| Attention Heads     | 2                               | 2                          | 2                            | 2                          |
+| FFN Dimension       | 512                             | 512                        | 512                          | 512                        |
+| Vocabulary Size     | 8000                            | 8000                       | 8000                         | 8000                       |
+| Positional Encoding | Learned                         | Learned                    | Learned                      | Learned                    |
+| Max Context Length  | 128                             | 128                        | 128                          | 128                        |
+| Attention Type      | PyTorch MultiHeadAttention      | Custom MultiHeadAttention  | Custom MultiHeadAttention    | Custom MultiHeadAttention  |
+| Causal Masking      | UNCERTAIN                       | VERIFIED (torch.tril)      | VERIFIED (from architecture) | VERIFIED (torch.tril)      |
+| Padding Masking     | Loss ignore only                | Loss ignore only           | Loss ignore only             | Loss ignore only           |
+| Output Projection   | Linear to vocab                 | Linear to vocab            | Linear to vocab              | Linear to vocab            |
+| State Dict Keys     | `transformer.layers...`         | `transformer_blocks...`    | `transformer_blocks...`      | `transformer_blocks...`    |
 
 ### State Dict Key Compatibility
 
@@ -228,6 +240,7 @@ checkpoint = {
 ### Model Class Used by Training
 
 **train_phase10.py**: PyTorch `nn.TransformerEncoder` (lines 40-44)
+
 ```python
 encoder_layer = nn.TransformerEncoderLayer(
     d_model=d_model, nhead=nhead, dim_feedforward=dim_feedforward,
@@ -237,6 +250,7 @@ self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
 ```
 
 **train_phase1_medium.py**: Custom `MediumTransformer` (lines 127-134)
+
 ```python
 model = MediumTransformer(
     vocab_size=config["vocab_size"],
@@ -251,6 +265,7 @@ model = MediumTransformer(
 ### Loading Behavior
 
 **ML Service Loading** (`packages/ai-core/ml-service/main.py` lines 292-334):
+
 - Loads checkpoint
 - Extracts config
 - Instantiates `MediumTransformer` with checkpoint config
@@ -264,22 +279,28 @@ model = MediumTransformer(
 ### Conclusion
 
 **Was the production checkpoint trained with the same model class used by inference?**
+
 - **VERIFIED YES**: Both use custom `MediumTransformer`
 
 **Are state dict keys and tensor shapes compatible?**
+
 - **VERIFIED YES**: Keys match exactly, shapes match
 
 **Does successful loading actually prove architectural compatibility?**
+
 - **VERIFIED YES**: PyTorch's strict loading ensures architectural compatibility
 
 **Is any parameter being skipped, ignored, or initialized unexpectedly?**
+
 - **VERIFIED NO**: Strict loading would fail if keys didn't match
 
 **Is the training model genuinely decoder-only?**
+
 - **train_phase10.py**: NOT VERIFIED (PyTorch Encoder, uncertain masking)
 - **train_phase1_medium.py**: VERIFIED YES (custom MediumTransformer with causal mask)
 
 **Is the inference model genuinely decoder-only?**
+
 - **VERIFIED YES**: Custom MediumTransformer with causal mask
 
 ---
@@ -291,6 +312,7 @@ model = MediumTransformer(
 **File**: `packages/ai-core/neural/medium_transformer.py` (lines 77-89)
 
 **Implementation**:
+
 ```python
 def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tensor:
     mask = torch.tril(torch.ones(seq_len, seq_len, device=device))
@@ -298,6 +320,7 @@ def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tens
 ```
 
 **Analysis**:
+
 - Uses `torch.tril` (lower-triangular matrix)
 - Lower-triangular = 1 for positions i <= j, 0 for i > j
 - Future tokens (i > j) are masked
@@ -308,12 +331,14 @@ def generate_causal_mask(self, seq_len: int, device: torch.device) -> torch.Tens
 **File**: `packages/ai-core/neural/attention.py` (lines 65-67)
 
 **Implementation**:
+
 ```python
 if mask is not None:
     scores = scores.masked_fill(mask == 0, -1e9)
 ```
 
 **Analysis**:
+
 - Mask positions with value 0 are set to -1e9 (negative infinity)
 - After softmax, these become 0 probability
 - **Polarity**: CORRECT (mask==0 blocks attention)
@@ -324,6 +349,7 @@ if mask is not None:
 **File**: `packages/ai-core/neural/medium_transformer.py` (same as inference)
 
 **Forward Pass** (lines 91-132):
+
 ```python
 def forward(self, input_ids: torch.Tensor, targets: torch.Tensor = None) -> torch.Tensor:
     # ...
@@ -340,6 +366,7 @@ def forward(self, input_ids: torch.Tensor, targets: torch.Tensor = None) -> torc
 **File**: `packages/ai-core/data/train_phase10.py` (lines 54-61)
 
 **Implementation**:
+
 ```python
 def forward(self, x, mask=None):
     batch_size, seq_len = x.shape
@@ -352,6 +379,7 @@ def forward(self, x, mask=None):
 ```
 
 **Analysis**:
+
 - The `mask` parameter is passed to `nn.TransformerEncoder`
 - However, the script does NOT explicitly generate a causal mask
 - PyTorch's `nn.TransformerEncoder` does NOT automatically apply causal masking
@@ -361,12 +389,14 @@ def forward(self, x, mask=None):
 ### Padding Mask Handling
 
 **train_phase1_medium.py**:
+
 - PAD tokens (ID 0) are used for padding
 - Loss calculation uses `ignore_index=-100` in MediumTransformer.forward (line 128)
 - Attention does NOT explicitly handle padding masks
 - **Status**: PARTIALLY VERIFIED - Padding ignored in loss but not in attention
 
 **train_phase10.py**:
+
 - PAD tokens (ID 0) are used for padding
 - Loss calculation uses `ignore_index=0` in CrossEntropyLoss (line 115)
 - Attention does NOT explicitly handle padding masks
@@ -375,11 +405,13 @@ def forward(self, x, mask=None):
 ### Future Token Access
 
 **MediumTransformer (train_phase1_medium.py and inference)**:
+
 - Causal mask blocks future tokens
 - Future tokens cannot influence earlier token predictions
 - **Status**: VERIFIED BLOCKED
 
 **PyTorch TransformerEncoder (train_phase10.py)**:
+
 - No explicit causal mask generation
 - Future tokens may be accessible (NOT VERIFIED BLOCKED)
 - **Status**: NOT VERIFIED BLOCKED
@@ -401,6 +433,7 @@ def forward(self, x, mask=None):
 ### Production Checkpoint Loss Values
 
 **Stored in Checkpoint**:
+
 - Epoch 2 val_loss: 1.0940707656352415
 - Epoch 2 train_loss: 1.001769835832362
 - Train Losses: [2.33, 1.13, 1.00]
@@ -413,6 +446,7 @@ def forward(self, x, mask=None):
 **File**: `packages/ai-core/data/experimental/phase10/logs/training_log.json`
 
 **Stored in Log**:
+
 - Epoch 1: train_loss=7.79, val_loss=7.35
 - Epoch 2: train_loss=6.85, val_loss=6.69
 - Epoch 3: train_loss=6.04, val_loss=6.01
@@ -424,6 +458,7 @@ def forward(self, x, mask=None):
 **File**: `packages/ai-core/data/experimental/phase10/checkpoints/best_model.pt`
 
 **Stored in Checkpoint**:
+
 - Epoch 2 val_loss: 6.009209760030111
 - Config: Same as Phase 10 training log
 
@@ -432,12 +467,14 @@ def forward(self, x, mask=None):
 ### Discrepancy Analysis
 
 **Production Checkpoint vs Phase 10 Training Log**:
+
 - Production val_loss: 1.09
 - Phase 10 val_loss: 6.01
 - Difference: ~5.5x
 - **Status**: NOT COMPARABLE - Different training runs
 
 **Root Cause**:
+
 1. Production checkpoint uses custom `MediumTransformer` architecture
 2. Phase 10 uses PyTorch `nn.TransformerEncoder` architecture
 3. Different architectures produce different loss values
@@ -446,11 +483,13 @@ def forward(self, x, mask=None):
 ### Dataset Comparison
 
 **Production Checkpoint**:
+
 - Tokenizer: Phase 9.2 BPE 8K
 - Vocab size: 8000
 - Dataset: Phase 10 (inferred from tokenizer_path and config)
 
 **Phase 10 Training**:
+
 - Tokenizer: Phase 9.2 BPE 8K (inferred from training script)
 - Vocab size: 8000
 - Dataset: Phase 10
@@ -460,11 +499,13 @@ def forward(self, x, mask=None):
 ### Loss Calculation Comparison
 
 **Production Checkpoint**:
+
 - Architecture: Custom MediumTransformer
 - Loss: Cross-entropy with ignore_index=-100
 - PAD handling: Ignored in loss
 
 **Phase 10 Training**:
+
 - Architecture: PyTorch TransformerEncoder
 - Loss: Cross-entropy with ignore_index=0
 - PAD handling: Ignored in loss
@@ -496,6 +537,7 @@ def forward(self, x, mask=None):
 **Vocabulary Size**: 8000
 
 **Special Token IDs** (from ML service wrapper):
+
 - pad_id: 0
 - unk_id: 1
 - bos_id: 2
@@ -504,6 +546,7 @@ def forward(self, x, mask=None):
 ### Checkpoint Tokenizer Information
 
 **Stored in Checkpoint**:
+
 - Tokenizer Path: `C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\data\experimental\phase9_2\tokenizers\bpe_8k\sp_bpe_8k.model`
 - Vocab Size: 8000
 
@@ -524,6 +567,7 @@ def forward(self, x, mask=None):
 ### Older Checkpoint Tokenizer
 
 **checkpoint_epoch_1.pt through checkpoint_epoch_5.pt**:
+
 - Vocab Size: 74 (different!)
 - **Status**: Unrelated experiments with different tokenizer
 
@@ -541,57 +585,71 @@ def forward(self, x, mask=None):
 ### Available Information
 
 **Exact Source Dataset**:
+
 - Path: `packages/ai-core/data/experimental/phase10/datasets/train.json`
 - Status: VERIFIED AVAILABLE
 
 **Dataset Version/Checksum**:
+
 - Status: NOT AVAILABLE (no version identifier or checksum)
 
 **Train/Validation Split**:
+
 - Status: VERIFIED AVAILABLE (separate train.json, val.json, test.json files)
 
 **Tokenizer Version**:
+
 - Path: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 - Status: VERIFIED AVAILABLE
 
 **Model Configuration**:
+
 - Status: VERIFIED AVAILABLE (stored in checkpoint config)
 
 **Random Seed**:
+
 - Value: 42
 - Status: VERIFIED AVAILABLE
 
 **Optimizer Configuration**:
+
 - Type: AdamW
 - Learning rate: 0.0003
 - Weight decay: 0.01
 - Status: VERIFIED AVAILABLE
 
 **Learning Rate**:
+
 - Value: 0.0003
 - Status: VERIFIED AVAILABLE
 
 **Batch Size**:
+
 - Value: 4
 - Status: VERIFIED AVAILABLE
 
 **Epoch Count**:
+
 - Value: 3
 - Status: VERIFIED AVAILABLE
 
 **Loss Calculation**:
+
 - Type: Cross-entropy
 - Ignore index: -100 (MediumTransformer) or 0 (train_phase10.py)
 - Status: VERIFIED AVAILABLE
 
 **Training Script Version**:
+
 - Likely: `train_phase1_medium.py`
 - Status: PARTIALLY VERIFIED (matching script found, but not confirmed as exact source)
 
 **Checkpoint Provenance**:
+
 - Status: PARTIALLY VERIFIED (matching script found, but no run identifier)
 
 **Training Logs**:
+
 - Production checkpoint includes train_losses and val_losses
 - Status: VERIFIED AVAILABLE
 
@@ -609,6 +667,7 @@ def forward(self, x, mask=None):
 **PARTIALLY REPRODUCIBLE**
 
 **Why**:
+
 - Dataset, tokenizer, configuration, random seed, and hyperparameters are available
 - A matching training script (`train_phase1_medium.py`) was found
 - However, exact script version and commit hash are not available
@@ -626,6 +685,7 @@ def forward(self, x, mask=None):
 **Answer**: PARTIALLY KNOWN
 
 **Evidence**:
+
 - Production checkpoint uses custom `MediumTransformer` architecture
 - `train_phase10.py` uses PyTorch `nn.TransformerEncoder` (different architecture)
 - `train_phase1_medium.py` uses custom `MediumTransformer` (matching architecture)
@@ -640,6 +700,7 @@ def forward(self, x, mask=None):
 **Answer**: VERIFIED YES (for production checkpoint)
 
 **Evidence**:
+
 - Production checkpoint state dict: `transformer_blocks.0.self_attention...` (custom MediumTransformer)
 - Inference model class: `MediumTransformer` with `transformer_blocks` naming
 - Keys match exactly
@@ -652,6 +713,7 @@ def forward(self, x, mask=None):
 **Answer**: VERIFIED YES
 
 **Evidence**:
+
 - State dict keys match exactly
 - Tensor shapes match exactly
 - PyTorch strict loading succeeds
@@ -663,6 +725,7 @@ def forward(self, x, mask=None):
 **Answer**: VERIFIED YES (for MediumTransformer), NOT VERIFIED (for train_phase10.py)
 
 **Evidence**:
+
 - `MediumTransformer.generate_causal_mask()` uses `torch.tril` (lower-triangular)
 - Blocks future tokens correctly
 - Attention mask polarity correct (mask==0 blocks)
@@ -673,6 +736,7 @@ def forward(self, x, mask=None):
 **Answer**: VERIFIED YES
 
 **Evidence**:
+
 - Same implementation as MediumTransformer training
 - torch.tril lower-triangular mask
 - Future tokens blocked
@@ -682,6 +746,7 @@ def forward(self, x, mask=None):
 **Answer**: VERIFIED YES
 
 **Evidence**:
+
 - Production checkpoint tokenizer path matches inference tokenizer path
 - Vocab size matches (8000)
 - Embedding dimension matches
@@ -691,6 +756,7 @@ def forward(self, x, mask=None):
 **Answer**: PARTIALLY REPRODUCIBLE
 
 **Evidence**:
+
 - Dataset available
 - Tokenizer available
 - Configuration available
@@ -702,6 +768,7 @@ def forward(self, x, mask=None):
 **Answer**: YES (with caveats)
 
 **Evidence**:
+
 - Architecture matches inference
 - Causal masking verified
 - Tokenizer compatible
@@ -711,6 +778,7 @@ def forward(self, x, mask=None):
 ### Q9: What must be resolved before starting another training run?
 
 **Required**:
+
 1. Choose canonical training script (recommend `train_phase1_medium.py` over `train_phase10.py`)
 2. Add dataset checksum verification
 3. Add tokenizer checksum verification
@@ -719,10 +787,7 @@ def forward(self, x, mask=None):
 6. Document which script produces which checkpoint
 7. Ensure causal masking is explicitly verified for chosen script
 
-**Recommended**:
-8. Add explicit padding mask handling in attention
-9. Separate Phase 10 (PyTorch TransformerEncoder) from Phase 1 (MediumTransformer) to avoid confusion
-10. Add checkpoint provenance tracking
+**Recommended**: 8. Add explicit padding mask handling in attention 9. Separate Phase 10 (PyTorch TransformerEncoder) from Phase 1 (MediumTransformer) to avoid confusion 10. Add checkpoint provenance tracking
 
 ---
 
@@ -793,11 +858,13 @@ def forward(self, x, mask=None):
 ## RECOMMENDED NEXT INVESTIGATION OR SAFE IMPLEMENTATION SEQUENCE
 
 ### Step 1: Choose Architecture (No Code Changes)
+
 - Decision: Use `MediumTransformer` (matches production checkpoint and inference)
 - Rationale: Verified causal masking, compatible with inference, proven to work
 - Alternative: `train_phase10.py` requires causal mask verification
 
 ### Step 2: Add Provenance Tracking (Code Changes)
+
 - Add training run identifier to checkpoint metadata
 - Add Git commit hash to checkpoint metadata
 - Add dataset checksum
@@ -805,17 +872,20 @@ def forward(self, x, mask=None):
 - Document which script produces which checkpoint
 
 ### Step 3: Improve Causal Masking (Code Changes)
+
 - Add explicit padding mask handling in attention
 - Add causal mask unit tests
 - Verify future token blocking
 
 ### Step 4: Establish Baseline (Code Changes + Training)
+
 - Run `train_phase1_medium.py` with provenance tracking
 - Verify checkpoint matches production checkpoint architecture
 - Establish reproducible baseline
 - Document training run
 
 ### Step 5: Then Consider Model Size Increase
+
 - Only after baseline is established and reproducible
 - Only after causal masking is verified
 - Only after provenance tracking is implemented
@@ -825,15 +895,18 @@ def forward(self, x, mask=None):
 ## EXACT FILE PATHS AND RELEVANT CODE REFERENCES
 
 ### Checkpoint
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` (Production checkpoint)
 - `packages/ai-core/models/checkpoints_medium/best_model.pt` (Duplicate of production)
 - `packages/ai-core/data/experimental/phase10/checkpoints/best_model.pt` (Phase 10 checkpoint)
 
 ### Training Scripts
+
 - `packages/ai-core/data/train_phase10.py` (PyTorch TransformerEncoder - did NOT produce production checkpoint)
 - `packages/ai-core/training/train_phase1_medium.py` (MediumTransformer - likely produced production checkpoint)
 
 ### Model Architecture
+
 - `packages/ai-core/neural/medium_transformer.py` (Custom MediumTransformer - used by production checkpoint and inference)
 - `packages/ai-core/neural/small_transformer.py` (Custom SmallTransformer - not used by production)
 - `packages/ai-core/neural/attention.py` (Custom multi-head attention)
@@ -841,17 +914,21 @@ def forward(self, x, mask=None):
 - `packages/ai-core/neural/ffn.py` (Custom feed-forward)
 
 ### Inference
+
 - `packages/ai-core/ml-service/main.py` (ML service - loads production checkpoint)
 - `packages/ai-core/inference/generator.py` (Text generator)
 
 ### Training Logs
+
 - `packages/ai-core/data/experimental/phase10/logs/training_log.json` (Phase 10 training log)
 
 ### Dataset
+
 - `packages/ai-core/data/experimental/phase10/datasets/train.json` (Training dataset)
 - `packages/ai-core/data/experimental/phase10/datasets/val.json` (Validation dataset)
 
 ### Tokenizer
+
 - `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model` (SentencePiece BPE tokenizer)
 
 ---

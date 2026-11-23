@@ -1,10 +1,6 @@
 {
   "source": "NexusAI sample dataset",
-  "languages": [
-    "Bengali",
-    "English",
-    "Mixed"
-  ],
+  "languages": ["Bengali", "English", "Mixed"],
   "created": "2025",
   "license": "Internal",
   "version": "v1.0",

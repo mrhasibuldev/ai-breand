@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 2 — Fix Training Adapter Compatibility  
-**Purpose**: Report on training adapter integration with training script  
+**Purpose**: Report on training adapter integration with training script
 
 ---
 
@@ -21,17 +21,20 @@ A compatible training adapter has been implemented that outputs data in the exac
 **File**: `packages/ai-core/train_medium_model.py`
 
 **Lines 74-78**:
+
 ```python
 with open(data_file, 'r', encoding='utf-8') as f:
     texts = json.load(f)
 ```
 
 **Expected Format**: Simple JSON array of strings
+
 ```json
 ["text1", "text2", "text3", ...]
 ```
 
 **Usage** (lines 96-101):
+
 ```python
 train_size = int(len(texts) * 0.8)
 val_size = int(len(texts) * 0.1)
@@ -53,10 +56,12 @@ test_texts = texts[train_size + val_size:]
 ### Key Differences from Original Adapter
 
 **Original Adapter** (`training_adapter.py`):
+
 - Output: JSON object with `training_data` field
 - Format: Wrapper object with metadata
 
 **Compatible Adapter** (`training_adapter_compatible.py`):
+
 - Output: JSON array of strings (direct compatibility)
 - Format: Simple array for training script
 - Separate manifest file for metadata
@@ -64,14 +69,13 @@ test_texts = texts[train_size + val_size:]
 ### Output Structure
 
 **Training Data** (`training_data.json`):
+
 ```json
-[
-  "user: Hello\nassistant: Hi there!",
-  "user: What can you do?\nassistant: I can help you..."
-]
+["user: Hello\nassistant: Hi there!", "user: What can you do?\nassistant: I can help you..."]
 ```
 
 **Manifest** (`training_manifest.json`):
+
 ```json
 {
   "schema_version": "2.0_to_training_adapter",
@@ -102,6 +106,7 @@ test_texts = texts[train_size + val_size:]
 ### Implementation
 
 Same filtering logic as original adapter:
+
 - Only approved records pass
 - Only project-owned licenses pass
 - PII-containing records rejected
@@ -111,6 +116,7 @@ Same filtering logic as original adapter:
 **Command**: `python training_adapter_compatible.py`
 
 **Results**:
+
 - Eligible records: 0
 - Excluded records: 9
 - Exclusion reason: "Not approved: pending" (all 9)
@@ -134,6 +140,7 @@ with open(data_file, 'r', encoding='utf-8') as f:
 ```
 
 **Manifest Loading** (optional, for audit):
+
 ```python
 # Load manifest for audit trail
 manifest_path = data_file.replace("training_data.json", "training_manifest.json")
@@ -196,6 +203,7 @@ if os.path.exists(manifest_path):
 ### Implementation
 
 Manifest includes:
+
 - Excluded record IDs
 - Exclusion reasons
 - Excluded record count

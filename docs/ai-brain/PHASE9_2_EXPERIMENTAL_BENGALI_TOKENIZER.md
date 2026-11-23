@@ -11,6 +11,7 @@
 Phase 9.2 successfully trained experimental multilingual tokenizers using the expanded Phase 9.1 Bengali corpus. The new Phase 9.2 BPE 8K tokenizer achieved **0% UNK rate** for Bengali, English, and Mixed-language text, representing a massive improvement over the Phase 7 baseline (49.06% Bengali UNK).
 
 **Key Achievements**:
+
 - ✅ Pre-training environment audit completed
 - ✅ Phase 9.1 corpus verified (10,561 Bengali words)
 - ✅ Balanced training corpus prepared (31,793 total words)
@@ -19,6 +20,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - ✅ Phase 9.2 BPE 8K selected as best candidate
 
 **Critical Results**:
+
 - **Phase 7 Baseline**: Bengali UNK 49.06%, English UNK 0.00%, Mixed UNK 26.79%
 - **Phase 9.2 BPE 8K**: Bengali UNK 0.00%, English UNK 0.00%, Mixed UNK 0.00%
 - **Phase 9.2 BPE 4K**: Bengali UNK 0.00%, English UNK 0.00%, Mixed UNK 0.00%
@@ -33,6 +35,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Hardware Resources
 
 **Verified Resources**:
+
 - C: Drive: 119.2 GB total, 2.75 GB free (2.3% available)
 - D: Drive: 29.7 GB total, 50 MB free (0.2% available)
 - RAM: 8 GB
@@ -43,6 +46,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Phase 9.1 Corpus Verification
 
 **Verified**:
+
 - Total records: 741
 - Bengali words: 10,561 ✅
 - English words: 14
@@ -58,10 +62,12 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Corpus Construction
 
 **Sources**:
+
 - Phase 9.1 cleaned data: 741 records (726 Bengali, 1 English, 14 Mixed)
 - Phase 7 corpus: 99,097 lines (sampled 1,110 English for balance)
 
 **Final Corpus Distribution**:
+
 - Bengali: 726 texts (10,561 words)
 - English: 1,111 texts (21,105 words)
 - Mixed: 14 texts (127 words)
@@ -79,6 +85,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Training Configurations
 
 **Configuration A: BPE 8K** ✅ SUCCESS
+
 - Algorithm: BPE
 - Vocabulary: 8,000
 - Character coverage: 0.9999
@@ -87,12 +94,14 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - Vocab size: 134.52 KB
 
 **Configuration B: Unigram 8K** ❌ FAILED
+
 - Algorithm: Unigram
 - Vocabulary: 8,000
 - Error: Vocabulary size too high for corpus (max 7,607)
 - Reason: Corpus too small for 8K Unigram
 
 **Configuration C: BPE 4K** ✅ SUCCESS
+
 - Algorithm: BPE
 - Vocabulary: 4,000
 - Character coverage: 0.9999
@@ -101,6 +110,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - Vocab size: 62.58 KB
 
 **Training Results**:
+
 - Successful: 2 configurations
 - Failed: 1 configuration (Unigram 8K)
 
@@ -111,6 +121,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Test Sentences
 
 **Bengali** (10 sentences):
+
 - তুমি কেমন আছো?
 - বাংলাদেশের রাজধানী ঢাকা।
 - আমি একটি নতুন কৃত্রিম বুদ্ধিমত্তা তৈরি করছি।
@@ -122,6 +133,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - শিক্ষা জাতির উন্নতির চাবিক।
 
 **English** (10 sentences):
+
 - Hello, how are you?
 - I want to build an advanced AI Brain.
 - The capital of Bangladesh is Dhaka.
@@ -134,6 +146,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - I love reading books.
 
 **Mixed** (5 sentences):
+
 - Hello, তুমি কেমন আছো?
 - আমি NexusAI তৈরি করছি, an AI assistant.
 - Explain machine learning বাংলায়।
@@ -142,29 +155,31 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 
 ### Evaluation Results
 
-| Metric | Phase 7 Baseline (BPE 8K) | Phase 9.2 BPE 8K | Phase 9.2 BPE 4K |
-|--------|---------------------------|-----------------|-----------------|
-| **Vocabulary Size** | 8,000 | 8,000 | 4,000 |
-| **Model Size** | 357.18 KB | 378.12 KB | 302.28 KB |
-| **Bengali UNK Rate** | 49.06% | **0.00%** | **0.00%** |
-| **English UNK Rate** | 0.00% | 0.00% | 0.00% |
-| **Mixed UNK Rate** | 26.79% | **0.00%** | **0.00%** |
-| **Bengali Round-trip** | 0/10 (0%) | 9/10 (90%) | 9/10 (90%) |
-| **English Round-trip** | 10/10 (100%) | 10/10 (100%) | 10/10 (100%) |
-| **Mixed Round-trip** | 0/5 (0%) | 5/5 (100%) | 5/5 (100%) |
-| **Bengali Tokens/Word** | 2.04 | 1.48 | 1.69 |
-| **English Tokens/Word** | 1.47 | 1.76 | 2.03 |
-| **Mixed Tokens/Word** | 2.00 | 1.86 | 2.00 |
+| Metric                  | Phase 7 Baseline (BPE 8K) | Phase 9.2 BPE 8K | Phase 9.2 BPE 4K |
+| ----------------------- | ------------------------- | ---------------- | ---------------- |
+| **Vocabulary Size**     | 8,000                     | 8,000            | 4,000            |
+| **Model Size**          | 357.18 KB                 | 378.12 KB        | 302.28 KB        |
+| **Bengali UNK Rate**    | 49.06%                    | **0.00%**        | **0.00%**        |
+| **English UNK Rate**    | 0.00%                     | 0.00%            | 0.00%            |
+| **Mixed UNK Rate**      | 26.79%                    | **0.00%**        | **0.00%**        |
+| **Bengali Round-trip**  | 0/10 (0%)                 | 9/10 (90%)       | 9/10 (90%)       |
+| **English Round-trip**  | 10/10 (100%)              | 10/10 (100%)     | 10/10 (100%)     |
+| **Mixed Round-trip**    | 0/5 (0%)                  | 5/5 (100%)       | 5/5 (100%)       |
+| **Bengali Tokens/Word** | 2.04                      | 1.48             | 1.69             |
+| **English Tokens/Word** | 1.47                      | 1.76             | 2.03             |
+| **Mixed Tokens/Word**   | 2.00                      | 1.86             | 2.00             |
 
 ### Analysis
 
 **Phase 7 Baseline**:
+
 - Poor Bengali coverage (49.06% UNK)
 - Good English coverage (0% UNK)
 - Poor mixed-language handling (26.79% UNK)
 - No Bengali round-trip decoding
 
 **Phase 9.2 BPE 8K**:
+
 - **Perfect Bengali coverage (0% UNK)** ✅
 - Perfect English coverage (0% UNK) ✅
 - Perfect mixed-language handling (0% UNK) ✅
@@ -172,6 +187,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - Slightly larger model (378.12 KB vs 357.18 KB)
 
 **Phase 9.2 BPE 4K**:
+
 - Perfect Bengali coverage (0% UNK) ✅
 - Perfect English coverage (0% UNK) ✅
 - Perfect mixed-language handling (0% UNK) ✅
@@ -188,6 +204,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 **Selected**: Phase 9.2 BPE 8K
 
 **Rationale**:
+
 - Perfect 0% UNK rate across all languages
 - Excellent round-trip decoding (90% Bengali, 100% English/Mixed)
 - Reasonable model size (378.12 KB)
@@ -195,6 +212,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - Better token efficiency than BPE 4K
 
 **Alternative**: Phase 9.2 BPE 4K
+
 - Also achieves 0% UNK rate
 - Smaller model size (302.28 KB)
 - Less efficient tokenization (higher tokens/word)
@@ -207,16 +225,19 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Bengali Tokenization Examples
 
 **Example 1**: "তুমি কেমন আছো?"
+
 - Phase 7: 7 tokens, 3 UNK (42.86%)
 - Phase 9.2 BPE 8K: 7 tokens, 0 UNK (0%)
 - Round-trip: ✅ Phase 9.2 decodes correctly
 
 **Example 2**: "বাংলাদেশের রাজধানী ঢাকা।"
+
 - Phase 7: 6 tokens, 3 UNK (50.00%)
 - Phase 9.2 BPE 8K: 7 tokens, 0 UNK (0%)
 - Round-trip: ✅ Phase 9.2 decodes correctly
 
 **Example 3**: "আমি একটি নতুন কৃত্রিম বুদ্ধিমত্তা তৈরি করছি।"
+
 - Phase 7: 11 tokens, 3 UNK (27.27%)
 - Phase 9.2 BPE 8K: 8 tokens, 0 UNK (0%)
 - Round-trip: ✅ Phase 9.2 decodes correctly
@@ -224,6 +245,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Quality Observations
 
 **Bengali Characters**:
+
 - Bengali letters preserved ✅
 - Bengali vowel signs preserved ✅
 - Conjunct consonants handled correctly ✅
@@ -231,11 +253,13 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - Bengali numerals supported ✅
 
 **English Characters**:
+
 - English characters preserved ✅
 - Punctuation preserved ✅
 - Numbers preserved ✅
 
 **Mixed-Language**:
+
 - Both languages preserved ✅
 - Code-switching handled correctly ✅
 - No character corruption ✅
@@ -249,6 +273,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 **Path**: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 
 **Configuration**:
+
 - Algorithm: BPE
 - Vocabulary: 8,000 tokens
 - Character coverage: 0.9999
@@ -256,6 +281,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 - Model size: 378.12 KB
 
 **Evaluation Goals Met**:
+
 - ✅ Very low Bengali UNK rate (0%)
 - ✅ Very low English UNK rate (0%)
 - ✅ High round-trip decoding accuracy (90-100%)
@@ -272,18 +298,23 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Technical Functionality
 
 **Is the new tokenizer technically functional?**
+
 - ✅ YES - Tokenizer loads successfully and encodes/decodes text
 
 **Is it Bengali character-compatible?**
+
 - ✅ YES - 0% UNK rate on Bengali test sentences
 
 **Is it round-trip reliable?**
+
 - ✅ YES - 90% round-trip accuracy for Bengali, 100% for English and Mixed
 
 **Is it efficient?**
+
 - ✅ YES - 1.48 tokens/word for Bengali, reasonable model size
 
 **Is it ready for further experimental model training?**
+
 - ✅ YES - Meets all evaluation criteria
 
 ---
@@ -291,33 +322,21 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ## Files Created
 
 **Scripts** (3):
+
 1. `packages/ai-core/data/audit_phase9_2.py`
 2. `packages/ai-core/data/prepare_corpus_phase9_2.py`
 3. `packages/ai-core/data/train_tokenizers_phase9_2.py`
 4. `packages/ai-core/data/evaluate_tokenizers_phase9_2.py`
 
-**Corpus Files** (4):
-5. `packages/ai-core/data/experimental/phase9_2/corpus/bengali.txt`
-6. `packages/ai-core/data/experimental/phase9_2/corpus/english.txt`
-7. `packages/ai-core/data/experimental/phase9_2/corpus/mixed.txt`
-8. `packages/ai-core/data/experimental/phase9_2/corpus/combined.txt`
+**Corpus Files** (4): 5. `packages/ai-core/data/experimental/phase9_2/corpus/bengali.txt` 6. `packages/ai-core/data/experimental/phase9_2/corpus/english.txt` 7. `packages/ai-core/data/experimental/phase9_2/corpus/mixed.txt` 8. `packages/ai-core/data/experimental/phase9_2/corpus/combined.txt`
 
-**Tokenizer Models** (4):
-9. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
-10. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.vocab`
-11. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_4k/sp_bpe_4k.model`
-12. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_4k/sp_bpe_4k.vocab`
+**Tokenizer Models** (4): 9. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model` 10. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.vocab` 11. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_4k/sp_bpe_4k.model` 12. `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_4k/sp_bpe_4k.vocab`
 
-**Manifests** (3):
-13. `packages/ai-core/data/experimental/phase9_2/manifests/pre_training_audit.json`
-14. `packages/ai-core/data/experimental/phase9_2/manifests/corpus_manifest.json`
-15. `packages/ai-core/data/experimental/phase9_2/manifests/training_manifest.json`
+**Manifests** (3): 13. `packages/ai-core/data/experimental/phase9_2/manifests/pre_training_audit.json` 14. `packages/ai-core/data/experimental/phase9_2/manifests/corpus_manifest.json` 15. `packages/ai-core/data/experimental/phase9_2/manifests/training_manifest.json`
 
-**Evaluations** (1):
-16. `packages/ai-core/data/experimental/phase9_2/evaluations/comprehensive_evaluation.json`
+**Evaluations** (1): 16. `packages/ai-core/data/experimental/phase9_2/evaluations/comprehensive_evaluation.json`
 
-**Reports** (1):
-17. `docs/ai-brain/PHASE9_2_EXPERIMENTAL_BENGALI_TOKENIZER.md` (this file)
+**Reports** (1): 17. `docs/ai-brain/PHASE9_2_EXPERIMENTAL_BENGALI_TOKENIZER.md` (this file)
 
 ---
 
@@ -348,16 +367,19 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Measured Results
 
 **Bengali UNK Rate Improvement**:
+
 - Phase 7 Baseline: 49.06%
 - Phase 9.2 BPE 8K: 0.00%
 - **Improvement**: 49.06 percentage points (massive improvement)
 
 **English UNK Rate**:
+
 - Phase 7 Baseline: 0.00%
 - Phase 9.2 BPE 8K: 0.00%
 - **Status**: Maintained perfect coverage
 
 **Mixed-Language UNK Rate**:
+
 - Phase 7 Baseline: 26.79%
 - Phase 9.2 BPE 8K: 0.00%
 - **Improvement**: 26.79 percentage points
@@ -365,6 +387,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Storage Impact
 
 **Phase 9.2 Artifacts**: ~1.2 MB
+
 - Corpus: ~500 KB
 - Tokenizers: ~700 KB
 - Total experimental storage: ~101 MB
@@ -373,6 +396,7 @@ Phase 9.2 successfully trained experimental multilingual tokenizers using the ex
 ### Selected Experimental Candidate
 
 **Phase 9.2 BPE 8K**
+
 - Path: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 - Vocabulary: 8,000 tokens
 - Model size: 378.12 KB

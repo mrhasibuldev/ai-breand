@@ -18,59 +18,59 @@ This review compares the approved product and architecture requirements with the
 
 ### Cross-document consistency check — 2026-08-29
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| Canonical product identity | Pass | Documents 00–06 identify NexusAI — Personal AI Health & Wellness Companion. |
-| Active product direction | Pass | The superseded operations-copilot concept is not an active requirement. |
-| PRD → architecture boundary | Pass | Wellness-only, non-diagnostic, consent-based chat and memory boundaries are preserved. |
-| Phase status | Pass | **HISTORICAL SNAPSHOT — NOT CURRENT PROJECT STATUS**: Phase 04 through Phase 11 are approved; Phase 12 is approved; Phase 13 is not started and pending explicit user approval and awaits explicit instructions. Current authorization is stated in the document header. |
-| Unresolved decisions | Pass | Geography, age, provider, deletion, auth/MFA, roles, safety, retention, and recovery decisions remain TBD. |
+| Check                       | Result | Evidence                                                                                                                                                                                                                                                                 |
+| --------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Canonical product identity  | Pass   | Documents 00–06 identify NexusAI — Personal AI Health & Wellness Companion.                                                                                                                                                                                              |
+| Active product direction    | Pass   | The superseded operations-copilot concept is not an active requirement.                                                                                                                                                                                                  |
+| PRD → architecture boundary | Pass   | Wellness-only, non-diagnostic, consent-based chat and memory boundaries are preserved.                                                                                                                                                                                   |
+| Phase status                | Pass   | **HISTORICAL SNAPSHOT — NOT CURRENT PROJECT STATUS**: Phase 04 through Phase 11 are approved; Phase 12 is approved; Phase 13 is not started and pending explicit user approval and awaits explicit instructions. Current authorization is stated in the document header. |
+| Unresolved decisions        | Pass   | Geography, age, provider, deletion, auth/MFA, roles, safety, retention, and recovery decisions remain TBD.                                                                                                                                                               |
 
 ## 2. PRD → Architecture → Database traceability
 
-| Requirement/boundary | Database implementation | Result |
-| --- | --- | --- |
-| Guest limited wellness demo without durable data | No guest table; durable conversations require an account | Pass |
-| Account, authentication boundary, and onboarding | `accounts`, hashed-only `auth_sessions`, `user_profiles`, `consent_records` | Pass |
-| Personalized wellness guidance | `wellness_profiles`, `goals`, `routines`, `daily_plans`, `tasks` | Pass |
-| Habit/check-in/progress tracking | `check_ins`; optional reflection is encrypted; no clinical measurements | Pass |
-| AI wellness chat | `conversations`, ordered encrypted `messages`, minimized `ai_usage_events` | Pass |
-| Consent-based Minimal Memory | `consent_records`, `memory_records`, lifecycle requests | Pass with runtime step |
-| Wellness-only / no diagnosis | Wellness allow-lists; no diagnosis, medication, lab, or clinical entities | Pass |
-| Reminder intent separated from delivery | `notification_preferences`, `reminders`, `notification_deliveries` | Pass |
-| Safety accountability | Append-only `safety_events` with policy/classifier versions | Pass |
-| Export, account deletion, memory clear | Idempotent `data_lifecycle_requests`; restrictive foreign keys | Pass with runtime step |
-| Support isolation and audit | `support_access_events`, `audit_events`; authorization remains service-owned | Pass with TBD role matrix |
-| Provider abstraction / no raw provider archive | Aliases, hashes, and usage counters only; no provider-payload table | Pass |
-| Backup and recovery | Migration/backups documented; provider and RTO/RPO remain TBD | Pass with TBD |
+| Requirement/boundary                             | Database implementation                                                      | Result                    |
+| ------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------- |
+| Guest limited wellness demo without durable data | No guest table; durable conversations require an account                     | Pass                      |
+| Account, authentication boundary, and onboarding | `accounts`, hashed-only `auth_sessions`, `user_profiles`, `consent_records`  | Pass                      |
+| Personalized wellness guidance                   | `wellness_profiles`, `goals`, `routines`, `daily_plans`, `tasks`             | Pass                      |
+| Habit/check-in/progress tracking                 | `check_ins`; optional reflection is encrypted; no clinical measurements      | Pass                      |
+| AI wellness chat                                 | `conversations`, ordered encrypted `messages`, minimized `ai_usage_events`   | Pass                      |
+| Consent-based Minimal Memory                     | `consent_records`, `memory_records`, lifecycle requests                      | Pass with runtime step    |
+| Wellness-only / no diagnosis                     | Wellness allow-lists; no diagnosis, medication, lab, or clinical entities    | Pass                      |
+| Reminder intent separated from delivery          | `notification_preferences`, `reminders`, `notification_deliveries`           | Pass                      |
+| Safety accountability                            | Append-only `safety_events` with policy/classifier versions                  | Pass                      |
+| Export, account deletion, memory clear           | Idempotent `data_lifecycle_requests`; restrictive foreign keys               | Pass with runtime step    |
+| Support isolation and audit                      | `support_access_events`, `audit_events`; authorization remains service-owned | Pass with TBD role matrix |
+| Provider abstraction / no raw provider archive   | Aliases, hashes, and usage counters only; no provider-payload table          | Pass                      |
+| Backup and recovery                              | Migration/backups documented; provider and RTO/RPO remain TBD                | Pass with TBD             |
 
 ## 3. Entity parity review
 
 The approved ERD/data dictionary and DDL contain the same 21 entities. No entity is missing and no unnecessary domain entity was introduced.
 
-| # | Approved entity | DDL table | Relationship/constraint checked | Result |
-| ---: | --- | --- | --- | --- |
-| 1 | `accounts` | `nexus.accounts` | Identity and lifecycle anchor | Pass |
-| 2 | `auth_sessions` | `nexus.auth_sessions` | Account FK; token hash only | Pass |
-| 3 | `user_profiles` | `nexus.user_profiles` | One-to-one account | Pass |
-| 4 | `wellness_profiles` | `nexus.wellness_profiles` | One-to-one account; bounded JSONB | Pass |
-| 5 | `consent_records` | `nexus.consent_records` | Append-only account history | Pass |
-| 6 | `goals` | `nexus.goals` | Account; composite ownership key | Pass |
-| 7 | `routines` | `nexus.routines` | Optional same-account goal | Pass |
-| 8 | `daily_plans` | `nexus.daily_plans` | Active account/date uniqueness | Pass |
-| 9 | `tasks` | `nexus.tasks` | Plan/routine/goal same-account FKs | Pass |
-| 10 | `check_ins` | `nexus.check_ins` | Optional same-account task | Pass |
-| 11 | `conversations` | `nexus.conversations` | Authenticated account parent | Pass |
-| 12 | `messages` | `nexus.messages` | Conversation and ordered uniqueness | Pass |
-| 13 | `memory_records` | `nexus.memory_records` | Account, consent, optional source message | Pass |
-| 14 | `notification_preferences` | `nexus.notification_preferences` | One-to-one account | Pass |
-| 15 | `reminders` | `nexus.reminders` | Optional same-account task | Pass |
-| 16 | `notification_deliveries` | `nexus.notification_deliveries` | Reminder history | Pass |
-| 17 | `safety_events` | `nexus.safety_events` | Account and optional chat links | Pass |
-| 18 | `data_lifecycle_requests` | `nexus.data_lifecycle_requests` | Scoped idempotency | Pass |
-| 19 | `support_access_events` | `nexus.support_access_events` | Operator and subject accounts | Pass |
-| 20 | `audit_events` | `nexus.audit_events` | Anonymizable actor/subject | Pass |
-| 21 | `ai_usage_events` | `nexus.ai_usage_events` | Account and optional chat links | Pass |
+|   # | Approved entity            | DDL table                        | Relationship/constraint checked           | Result |
+| --: | -------------------------- | -------------------------------- | ----------------------------------------- | ------ |
+|   1 | `accounts`                 | `nexus.accounts`                 | Identity and lifecycle anchor             | Pass   |
+|   2 | `auth_sessions`            | `nexus.auth_sessions`            | Account FK; token hash only               | Pass   |
+|   3 | `user_profiles`            | `nexus.user_profiles`            | One-to-one account                        | Pass   |
+|   4 | `wellness_profiles`        | `nexus.wellness_profiles`        | One-to-one account; bounded JSONB         | Pass   |
+|   5 | `consent_records`          | `nexus.consent_records`          | Append-only account history               | Pass   |
+|   6 | `goals`                    | `nexus.goals`                    | Account; composite ownership key          | Pass   |
+|   7 | `routines`                 | `nexus.routines`                 | Optional same-account goal                | Pass   |
+|   8 | `daily_plans`              | `nexus.daily_plans`              | Active account/date uniqueness            | Pass   |
+|   9 | `tasks`                    | `nexus.tasks`                    | Plan/routine/goal same-account FKs        | Pass   |
+|  10 | `check_ins`                | `nexus.check_ins`                | Optional same-account task                | Pass   |
+|  11 | `conversations`            | `nexus.conversations`            | Authenticated account parent              | Pass   |
+|  12 | `messages`                 | `nexus.messages`                 | Conversation and ordered uniqueness       | Pass   |
+|  13 | `memory_records`           | `nexus.memory_records`           | Account, consent, optional source message | Pass   |
+|  14 | `notification_preferences` | `nexus.notification_preferences` | One-to-one account                        | Pass   |
+|  15 | `reminders`                | `nexus.reminders`                | Optional same-account task                | Pass   |
+|  16 | `notification_deliveries`  | `nexus.notification_deliveries`  | Reminder history                          | Pass   |
+|  17 | `safety_events`            | `nexus.safety_events`            | Account and optional chat links           | Pass   |
+|  18 | `data_lifecycle_requests`  | `nexus.data_lifecycle_requests`  | Scoped idempotency                        | Pass   |
+|  19 | `support_access_events`    | `nexus.support_access_events`    | Operator and subject accounts             | Pass   |
+|  20 | `audit_events`             | `nexus.audit_events`             | Anonymizable actor/subject                | Pass   |
+|  21 | `ai_usage_events`          | `nexus.ai_usage_events`          | Account and optional chat links           | Pass   |
 
 **Missing entities:** None.  
 **Unnecessary entities:** None. Billing/subscription and clinical data remain correctly excluded by the current PRD.

@@ -9,6 +9,7 @@
 ## Executive Summary
 
 This comprehensive forensic audit investigated the NexusAI application focusing on:
+
 1. Profile Picture Upload lifecycle and storage
 2. Avatar Storage API URL generation and persistence
 3. Profile Menu positioning and Sidebar containment
@@ -16,6 +17,7 @@ This comprehensive forensic audit investigated the NexusAI application focusing 
 5. Existing application source code and architecture
 
 **Key Findings**:
+
 - ✅ Avatar upload was previously fixed (hostname mismatch resolved)
 - ✅ Storage architecture is correctly configured with Neon Object Storage
 - ✅ Profile Menu positioning uses dynamic calculation but needs refinement
@@ -31,6 +33,7 @@ This comprehensive forensic audit investigated the NexusAI application focusing 
 ## Phase 1: Repository and Source Code Baseline
 
 ### Git Status
+
 - **Branch**: main
 - **Status**: Up to date with origin/main
 - **Last Commit**: 9b14484 "feat: Add desktop profile editing and fix avatar display issues"
@@ -38,16 +41,19 @@ This comprehensive forensic audit investigated the NexusAI application focusing 
 ### Uncommitted Changes
 
 **Modified Files**:
+
 1. `apps/web/app/components/Sidebar.tsx` - Added profileCardRef, removed inline logout/edit buttons
 2. `apps/web/app/globals.css` - Added Profile Menu, Settings, Logout Confirmation CSS (~647 lines)
 3. `apps/web/app/page.tsx` - Added Profile Menu, Settings, Logout state and handlers
 
 **New Files**:
+
 1. `apps/web/app/components/ProfileMenu.tsx` - Profile dropdown menu component
 2. `apps/web/app/components/Settings.tsx` - Full-screen Settings component
 3. `apps/web/app/components/LogoutConfirmDialog.tsx` - Logout confirmation dialog
 
 **Unrelated Changes**:
+
 - ML service Python cache files
 - ML model checkpoint files
 - AI/ML documentation files
@@ -55,28 +61,33 @@ This comprehensive forensic audit investigated the NexusAI application focusing 
 ### Project Architecture
 
 **Frontend**: Next.js 15.5.24, React 19, TypeScript
+
 - Location: `apps/web/`
 - Entry: `apps/web/app/page.tsx`
 - Components: Profile Menu, Settings, Profile Edit, Sidebar, Main Content
 - API Clients: avatar-service.ts, backend-profile.ts, backend-auth.ts
 
 **Backend**: Fastify API
+
 - Location: `apps/api/`
 - Port: 4000
 - Routes: storage.ts, profile.ts, auth routes
 - Middleware: authMiddleware (HTTP-only cookie)
 
 **ML Service**: Python Uvicorn
+
 - Location: `packages/ai-core/ml-service/`
 - Port: 8000
 - Model: Experimental transformer
 
 **Database**: Neon PostgreSQL
+
 - Provider: PostgreSQL
 - Connection: Via DATABASE_URL environment variable
 - Tables: accounts, user_profiles, dataset_registry
 
 **Storage**: Neon Object Storage (S3-compatible)
+
 - Provider: AWS S3-compatible endpoint
 - Bucket: `upload`
 - Endpoint: https://br-round-thunder-b4sivnc5.storage.c-6.us-east-2.aws.neon.tech
@@ -90,6 +101,7 @@ This comprehensive forensic audit investigated the NexusAI application focusing 
 **File**: `apps/web/lib/avatar-service.ts`
 
 **Upload Flow Analysis**:
+
 ```typescript
 1. Validate file size (5MB max) ✅
 2. Validate file type (JPEG, PNG, WebP, GIF) ✅
@@ -101,23 +113,28 @@ This comprehensive forensic audit investigated the NexusAI application focusing 
 ```
 
 **API Base URL Configuration**:
+
 ```typescript
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ```
+
 - ✅ Uses environment variable `NEXT_PUBLIC_API_URL`
 - ✅ Fallback to `http://localhost:4000` (correct - matches authentication cookie scope)
 - ✅ Previously was `http://127.0.0.1:4000` (FIXED in commit 2d39ed4)
 
 **Response Handling**:
+
 ```typescript
 const result = await response.json();
 const publicUrl = `${API_BASE_URL}/api/storage/avatar/${userId}/${result.metadata.timestamp}?ext=${result.metadata.ext}`;
 ```
+
 - ✅ Correctly extracts timestamp and extension from response
 - ✅ Constructs URL using consistent API_BASE_URL
 - ✅ Returns publicUrl and storagePath
 
 **Image Optimization**:
+
 - Uses Canvas API for client-side optimization
 - Converts to WebP format
 - Target size: 500KB
@@ -134,6 +151,7 @@ const publicUrl = `${API_BASE_URL}/api/storage/avatar/${userId}/${result.metadat
 **Upload Endpoint**: POST `/api/storage/avatar`
 
 **Flow Analysis**:
+
 ```typescript
 1. Check storage service availability ✅
 2. Get userId from request.accountId (authMiddleware) ✅
@@ -147,11 +165,13 @@ const publicUrl = `${API_BASE_URL}/api/storage/avatar/${userId}/${result.metadat
 ```
 
 **Database Update**:
+
 ```sql
 UPDATE nexus.user_profiles
 SET avatar_storage_path = $1
 WHERE account_id = $2
 ```
+
 - ✅ Correctly updates avatar_storage_path
 - ✅ Non-blocking error handling (continues even if DB update fails)
 - ⚠️ Silent failure if DB update fails (logged but not thrown)
@@ -159,6 +179,7 @@ WHERE account_id = $2
 **Download Endpoint**: GET `/api/storage/avatar/:userId/:timestamp`
 
 **Flow Analysis**:
+
 ```typescript
 1. Check storage service availability ✅
 2. Get requestUserId from request.accountId ✅
@@ -170,15 +191,17 @@ WHERE account_id = $2
 ```
 
 **Content-Type Mapping**:
+
 ```typescript
 const contentTypeMap: Record<string, string> = {
-  'jpg': 'image/jpeg',
-  'jpeg': 'image/jpeg',
-  'png': 'image/png',
-  'webp': 'image/webp',
-  'gif': 'image/gif',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  gif: 'image/gif',
 };
 ```
+
 - ✅ Correctly maps extensions to MIME types
 - ✅ Previously hardcoded to 'image/jpeg' (FIXED in commit 9b14484)
 
@@ -189,6 +212,7 @@ const contentTypeMap: Record<string, string> = {
 **Storage Service**: `packages/storage-core/src/dataset-storage-service.ts`
 
 **Avatar Upload Implementation**:
+
 ```typescript
 async uploadAvatar(userId, data, contentType, fileExtension) {
   const timestamp = Date.now();
@@ -199,11 +223,13 @@ async uploadAvatar(userId, data, contentType, fileExtension) {
 ```
 
 **Object Key Format**: `avatars/{userId}/{timestamp}.{ext}`
+
 - ✅ Consistent with download endpoint expectations
 - ✅ Sanitized inputs (path traversal prevention)
 - ✅ Uses timestamp for unique naming
 
 **Bucket Configuration** (from .env):
+
 ```
 AWS_ENDPOINT_URL_S3=https://br-round-thunder-b4sivnc5.storage.c-6.us-east-2.aws.neon.tech
 AWS_ACCESS_KEY_ID=nak_live_f8c007c2419042de8750dbb92eda012d
@@ -211,6 +237,7 @@ AWS_SECRET_ACCESS_KEY=nsk_live_01cfbdee15b7b10119f98f181d7bc11148d7deeb67ddbc839
 AWS_REGION=us-east-2
 AWS_BUCKET=upload
 ```
+
 - ✅ Bucket name: `upload`
 - ✅ Region: `us-east-2`
 - ✅ Endpoint: Neon S3-compatible
@@ -221,6 +248,7 @@ AWS_BUCKET=upload
 ### D. Image Persistence Investigation
 
 **Load Avatar Implementation** (`avatar-service.ts`):
+
 ```typescript
 export async function loadAvatar(userId: string): Promise<string | null> {
   // 1. GET /api/v1/profile to get avatar_storage_path ✅
@@ -231,6 +259,7 @@ export async function loadAvatar(userId: string): Promise<string | null> {
 ```
 
 **Profile Persistence** (`page.tsx`):
+
 ```typescript
 // Loads profile on mount
 useEffect(() => {
@@ -244,11 +273,13 @@ useEffect(() => {
   }
 }, [isAuthenticated, user, initialized]);
 ```
+
 - ✅ Loads profile on authentication
 - ✅ Loads avatar from backend
 - ✅ Sets state for display
 
 **Refresh Behavior**:
+
 - ✅ Effect runs on mount and when auth state changes
 - ✅ Should reload avatar on page refresh
 - ✅ Database avatar_storage_path persists across sessions
@@ -258,12 +289,14 @@ useEffect(() => {
 ### E. Error Message Investigation
 
 **Previous Confirmed Error** (from earlier report):
+
 - **Error**: 401 Unauthorized
 - **Request**: POST http://127.0.0.1:4000/api/storage/avatar
 - **Root Cause**: Hostname mismatch (127.0.0.1 vs localhost)
 - **Status**: ✅ FIXED in commit 2d39ed4
 
 **Current Error Status**:
+
 - No current errors reported
 - Avatar upload should work with corrected hostname
 - All API endpoints using consistent `localhost:4000`
@@ -279,6 +312,7 @@ useEffect(() => {
 **File**: `apps/web/app/components/ProfileMenu.tsx`
 
 **Component Structure**:
+
 ```typescript
 - Fixed position overlay (full viewport) ✅
 - Fixed position menu (width: 280px) ✅
@@ -289,22 +323,24 @@ useEffect(() => {
 ```
 
 **Positioning Implementation** (`page.tsx`):
+
 ```typescript
 const handleProfileClick = () => {
   if (profileCardRef.current) {
     const rect = profileCardRef.current.getBoundingClientRect();
     const menuHeight = 200;
     const gap = 8;
-    
+
     const top = rect.top - menuHeight - gap;
     const left = 24; // Sidebar padding (24px from viewport left)
-    
+
     setProfileMenuPosition({ top, left });
   }
 };
 ```
 
 **Analysis**:
+
 - ✅ Uses getBoundingClientRect() for dynamic calculation
 - ✅ Positions menu above profile card
 - ⚠️ Uses fixed left coordinate (24px) instead of rect.left
@@ -313,6 +349,7 @@ const handleProfileClick = () => {
 - ⚠️ Menu could overflow if positioned too high
 
 **CSS Positioning** (`globals.css`):
+
 ```css
 .profile-menu {
   position: fixed;
@@ -325,6 +362,7 @@ const handleProfileClick = () => {
   animation: slideIn 0.2s ease-out;
 }
 ```
+
 - ✅ Fixed positioning (correct for overlay)
 - ✅ Width: 280px (matches sidebar content width)
 - ✅ z-index handled by overlay
@@ -337,6 +375,7 @@ const handleProfileClick = () => {
 **File**: `apps/web/app/components/Sidebar.tsx`
 
 **Sidebar Dimensions**:
+
 ```css
 .sidebar {
   width: 280px;
@@ -348,17 +387,20 @@ const handleProfileClick = () => {
   flex-shrink: 0;
 }
 ```
+
 - ✅ Width: 280px
 - ✅ Padding: 24px
 - ✅ Total width: 304px (280 + 24 padding)
 - ✅ Fixed width (no collapse/expand implementation)
 
 **Profile Card**:
+
 ```typescript
 <div ref={profileCardRef} className="profile-card" onClick={onProfileClick}>
   {/* Avatar, name, email, chevron */}
 </div>
 ```
+
 - ✅ Ref attached for positioning
 - ✅ Click handler opens Profile Menu
 - ⚠️ No collapse/expand functionality
@@ -369,11 +411,13 @@ const handleProfileClick = () => {
 ### Profile Menu Containment Issue
 
 **Current Behavior**:
+
 - Menu positioned at `left: 24px` (fixed sidebar padding)
 - Menu positioned at `top: rect.top - menuHeight - gap` (dynamic)
 - Menu width: 280px
 
 **Potential Issues**:
+
 1. Menu may extend beyond sidebar right boundary if viewport is small
 2. No checking if menu goes off-screen (top < 0)
 3. No checking if menu overlaps chat area
@@ -388,6 +432,7 @@ const handleProfileClick = () => {
 ### Frontend Source Code Audit
 
 **ProfileEdit Component** (`ProfileEdit.tsx`):
+
 - ✅ Handles file selection and upload
 - ✅ Integrates with avatar-service.ts
 - ✅ Displays optimization info
@@ -395,18 +440,21 @@ const handleProfileClick = () => {
 - ✅ Loading states present
 
 **AuthContext** (`AuthContext.tsx`):
+
 - ✅ Manages authentication state
 - ✅ Provides signOut method
 - ✅ Uses backend-auth.ts
 - ✅ Session validation on mount
 
 **backend-auth.ts**:
+
 - ✅ Uses `http://localhost:4000` (consistent)
 - ✅ credentials: 'include' for cookies
 - ✅ Timeout handling
 - ✅ Error handling
 
 **backend-profile.ts**:
+
 - ✅ Uses `http://localhost:4000` (consistent)
 - ✅ credentials: 'include' for cookies
 - ✅ CRUD operations for profile
@@ -417,6 +465,7 @@ const handleProfileClick = () => {
 ### Backend Source Code Audit
 
 **Profile Routes** (`apps/api/src/routes/profile.ts`):
+
 - ✅ GET /api/v1/profile - authenticated
 - ✅ POST /api/v1/profile - authenticated
 - ✅ PUT /api/v1/profile - authenticated
@@ -424,6 +473,7 @@ const handleProfileClick = () => {
 - ✅ Error handling
 
 **Storage Routes** (`apps/api/src/routes/storage.ts`):
+
 - ✅ Avatar upload/download/delete
 - ✅ Dataset upload/download/delete
 - ✅ Authentication middleware
@@ -435,12 +485,14 @@ const handleProfileClick = () => {
 ### Database Investigation
 
 **Schema**: `nexus.user_profiles`
+
 - ✅ avatar_storage_path varchar(500)
 - ✅ account_id foreign key
 - ✅ Created by migration 010
 - ✅ Updated correctly on avatar upload
 
 **Connection**:
+
 - ✅ Neon PostgreSQL via DATABASE_URL
 - ✅ SSL mode: verify-full
 - ✅ Connection pooling configured
@@ -450,12 +502,14 @@ const handleProfileClick = () => {
 ### Authentication Investigation
 
 **Middleware**: `authMiddleware`
+
 - ✅ Checks HTTP-only nexus_session cookie
 - ✅ Validates against database
 - ✅ Sets request.accountId
 - ✅ Returns 401 if invalid
 
 **Cookie Scope**:
+
 - ✅ Set on localhost domain
 - ✅ HTTP-only
 - ✅ Secure (in production)
@@ -466,12 +520,14 @@ const handleProfileClick = () => {
 ### AI/ML Integration Audit
 
 **ML Service**:
+
 - ✅ Running on http://127.0.0.1:8000
 - ✅ Uvicorn server
 - ✅ Experimental transformer model
 - ✅ Knowledge base integration
 
 **Chat Integration**:
+
 - ✅ Calls AI service via API
 - ✅ Conversation history passed
 - ✅ Memory integration
@@ -508,10 +564,12 @@ const handleProfileClick = () => {
 **File**: `apps/web/app/page.tsx`
 **Component**: Profile Menu positioning
 **Issue**: Uses fixed left coordinate (24px) instead of rect.left
-**Evidence**: 
+**Evidence**:
+
 ```typescript
 const left = 24; // Sidebar padding (24px from viewport left)
 ```
+
 **Root Cause**: Fixed coordinate may not align perfectly if sidebar layout changes
 **User Impact**: Menu may not align with profile card on all viewports
 **Recommended Fix**: Use `rect.left` for left positioning
@@ -522,11 +580,13 @@ const left = 24; // Sidebar padding (24px from viewport left)
 **File**: `apps/web/app/page.tsx`
 **Component**: Profile Menu positioning
 **Issue**: No viewport boundary checking
-**Evidence**: 
+**Evidence**:
+
 ```typescript
 const top = rect.top - menuHeight - gap;
 // No check if top < 0
 ```
+
 **Root Cause**: Menu could overflow if positioned too high
 **User Impact**: Menu may be partially or fully off-screen
 **Recommended Fix**: Add boundary checking for top >= 20px
@@ -538,12 +598,14 @@ const top = rect.top - menuHeight - gap;
 **Component**: Database update error handling
 **Issue**: Database update failure is non-blocking (logged but not thrown)
 **Evidence**:
+
 ```typescript
 } catch (dbError) {
   console.error('[Storage] Failed to update avatar storage path:', dbError);
   // Continue even if database update fails (storage succeeded)
 }
 ```
+
 **Root Cause**: Silent failure could lead to inconsistency
 **User Impact**: Avatar uploaded but not linked to profile in database
 **Recommended Fix**: Throw error or return warning to frontend
@@ -588,16 +650,16 @@ const top = rect.top - menuHeight - gap;
 
 ## Phase 6: Severity Classification
 
-| Finding ID | Severity | Type | Status |
-|-----------|----------|------|--------|
-| FINDING-001 | FIXED | Avatar Upload | ✅ Resolved |
-| FINDING-002 | FIXED | Avatar Download | ✅ Resolved |
-| FINDING-003 | MEDIUM | Profile Menu Positioning | ⚠️ Pending |
-| FINDING-004 | MEDIUM | Profile Menu Boundary Check | ⚠️ Pending |
-| FINDING-005 | LOW | Database Error Handling | ℹ️ Low Priority |
-| FINDING-006 | LOW | CSS Duplicate | ℹ️ Low Priority |
-| FINDING-007 | INFORMATIONAL | Sidebar Collapse | ℹ️ Future Enhancement |
-| FINDING-008 | INFORMATIONAL | Settings Features | ℹ️ Future Enhancement |
+| Finding ID  | Severity      | Type                        | Status                |
+| ----------- | ------------- | --------------------------- | --------------------- |
+| FINDING-001 | FIXED         | Avatar Upload               | ✅ Resolved           |
+| FINDING-002 | FIXED         | Avatar Download             | ✅ Resolved           |
+| FINDING-003 | MEDIUM        | Profile Menu Positioning    | ⚠️ Pending            |
+| FINDING-004 | MEDIUM        | Profile Menu Boundary Check | ⚠️ Pending            |
+| FINDING-005 | LOW           | Database Error Handling     | ℹ️ Low Priority       |
+| FINDING-006 | LOW           | CSS Duplicate               | ℹ️ Low Priority       |
+| FINDING-007 | INFORMATIONAL | Sidebar Collapse            | ℹ️ Future Enhancement |
+| FINDING-008 | INFORMATIONAL | Settings Features           | ℹ️ Future Enhancement |
 
 ---
 
@@ -606,9 +668,11 @@ const top = rect.top - menuHeight - gap;
 ### Priority 1: Profile Menu Positioning Refinement
 
 **Files to Modify**:
+
 1. `apps/web/app/page.tsx` - HandleProfileClick function
 
 **Changes Required**:
+
 ```typescript
 // Change from:
 const left = 24;
@@ -627,9 +691,11 @@ if (top < 20) {
 ### Priority 2: CSS Cleanup
 
 **Files to Modify**:
+
 1. `apps/web/app/globals.css` - Remove duplicate @keyframes slideIn
 
 **Changes Required**:
+
 - Remove lines 163-172 (duplicate keyframe definition)
 
 **Expected Impact**: Cleaner CSS, no functional change
@@ -637,9 +703,11 @@ if (top < 20) {
 ### Priority 3: Database Error Handling (Optional)
 
 **Files to Modify**:
+
 1. `apps/api/src/routes/storage.ts` - Avatar upload database update
 
 **Changes Required**:
+
 - Consider throwing error or returning warning to frontend
 - Currently continues silently on DB failure
 
@@ -650,6 +718,7 @@ if (top < 20) {
 ## Phase 8: Verification Checklist
 
 ### Avatar Upload Tests
+
 - [ ] Upload image from ProfileEdit
 - [ ] Verify upload succeeds (200 OK)
 - [ ] Verify URL generated correctly
@@ -660,6 +729,7 @@ if (top < 20) {
 - [ ] Verify avatar in Settings
 
 ### Profile Menu Tests
+
 - [ ] Click profile card → Menu opens
 - [ ] Verify menu aligns with profile card
 - [ ] Verify menu stays within sidebar boundaries
@@ -670,6 +740,7 @@ if (top < 20) {
 - [ ] Click Log Out → Confirmation opens
 
 ### Settings Tests
+
 - [ ] Settings opens as full-screen
 - [ ] All 6 sections accessible
 - [ ] ProfileEdit integration works
@@ -677,6 +748,7 @@ if (top < 20) {
 - [ ] Mobile responsive behavior
 
 ### Regression Tests
+
 - [ ] Authentication still works
 - [ ] Chat functionality works
 - [ ] Sidebar navigation works
@@ -689,12 +761,15 @@ if (top < 20) {
 ## Phase 9: Files Requiring Changes
 
 ### For Profile Menu Positioning Fix
+
 1. `apps/web/app/page.tsx` - lines 136-166 (handleProfileClick function)
 
 ### For CSS Cleanup
+
 1. `apps/web/app/globals.css` - lines 163-172 (duplicate @keyframes)
 
 ### For Database Error Handling (Optional)
+
 1. `apps/api/src/routes/storage.ts` - lines 108-121 (database update error handling)
 
 ---
@@ -702,16 +777,19 @@ if (top < 20) {
 ## Phase 10: Database and Backend Impact
 
 ### Database Impact
+
 - **No schema changes required**
 - **No migrations required**
 - **No destructive operations**
 
 ### Backend Impact
+
 - Minor change to error handling (optional)
 - No API contract changes
 - No authentication changes
 
 ### Storage Impact
+
 - No changes to storage configuration
 - No changes to bucket or object paths
 
@@ -720,17 +798,20 @@ if (top < 20) {
 ## Phase 11: Security Findings
 
 ### Credentials Exposure
+
 - **Finding**: Neon Object Storage credentials in .env file
 - **Severity**: LOW
 - **Mitigation**: .env is in .gitignore, not committed to repository
 - **Recommendation**: Ensure .env is never committed
 
 ### Authentication
+
 - **Finding**: HTTP-only cookies for session management
 - **Severity**: ✅ GOOD PRACTICE
 - **Status**: Correctly implemented
 
 ### File Upload Validation
+
 - **Finding**: Server-side validation of file type and size
 - **Severity**: ✅ GOOD PRACTICE
 - **Status**: Correctly implemented
@@ -740,11 +821,13 @@ if (top < 20) {
 ## Phase 12: Performance Findings
 
 ### Image Optimization
+
 - **Finding**: Client-side Canvas optimization
 - **Severity**: ✅ GOOD PRACTICE
 - **Status**: Reduces bandwidth and storage costs
 
 ### Lazy Loading
+
 - **Finding**: Avatar loaded on demand
 - **Severity**: ✅ GOOD PRACTICE
 - **Status**: Reduces initial load time
@@ -754,12 +837,14 @@ if (top < 20) {
 ## Phase 13: Desktop/Mobile Findings
 
 ### Desktop
+
 - ✅ Sidebar fixed width (280px)
 - ✅ Profile Menu positioning dynamic
 - ⚠️ Needs boundary checking
 - ✅ Settings full-screen
 
 ### Mobile
+
 - ✅ Sidebar hidden on mobile (max-width: 768px)
 - ✅ Mobile bottom navigation
 - ✅ Settings adapts to mobile (full width, horizontal nav)
@@ -785,41 +870,50 @@ if (top < 20) {
 **High Priority Issues**: ⚠️ NONE
 
 **Medium Priority Issues**:
+
 1. Profile Menu positioning uses fixed left coordinate (24px) instead of dynamic rect.left
 2. Profile Menu lacks viewport boundary checking
 
 **Low Priority Issues**:
+
 1. CSS duplicate @keyframes definition
 2. Database error handling is non-blocking
 
 **Informational**:
+
 1. No sidebar collapse/expand functionality
 2. Many Settings features marked "Coming Soon"
 
 ### Recommended Repairs
 
 **Priority 1**: Profile Menu positioning refinement
+
 - Change left coordinate from fixed 24px to rect.left
 - Add boundary checking for top >= 20px
 
 **Priority 2**: CSS cleanup
+
 - Remove duplicate @keyframes slideIn
 
 **Priority 3**: Database error handling (optional)
+
 - Consider throwing error or returning warning
 
 ### Files to Modify
+
 1. `apps/web/app/page.tsx` (Priority 1)
 2. `apps/web/app/globals.css` (Priority 2)
 3. `apps/api/src/routes/storage.ts` (Priority 3 - optional)
 
 ### Database and Backend Impact
+
 - **No schema changes**
 - **No migrations**
 - **No destructive operations**
 - Minor optional change to error handling
 
 ### Verification Tests
+
 - Avatar upload and persistence
 - Profile Menu positioning and boundary checking
 - Settings functionality

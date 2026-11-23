@@ -8,19 +8,20 @@
 The Supabase client is configured with `db: { schema: 'nexus' }` in `supabase-client.ts`, but the `nexus` schema doesn't exist in the actual Supabase database because the migration hasn't been applied.
 
 **Why This Happens:**
+
 1. Database schema migration (`COMPLETE_SCHEMA.sql`) hasn't been executed in Supabase
 2. The client tries to query `nexus.user_profiles` but the schema doesn't exist
 3. Supabase returns "Invalid schema: nexus" error
 
 **Common Schema Validation Errors:**
 
-| Error | Cause | Solution |
-|-------|-------|----------|
-| `Invalid schema: nexus` | Schema doesn't exist | Run COMPLETE_SCHEMA.sql |
-| `relation "user_profiles" does not exist` | Table doesn't exist in schema | Run COMPLETE_SCHEMA.sql |
-| `column "xxx" does not exist` | Column missing in table | Update migration |
-| `PGRST116` | No rows returned | Profile doesn't exist (expected) |
-| `permission denied` | RLS policy blocking | Check RLS policies |
+| Error                                     | Cause                         | Solution                         |
+| ----------------------------------------- | ----------------------------- | -------------------------------- |
+| `Invalid schema: nexus`                   | Schema doesn't exist          | Run COMPLETE_SCHEMA.sql          |
+| `relation "user_profiles" does not exist` | Table doesn't exist in schema | Run COMPLETE_SCHEMA.sql          |
+| `column "xxx" does not exist`             | Column missing in table       | Update migration                 |
+| `PGRST116`                                | No rows returned              | Profile doesn't exist (expected) |
+| `permission denied`                       | RLS policy blocking           | Check RLS policies               |
 
 ---
 
@@ -29,6 +30,7 @@ The Supabase client is configured with `db: { schema: 'nexus' }` in `supabase-cl
 ### 1. Enhanced Error Handling
 
 **Before:**
+
 ```typescript
 catch (error: any) {
   console.error('[Profile] Failed to load profile:', error?.message || error);
@@ -37,6 +39,7 @@ catch (error: any) {
 ```
 
 **After:**
+
 ```typescript
 catch (error: any) {
   console.error('[Profile] Unexpected error:', {
@@ -52,7 +55,9 @@ catch (error: any) {
 ```typescript
 if (error.message?.includes('Invalid schema') || error.message?.includes('schema')) {
   console.error('[Profile] Schema error:', error.message);
-  console.error('[Profile] SOLUTION: Run COMPLETE_SCHEMA.sql in Supabase SQL Editor to create the nexus schema');
+  console.error(
+    '[Profile] SOLUTION: Run COMPLETE_SCHEMA.sql in Supabase SQL Editor to create the nexus schema',
+  );
   return null;
 }
 ```
@@ -92,6 +97,7 @@ function validateProfileData(data: any): UserProfile | null {
 ### 4. Detailed Logging
 
 **Successful Load:**
+
 ```
 [Profile] Loading profile for user: xxx
 [Profile] Data validated successfully
@@ -99,6 +105,7 @@ function validateProfileData(data: any): UserProfile | null {
 ```
 
 **Schema Error:**
+
 ```
 [Profile] Loading profile for user: xxx
 [Profile] Schema error: Invalid schema: nexus
@@ -106,6 +113,7 @@ function validateProfileData(data: any): UserProfile | null {
 ```
 
 **Profile Not Found:**
+
 ```
 [Profile] Loading profile for user: xxx
 [Profile] Profile not found for user: xxx
@@ -118,6 +126,7 @@ function validateProfileData(data: any): UserProfile | null {
 ### Option 1: Apply Database Schema (Recommended)
 
 **Steps:**
+
 1. Open Supabase Dashboard: https://app.supabase.com
 2. Select project: qzfynpuvbybqgmbaccu
 3. Go to SQL Editor
@@ -126,9 +135,10 @@ function validateProfileData(data: any): UserProfile | null {
 6. Verify schema created
 
 **Verification:**
+
 ```sql
-SELECT schema_name 
-FROM information_schema.schemata 
+SELECT schema_name
+FROM information_schema.schemata
 WHERE schema_name = 'nexus';
 ```
 
@@ -138,13 +148,14 @@ WHERE schema_name = 'nexus';
 
 ```typescript
 // In supabase-client.ts
-export const supabase = configValid && supabaseUrl && supabaseAnonKey 
-  ? createClient(supabaseUrl, supabaseAnonKey, {
-      db: {
-        schema: 'public', // Changed from 'nexus'
-      },
-    }) 
-  : null;
+export const supabase =
+  configValid && supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey, {
+        db: {
+          schema: 'public', // Changed from 'nexus'
+        },
+      })
+    : null;
 ```
 
 **Note:** This is only for testing. Production should use `nexus` schema.
@@ -174,11 +185,13 @@ function validateProfileData(data: any): UserProfile | null {
 ### Option 4: Add Zod/Valibot Validation
 
 **Install validation library:**
+
 ```bash
 pnpm add zod
 ```
 
 **Add schema validation:**
+
 ```typescript
 import { z } from 'zod';
 
@@ -224,11 +237,13 @@ const handleProfileClick = () => {
 **File:** `apps/web/app/components/MobileNavigation.tsx`
 
 Ensure the profile click handler is properly connected:
+
 ```typescript
 <ProfileIcon onClick={handleProfileClick} />
 ```
 
 **Common Mobile Issues:**
+
 1. **Touch events not firing** - Ensure `onClick` handler is on button element
 2. **Drawer not closing** - Add `onClose` handler to mobile drawer
 3. **Profile not loading** - Check authentication state before loading
@@ -261,12 +276,14 @@ Ensure the profile click handler is properly connected:
 ## Current Status
 
 ✅ **Fixed:**
+
 - Enhanced error handling with detailed logs
 - Schema-specific error detection
 - Data validation with fallbacks
 - Clear error messages with solutions
 
 ⏳ **Pending:**
+
 - Database schema application (manual step)
 - Storage bucket creation (manual step)
 

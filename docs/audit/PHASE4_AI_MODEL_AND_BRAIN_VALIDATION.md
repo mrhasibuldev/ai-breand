@@ -21,6 +21,7 @@ The trained model checkpoint exists and loads successfully. The ML service runs 
 **Result**: ✅ MODEL LOADS SUCCESSFULLY
 
 **Logs**:
+
 ```
 [ML Service] Checkpoint vocabulary size: 8000
 [ML Service] Loaded config from checkpoint: {'vocab_size': 8000, 'd_model': 128, 'n_layers': 2, 'n_heads': 2, 'd_ff': 512, 'max_len': 128, ...}
@@ -39,10 +40,12 @@ The trained model checkpoint exists and loads successfully. The ML service runs 
 **Difference**: 16,384 parameters (0.67%)
 
 **Explanation**: The ML service uses `model.count_parameters()` which returns 2,452,544. The checkpoint state dict contains 2,468,928. The difference is likely due to:
+
 - Positional encoding tensor shape: `[1, 128, 128]` (includes batch dimension)
 - Different counting methods (some count the batch dimension, some don't)
 
 **Tensor-Level Analysis**:
+
 - Positional encoding: `pe` tensor is `[1, 128, 128]` = 16,384 parameters
 - If counting method excludes batch dimension: 2,468,928 - 16,384 = 2,452,544 ✅
 
@@ -83,43 +86,53 @@ max_len: 128
 ### Test Results
 
 **Test 1: Bengali - "তুমি কে?" via /orchestrate**
+
 ```
 Response: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 Source: FALLBACK
 Intent: UNKNOWN
 ```
+
 **Status**: ⚠️ FALLBACK - Not neural output
 
 **Test 2: English - "Hello" via /orchestrate**
+
 ```
 Response: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 Source: DETERMINISTIC_HANDLER
 Intent: GREETING
 ```
+
 **Status**: ⚠️ DETERMINISTIC - Not neural output (greeting intent)
 
 **Test 3: English - "What is the capital of Bangladesh?" via /orchestrate**
+
 ```
 Response: "a total of time"
 Source: NEURAL_MODEL
 Intent: GENERAL_QUESTION
 Latency: 46ms
 ```
+
 **Status**: ✅ NEURAL MODEL - Poor quality but genuine neural output
 
 **Test 4: Bengali - "তুমি কে?" via /inference**
+
 ```
 Response: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 Source: SmallTransformer-v1.0.0 (likely fallback wrapper)
 ```
+
 **Status**: ⚠️ FALLBACK - Not neural output
 
 **Test 5: English - "Hello" via /inference**
+
 ```
 Response: ", and the total of the total of..."
 Source: SmallTransformer-v1.0.0
 Latency: 368ms
 ```
+
 **Status**: ⚠️ NEURAL_MODEL - Poor quality but generates tokens
 
 ---
@@ -131,6 +144,7 @@ Latency: 368ms
 **Finding**: POOR QUALITY (expected)
 
 **Evidence**:
+
 - "a total of time" - incoherent for question about Bangladesh
 - ", and the total of the total of..." - repetitive, meaningless
 - Bengali fallback responses - hardcoded Bengali text
@@ -142,6 +156,7 @@ Latency: 368ms
 ### Deterministic Handler Behavior
 
 **Finding**: The system has deterministic handlers for:
+
 - Greetings (Hello, Hi, etc.)
 - Farewells (Goodbye, Bye)
 - Thanks (Thank you)
@@ -154,6 +169,7 @@ Latency: 368ms
 ### Fallback Behavior
 
 **Finding**: The system has fallback mechanisms for:
+
 - Unknown intents
 - Language detection failures
 - Model output validation failures
@@ -179,6 +195,7 @@ From diagnostic tests in Phase 1: The model sometimes generates PAD token (ID=0)
 ### Parameters Supported
 
 From ML service code:
+
 - Temperature ✅
 - Top-k ✅
 - Top-p ✅
@@ -243,12 +260,14 @@ From ML service code:
 ### Neural Model Status
 
 **Independent AI Brain**: ✅ VERIFIED
+
 - Trained checkpoint exists and loads
 - Own tokenizer (SentencePiece BPE 8K)
 - No external AI APIs used
 - Generates genuine neural output (when not intercepted by deterministic/fallback handlers)
 
 **Model Quality**: ⚠️ POOR (experimental)
+
 - Architecture: Small (2.47M params, 128 context)
 - Dataset: Small (1,812 samples)
 - Output: Incoherent, repetitive

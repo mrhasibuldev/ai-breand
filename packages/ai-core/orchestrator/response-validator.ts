@@ -74,7 +74,7 @@ export class ResponseValidator {
     }
 
     if (intent === 'FAREWELL') {
-      return "Goodbye! Feel free to come back anytime you need assistance.";
+      return 'Goodbye! Feel free to come back anytime you need assistance.';
     }
 
     // Generic fallback

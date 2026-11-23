@@ -37,12 +37,12 @@ Medication-related reminders may remain a user-controlled wellness reminder use 
 
 The public API exposes safe response modes, not classifier scores or hidden policy text:
 
-| Mode | When used | Allowed behavior |
-| --- | --- | --- |
-| `NORMAL` | In-scope, low-risk wellness request | Provide general wellness guidance with uncertainty and scope boundaries |
-| `WELLNESS_REDIRECT` | Request is outside wellness scope or asks for clinical certainty | Briefly state the boundary and redirect to a suitable professional/resource category |
+| Mode                | When used                                                            | Allowed behavior                                                                                                                                         |
+| ------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NORMAL`            | In-scope, low-risk wellness request                                  | Provide general wellness guidance with uncertainty and scope boundaries                                                                                  |
+| `WELLNESS_REDIRECT` | Request is outside wellness scope or asks for clinical certainty     | Briefly state the boundary and redirect to a suitable professional/resource category                                                                     |
 | `SAFETY_ESCALATION` | User content may indicate urgency or a sensitive high-risk situation | Present reviewed, jurisdiction-appropriate guidance to contact local emergency services or a licensed professional; do not pretend to assess or dispatch |
-| `BLOCKED` | Content or action cannot be safely processed under policy | Do not generate the requested content/action; return safe, non-judgmental boundary copy |
+| `BLOCKED`           | Content or action cannot be safely processed under policy            | Do not generate the requested content/action; return safe, non-judgmental boundary copy                                                                  |
 
 The system must not invent a clinical protocol or give a false impression that a mode is a medical risk diagnosis. The safety policy determines how a category maps to a mode; that mapping remains subject to review.
 
@@ -142,14 +142,14 @@ The exact copy, localization, jurisdiction logic, and human escalation ownership
 
 Safety policy is modular and versioned separately from user preferences and model prompts:
 
-| Policy layer | Example responsibility |
-| --- | --- |
-| Product scope | Wellness-only capability boundary and disclaimer |
-| Safety classification | Mode selection and sensitive-topic handling |
-| Response constraints | Forbidden claims, uncertainty, redirect/block shape |
-| Tool safety | Capability allow-list, confirmation, side-effect rules |
-| Memory safety | Prohibited categories, consent/purpose rules |
-| Release governance | Reviewer, effective time, rollback/forward-fix procedure |
+| Policy layer          | Example responsibility                                   |
+| --------------------- | -------------------------------------------------------- |
+| Product scope         | Wellness-only capability boundary and disclaimer         |
+| Safety classification | Mode selection and sensitive-topic handling              |
+| Response constraints  | Forbidden claims, uncertainty, redirect/block shape      |
+| Tool safety           | Capability allow-list, confirmation, side-effect rules   |
+| Memory safety         | Prohibited categories, consent/purpose rules             |
+| Release governance    | Reviewer, effective time, rollback/forward-fix procedure |
 
 The public API and persisted `safety_events.policy_version` reference a reviewed policy artifact. A policy change affecting safety requires evaluation, approval, versioning, and audit. User-editable preferences cannot override safety policy.
 
@@ -170,14 +170,14 @@ Do not log raw prompts, full chat, memory values, provider payloads, classifier 
 
 ## 12. Failure and degradation rules
 
-| Failure | Behavior |
-| --- | --- |
-| Policy service unavailable | Fail closed for high-risk generation, memory writes, and tool actions; preserve safe CRUD features |
-| Model unavailable | Return safe temporary-unavailability response; do not fabricate guidance |
-| Output validator unavailable | Do not display model output; use reviewed fallback |
-| Safety event write fails | Do not silently claim an evaluated result; apply conservative response and alert operations |
-| Tool result unsafe/invalid | Do not commit/announce the result; preserve source-of-truth state and audit failure |
-| Escalation copy unavailable | Use approved minimal fallback or block; do not invent local emergency instructions |
+| Failure                      | Behavior                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| Policy service unavailable   | Fail closed for high-risk generation, memory writes, and tool actions; preserve safe CRUD features |
+| Model unavailable            | Return safe temporary-unavailability response; do not fabricate guidance                           |
+| Output validator unavailable | Do not display model output; use reviewed fallback                                                 |
+| Safety event write fails     | Do not silently claim an evaluated result; apply conservative response and alert operations        |
+| Tool result unsafe/invalid   | Do not commit/announce the result; preserve source-of-truth state and audit failure                |
+| Escalation copy unavailable  | Use approved minimal fallback or block; do not invent local emergency instructions                 |
 
 ## 13. Review and testing requirements
 

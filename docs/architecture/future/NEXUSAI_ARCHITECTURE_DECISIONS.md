@@ -223,6 +223,7 @@ Independence and privacy are non-negotiable. External APIs violate both requirem
 **Question**: Should we start with NEXUSAI-SMALL (2-5M params) or NEXUSAI-MEDIUM (9-15M params)?
 
 **Options**:
+
 - **Option A**: Start with SMALL
   - Pros: Faster training, lower risk
   - Cons: Lower quality, may need to retrain
@@ -242,6 +243,7 @@ Independence and privacy are non-negotiable. External APIs violate both requirem
 **Question**: Should we use local CPU training or cloud GPU training?
 
 **Options**:
+
 - **Option A**: Local CPU training
   - Pros: Free, no external dependencies
   - Cons: Slow (40-60 hours)
@@ -261,6 +263,7 @@ Independence and privacy are non-negotiable. External APIs violate both requirem
 **Question**: When should we add multimodal capabilities (voice, images)?
 
 **Options**:
+
 - **Option A**: Add in Phase 7 (as planned)
   - Pros: Focused on text first
   - Cons: Delays multimodal features
@@ -280,6 +283,7 @@ Independence and privacy are non-negotiable. External APIs violate both requirem
 **Question**: How sophisticated should the initial agent system be?
 
 **Options**:
+
 - **Option A**: Simple agents (single tool execution)
   - Pros: Easier to implement, safer
   - Cons: Limited capabilities
@@ -299,6 +303,7 @@ Independence and privacy are non-negotiable. External APIs violate both requirem
 **Question**: Should we use relational database, vector database, or hybrid for memory?
 
 **Options**:
+
 - **Option A**: Relational only (PostgreSQL)
   - Pros: Simple, already using Neon
   - Cons: Limited semantic search
@@ -399,24 +404,31 @@ For all future architectural decisions, use this format:
 ## DECISION X: [TITLE]
 
 ### Context
+
 [Background and problem statement]
 
 ### Decision
+
 [Chosen option]
 
 ### Alternatives Considered
+
 [Option A, Option B, etc.]
 
 ### Trade-offs
+
 [Pros and cons]
 
 ### Rationale
+
 [Why this decision was made]
 
 ### Status
+
 [DECIDED/PENDING]
 
 ### Date
+
 [Date of decision]
 ```
 
@@ -427,6 +439,7 @@ For all future architectural decisions, use this format:
 **Summary**: This document records major architectural decisions, trade-offs, and pending decisions.
 
 **Key Decisions Made**:
+
 1. Independent AI Brain (no external APIs)
 2. Modular architecture
 3. Privacy-first design
@@ -434,6 +447,7 @@ For all future architectural decisions, use this format:
 5. No external AI APIs
 
 **Pending Decisions**:
+
 1. Model size strategy
 2. Training infrastructure
 3. Multimodal timing

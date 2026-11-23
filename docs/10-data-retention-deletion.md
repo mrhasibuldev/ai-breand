@@ -19,34 +19,34 @@
 
 ## 2. Retention classes
 
-| Class | Purpose | Lifecycle posture |
-| --- | --- | --- |
-| Transient | Request context, guest demo state, ephemeral memory candidate | Short TTL, no durable account record, automatic eviction |
-| Active | Current account/profile/wellness/planning/chat/memory data | User-visible, consent/purpose-controlled, editable/deletable |
-| Operational | Notification deliveries, AI usage metadata, queue/job status | Minimized metadata, bounded troubleshooting/operations retention |
-| Governance | Consent, safety, support-access, and audit evidence | Append-only/append-biased, access-controlled, retention reviewed |
-| Export artifact | User-requested data copy | Encrypted, opaque reference, short expiry, access audited |
-| Backup/recovery | Encrypted recovery copies | Separate access, lifecycle tombstones, expiry/legal-hold policy |
+| Class           | Purpose                                                       | Lifecycle posture                                                |
+| --------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Transient       | Request context, guest demo state, ephemeral memory candidate | Short TTL, no durable account record, automatic eviction         |
+| Active          | Current account/profile/wellness/planning/chat/memory data    | User-visible, consent/purpose-controlled, editable/deletable     |
+| Operational     | Notification deliveries, AI usage metadata, queue/job status  | Minimized metadata, bounded troubleshooting/operations retention |
+| Governance      | Consent, safety, support-access, and audit evidence           | Append-only/append-biased, access-controlled, retention reviewed |
+| Export artifact | User-requested data copy                                      | Encrypted, opaque reference, short expiry, access audited        |
+| Backup/recovery | Encrypted recovery copies                                     | Separate access, lifecycle tombstones, expiry/legal-hold policy  |
 
 Exact duration for every class is `TBD / Pending Decision` until jurisdiction, legal review, operational objectives, and provider contracts are approved.
 
 ## 3. Data category lifecycle
 
-| Category | Primary source | Retention/deletion behavior |
-| --- | --- | --- |
-| Account/identity/session | `accounts`, `auth_sessions` | Active while account exists; revoke sessions on deletion; retain only approved security evidence |
-| Profile/wellness | `user_profiles`, `wellness_profiles` | User-editable; deletion follows account/lifecycle scope |
-| Goals/routines/plans/tasks/check-ins | Wellness entities | User correction/soft-delete first; purge/aggregation behavior follows approved schedule |
-| Conversations/messages | `conversations`, `messages` | User-owned, soft-delete/lifecycle controlled; exclude deleted content from future context |
-| Memory | `memory_records`, consent | Revoke/clear blocks retrieval immediately; physical purge/derived cleanup tracked |
-| Consent | `consent_records` | Append-only decisions; retain evidence only as approved, without raw content |
-| Safety events | `safety_events` | Minimized policy/action metadata; no raw prompt by default; retention governed |
-| Support access | `support_access_events` | Append-only privileged-access evidence; restricted and reviewed |
-| Audit events | `audit_events` | Tamper-evident governance evidence; bounded fields and reviewed retention |
-| AI usage | `ai_usage_events` | Provider/model/latency/units/error metadata only; no prompts/completions |
-| Notifications | `notification_preferences`, `reminders`, `notification_deliveries` | User-controlled reminder lifecycle; delivery metadata bounded; no sensitive bodies by default |
-| Export artifacts | Protected artifact store | Encrypted, user-scoped, automatically expires; no public URL |
-| Backups/replicas/indexes/caches | Platform/derived boundaries | Invalidate/expire according to lifecycle generation and approved backup policy |
+| Category                             | Primary source                                                     | Retention/deletion behavior                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Account/identity/session             | `accounts`, `auth_sessions`                                        | Active while account exists; revoke sessions on deletion; retain only approved security evidence |
+| Profile/wellness                     | `user_profiles`, `wellness_profiles`                               | User-editable; deletion follows account/lifecycle scope                                          |
+| Goals/routines/plans/tasks/check-ins | Wellness entities                                                  | User correction/soft-delete first; purge/aggregation behavior follows approved schedule          |
+| Conversations/messages               | `conversations`, `messages`                                        | User-owned, soft-delete/lifecycle controlled; exclude deleted content from future context        |
+| Memory                               | `memory_records`, consent                                          | Revoke/clear blocks retrieval immediately; physical purge/derived cleanup tracked                |
+| Consent                              | `consent_records`                                                  | Append-only decisions; retain evidence only as approved, without raw content                     |
+| Safety events                        | `safety_events`                                                    | Minimized policy/action metadata; no raw prompt by default; retention governed                   |
+| Support access                       | `support_access_events`                                            | Append-only privileged-access evidence; restricted and reviewed                                  |
+| Audit events                         | `audit_events`                                                     | Tamper-evident governance evidence; bounded fields and reviewed retention                        |
+| AI usage                             | `ai_usage_events`                                                  | Provider/model/latency/units/error metadata only; no prompts/completions                         |
+| Notifications                        | `notification_preferences`, `reminders`, `notification_deliveries` | User-controlled reminder lifecycle; delivery metadata bounded; no sensitive bodies by default    |
+| Export artifacts                     | Protected artifact store                                           | Encrypted, user-scoped, automatically expires; no public URL                                     |
+| Backups/replicas/indexes/caches      | Platform/derived boundaries                                        | Invalidate/expire according to lifecycle generation and approved backup policy                   |
 
 ## 4. Account deletion lifecycle
 
@@ -118,17 +118,17 @@ Legal-hold authority, categories, jurisdiction, and notification obligations are
 
 Every implementation must maintain an inventory of copies and lifecycle hooks:
 
-| Copy | Owner | Required invalidation |
-| --- | --- | --- |
-| Request/context memory | AI/memory orchestrator | Request end or lifecycle generation mismatch |
-| Protected cache | Platform/service | Account/memory revoke event and TTL |
-| Retrieval index/embedding | Memory platform | Delete/crypto-disable and index reconciliation |
-| Queue/job payload | Worker platform | Cancel/strip before execution; reject stale generation |
-| Provider request | Provider adapter | Minimize before send; provider deletion if supported |
-| Export artifact | Lifecycle service | Expire/delete and revoke download |
-| Replica/read model | Data platform | Tombstone/reconciliation before serving |
-| Backup | Recovery platform | Expiry/crypto-shred/legal hold per approved policy |
-| Audit/usage metadata | Governance/operations | Retain minimized evidence; never copy raw content |
+| Copy                      | Owner                  | Required invalidation                                  |
+| ------------------------- | ---------------------- | ------------------------------------------------------ |
+| Request/context memory    | AI/memory orchestrator | Request end or lifecycle generation mismatch           |
+| Protected cache           | Platform/service       | Account/memory revoke event and TTL                    |
+| Retrieval index/embedding | Memory platform        | Delete/crypto-disable and index reconciliation         |
+| Queue/job payload         | Worker platform        | Cancel/strip before execution; reject stale generation |
+| Provider request          | Provider adapter       | Minimize before send; provider deletion if supported   |
+| Export artifact           | Lifecycle service      | Expire/delete and revoke download                      |
+| Replica/read model        | Data platform          | Tombstone/reconciliation before serving                |
+| Backup                    | Recovery platform      | Expiry/crypto-shred/legal hold per approved policy     |
+| Audit/usage metadata      | Governance/operations  | Retain minimized evidence; never copy raw content      |
 
 ## 9. Soft deletion and physical purge
 

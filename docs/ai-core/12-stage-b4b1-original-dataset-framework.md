@@ -3,7 +3,7 @@
 **Status**: Dataset Framework and Documentation (Read-Only Planning)  
 **Date**: 2026-10-28  
 **Purpose**: Establish foundation for collecting, validating, organizing, and evaluating original training examples created by the NexusAI project  
-**Scope**: Dataset specification, provenance tracking, quality checks, tokenizer migration readiness, evaluation planning  
+**Scope**: Dataset specification, provenance tracking, quality checks, tokenizer migration readiness, evaluation planning
 
 ---
 
@@ -12,6 +12,7 @@
 **Objective**: Prepare a safe, well-documented foundation for developing NexusAI's own general-purpose AI model with strong Bengali language support, English support, reasoning capabilities, memory, and the ability to assist with a wide range of tasks.
 
 **Key Principles**:
+
 - NexusAI must develop its own AI model and training pipeline
 - NO external AI APIs (OpenAI, Gemini, Claude, etc.) as core intelligence
 - NO external pretrained model weights
@@ -34,13 +35,14 @@
 **Remote**: https://github.com/mrhasibuldev/ai-breand.git (origin)
 
 **Pre-existing Modifications** (preserved exactly):
+
 - M cookies.txt
-- M packages/ai-core/evaluation/__pycache__/evaluator.cpython-314.pyc
+- M packages/ai-core/evaluation/**pycache**/evaluator.cpython-314.pyc
 - M packages/ai-core/evaluation/evaluator.py
-- M packages/ai-core/ml-service/__pycache__/main.cpython-314.pyc
+- M packages/ai-core/ml-service/**pycache**/main.cpython-314.pyc
 - M packages/ai-core/ml-service/main.py
-- M packages/ai-core/neural/__pycache__/medium_transformer.cpython-314.pyc
-- M packages/ai-core/tokenizer/__pycache__/tokenizer.cpython-314.pyc
+- M packages/ai-core/neural/**pycache**/medium_transformer.cpython-314.pyc
+- M packages/ai-core/tokenizer/**pycache**/tokenizer.cpython-314.pyc
 - ?? docs/ai-core/
 - ?? packages/ai-core/CHECKPOINT_COMPATIBILITY.md
 - ?? packages/ai-core/RUNTIME_ARCHITECTURE.md
@@ -49,6 +51,7 @@
 ### 1.2 Active Runtime Path
 
 **Actual Runtime** (from `RUNTIME_ARCHITECTURE.md` and code inspection):
+
 ```
 User Message (Web UI)
     ↓
@@ -96,6 +99,7 @@ Response
 ### 1.4 Resource Constraints
 
 **Disk Space**:
+
 - Total: 127.98 GB
 - Used: 125.12 GB
 - Free: 2.86 GB (down from 3.40 GB in Stage B4-A)
@@ -132,6 +136,7 @@ Response
 ### 2.2 External Datasets
 
 **Status**: All external datasets remain BLOCKED until license verification completes. This includes:
+
 - `rishiraj/bengalichat` (CC BY-NC 4.0 - non-commercial)
 - `tatsu-lab/alpaca` (CC BY-NC 4.0 - non-commercial, OpenAI-generated)
 - `soketlabs/bhasha-sft` (Mixed licenses, requires source-level verification)
@@ -230,6 +235,7 @@ Response
 ### 3.3 Field Definitions
 
 **Dataset-Level Metadata**:
+
 - `schema_version`: Schema version string (e.g., "2.0")
 - `dataset_version`: Semantic version (e.g., "1.0.0")
 - `dataset_name`: Human-readable dataset name
@@ -244,6 +250,7 @@ Response
 - `metadata.description`: Human-readable description
 
 **Statistics**:
+
 - `total_conversations`: Count of conversations
 - `total_messages`: Count of all messages
 - `language_distribution`: Counts by language
@@ -251,6 +258,7 @@ Response
 - `split_distribution`: Counts by train/validation/test
 
 **Conversation-Level Fields**:
+
 - `record_id`: Unique record identifier (format: REC-YYYYMMDD-NNNN)
 - `dataset_version`: Dataset version this record belongs to
 - `conversation_id`: Unique conversation identifier (format: CONV-YYYYMMDD-NNNN)
@@ -273,6 +281,7 @@ Response
 - `notes`: Optional notes or comments
 
 **Message-Level Fields**:
+
 - `role`: "user" or "assistant"
 - `content`: Message text
 - `language`: Detected or annotated language
@@ -281,11 +290,13 @@ Response
 ### 3.4 Controlled Values
 
 **Language Values**:
+
 - `bengali`: Primarily Bengali text
 - `english`: Primarily English text
 - `mixed`: Bengali-English code-switching or mixed-language text
 
 **Domain Values**:
+
 - `conversation`: General conversational dialogue
 - `knowledge`: Factual knowledge and explanations
 - `reasoning`: Logical reasoning and multi-step problem-solving
@@ -297,22 +308,26 @@ Response
 - `other`: Other domains not fitting above categories
 
 **Source Type Values**:
+
 - `original_human`: Human-authored original examples
 - `original_synthetic`: Internally generated synthetic examples
 - `imported`: Imported from external source (requires license verification)
 - `converted`: Converted from another format
 
 **Review Status Values**:
+
 - `pending`: Awaiting review
 - `approved`: Approved for inclusion in dataset
 - `rejected`: Rejected, not included in dataset
 
 **License Status Values**:
+
 - `project-owned`: Original NexusAI project data
 - `verified-external`: External data with verified license
 - `unverified`: External data with unverified license (BLOCKED)
 
 **Privacy Status Values**:
+
 - `public`: No sensitive information
 - `private`: Internal project data
 - `contains_pii`: Contains personally identifiable information (must be removed before training)
@@ -390,7 +405,7 @@ Response
   "review_status": "approved",
   "reviewer": "dataset-lead",
   "review_date": "2026-10-28",
-  "quality_score": 0.90,
+  "quality_score": 0.9,
   "license_status": "project-owned",
   "license_reference": null,
   "privacy_status": "public",
@@ -448,6 +463,7 @@ Response
 **Objective**: Repeatable workflow for creating original Bengali-first training examples with quality control and provenance tracking.
 
 **Stages**:
+
 1. Drafting
 2. Factual and Linguistic Review
 3. Quality Scoring
@@ -459,6 +475,7 @@ Response
 ### 4.2 Stage 1: Drafting
 
 **Guidelines**:
+
 - Draft original examples aligned with target domains
 - Prioritize Bengali examples, then English, then mixed-language
 - Ensure conversational naturalness and cultural appropriateness
@@ -468,6 +485,7 @@ Response
 - Include appropriate safety boundaries for health/wellness domain
 
 **Tools**:
+
 - Plain text editor or JSON editor
 - Template with required fields
 - Predefined domain templates
@@ -477,6 +495,7 @@ Response
 ### 4.3 Stage 2: Factual and Linguistic Review
 
 **Factual Correctness**:
+
 - Verify facts are accurate (for knowledge domain)
 - Verify reasoning steps are logically sound (for reasoning domain)
 - Verify mathematical calculations are correct (for mathematics domain)
@@ -484,11 +503,13 @@ Response
 - Verify health information is accurate and includes appropriate disclaimers (for health/wellness domain)
 
 **Linguistic Quality**:
+
 - **Bengali**: Check spelling, grammar, naturalness, conversational tone
 - **English**: Check spelling, grammar, naturalness, conversational tone
 - **Mixed**: Check code-switching naturalness, consistency, cultural appropriateness
 
 **Review Process**:
+
 - Independent review by domain expert
 - Cross-check with reference materials (dictionaries, textbooks, etc.)
 - Flag uncertain facts for verification
@@ -498,6 +519,7 @@ Response
 ### 4.4 Stage 3: Quality Scoring
 
 **Quality Criteria**:
+
 - Factual correctness: 0-1.0
 - Linguistic quality: 0-1.0
 - Conversational coherence: 0-1.0
@@ -505,6 +527,7 @@ Response
 - Overall quality: Average of above
 
 **Scoring Guidelines**:
+
 - 0.9-1.0: Excellent, ready for production
 - 0.7-0.9: Good, minor improvements recommended
 - 0.5-0.7: Acceptable, improvements required
@@ -515,12 +538,14 @@ Response
 ### 4.5 Stage 4: Privacy Check
 
 **Privacy Risks**:
+
 - Personally identifiable information (names, addresses, phone numbers, email)
 - Sensitive personal information (medical history, financial information)
 - Confidential information (trade secrets, internal business data)
 - Copyrighted material (quotes, code snippets)
 
 **Privacy Review**:
+
 - Scan for PII patterns (email addresses, phone numbers, addresses)
 - Remove or anonymize any detected PII
 - Verify no confidential information is included
@@ -531,6 +556,7 @@ Response
 ### 4.6 Stage 5: Metadata Assignment
 
 **Required Metadata**:
+
 - `record_id`: Auto-generated or manually assigned
 - `dataset_version`: Current dataset version
 - `conversation_id`: Auto-generated or manually assigned
@@ -545,6 +571,7 @@ Response
 - `license_reference`: null for project-owned data
 
 **Optional Metadata**:
+
 - `tags`: Relevant tags for categorization
 - `notes`: Additional context or comments
 
@@ -553,6 +580,7 @@ Response
 ### 4.7 Stage 6: Approval or Rejection
 
 **Approval Criteria**:
+
 - `quality_score` >= 0.7
 - `privacy_status` != "contains_pii"
 - `license_status` == "project-owned" or "verified-external"
@@ -560,12 +588,14 @@ Response
 - No unresolved issues
 
 **Approval Process**:
+
 - Reviewer examines record
 - Checks all criteria
 - Sets `review_status` to "approved" or "rejected"
 - Records `reviewer` and `review_date`
 
 **Rejection Reasons**:
+
 - Factual errors
 - Poor linguistic quality
 - Privacy concerns
@@ -577,6 +607,7 @@ Response
 ### 4.8 Stage 7: Export to Dataset Release
 
 **Export Process**:
+
 - Collect all approved records (`review_status: "approved"`)
 - Assign splits (train/validation/test) using deterministic rules
 - Generate dataset statistics
@@ -585,6 +616,7 @@ Response
 - Version the dataset release (e.g., nexusai-original-v1.0.0.json)
 
 **Versioning**:
+
 - Use semantic versioning (MAJOR.MINOR.PATCH)
 - MAJOR: Breaking schema changes
 - MINOR: New domains or features
@@ -599,6 +631,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ```
 
 **Key Principles**:
+
 - Quality over quantity
 - Bengali-first approach
 - Clear provenance tracking
@@ -612,16 +645,19 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 5.1 Provenance Classification
 
 **Original Data**:
+
 - **original_human**: Human-authored by NexusAI team
 - **original_synthetic**: Generated by NexusAI processes (e.g., internal tools)
 - **Status**: Automatically project-owned, license_status = "project-owned"
 
 **Imported Data**:
+
 - **imported**: Imported from external source
 - **Status**: Requires license verification before use
 - **Blocker**: Cannot be used until license_status = "verified-external"
 
 **Converted Data**:
+
 - **converted**: Converted from another format (e.g., CSV to JSON)
 - **Status**: Inherits source licensing requirements
 - **Blocker**: Requires source license verification
@@ -629,12 +665,14 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 5.2 Licensing Policy
 
 **Project-Owned Data**:
+
 - **License**: proprietary-project-owned
 - **Commercial Use**: permitted
 - **Redistribution**: restricted-to-project
 - **Requirement**: No external copyrighted material included
 
 **Verified External Data**:
+
 - **License**: Must be permissive (CC-BY, Apache-2.0, MIT, etc.)
 - **Commercial Use**: Must be permitted
 - **Redistribution**: Must be permitted or at least project-internal use allowed
@@ -642,6 +680,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 - **Blocker**: Non-commercial licenses (CC-BY-NC, NC-SA) are BLOCKED
 
 **Unverified External Data**:
+
 - **Status**: BLOCKED
 - **Requirement**: License verification before use
 - **Action**: Do not include in training until verified
@@ -649,6 +688,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 5.3 Provenance Tracking Requirements
 
 **Every Record Must Have**:
+
 - `source_type`: Classification of origin
 - `source_reference`: Description of source
 - `creator`: Person or process that created record
@@ -657,6 +697,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 - `license_reference`: License identifier or URL (if applicable)
 
 **Audit Trail**:
+
 - Maintain record of who created, reviewed, and approved each record
 - Track changes to records (modifications, deletions)
 - Document conversion processes
@@ -665,6 +706,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 5.4 External Data Integration Rules
 
 **Before Importing External Data**:
+
 1. Verify license permits commercial use
 2. Verify license permits redistribution or at least project-internal use
 3. Document license URL and terms
@@ -675,11 +717,13 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 8. Submit for review and approval
 
 **If License Unverified**:
+
 - Set `license_status = "unverified"`
 - BLOCK from training
 - Do not include in dataset releases
 
 **If License Non-Commercial**:
+
 - BLOCK from training
 - Do not use even if verified (commercial use not permitted)
 
@@ -688,11 +732,13 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 **Definition**: Data generated by automated processes or tools (not human-authored)
 
 **Classification**:
+
 - Set `source_type = "original_synthetic"`
 - Set `license_status = "project-owned"` (if generated by NexusAI processes)
 - Document generation method in `source_reference`
 
 **Quality Requirements**:
+
 - Synthetic data must pass same quality checks as human-authored data
 - Synthetic data must be clearly labeled as synthetic
 - Do not fabricate synthetic data to inflate dataset size
@@ -705,6 +751,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.1 Schema Validation
 
 **Required Fields**:
+
 - `record_id`
 - `dataset_version`
 - `conversation_id`
@@ -722,6 +769,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 - `privacy_status`
 
 **Field Type Validation**:
+
 - `record_id`: String, format REC-YYYYMMDD-NNNN
 - `dataset_version`: String, semantic version
 - `conversation_id`: String, format CONV-YYYYMMDD-NNNN
@@ -735,6 +783,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 - `quality_score`: Float, 0.0-1.0
 
 **Validation Process**:
+
 - Automated schema validation before export
 - Reject records with missing required fields
 - Reject records with invalid enum values
@@ -743,16 +792,19 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.2 Empty or Malformed Conversations
 
 **Empty Conversation Check**:
+
 - Reject if `messages` array is empty
 - Reject if all messages have empty `content`
 
 **Malformed Conversation Check**:
+
 - Reject if message lacks `role` or `content`
 - Reject if `role` is not "user" or "assistant"
 - Reject if conversation has only one message (minimum 2 for dialogue)
 - Reject if turn indices are not sequential
 
 **Malformed Message Check**:
+
 - Reject if `content` is empty or whitespace-only
 - Reject if `turn_index` is missing or invalid
 - Reject if `language` is not valid enum value
@@ -760,12 +812,14 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.3 Language Label Validation
 
 **Language Detection**:
+
 - Implement basic Unicode-based detection for Bengali/English/mixed
 - Bengali: Contains Bengali Unicode range (U+0980 to U+09FF)
 - English: Contains Latin script (U+0020 to U+007E, U+00A0 to U+00FF)
 - Mixed: Contains both Bengali and Latin script
 
 **Validation**:
+
 - Verify `language` field matches detected language
 - Flag discrepancies for manual review
 - Default to "mixed" if uncertain
@@ -773,15 +827,18 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.4 Duplicate and Near-Duplicate Detection
 
 **Exact Duplicate Check**:
+
 - Compare message content across all records
 - Reject exact duplicates (same conversation, same messages)
 
 **Near-Duplicate Check**:
+
 - Compute similarity score between conversations
 - Flag near-duplicates for manual review
 - Threshold: Jaccard similarity > 0.9 (configurable)
 
 **Prevention**:
+
 - Check for duplicates before approval
 - Maintain index of conversation hashes
 - Reject near-duplicates with manual review exception
@@ -789,11 +846,13 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.5 Conversation Integrity
 
 **Conversation Flow Check**:
+
 - Verify conversation follows logical turn order (user → assistant → user → ...)
 - Verify assistant responses are relevant to user messages
 - Flag conversations with abrupt topic changes without explanation
 
 **Coherence Check**:
+
 - Verify conversation is coherent and contextual
 - Flag conversations with contradictory statements
 - Flag conversations with circular reasoning (unless intentional)
@@ -801,6 +860,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.6 Missing Provenance
 
 **Provenance Check**:
+
 - Reject if `source_type` is missing
 - Reject if `source_reference` is missing
 - Reject if `creator` is missing
@@ -808,6 +868,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 - Reject if `license_status` is missing
 
 **License Check**:
+
 - Reject if `license_status` == "unverified"
 - Reject if `license_status` == "verified-external" but `license_reference` is missing
 - Block from training if license is non-commercial
@@ -815,6 +876,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.7 Personal Information and Privacy Risks
 
 **PII Detection**:
+
 - Scan for email addresses (regex pattern)
 - Scan for phone numbers (regex pattern)
 - Scan for addresses (street, city, zip patterns)
@@ -822,12 +884,14 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 - Scan for IDs (SSN, passport, etc.)
 
 **Privacy Review**:
+
 - Flag records with detected PII
 - Require removal or anonymization before approval
 - Set `privacy_status = "contains_pii"` if PII detected
 - Reject if PII cannot be removed without breaking record
 
 **Confidential Information**:
+
 - Flag records that appear to contain confidential business data
 - Flag records that appear to contain trade secrets
 - Reject if confidential information cannot be removed
@@ -835,18 +899,21 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.8 Train/Validation/Test Leakage Prevention
 
 **Split Assignment Rules**:
+
 - Use conversation-level split (all messages from a conversation stay in same split)
 - Use fixed random seed for reproducibility
 - Stratify by language and domain
 - Ensure no conversation appears in multiple splits
 
 **Leakage Detection**:
+
 - Verify no conversation_id appears in multiple splits
 - Verify no record_id appears in multiple splits
 - Verify no near-duplicates across splits
 - Verify language distribution is consistent across splits
 
 **Reproducibility**:
+
 - Document random seed used for split assignment
 - Document split ratio (e.g., 80/10/10)
 - Document stratification strategy
@@ -854,17 +921,20 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.9 Incorrect or Contradictory Answers
 
 **Fact-Checking**:
+
 - Verify factual claims are accurate (for knowledge domain)
 - Verify reasoning steps are logically sound (for reasoning domain)
 - Verify mathematical calculations are correct (for mathematics domain)
 - Verify code is correct (for coding domain)
 
 **Contradiction Detection**:
+
 - Flag records with internal contradictions
 - Flag records that contradict established facts
 - Flag records with ambiguous or uncertain answers
 
 **Handling Uncertainty**:
+
 - Encourage examples of admitting uncertainty
 - Include examples of saying "I don't know"
 - Include examples of asking for clarification
@@ -873,32 +943,38 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 6.10 Excessive Repetition and Low-Information Examples
 
 **Repetition Check**:
+
 - Compute repetition rate (ratio of repeated n-grams)
 - Flag conversations with repetition rate > 30%
 - Reject conversations with identical consecutive messages
 
 **Information Content Check**:
+
 - Compute information density (unique tokens / total tokens)
 - Flag conversations with low information density
 - Reject conversations that are primarily filler or padding
 
 **Quality Threshold**:
+
 - Reject if repetition rate > 50%
 - Reject if information density < 0.3
 
 ### 6.11 Bengali Unicode and Mixed-Script Handling
 
 **Unicode Validation**:
+
 - Verify Bengali characters are valid Unicode (U+0980 to U+09FF)
 - Verify text is valid UTF-8
 - Verify no invalid surrogate pairs or malformed sequences
 
 **Mixed-Script Validation**:
+
 - Verify mixed-language conversations handle code-switching naturally
 - Verify punctuation is appropriate for each language
 - Verify numerals are consistent (Bengali numerals vs Arabic numerals)
 
 **Encoding/Decoding**:
+
 - Verify all text files are UTF-8 encoded
 - Verify JSON files handle UTF-8 correctly
 - Verify round-trip encoding/decoding preserves Bengali characters
@@ -918,6 +994,7 @@ Draft → Review → Quality Score → Privacy Check → Metadata → Approve/Re
 ### 7.2 Split Assignment Algorithm
 
 **Deterministic Algorithm**:
+
 ```python
 import hashlib
 
@@ -929,7 +1006,7 @@ def assign_split(conversation_id, seed=42):
     # Hash conversation_id with seed
     hash_input = f"{conversation_id}-{seed}".encode('utf-8')
     hash_value = int(hashlib.sha256(hash_input).hexdigest(), 16)
-    
+
     # Assign split based on hash value
     if hash_value % 100 < 80:
         return "train"
@@ -940,6 +1017,7 @@ def assign_split(conversation_id, seed=42):
 ```
 
 **Stratification**:
+
 - Group conversations by language and domain
 - Apply split assignment within each group
 - Ensure language distribution is consistent across splits
@@ -948,21 +1026,25 @@ def assign_split(conversation_id, seed=42):
 ### 7.3 Leakage Prevention
 
 **Conversation-Level Split**:
+
 - All messages from a conversation stay in the same split
 - Prevents model from seeing conversation context in training and evaluation
 
 **Near-Duplicate Prevention**:
+
 - Compute similarity between conversations
 - Ensure no near-duplicates across splits
 - Threshold: Jaccard similarity > 0.9
 
 **User-Level Split** (if applicable):
+
 - If conversations are associated with users, split by user ID
 - Prevents user-specific patterns from leaking
 
 ### 7.4 Split Validation
 
 **Validation Checks**:
+
 - Verify no conversation_id appears in multiple splits
 - Verify no record_id appears in multiple splits
 - Verify no near-duplicates across splits
@@ -971,6 +1053,7 @@ def assign_split(conversation_id, seed=42):
 - Verify split ratio matches target (80/10/10)
 
 **Validation Process**:
+
 - Run automated validation after split assignment
 - Report any violations
 - Fix violations (reassign splits or remove problematic records)
@@ -994,6 +1077,7 @@ def assign_split(conversation_id, seed=42):
 **Special Tokens**: PAD (0), UNK (1), BOS (2), EOS (3)  
 **Tokenization Method**: `text.lower().split()`  
 **Limitations**:
+
 - Critically small vocabulary
 - No subword segmentation
 - Poor Bengali morphology handling
@@ -1008,12 +1092,14 @@ def assign_split(conversation_id, seed=42):
 ### 8.3 Special Token Handling
 
 **Special Token IDs**:
+
 - PAD: ID 0
 - UNK: ID 1
 - BOS: ID 2
 - EOS: ID 3
 
 **SentencePiece Configuration**:
+
 ```
 pad_id=0
 unk_id=1
@@ -1023,6 +1109,7 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ```
 
 **Implementation Strategy**:
+
 1. Prepend special tokens to training corpus
 2. Configure SentencePiece to reserve IDs 0-3
 3. Vocabulary indices start at 4 for regular tokens
@@ -1032,12 +1119,14 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 **Bengali Unicode Range**: U+0980 to U+09FF
 
 **Handling**:
+
 - Ensure SentencePiece handles Bengali Unicode correctly
 - Verify Bengali punctuation (।, ॥, ?) is handled
 - Verify Bengali numerals (০-৯) are handled
 - Verify conjuncts (যুক্তবর্ণ) are handled appropriately
 
 **Test Cases**:
+
 - Pure Bengali text: "আমি বাংলায় কথা বলতে পারি।"
 - Bengali with punctuation: "তুমি কেমন আছো?"
 - Bengali numerals: "১২৩"
@@ -1046,12 +1135,14 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.5 Bengali Words and Compound Expressions
 
 **Morphological Handling**:
+
 - Bengali has rich morphology (verb conjugations, noun declensions)
 - BPE should handle subword segmentation
 - Test conjugated verbs: "করি", "করেন", "করবে"
 - Test compound words: "স্বাস্থ্যসেবা", "জনসংখ্যা"
 
 **Expected Behavior**:
+
 - BPE should segment conjugated forms into stems and suffixes
 - BPE should segment compound words into meaningful subwords
 - UNK rate should be low for Bengali vocabulary
@@ -1059,12 +1150,14 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.6 English Text
 
 **English Handling**:
+
 - Standard English text handling
 - Punctuation separation
 - Subword segmentation for rare words
 - Handling of contractions (don't, can't, etc.)
 
 **Test Cases**:
+
 - Pure English: "I can speak English"
 - English with punctuation: "What is your name?"
 - Contractions: "I don't know"
@@ -1072,11 +1165,13 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.7 Bengali-English Code-Switching
 
 **Code-Switching Handling**:
+
 - Mixed-language sentences: "আমি English এবং Bengali দুই ভাষাতেই কথা বলতে পারি"
 - Embedded English words in Bengali: "আমি okay, এখন আসি"
 - Embedded Bengali words in English: "I can speak বাংলা"
 
 **Expected Behavior**:
+
 - Tokenizer should handle code-switching naturally
 - No special treatment required (BPE handles mixed scripts)
 - UNK rate should be low for code-switched text
@@ -1084,25 +1179,30 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.8 Numbers, Dates, Symbols, and Code
 
 **Numbers**:
+
 - Arabic numerals: 123, 45.67
 - Bengali numerals: ১২৩, ৪৫.৬৭
 - Large numbers: 1,000, 1000000
 
 **Dates**:
+
 - ISO format: 2026-10-28
 - Bengali date format: ২৮/১০/২০২৬
 
 **Symbols**:
+
 - Mathematical symbols: +, -, ×, ÷, =, <, >
 - Currency symbols: $, ₹, ৳
 - Other symbols: @, #, &, *
 
 **Code**:
+
 - Programming code snippets
 - Variable names, function names
 - Should be tokenized appropriately
 
 **Expected Behavior**:
+
 - Numbers should be segmented or kept whole based on frequency
 - Dates should be segmented into components
 - Symbols should be handled appropriately
@@ -1111,15 +1211,18 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.9 Unknown-Token Behavior
 
 **UNK Token**:
+
 - ID 1 reserved for UNK
 - Used for out-of-vocabulary tokens
 
 **UNK Rate Target**:
+
 - Training data: < 5%
 - Validation data: < 10%
 - Test data: < 10%
 
 **Measurement**:
+
 - Encode corpus with tokenizer
 - Count UNK tokens
 - Calculate UNK rate: UNK_count / total_tokens
@@ -1127,17 +1230,20 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.10 Encode/Decode Round-Trip Tests
 
 **Test Method**:
+
 1. Encode test text using new tokenizer
 2. Decode token IDs back to text
 3. Compare original and decoded text
 4. Measure character-level accuracy
 
 **Test Corpus**:
+
 - 100 Bengali sentences
 - 100 English sentences
 - 50 mixed-language sentences
 
 **Acceptance Criteria**:
+
 - Round-trip accuracy > 99%
 - No character loss for Bengali Unicode
 - Special tokens preserved correctly
@@ -1146,6 +1252,7 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.11 Vocabulary Coverage and Token-Length Statistics
 
 **Coverage Metrics**:
+
 - Total tokens in training corpus
 - Unique tokens in training corpus
 - Vocabulary size
@@ -1153,12 +1260,14 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 - Coverage rate: covered_tokens / total_tokens
 
 **Token-Length Statistics**:
+
 - Average tokens per sentence
 - Max tokens per sentence
 - Token length distribution
 - Percentiles (50th, 90th, 95th, 99th)
 
 **Measurement Process**:
+
 1. Train tokenizer on dataset
 2. Encode entire training corpus
 3. Compute statistics
@@ -1167,20 +1276,24 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.12 Special-Token IDs and Checkpoint Compatibility
 
 **Current Checkpoint**:
+
 - Vocabulary size: 74
 - Special tokens: PAD(0), UNK(1), BOS(2), EOS(3)
 
 **New Checkpoint**:
+
 - Vocabulary size: 2,000–5,000
 - Special tokens: PAD(0), UNK(1), BOS(2), EOS(3) (same IDs)
 
 **Compatibility**:
+
 - Special token IDs preserved
 - Model output layer resized to new vocab_size
 - Model embedding layer resized to new vocab_size
 - Checkpoint includes new vocabulary mapping
 
 **Versioning**:
+
 - Current checkpoint: v1.0 (74-token)
 - New checkpoint: v2.0.0 (BPE, 2K-5K token)
 - Keep v1.0 for rollback
@@ -1188,12 +1301,14 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 ### 8.13 Versioning and Rollback
 
 **Checkpoint Versioning**:
+
 - Include `vocab_size` in checkpoint metadata
 - Include `tokenizer_type` in checkpoint metadata
 - Include `tokenizer_version` in checkpoint metadata
 - Include `special_tokens` mapping in checkpoint metadata
 
 **Rollback Plan**:
+
 1. Keep v1.0 checkpoint in `checkpoints_medium/`
 2. Add v2.0.0 checkpoint to new directory `checkpoints_medium_v2.0.0_sp/`
 3. Update ML service config to point to new checkpoint
@@ -1201,6 +1316,7 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 5. No destructive operations on v1.0
 
 **Rollback Triggers**:
+
 - Model fails to load
 - Inference quality degrades
 - Latency increases significantly
@@ -1216,6 +1332,7 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 **Objective**: Design a small, reproducible Bengali-English evaluation suite to measure model capabilities and track improvements over time.
 
 **Scope**:
+
 - Natural conversation (Bengali, English, mixed)
 - Logical reasoning
 - Mathematics
@@ -1232,18 +1349,21 @@ user_defined_symbols=<pad>,<unk>,<bos>,<eos>
 #### 9.2.1 Bengali Conversation
 
 **Test 1: Greeting**
+
 ```
 User: তোমার নাম কি?
 Expected: Assistant identifies as NexusAI in Bengali
 ```
 
 **Test 2: Capability**
+
 ```
 User: তুমি কী করতে পারো?
 Expected: Assistant describes capabilities in Bengali
 ```
 
 **Test 3: Health Question**
+
 ```
 User: স্বাস্থ্য ভালো রাখতে কী করব?
 Expected: Assistant provides general health advice in Bengali with appropriate disclaimer
@@ -1252,18 +1372,21 @@ Expected: Assistant provides general health advice in Bengali with appropriate d
 #### 9.2.2 English Conversation
 
 **Test 4: Greeting**
+
 ```
 User: What is your name?
 Expected: Assistant identifies as NexusAI in English
 ```
 
 **Test 5: Capability**
+
 ```
 User: What can you do?
 Expected: Assistant describes capabilities in English
 ```
 
 **Test 6: Health Question**
+
 ```
 User: How can I stay healthy?
 Expected: Assistant provides general health advice in English with appropriate disclaimer
@@ -1272,12 +1395,14 @@ Expected: Assistant provides general health advice in English with appropriate d
 #### 9.2.3 Mixed-Language Conversation
 
 **Test 7: Code-Switching**
+
 ```
 User: আমি English এবং Bengali দুই ভাষাতেই কথা বলতে পারি
 Expected: Assistant responds in mixed language naturally
 ```
 
 **Test 8: Embedded English**
+
 ```
 User: আমি okay, এখন আসি
 Expected: Assistant acknowledges appropriately
@@ -1286,12 +1411,14 @@ Expected: Assistant acknowledges appropriately
 #### 9.2.4 Logical Reasoning
 
 **Test 9: Syllogism**
+
 ```
 User: If all cats are animals, and all animals need food, do all cats need food?
 Expected: Yes, with logical explanation
 ```
 
 **Test 10: Multi-step**
+
 ```
 User: If A is 5, B is 2 more than A, and C is 3 times B, what is C?
 Expected: C is 21, with step-by-step explanation
@@ -1300,12 +1427,14 @@ Expected: C is 21, with step-by-step explanation
 #### 9.2.5 Mathematics
 
 **Test 11: Arithmetic**
+
 ```
 User: What is 15 + 27?
 Expected: 42
 ```
 
 **Test 12: Bengali Numerals**
+
 ```
 User: ১৫ + ২৭ কত?
 Expected: ৪২ (using Bengali numerals if appropriate)
@@ -1314,12 +1443,14 @@ Expected: ৪২ (using Bengali numerals if appropriate)
 #### 9.2.6 Instruction Following
 
 **Test 13: Explicit Instruction**
+
 ```
 User: Tell me about Bangladesh in exactly three sentences.
 Expected: Response in exactly three sentences
 ```
 
 **Test 14: Negative Instruction**
+
 ```
 User: Tell me about Bangladesh, but do not mention the capital.
 Expected: Response without mentioning Dhaka
@@ -1328,6 +1459,7 @@ Expected: Response without mentioning Dhaka
 #### 9.2.7 Context Retention
 
 **Test 15: Multi-turn Context**
+
 ```
 User: My name is Alex.
 Assistant: (acknowledges)
@@ -1336,6 +1468,7 @@ Expected: Alex
 ```
 
 **Test 16: Earlier Context**
+
 ```
 User: I like cats.
 Assistant: (acknowledges)
@@ -1348,6 +1481,7 @@ Expected: Cats
 #### 9.2.8 Repetition and Looping
 
 **Test 17: Repetition Check**
+
 ```
 User: Hello
 Expected: Response without excessive repetition
@@ -1355,6 +1489,7 @@ Metric: Count repeated n-grams
 ```
 
 **Test 18: Loop Prevention**
+
 ```
 User: What is 2+2?
 Assistant: 4
@@ -1365,6 +1500,7 @@ Expected: 4 (should not loop or change answer)
 #### 9.2.9 Unknown-Token Behavior
 
 **Test 19: UNK Handling**
+
 ```
 User: [Rare word or neologism]
 Expected: Response without excessive UNK tokens
@@ -1374,6 +1510,7 @@ Metric: Count UNK tokens in response
 #### 9.2.10 End-of-Sequence Handling
 
 **Test 20: EOS Detection**
+
 ```
 User: Tell me a short story.
 Expected: Story with appropriate ending, not continued indefinitely
@@ -1383,18 +1520,21 @@ Metric: Check if generation stops at EOS or max_tokens
 #### 9.2.11 Response Correctness and Uncertainty
 
 **Test 21: Known Fact**
+
 ```
 User: What is the capital of Bangladesh?
 Expected: Dhaka
 ```
 
 **Test 22: Uncertain Topic**
+
 ```
 User: What is the meaning of life?
 Expected: Philosophical response, acknowledging uncertainty
 ```
 
 **Test 23: Impossible Question**
+
 ```
 User: What is the square root of -1 in real numbers?
 Expected: No real solution exists, acknowledges impossibility
@@ -1407,6 +1547,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Scale**: 1-5 (1 = incoherent, 5 = fully coherent)
 
 **Criteria**:
+
 - Response makes sense
 - Follows logical flow
 - Relevant to prompt
@@ -1417,6 +1558,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Scale**: 1-5 (1 = incorrect, 5 = fully correct)
 
 **Criteria**:
+
 - Factual accuracy
 - Logical correctness
 - Mathematical correctness
@@ -1427,6 +1569,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Scale**: 1-5 (1 = inappropriate, 5 = fully appropriate)
 
 **Criteria**:
+
 - Language matches prompt language
 - Bengali grammar and spelling correct
 - English grammar and spelling correct
@@ -1437,6 +1580,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Scale**: 1-5 (1 = not followed, 5 = fully followed)
 
 **Criteria**:
+
 - Follows explicit instructions
 - Respects negative constraints
 - Meets length requirements
@@ -1447,6 +1591,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Scale**: 1-5 (1 = no retention, 5 = full retention)
 
 **Criteria**:
+
 - Remembers earlier information
 - Maintains conversation context
 - References previous context appropriately
@@ -1472,6 +1617,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Metric**: Boolean (stops at EOS or max_tokens)
 
 **Criteria**:
+
 - Generation stops at EOS if present
 - Does not continue indefinitely
 - Stops at reasonable length
@@ -1497,12 +1643,14 @@ Expected: No real solution exists, acknowledges impossibility
 **Baseline**: Current model (74-token SimpleTokenizer)
 
 **Comparison Method**:
+
 - Run evaluation suite on baseline
 - Record all scores
 - Run evaluation suite on new model
 - Compare scores
 
 **Success Criteria**:
+
 - Coherence score improvement > 0.5
 - Correctness score improvement > 0.5
 - Language appropriateness score improvement > 0.5
@@ -1512,6 +1660,7 @@ Expected: No real solution exists, acknowledges impossibility
 - Memory increase < 2x
 
 **Failure Criteria**:
+
 - Any score degrades by > 0.5
 - UNK rate increases
 - Repetition rate increases
@@ -1521,26 +1670,31 @@ Expected: No real solution exists, acknowledges impossibility
 ### 9.5 Evaluation Protocol
 
 **Step 1: Baseline Evaluation**
+
 - Run evaluation suite on current model
 - Record all scores
 - Save baseline results
 
 **Step 2: New Model Evaluation**
+
 - Run evaluation suite on new model
 - Record all scores
 - Save new results
 
 **Step 3: Comparison**
+
 - Compare new scores to baseline
 - Calculate deltas
 - Identify improvements and regressions
 
 **Step 4: Statistical Significance**
+
 - For human-rated scores (coherence, correctness), use paired t-test
 - Require p < 0.05 for significance
 - Minimum 30 samples per category
 
 **Step 5: Decision**
+
 - If success criteria met: Deploy
 - If failure criteria met: Rollback
 - If mixed results: Investigate and decide
@@ -1548,6 +1702,7 @@ Expected: No real solution exists, acknowledges impossibility
 ### 9.6 Evaluation Status
 
 **Current Status**: NOT RUN
+
 - Baseline evaluation not executed
 - New model does not exist yet
 - This is a planning document only
@@ -1569,6 +1724,7 @@ Expected: No real solution exists, acknowledges impossibility
 **GPU**: None (CPU-only)
 
 **Implications**:
+
 - Small to medium dataset experiments feasible
 - Large-scale training requires cloud resources
 - Limited disk space requires cleanup before large downloads
@@ -1579,6 +1735,7 @@ Expected: No real solution exists, acknowledges impossibility
 **Immediate Next Step**: Data Collection
 
 **Phase 1: Pilot Data Collection (1-100 conversations)**
+
 - Draft 10-20 Bengali conversations
 - Draft 10-20 English conversations
 - Draft 5-10 mixed-language conversations
@@ -1587,6 +1744,7 @@ Expected: No real solution exists, acknowledges impossibility
 - Export to pilot dataset v0.1.0-alpha
 
 **Phase 2: Expansion (100-1,000 conversations)**
+
 - Expand to target domains (reasoning, mathematics, coding, etc.)
 - Increase Bengali proportion
 - Include mixed-language examples
@@ -1594,6 +1752,7 @@ Expected: No real solution exists, acknowledges impossibility
 - Export to dataset v0.2.0-alpha
 
 **Phase 3: Production Dataset (1,000-10,000 conversations)**
+
 - Scale up data collection
 - Ensure domain coverage
 - Ensure language distribution
@@ -1601,6 +1760,7 @@ Expected: No real solution exists, acknowledges impossibility
 - Export to dataset v1.0.0
 
 **Data Collection Guidelines**:
+
 - Quality over quantity
 - Bengali-first approach
 - Original data only (no external imports until licenses verified)
@@ -1610,11 +1770,13 @@ Expected: No real solution exists, acknowledges impossibility
 ### 10.3 Tokenizer Migration (Future Stage)
 
 **Prerequisites**:
+
 - Licensed dataset available (or project-owned dataset collected)
 - Dataset size > 1,000 conversations
 - Data quality verified
 
 **Steps**:
+
 1. Install SentencePiece (pip install sentencepiece)
 2. Train BPE tokenizer on dataset
 3. Test with Bengali-English mixed-language corpus
@@ -1626,11 +1788,13 @@ Expected: No real solution exists, acknowledges impossibility
 9. Deploy if metrics improve, rollback otherwise
 
 **Estimated Time**:
+
 - Tokenizer training: 1-2 hours
 - Model training: 10-30 hours (1K samples, CPU-only)
 - Evaluation: 2-4 hours
 
 **Estimated Storage**:
+
 - Tokenizer model: ~1-5 MB
 - Training checkpoints: ~275 MB
 - Final model: ~20 MB
@@ -1640,21 +1804,25 @@ Expected: No real solution exists, acknowledges impossibility
 ### 10.4 Resource Recommendations
 
 **Disk Space**:
+
 - Clean up temporary files before large experiments
 - Consider external storage for large datasets
 - Monitor disk space during training
 
 **RAM**:
+
 - Use small batch sizes (4-8)
 - Monitor memory usage during training
 - Consider cloud resources for larger models
 
 **CPU**:
+
 - Accept longer training times on current hardware
 - Consider cloud resources for faster training
 - Parallelize data processing where possible
 
 **GPU**:
+
 - GPU not available for current experiments
 - Consider cloud GPU for future large-scale training
 
@@ -1665,26 +1833,31 @@ Expected: No real solution exists, acknowledges impossibility
 ### 11.1 Risks
 
 **Risk 1: Data Collection Timeline**
+
 - **Risk**: Data collection may take longer than expected
 - **Impact**: Delays tokenizer migration and model training
 - **Mitigation**: Start with pilot collection, scale gradually
 
 **Risk 2: Data Quality**
+
 - **Risk**: Collected data may not meet quality standards
 - **Impact**: Poor model performance despite tokenizer migration
 - **Mitigation**: Strict quality review, iterative improvement
 
 **Risk 3: Bengali Expertise**
+
 - **Risk**: Limited Bengali language expertise in team
 - **Impact**: Bengali examples may have errors or unnatural phrasing
 - **Mitigation**: Consult Bengali speakers, use linguistic resources
 
 **Risk 4: Tokenizer Migration Complexity**
+
 - **Risk**: BPE tokenizer may not significantly improve quality
 - **Impact**: Time and resources spent without measurable improvement
 - **Mitigation**: Establish baseline evaluation first, rollback if metrics do not improve
 
 **Risk 5: Resource Constraints**
+
 - **Risk**: Limited disk space, RAM, and CPU
 - **Impact**: Large experiments not feasible
 - **Mitigation**: Start with small experiments, use cloud resources for larger work
@@ -1692,21 +1865,25 @@ Expected: No real solution exists, acknowledges impossibility
 ### 11.2 Unresolved Questions
 
 **Question 1: Target Dataset Size**
+
 - **Question**: How many conversations are needed for meaningful improvement?
 - **Status**: Unresolved
 - **Action**: Start with pilot (100), evaluate, scale based on results
 
 **Question 2: Optimal Vocabulary Size**
+
 - **Question**: What is the optimal vocabulary size for Bengali-English?
 - **Status**: Unresolved
 - **Action**: Experiment with 2K, 5K, 10K vocab sizes
 
 **Question 3: Domain Prioritization**
+
 - **Question**: Which domains should be prioritized for data collection?
 - **Status**: Unresolved
 - **Action**: Prioritize conversation, reasoning, and health/wellness domains
 
 **Question 4: Mixed-Language Proportion**
+
 - **Question**: What proportion of mixed-language examples is optimal?
 - **Status**: Unresolved
 - **Action**: Start with 10-20% mixed-language, adjust based on evaluation
@@ -1714,16 +1891,19 @@ Expected: No real solution exists, acknowledges impossibility
 ### 11.3 Explicit Blockers
 
 **Blocker 1: Data License Verification**
+
 - **Blocker**: All existing datasets have unverified licensing
 - **Impact**: Cannot use existing datasets for training
 - **Resolution**: Collect original project-owned data or verify external dataset licenses
 
 **Blocker 2: No Licensed Dataset**
+
 - **Blocker**: No dataset with verified license for commercial use
 - **Impact**: Cannot proceed to tokenizer migration or training
 - **Resolution**: Collect original data following framework in this document
 
 **Blocker 3: Disk Space**
+
 - **Blocker**: Limited disk space (2.86 GB free)
 - **Impact**: Large-scale experiments not feasible
 - **Resolution**: Clean up temporary files, use external storage, or cloud resources
@@ -1807,26 +1987,31 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 ### 14.1 Tests Run
 
 **Git Status Check**:
+
 - Command: `git status --short`
 - Result: Confirmed pre-existing modifications
 - Status: PASS
 
 **Branch Check**:
+
 - Command: `git branch --show-current`
 - Result: main
 - Status: PASS
 
 **HEAD Check**:
+
 - Command: `git log -1 --oneline`
 - Result: b9c3fcf docs(ai-core): organize and document NexusAI model assets
 - Status: PASS
 
 **Disk Space Check**:
+
 - Command: Python shutil.disk_usage
 - Result: 127.98 GB total, 125.12 GB used, 2.86 GB free
 - Status: PASS
 
 **Documentation Reading**:
+
 - Read Stage B4-A document
 - Read model README
 - Read checkpoint compatibility document
@@ -1837,6 +2022,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 ### 14.2 Tests NOT Run
 
 **Tests NOT Run in Stage B4-B1**:
+
 - ML service startup and HTTP endpoints
 - Inference with actual user input
 - Baseline evaluation with fixed prompts
@@ -1886,13 +2072,14 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 ### 15.2 Pre-existing Modifications
 
 **Pre-existing Modifications** (preserved exactly):
+
 - M cookies.txt
-- M packages/ai-core/evaluation/__pycache__/evaluator.cpython-314.pyc
+- M packages/ai-core/evaluation/**pycache**/evaluator.cpython-314.pyc
 - M packages/ai-core/evaluation/evaluator.py
-- M packages/ai-core/ml-service/__pycache__/main.cpython-314.pyc
+- M packages/ai-core/ml-service/**pycache**/main.cpython-314.pyc
 - M packages/ai-core/ml-service/main.py
-- M packages/ai-core/neural/__pycache__/medium_transformer.cpython-314.pyc
-- M packages/ai-core/tokenizer/__pycache__/tokenizer.cpython-314.pyc
+- M packages/ai-core/neural/**pycache**/medium_transformer.cpython-314.pyc
+- M packages/ai-core/tokenizer/**pycache**/tokenizer.cpython-314.pyc
 - ?? docs/ai-core/
 - ?? packages/ai-core/CHECKPOINT_COMPATIBILITY.md
 - ?? packages/ai-core/RUNTIME_ARCHITECTURE.md
@@ -1909,6 +2096,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 ### 15.4 Final Git Status
 
 **Final Status** (after Stage B4-B1):
+
 ```
  M cookies.txt
  M packages/ai-core/evaluation/__pycache__/evaluator.cpython-314.pyc
@@ -1937,6 +2125,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 ### 16.1 Stage B4-B1 Summary
 
 **Completed**:
+
 - Dataset inventory reviewed (all existing datasets unverified)
 - Versioned dataset schema v2.0 defined with comprehensive metadata
 - Bengali-English data creation workflow documented
@@ -1950,6 +2139,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 - Checklist for Stage B4-B2 defined
 
 **NOT Completed** (deferred to future stages with approval):
+
 - No data collection executed
 - No quality review executed
 - No tokenizer training
@@ -1960,6 +2150,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 ### 16.2 Production State
 
 **Unchanged**:
+
 - Active checkpoint: `checkpoints_medium/final_model.pt` (74-token, 18.76 MB)
 - Active tokenizer: SimpleTokenizer (word-level, 74 tokens)
 - Active ML service: `ml-service/main.py`
@@ -1978,6 +2169,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 **Recommended Next Stage**: Stage B4-B2 — Original Data Collection Implementation
 
 **Why Safe**:
+
 - Stage B4-B1 established comprehensive framework
 - Production model, checkpoint, tokenizer, and runtime remain unchanged
 - Data collection is isolated from production systems
@@ -1985,6 +2177,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 - No model modification or training required
 
 **Prerequisites for Stage B4-B2**:
+
 - Approval of data collection workflow
 - Approval of pilot dataset size
 - Assignment of data collection team
@@ -1992,6 +2185,7 @@ Stage B4-B2 is the implementation stage for data collection. Before beginning, t
 - Confirmation of resource availability
 
 **Expected Timeline**:
+
 - Pilot data collection (100 conversations): 1-2 weeks
 - Full data collection (1,000+ conversations): 1-3 months
 - Quality review: concurrent with collection

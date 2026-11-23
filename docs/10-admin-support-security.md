@@ -15,32 +15,32 @@ The final staffing model, role names, approvers, geography, and support hours re
 
 ## 2. Logical privileged roles
 
-| Role | Purpose | Default data scope | Standing access |
-| --- | --- | --- | --- |
-| Support agent | Resolve account, authentication, delivery, or usage issues | Account status, consent status, usage/abuse signals, audit events needed for case | No chat/memory content |
-| Operations admin | Operate approved service configuration and aggregate health | Operational metrics, queue/provider status, safe account metadata | No private content by default |
-| Security administrator | Investigate security events, manage privileged controls, approve/revoke access | Security/audit events and controlled evidence | No routine wellness content |
-| Privacy/lifecycle operator | Process export/deletion/retention workflows | Lifecycle status and protected artifact metadata | No raw content unless approved |
-| Safety reviewer | Review safety policy/evaluation outcomes | Minimized safety metadata and approved test artifacts | No routine user chat |
-| Break-glass approver | Approve exceptional sensitive access | Approval metadata, not content by default | No standing access |
-| Worker/service identity | Execute one bounded job class | Job-scoped records and derived metadata | No interactive login or broad impersonation |
+| Role                       | Purpose                                                                        | Default data scope                                                                | Standing access                             |
+| -------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------- |
+| Support agent              | Resolve account, authentication, delivery, or usage issues                     | Account status, consent status, usage/abuse signals, audit events needed for case | No chat/memory content                      |
+| Operations admin           | Operate approved service configuration and aggregate health                    | Operational metrics, queue/provider status, safe account metadata                 | No private content by default               |
+| Security administrator     | Investigate security events, manage privileged controls, approve/revoke access | Security/audit events and controlled evidence                                     | No routine wellness content                 |
+| Privacy/lifecycle operator | Process export/deletion/retention workflows                                    | Lifecycle status and protected artifact metadata                                  | No raw content unless approved              |
+| Safety reviewer            | Review safety policy/evaluation outcomes                                       | Minimized safety metadata and approved test artifacts                             | No routine user chat                        |
+| Break-glass approver       | Approve exceptional sensitive access                                           | Approval metadata, not content by default                                         | No standing access                          |
+| Worker/service identity    | Execute one bounded job class                                                  | Job-scoped records and derived metadata                                           | No interactive login or broad impersonation |
 
 One human may hold multiple logical roles only with separation-of-duties controls and explicit approval. A model/provider cannot hold any privileged role.
 
 ## 3. Default permission matrix
 
-| Operation | Support | Operations admin | Security admin | Privacy/lifecycle | Safety reviewer |
-| --- | --- | --- | --- | --- | --- |
-| View account lifecycle/status | Assigned accounts only | Operational scope | Security scope | Assigned lifecycle scope | No |
-| View consent status/history | Safe projection only | No default | Security audit projection | Lifecycle scope | Policy/evaluation scope |
-| View usage/abuse signals | Assigned/aggregated | Aggregate/system scope | Security scope | No default | No |
-| View audit events | Assigned case scope | Operational events | Security events | Lifecycle events | Safety events |
-| View full chat/messages | Denied by default | Denied | Denied by default | Denied | Denied by default |
-| View memory values | Denied by default | Denied | Denied by default | Denied by default | Denied |
-| Start export/deletion | Assist/request only; user authorization required | No | Controlled incident path | Approved lifecycle path | No |
-| Revoke sessions | Assist through approved path | No | Security response | No | No |
-| Change safety/provider policy | No | No | Security review only | Privacy review input | Approved safety owner path |
-| Access keys/backups/secrets | No | No | Controlled recovery path | No | No |
+| Operation                     | Support                                          | Operations admin       | Security admin            | Privacy/lifecycle        | Safety reviewer            |
+| ----------------------------- | ------------------------------------------------ | ---------------------- | ------------------------- | ------------------------ | -------------------------- |
+| View account lifecycle/status | Assigned accounts only                           | Operational scope      | Security scope            | Assigned lifecycle scope | No                         |
+| View consent status/history   | Safe projection only                             | No default             | Security audit projection | Lifecycle scope          | Policy/evaluation scope    |
+| View usage/abuse signals      | Assigned/aggregated                              | Aggregate/system scope | Security scope            | No default               | No                         |
+| View audit events             | Assigned case scope                              | Operational events     | Security events           | Lifecycle events         | Safety events              |
+| View full chat/messages       | Denied by default                                | Denied                 | Denied by default         | Denied                   | Denied by default          |
+| View memory values            | Denied by default                                | Denied                 | Denied by default         | Denied by default        | Denied                     |
+| Start export/deletion         | Assist/request only; user authorization required | No                     | Controlled incident path  | Approved lifecycle path  | No                         |
+| Revoke sessions               | Assist through approved path                     | No                     | Security response         | No                       | No                         |
+| Change safety/provider policy | No                                               | No                     | Security review only      | Privacy review input     | Approved safety owner path |
+| Access keys/backups/secrets   | No                                               | No                     | Controlled recovery path  | No                       | No                         |
 
 The approved API support routes expose narrow metadata only. Any expansion of scope requires a new decision, privacy review, and audit design.
 

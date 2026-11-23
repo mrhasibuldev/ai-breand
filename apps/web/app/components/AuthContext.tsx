@@ -2,7 +2,7 @@
 
 /**
  * Authentication Context
- * 
+ *
  * Provides authentication state and methods to the application
  * Uses backend API for authentication
  */

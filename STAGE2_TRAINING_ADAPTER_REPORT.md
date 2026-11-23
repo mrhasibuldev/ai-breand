@@ -1,7 +1,7 @@
 # STAGE2_TRAINING_ADAPTER_REPORT
 
 **Date**: 2026-10-29  
-**Purpose**: Report on schema v2.0 to training format adapter implementation and testing  
+**Purpose**: Report on schema v2.0 to training format adapter implementation and testing
 
 ---
 
@@ -22,6 +22,7 @@ The training adapter successfully converts approved v2.0 dataset records to the 
 ### Class: TrainingAdapter
 
 **Methods**:
+
 - `load_dataset(dataset_path)`: Load v2.0 dataset
 - `filter_eligible_records(dataset)`: Filter eligible training records
 - `convert_to_training_format(eligible_records)`: Convert to training format
@@ -30,11 +31,13 @@ The training adapter successfully converts approved v2.0 dataset records to the 
 ### Eligibility Criteria
 
 A record is eligible for training if:
+
 1. `review_status == "approved"` (genuine approval)
 2. `license_status == "project-owned"`
 3. `privacy_status != "contains_pii"`
 
 Records are excluded if:
+
 - Not approved (pending/rejected)
 - License not project-owned (unverified/verified-external)
 - Contains PII
@@ -44,6 +47,7 @@ Records are excluded if:
 **Input**: v2.0 conversation with messages array
 
 **Output**: Concatenated text string
+
 ```
 user: <message 1>
 assistant: <message 2>
@@ -54,6 +58,7 @@ user: <message 3>
 ### Metadata Export
 
 The adapter exports:
+
 - Source dataset checksum
 - Exported record IDs
 - Excluded record IDs
@@ -77,6 +82,7 @@ The adapter exports:
 **Input**: `pilots/b4-b2-p1/pilot_dataset_pending_review.json`
 
 **Results**:
+
 - Loaded dataset: nexusai-pilot-b4-b2-p1
 - Total conversations: 9
 - Source checksum: 138dc4b2c38cdffb14d6eacf8a1fca87d27d8c3e25f9d785caf947220f0dcba
@@ -89,6 +95,7 @@ The adapter exports:
 ### Export Output
 
 The exported file contains:
+
 - Exported record count: 0
 - Excluded record count: 9
 - Excluded record IDs: All 9 pilot record IDs
@@ -113,6 +120,7 @@ The exported file contains:
 ### Failure Modes
 
 The adapter will fail closed if:
+
 - Approval status is ambiguous (enum validation)
 - License status is invalid (enum validation)
 - Dataset file is malformed (JSON parse error)
@@ -127,6 +135,7 @@ The adapter will fail closed if:
 **File**: `train_medium_model.py`
 
 **Expected Input**: Simple JSON array of strings
+
 ```json
 ["text1", "text2", "text3", ...]
 ```
@@ -134,6 +143,7 @@ The adapter will fail closed if:
 ### Adapter Output Format
 
 The adapter outputs:
+
 ```json
 {
   "schema_version": "2.0_to_training_adapter",
@@ -152,6 +162,7 @@ The adapter outputs:
 ### Integration Required
 
 The training script would need to:
+
 1. Load the adapter export JSON
 2. Extract `training_data` array
 3. Use `training_data` for training

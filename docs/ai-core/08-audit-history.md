@@ -18,10 +18,12 @@
 **Authorization**: Phase 8 execution authorized (baseline evaluation)
 
 **Files Changed**:
+
 - `packages/ai-core/ml-service/main.py` (bug fix for diagnostic mode initialization)
 - `docs/ai-core/BASELINE_EVALUATION_REPORT.md` (new evaluation report)
 
 **Initial Git Status**:
+
 ```
 ## main...origin/main
  M cookies.txt
@@ -63,6 +65,7 @@
 ### Test Matrix
 
 **Total Prompts**: 12
+
 - English: 5
 - Bengali: 5
 - Mixed: 1
@@ -73,6 +76,7 @@
 **Dominant Pattern**: "you you your answer the and bangladesh of of the [partial prompt]"
 
 **Characteristics**:
+
 - Highly repetitive
 - Contains training data artifacts ("bangladesh" in all outputs)
 - No semantic meaning
@@ -81,12 +85,12 @@
 
 ### Response Source Distribution
 
-| Source | Count | Percentage |
-|--------|-------|------------|
-| NEURAL_MODEL | 9 | 75% |
-| FALLBACK | 1 | 8% |
-| SIMPLE_RETRIEVAL | 1 | 8% |
-| DETERMINISTIC_HANDLER | 1 | 8% |
+| Source                | Count | Percentage |
+| --------------------- | ----- | ---------- |
+| NEURAL_MODEL          | 9     | 75%        |
+| FALLBACK              | 1     | 8%         |
+| SIMPLE_RETRIEVAL      | 1     | 8%         |
+| DETERMINISTIC_HANDLER | 1     | 8%         |
 
 ### Quality Filter Rejection
 
@@ -123,6 +127,7 @@
 **Next Phase**: Phase 1 - Data Foundation
 
 **Rationale**:
+
 - Training data critically insufficient (19 samples)
 - Vocabulary critically small (74 tokens)
 - Model cannot be meaningfully evaluated without data foundation
@@ -143,9 +148,11 @@
 **Authorization**: Source code modifications (diagnostic mode and model status endpoint)
 
 **Files Changed**:
+
 - `packages/ai-core/ml-service/main.py` (diagnostic mode, model metadata tracking, model status endpoint fix)
 
 **Initial Git Status**:
+
 ```
 ## main...origin/main
  M cookies.txt
@@ -195,6 +202,7 @@
    - Only include diagnostic fields if both `DIAGNOSTIC_MODE_ENABLED` and `diagnostic_mode` are true
 
 **Security Behavior**:
+
 - Diagnostics disabled by default (environment variable required)
 - Request parameter alone is insufficient (environment variable must also be true)
 - Normal behavior unchanged when diagnostics disabled
@@ -244,6 +252,7 @@
 **Command**: `curl http://127.0.0.1:8000/model/status`
 
 **Result**: ✅ PASSED
+
 ```json
 {
   "model_loaded": true,
@@ -264,6 +273,7 @@
 **Command**: `curl -X POST http://127.0.0.1:8000/orchestrate -H "Content-Type: application/json" -d "{\"message\":\"What is the capital of Bangladesh?\",\"conversation_id\":\"test_conv\"}"`
 
 **Result**: ✅ PASSED
+
 - Response: Bengali fallback (unchanged)
 - `raw_neural_output`: null
 - `rejection_reason`: null
@@ -274,6 +284,7 @@
 **Command**: `curl -X POST http://127.0.0.1:8000/orchestrate -H "Content-Type: application/json" -d "{\"message\":\"What is the capital of Bangladesh?\",\"conversation_id\":\"test_conv\",\"diagnostic_mode\":true}"`
 
 **Result**: ✅ PASSED
+
 - `raw_neural_output`: null (environment variable not set)
 - `rejection_reason`: null
 - Security gate working correctly
@@ -283,6 +294,7 @@
 **Command**: `DIAGNOSTIC_MODE_ENABLED=true python main.py` then curl with `diagnostic_mode=true`
 
 **Result**: ✅ PASSED
+
 ```json
 {
   "response": "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।",
@@ -350,6 +362,7 @@
 **Authorize**: Baseline evaluation with diagnostic mode enabled
 
 **Rationale**:
+
 - Diagnostic mode is now implemented and verified
 - Model status endpoint is now accurate
 - Can now inspect raw neural output for test prompts
@@ -371,12 +384,14 @@
 **Authorization**: Read-only inspection only - no code changes
 
 **Files Inspected**:
+
 - `packages/ai-core/ml-service/main.py` (response validation, fallback logic, model status endpoint)
 - `packages/ai-core/inference/generator.py` (text generation)
 - `packages/ai-core/neural/medium_transformer.py` (model configuration, parameter counting)
 - `docs/ai-core/07-known-issues.md` (existing issue registry)
 
 **Initial Git Status**:
+
 ```
 ## main...origin/main
  M cookies.txt
@@ -402,6 +417,7 @@
 **Rejection Conditions** (VERIFIED BY SOURCE INSPECTION):
 
 1. **Empty Response** (lines 704-706):
+
    ```python
    if not response_text:
        response_text = "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
@@ -409,6 +425,7 @@
    ```
 
 2. **Response Equals Message** (lines 707-709):
+
    ```python
    elif response_text == message.lower():
        response_text = "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
@@ -416,6 +433,7 @@
    ```
 
 3. **Response Too Short** (lines 710-712):
+
    ```python
    elif len(response_text) < 3:
        response_text = "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
@@ -430,11 +448,13 @@
    ```
 
 **Fallback Selection Path** (VERIFIED BY SOURCE INSPECTION):
+
 - Line 717-718: If `is_fallback` is True, set `response_source = "FALLBACK"`
 - Line 718: Assigns fallback response source
 - Lines 720-728: Store the fallback response in conversation context (NOT the original neural output)
 
 **Response Source Assignment** (VERIFIED BY SOURCE INSPECTION):
+
 - Deterministic handlers: lines 540-619 set `response_source = "DETERMINISTIC_HANDLER"`
 - Neural model: line 622 sets `response_source = "NEURAL_MODEL"`
 - RAG augmented: line 659 sets `response_source = "RAG_AUGMENTED"`
@@ -443,17 +463,20 @@
 - Error: line 786 sets `response_source = "FALLBACK"`
 
 **Neural Output Retention** (VERIFIED BY SOURCE INSPECTION):
+
 - NOT retained anywhere for diagnostics
 - Original neural output is overwritten by fallback text
 - No logging of rejected neural output
 - No mechanism to recover or inspect rejected output
 
 **Bengali Fallback for English Query** (VERIFIED BY SOURCE INSPECTION):
+
 - YES - hardcoded Bengali fallback text is used regardless of detected language
 - Fallback text is always Bengali: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 - No language-aware fallback selection
 
 **Exception Handling** (VERIFIED BY SOURCE INSPECTION):
+
 - Lines 777-789: Exception handler returns Bengali error fallback
 - Sets `response_source = "FALLBACK"`
 - Sets `language = "bengali"` regardless of detected language
@@ -463,12 +486,14 @@
 ### Conversation History, Retrieval, and Language Detection Influence
 
 **Conversation History** (VERIFIED BY SOURCE INSPECTION):
+
 - Storage: lines 721-728 (in-memory dictionary)
 - NOT passed to model: line 644 only includes current message: `augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"`
 - No conversation history in neural model prompt
 - History is stored but not used for generation
 
 **Retrieval Results** (VERIFIED BY SOURCE INSPECTION):
+
 - Simple retrieval: lines 626-641
 - Context length check: line 634 prints context length
 - If context length > 0: line 636 stores retrieved_context
@@ -476,6 +501,7 @@
 - RAG: lines 646-670 (not loaded in current configuration)
 
 **Language Detection Influence** (VERIFIED BY SOURCE INSPECTION):
+
 - Lines 540-619: Language determines deterministic response selection
 - Line 577: Bengali GENERAL_QUESTION sets response_source = "NEURAL_MODEL"
 - Line 598: English GENERAL_QUESTION sets response_source = "NEURAL_MODEL"
@@ -487,12 +513,14 @@
 ### Health and Model Status Endpoint Accuracy
 
 **Health Endpoint** (VERIFIED BY SOURCE INSPECTION):
+
 - Location: `packages/ai-core/ml-service/main.py` lines 339-346
 - Returns: `status="ok"`, `service="nexusai-brain"`, `model_loaded=model_loaded`
 - `model_loaded` is a global boolean (line 271)
 - Assessment: Partially accurate - model_loaded reflects loading state, but endpoint returns it as static field
 
 **Model Status Endpoint** (VERIFIED BY SOURCE INSPECTION):
+
 - Location: `packages/ai-core/ml-service/main.py` lines 348-369
 - Hardcoded values (lines 362-368):
   - `model_name="SmallTransformer"` (INCORRECT - actual is MediumTransformer)
@@ -506,6 +534,7 @@
 - Assessment: PARTIALLY ACCURATE - parameter count and vocabulary size are dynamic, but model name, checkpoint, and sequence length are hardcoded
 
 **How to Obtain Actual Model Information** (VERIFIED BY SOURCE INSPECTION):
+
 - Model name: Not stored in model object, would need to add model_name attribute or track loaded model type
 - Checkpoint path: Store in global variable during load_model_if_needed() (line 256)
 - Parameter count: Already dynamic via model.count_parameters() (line 364)
@@ -549,6 +578,7 @@ if request.diagnostic_mode:
 ```
 
 **Safety Guarantees**:
+
 - Normal behavior unchanged when diagnostic_mode=False (default)
 - Raw output only exposed when explicitly requested
 - Can be gated by environment variable (e.g., DIAGNOSTIC_MODE_ENABLED=true)
@@ -556,6 +586,7 @@ if request.diagnostic_mode:
 - Does not log private conversation content by default
 
 **Alternative Approach**: Separate diagnostic endpoint (e.g., `/diagnostic/inference`)
+
 - Pros: Completely isolated from normal path
 - Cons: Requires duplicate logic or refactoring
 
@@ -566,6 +597,7 @@ if request.diagnostic_mode:
 ### Proposed Evaluation Cases
 
 **English Test Prompts**:
+
 1. "What is the capital of Bangladesh?" (factual question)
 2. "Explain why the sky appears blue." (explanation)
 3. "Hello, how are you?" (greeting - may use deterministic handler)
@@ -573,6 +605,7 @@ if request.diagnostic_mode:
 5. "Tell me a short story." (creative)
 
 **Bengali Test Prompts**:
+
 1. "বাংলাদেশের রাজধানী কোথায়?" (What is the capital of Bangladesh?)
 2. "আপনি কে?" (Who are you?)
 3. "আসসালামু আলাইকুম" (Islamic greeting)
@@ -580,6 +613,7 @@ if request.diagnostic_mode:
 5. "একটি ছোট গল্প বলুন" (Tell a short story)
 
 **Evaluation Metrics**:
+
 - Response quality (human judgment)
 - Relevance to question
 - Language consistency
@@ -588,6 +622,7 @@ if request.diagnostic_mode:
 - Latency
 
 **Test Harness** (proposed but not implemented):
+
 ```python
 # packages/ai-core/evaluation/diagnostic_test.py
 import requests
@@ -619,12 +654,14 @@ for prompt in english_prompts + bengali_prompts:
 **File**: `packages/ai-core/ml-service/main.py` lines 360-369
 
 **Hardcoded Values**:
+
 - `model_name="SmallTransformer"` (INCORRECT)
 - `model_version="1.0.0"` (Hardcoded)
 - `checkpoint="models/checkpoints/checkpoint_epoch_5.pt"` (INCORRECT)
 - `sequence_length=128` (INCORRECT)
 
 **Dynamic Values** (Already Correct):
+
 - `parameter_count=model.count_parameters()` (CORRECT)
 - `vocabulary_size=tokenizer.get_vocab_size()` (CORRECT)
 - `device="cpu"` (Hardcoded but correct for current setup)
@@ -634,6 +671,7 @@ for prompt in english_prompts + bengali_prompts:
 **Approach**: Store model metadata during loading and return from endpoint
 
 **Implementation Concept**:
+
 ```python
 # Add global variables (after line 122)
 loaded_model_name = None
@@ -659,7 +697,7 @@ return ModelStatus(
 )
 ```
 
-**Alternative**: Extract model name from model class using type(model).__name__
+**Alternative**: Extract model name from model class using type(model).**name**
 
 ---
 
@@ -694,6 +732,7 @@ return ModelStatus(
 **File**: `packages/ai-core/ml-service/main.py`
 
 **Lines to modify**:
+
 - Line ~90: Add `diagnostic_mode: bool = False` to OrchestratorRequest
 - Line ~105: Add `raw_neural_output: Optional[str] = None` and `rejection_reason: Optional[str] = None` to OrchestratorResponse
 - Line 702: Add `raw_neural_output = response_text` before validation
@@ -708,6 +747,7 @@ return ModelStatus(
 **File**: `packages/ai-core/ml-service/main.py`
 
 **Lines to modify**:
+
 - Line 123: Add global variables for model metadata
 - Line 265: Store model metadata during loading
 - Line 360-369: Return actual model metadata instead of hardcoded values
@@ -723,18 +763,21 @@ return ModelStatus(
 **Immediate Next Step**: Authorize diagnostic mode implementation
 
 **Rationale**:
+
 - Cannot establish meaningful baseline without seeing raw neural output
 - Quality filter prevents assessment of actual model capability
 - Diagnostic mode is safe (gated by explicit parameter and optional environment variable)
 - Minimal code change required
 
 **After Diagnostic Mode**:
+
 - Run evaluation with diagnostic mode enabled
 - Collect raw neural output for test prompts
 - Assess actual model quality
 - Determine if quality filter is appropriate or too aggressive
 
 **After Quality Assessment**:
+
 - If quality filter is too aggressive: Adjust thresholds or disable for evaluation
 - If model quality is poor: Proceed to Phase 1 (data foundation)
 - If model quality is acceptable: Establish evaluation baseline
@@ -752,6 +795,7 @@ return ModelStatus(
 **Scope**: Verify whether the existing NexusAI neural model can actually load and run
 
 **Files Inspected**:
+
 - `packages/ai-core/ml-service/main.py`
 - `packages/ai-core/neural/medium_transformer.py`
 - `packages/ai-core/tokenizer/tokenizer.py`
@@ -760,12 +804,14 @@ return ModelStatus(
 - `packages/ai-core/ml-service/requirements.txt`
 
 **Environment Verified**:
+
 - Python version: 3.14.6 (VERIFIED)
 - PyTorch version: 2.14.1+cpu (VERIFIED)
 - CUDA available: False (VERIFIED)
 - Dependencies: torch, numpy, fastapi, uvicorn, pydantic, psutil, python-multipart (VERIFIED from requirements.txt)
 
 **Checks Performed**:
+
 1. Checkpoint loading verification (static)
 2. Tokenizer loading from checkpoint verification (static)
 3. Model weight loading verification (static)
@@ -775,6 +821,7 @@ return ModelStatus(
 7. Single inference test (runtime)
 
 **Findings**:
+
 - **Checkpoint Loading**: VERIFIED SUCCESSFUL - Checkpoint contains model_state_dict, tokenizer_vocab, metrics
 - **Tokenizer Compatibility**: VERIFIED SUCCESSFUL - Phase 4 fix working, tokenizer loaded from checkpoint
 - **Model Loading**: VERIFIED SUCCESSFUL - MediumTransformer loaded with 4,776,522 parameters
@@ -788,6 +835,7 @@ return ModelStatus(
 - **Diagnostics**: Neural model inference succeeded (2548ms), but response classified as poor quality and replaced with fallback
 
 **Critical Findings**:
+
 - Model loads successfully with Phase 4 tokenizer fix
 - Neural model generates output but system returns fallback instead
 - Response quality filter is rejecting neural model output
@@ -806,10 +854,12 @@ return ModelStatus(
 **Git Commits/Pushes**: NO
 
 **Git Status**:
+
 - Initial: `## main...origin/main M cookies.txt M packages/ai-core/evaluation/__pycache__/evaluator.cpython-314.pyc M packages/ai-core/evaluation/evaluator.py M packages/ai-core/ml-service/__pycache__/main.cpython-314.pyc M packages/ai-core/ml-service/main.py ?? docs/ai-core/`
 - Final: `## main...origin/main M cookies.txt M packages/ai-core/evaluation/__pycache__/evaluator.cpython-314.pyc M packages/ai-core/evaluation/evaluator.py M packages/ai-core/ml-service/__pycache__/main.cpython-314.pyc M packages/ai-core/ml-service/main.py ?? docs/ai-core/`
 
 **Current Capabilities**:
+
 - Neural text generation: IMPLEMENTED AND RUNTIME VERIFIED (model loads and generates, but output rejected by quality filter)
 - Bengali and English tokenization: IMPLEMENTED AND RUNTIME VERIFIED (74-token vocabulary from checkpoint)
 - Conversation-history integration: IMPLEMENTED (in-memory storage) but NOT PASSED TO MODEL
@@ -822,6 +872,7 @@ return ModelStatus(
 - Automated model evaluation: IMPLEMENTED but NOT EXECUTED
 
 **Remaining Risks**:
+
 - Response quality filter preventing neural model output from reaching user
 - Model status endpoint reporting incorrect information
 - No baseline evaluation established
@@ -840,12 +891,14 @@ return ModelStatus(
 **Scope**: Repair tokenizer/checkpoint compatibility issue and prepare evaluation system for MediumTransformer
 
 **Files Modified**:
+
 - `packages/ai-core/ml-service/main.py` (lines 228-239)
 - `packages/ai-core/evaluation/evaluator.py` (lines 12, 21)
 
 **Changes Made**:
 
 **Task A - Tokenizer/Checkpoint Consistency Fix**:
+
 - Modified `ml-service/main.py` to load tokenizer vocabulary from checkpoint if available
 - Added check for `tokenizer_vocab` in checkpoint
 - If tokenizer_vocab exists, load it directly into tokenizer.word_to_id and tokenizer.id_to_word
@@ -854,6 +907,7 @@ return ModelStatus(
 - Preserves special tokens and vocabulary structure from training
 
 **Task B - Evaluation Suite Adaptation**:
+
 - Modified `evaluation/evaluator.py` to use model-agnostic type hint
 - Changed from `SmallTransformer` to `torch.nn.Module`
 - Allows evaluation of any model (SmallTransformer, MediumTransformer, etc.)
@@ -861,6 +915,7 @@ return ModelStatus(
 - No changes to test methods or assertions
 
 **Validation Performed**:
+
 - Python syntax validation: ✅ PASSED (py_compile for both files)
 - No checkpoint modifications: ✅ VERIFIED
 - No dataset modifications: ✅ VERIFIED
@@ -870,12 +925,14 @@ return ModelStatus(
 - No evaluation execution: ✅ VERIFIED
 
 **Root Cause Resolved**:
+
 - **AI-013**: Training/Inference Tokenizer Mismatch - RESOLVED
   - Previously: Inference rebuilt tokenizer from train_v2.json, creating different vocabulary
   - Now: Inference loads tokenizer from checkpoint, ensuring exact compatibility
   - Bengali words now included in inference tokenizer (as in training)
 
 **Root Cause Resolved**:
+
 - **AI-015**: Evaluation Suite Model Mismatch - RESOLVED
   - Previously: Evaluator imported SmallTransformer only
   - Now: Evaluator accepts any torch.nn.Module
@@ -894,14 +951,17 @@ return ModelStatus(
 **Git Commits/Pushes**: NO
 
 **Git Status**:
+
 - Initial: `## main...origin/main M cookies.txt ?? docs/ai-core/`
 - Final: `## main...origin/main M cookies.txt ?? docs/ai-core/`
 
 **Documentation Updated**:
+
 - `07-known-issues.md` - Updated AI-013 status to RESOLVED, added AI-015
 - `08-audit-history.md` - Added Phase 5 audit entry
 
 **Impact**:
+
 - Tokenizer compatibility now guaranteed for inference
 - Evaluation suite now compatible with MediumTransformer
 - Foundation established for safe evaluation execution in future phase
@@ -917,6 +977,7 @@ return ModelStatus(
 **Scope**: Determine whether the existing NexusAI AI Core is genuinely ready for a controlled training experiment
 
 **Files Inspected**:
+
 - `packages/ai-core/data/train_v2.json` (deep quality inspection)
 - `packages/ai-core/train_with_v2.py` (alternative training script audit)
 - `packages/ai-core/ml-service/main.py` (inference tokenizer compatibility)
@@ -926,6 +987,7 @@ return ModelStatus(
 - Existing documentation files
 
 **Checks Performed**:
+
 1. Dataset quality inspection (empty messages, duplicates, malformed data)
 2. Language distribution analysis (Bengali vs English)
 3. Message length distribution analysis
@@ -939,6 +1001,7 @@ return ModelStatus(
 11. Conversation flattening analysis in train_with_v2.py
 
 **Findings**:
+
 - **Dataset Quality**: VERIFIED GOOD - 0 empty messages, 0 duplicate conversations, 0 malformed conversations
 - **Language Distribution**: VERIFIED - 41/1004 messages (4.1%) contain Bengali, 96% English
 - **Message Length**: VERIFIED - Mean 62 chars, Median 34 chars, Max 194 chars
@@ -953,12 +1016,14 @@ return ModelStatus(
 - **Evaluation Model**: VERIFIED MISMATCH - Evaluation code imports SmallTransformer but actual model is MediumTransformer
 
 **New Issues Discovered**:
+
 - **AI-013**: Training/Inference Tokenizer Mismatch (MEDIUM) - Different vocabularies despite same size
 - **AI-014**: train_with_v2.py Conversation Flattening (LOW) - Loses role information
 
 **Training Readiness Decision**: NOT READY
 
 **Reasons**:
+
 1. Critical tokenizer mismatch between training and inference
 2. Bengali language support inconsistent between training and inference
 3. Evaluation suite needs adaptation for MediumTransformer
@@ -966,6 +1031,7 @@ return ModelStatus(
 5. No baseline evaluation of current model before retraining
 
 **Required Prerequisites**:
+
 1. Fix tokenizer consistency (use same dataset for training and inference, or save training tokenizer with checkpoint)
 2. Adapt evaluation suite for MediumTransformer
 3. Consider conversation-aware training format
@@ -986,10 +1052,12 @@ return ModelStatus(
 **Git Commits/Pushes**: NO
 
 **Git Status**:
+
 - Initial: `## main...origin/main M cookies.txt ?? docs/ai-core/`
 - Final: `## main...origin/main M cookies.txt ?? docs/ai-core/`
 
 **Documentation Updated**:
+
 - `05-dataset-audit.md` - Added Phase 3 findings, split analysis, tokenizer compatibility issue
 - `07-known-issues.md` - Added AI-013 and AI-014
 - `08-audit-history.md` - Added Phase 4 audit entry
@@ -1005,6 +1073,7 @@ return ModelStatus(
 **Scope**: Rigorous forensic audit of datasets, tokenizer, model checkpoints, and training pipeline
 
 **Files Inspected**:
+
 - `packages/ai-core/train_medium_model.py`
 - `packages/ai-core/train_with_v2.py`
 - `packages/ai-core/training/pipeline.py`
@@ -1015,6 +1084,7 @@ return ModelStatus(
 - Checkpoint files in `packages/ai-core/models/`
 
 **Checks Performed**:
+
 1. Complete dataset inventory (10 datasets verified)
 2. Dataset sample counting (Python commands)
 3. Dataset format inspection
@@ -1029,6 +1099,7 @@ return ModelStatus(
 12. Evaluation code inspection
 
 **Findings**:
+
 - **Training Completion**: VERIFIED - Training completed successfully (metrics in final_model.pt)
 - **Training Loss**: VERIFIED - Final train loss: 0.1933, final val loss: 0.1579
 - **Training Convergence**: VERIFIED - Loss decreased steadily across 5 epochs
@@ -1041,12 +1112,14 @@ return ModelStatus(
 - **Training/Inference Mismatch**: Training uses train_cleaned.json (19 samples), inference tokenizer rebuilds from train_v2.json (502 samples)
 
 **Confirmed Limitations**:
+
 - Current training used only 19 samples (critically insufficient)
 - Training checkpoint format (epoch) differs from final checkpoint format
 - train_v2.json is not used for training despite having better data
 - Training and inference use different datasets for tokenizer building
 
 **New Discoveries**:
+
 - Training metrics ARE accessible from final_model.pt (previously unknown)
 - Multiple unused datasets exist with potentially better quality (train_final.json: 223 samples, merged_train.json: 167 samples)
 - train_with_v2.py script configured for larger vocabulary (3000) but not executed
@@ -1063,10 +1136,12 @@ return ModelStatus(
 **Git Commits/Pushes**: NO
 
 **Git Status**:
+
 - Initial: `## main...origin/main M cookies.txt ?? docs/ai-core/`
 - Final: `## main...origin/main M cookies.txt ?? docs/ai-core/`
 
 **Documentation Updated**:
+
 - `05-dataset-audit.md` - Added complete dataset inventory, training script inventory, summary table
 - `04-training-pipeline.md` - Updated verification status, added training metrics
 - `02-model-inventory.md` - Added training metrics to MediumTransformer section
@@ -1082,6 +1157,7 @@ return ModelStatus(
 **Scope**: Comprehensive read-only forensic audit of the entire AI/ML system
 
 **Files Inspected**:
+
 - `packages/ai-core/neural/transformer.py`
 - `packages/ai-core/neural/medium_transformer.py`
 - `packages/ai-core/tokenizer/tokenizer.py`
@@ -1099,6 +1175,7 @@ return ModelStatus(
 - `apps/web/app/components/ChatInterface.tsx`
 
 **Checks Performed**:
+
 1. Neural model implementation inspection
 2. Model configuration verification (d_model, n_layers, n_heads, etc.)
 3. Checkpoint inspection and metadata extraction
@@ -1117,6 +1194,7 @@ return ModelStatus(
 16. Model output quality runtime test
 
 **Findings**:
+
 - **Neural Model**: MediumTransformer exists with 4,776,522 parameters (VERIFIED)
 - **Checkpoint**: Successfully loads from `final_model.pt` (VERIFIED)
 - **Vocabulary**: 74 tokens (VERIFIED from checkpoint and saved tokenizer)
@@ -1131,6 +1209,7 @@ return ModelStatus(
 - **Coupling**: ML service has hardcoded NexusAI-specific logic (VERIFIED)
 
 **Confirmed Limitations**:
+
 - Training data severely insufficient (19 samples)
 - Vocabulary critically small (74 tokens)
 - Model output quality poor (incoherent)
@@ -1139,6 +1218,7 @@ return ModelStatus(
 - Retrieval ineffective
 
 **Unresolved Questions**:
+
 - Why does `train_cleaned.json` have only 19 samples?
 - What is the source of the training data?
 - Why was the 74-token tokenizer saved as "multilingual_tokenizer.json"?
@@ -1156,6 +1236,7 @@ return ModelStatus(
 **Git Commits/Pushes**: NO
 
 **Git Status**:
+
 - Initial: `## main...origin/main M cookies.txt`
 - Final: `## main...origin/main M cookies.txt`
 
@@ -1172,6 +1253,7 @@ return ModelStatus(
 **Scope**: Verify whether actual Chat Interface submission reaches neural model and response returns to same interface
 
 **Files Inspected**:
+
 - `apps/web/app/components/ChatInterface.tsx`
 - `apps/api/src/routes/ai.ts`
 - `packages/ai-core/ml-service/main.py`
@@ -1179,6 +1261,7 @@ return ModelStatus(
 - `packages/ai-core/inference/generator.py`
 
 **Checks Performed**:
+
 1. Frontend submission logic inspection
 2. Backend API receipt inspection
 3. Backend-to-ML request inspection
@@ -1190,6 +1273,7 @@ return ModelStatus(
 9. Frontend display verification
 
 **Findings**:
+
 - **Backend-to-ML Connection**: VERIFIED WORKING
 - **Neural Model Invocation**: VERIFIED (MediumTransformer invoked)
 - **Model Output**: Captured (incoherent: "you are an by an in you on in three in to the and of of for the in a")
@@ -1277,6 +1361,7 @@ return ModelStatus(
 ### Evidence Requirements
 
 All findings in this audit history must:
+
 1. Have explicit file references
 2. Distinguish between source-code inspection and runtime verification
 3. Mark status as VERIFIED, SOURCE-INSPECTED, or UNKNOWN
@@ -1286,6 +1371,7 @@ All findings in this audit history must:
 ### Preservation of Findings
 
 When new findings contradict previous findings:
+
 1. Record the discrepancy explicitly
 2. Provide evidence for both findings
 3. Identify which finding is correct based on evidence
@@ -1307,6 +1393,7 @@ When new findings contradict previous findings:
 ### Audit Authorization
 
 All future audits must:
+
 1. Be read-only unless explicitly authorized
 2. Preserve all pre-existing user changes
 3. Not modify application code, model, dataset, or checkpoints

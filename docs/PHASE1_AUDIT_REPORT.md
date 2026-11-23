@@ -3,9 +3,11 @@
 ## A. CURRENT STATE
 
 ### 1. MODEL ARCHITECTURE
+
 **Location:** `packages/ai-core/neural/`
 
 **Models:**
+
 - **SmallTransformer**: Decoder-only transformer
   - d_model: 128
   - n_layers: 4
@@ -25,11 +27,13 @@
 **Status:** ✅ Working, but limited capacity for complex knowledge
 
 ### 2. TOKENIZER
+
 **Location:** `packages/ai-core/tokenizer/tokenizer.py`
 
 **Type:** SimpleTokenizer (word-level)
 
 **Features:**
+
 - Special tokens: PAD, UNK, BOS, EOS
 - Vocabulary size: Configurable (default 5000)
 - Simple whitespace tokenization
@@ -38,9 +42,11 @@
 **Status:** ⚠️ Basic, limited for multilingual (Bengali+English)
 
 ### 3. TRAINING PIPELINE
+
 **Location:** `packages/ai-core/training/`
 
 **Components:**
+
 - **TrainingPipeline**: Main training loop
   - AdamW optimizer
   - Gradient clipping
@@ -62,17 +68,19 @@
 **Status:** ✅ Functional for basic training
 
 ### 4. DATASET
+
 **Location:** `packages/ai-core/data/`
 
 **Current Dataset:** `train_v2.json`
 
 **Format:** Conversational JSON
+
 ```json
 [
   {
     "messages": [
-      {"role": "user", "content": "Hello"},
-      {"role": "assistant", "content": "Hello! I'm NexusAI..."}
+      { "role": "user", "content": "Hello" },
+      { "role": "assistant", "content": "Hello! I'm NexusAI..." }
     ]
   }
 ]
@@ -83,9 +91,11 @@
 **Status:** ❌ CRITICAL PROBLEM — Extremely limited knowledge base
 
 ### 5. CHECKPOINT SYSTEM
+
 **Location:** `packages/ai-core/models/checkpoints/` and `checkpoints_medium/`
 
 **State:**
+
 - Small model checkpoints exist
 - Medium model checkpoints exist
 - Metadata includes: epoch, loss, config
@@ -93,9 +103,11 @@
 **Status:** ✅ Working
 
 ### 6. INFERENCE SYSTEM
+
 **Location:** `packages/ai-core/inference/generator.py`
 
 **Features:**
+
 - Autoregressive generation
 - Temperature sampling
 - Top-k and top-p sampling
@@ -105,9 +117,11 @@
 **Status:** ✅ Working
 
 ### 7. CONVERSATION SYSTEM
+
 **Location:** `packages/ai-core/ml-service/main.py`
 
 **Features:**
+
 - In-memory conversation context (limited to 10 messages)
 - Language detection (Bengali/English/Mixed)
 - Intent classification (Greeting, Farewell, Identity, etc.)
@@ -117,11 +131,13 @@
 **Status:** ⚠️ Basic, no persistent conversation storage
 
 ### 8. MEMORY SYSTEM
+
 **Location:** `packages/ai-core/memory/index.ts`
 
 **Status:** ❌ NOT IMPLEMENTED (placeholder only)
 
 **Missing:**
+
 - Short-term memory
 - Episodic memory
 - User memory
@@ -129,9 +145,11 @@
 - Vector retrieval
 
 ### 9. KNOWLEDGE RETRIEVAL
+
 **Location:** `packages/ai-core/data/rag_system.py`
 
 **Components:**
+
 - **SimpleEmbedding**: Character-based embedding (demonstration only)
 - **VectorStore**: In-memory vector store
 - **RAGSystem**: Retrieval-augmented generation
@@ -139,6 +157,7 @@
 **Status:** ⚠️ Demonstration quality — NOT production-ready
 
 **Problems:**
+
 - Character-based embeddings are poor quality
 - No real embedding model (sentence-transformers, etc.)
 - In-memory only (no persistence)
@@ -147,9 +166,11 @@
 - No source attribution
 
 ### 10. BACKEND/API
+
 **Location:** `apps/api/`
 
 **Endpoints:**
+
 - `/health/live`, `/health/ready`
 - `/api/auth/*` (register, login, logout)
 - `/api/me/*` (profile, wellness, goals, consents)
@@ -158,9 +179,11 @@
 **Status:** ✅ Working (with optional database routes)
 
 ### 11. FRONTEND CHAT INTERFACE
+
 **Location:** `apps/web/app/components/ChatInterface.tsx`
 
 **Features:**
+
 - Real-time chat UI
 - Message history (in-memory)
 - Typing indicator
@@ -170,9 +193,11 @@
 **Status:** ✅ Working
 
 ### 12. ORCHESTRATOR/BRIDGE
+
 **Location:** `packages/ai-core/ml-service/main.py` (Python)
 
 **Flow:**
+
 1. Receive user message
 2. Language detection
 3. Intent classification
@@ -184,6 +209,7 @@
 **Status:** ✅ Working (but RAG is demonstration-quality)
 
 ### 13. DATABASE
+
 **Location:** `packages/database-core/`
 
 **Provider:** Supabase (PostgreSQL)
@@ -191,14 +217,17 @@
 **Status:** ⚠️ Optional — API can run without it
 
 **Tables:** (defined but not required for current operation)
+
 - profiles
 - conversations
 - messages
 
 ### 14. EXISTING KNOWLEDGE/DATA DIRECTORIES
+
 **Location:** `packages/ai-core/data/`
 
 **Structure:**
+
 - `train_v2.json` — Training dataset (very small)
 - `train_final.json` — Another dataset
 - `merged_train.json` — Merged dataset
@@ -211,20 +240,24 @@
 **Status:** ❌ No proper data organization, no raw data storage
 
 ### 15. EXISTING EMBEDDINGS/VECTOR SEARCH
+
 **Location:** `packages/ai-core/data/rag_system.py`
 
 **Status:** ⚠️ Demonstration only (character-based embeddings)
 
 **Problems:**
+
 - No real semantic embeddings
 - No vector database
 - No persistence
 - No scalability
 
 ### 16. EXISTING EVALUATION SYSTEM
+
 **Location:** `packages/ai-core/evaluation/evaluator.py`
 
 **Tests:**
+
 - Basic generation
 - Unseen prompts
 - Question answering
@@ -239,9 +272,11 @@
 **Status:** ✅ Comprehensive but NOT automated benchmark
 
 ### 17. CONFIGURATION/ENVIRONMENT VARIABLES
+
 **Location:** `.env.example`
 
 **Variables:**
+
 - `DATABASE_URL` — Database connection
 - `AI_PROVIDER_ALIAS` — AI provider
 - `AI_PROVIDER_BASE_URL` — AI provider URL
@@ -445,6 +480,7 @@ FRONTEND displays response
 ## G. EXISTING REUSABLE COMPONENTS
 
 ✅ **Can Be Reused:**
+
 1. Model architecture (SmallTransformer, MediumTransformer)
 2. Training pipeline (TrainingPipeline, CheckpointManager)
 3. Tokenizer (can be upgraded or replaced)
@@ -457,6 +493,7 @@ FRONTEND displays response
 10. Database infrastructure (Supabase)
 
 ⚠️ **Needs Major Upgrade:**
+
 1. RAG system (replace with real embeddings)
 2. Memory system (implement from scratch)
 3. Knowledge store (implement from scratch)
@@ -464,6 +501,7 @@ FRONTEND displays response
 5. Dataset versioning (implement from scratch)
 
 ❌ **Cannot Be Used:**
+
 1. Character-based embeddings (must replace)
 2. Synthetic dataset (too small, not real knowledge)
 3. In-memory vector store (no persistence)
@@ -501,28 +539,29 @@ FRONTEND displays response
 1. **Phase 2:** Define new knowledge architecture
 2. **Phase 3:** Build knowledge ingestion pipeline
 3. **Phase 4:** Implement knowledge store
-5. **Phase 5:** Build retrieval system
-6. **Phase 6:** Add knowledge validation
-7. **Phase 7:** Implement conversational memory
-8. **Phase 8:** Upgrade conversation engine
-9. **Phase 9:** Build training data pipeline
-10. **Phase 10:** Define training strategy
-11. **Phase 11:** Create continuous learning loop
-12. **Phase 12:** Add user feedback loop
-13. **Phase 13:** Build evaluation system
-14. **Phase 14:** Implement knowledge gap detection
-15. **Phase 15:** Add knowledge freshness tracking
-16. **Phase 16:** Implement data safety
-17. **Phase 17:** Design internal APIs
-18. **Phase 18:** Add observability
-19. **Phase 19:** Test with real dataset
-20. **Phase 20:** Final verification
+4. **Phase 5:** Build retrieval system
+5. **Phase 6:** Add knowledge validation
+6. **Phase 7:** Implement conversational memory
+7. **Phase 8:** Upgrade conversation engine
+8. **Phase 9:** Build training data pipeline
+9. **Phase 10:** Define training strategy
+10. **Phase 11:** Create continuous learning loop
+11. **Phase 12:** Add user feedback loop
+12. **Phase 13:** Build evaluation system
+13. **Phase 14:** Implement knowledge gap detection
+14. **Phase 15:** Add knowledge freshness tracking
+15. **Phase 16:** Implement data safety
+16. **Phase 17:** Design internal APIs
+17. **Phase 18:** Add observability
+18. **Phase 19:** Test with real dataset
+19. **Phase 20:** Final verification
 
 ---
 
 ## J. AUDIT CONCLUSION
 
 **Current System Status:**
+
 - ✅ Technical infrastructure is working
 - ✅ Model can generate text
 - ✅ API/ML service communication works
@@ -536,6 +575,7 @@ The AI has no knowledge to draw from. It was trained on < 100 synthetic samples 
 
 **Solution Path:**
 Implement a modular knowledge-and-learning architecture that separates:
+
 1. **Model** — Language generation, reasoning patterns
 2. **Knowledge System** — Facts, documents, retrieved information
 

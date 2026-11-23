@@ -13,6 +13,7 @@
 **Status**: ✅ MODIFIED
 
 **Diff**:
+
 ```diff
 -const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 +const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
@@ -34,14 +35,14 @@
 
 ### All API Clients Now Use Consistent Hostname
 
-| File | Environment Variable | Fallback | Status |
-|------|---------------------|----------|--------|
-| `apps/web/lib/avatar-service.ts` | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | ✅ FIXED |
-| `apps/web/lib/api-client.ts` | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | ✅ CONSISTENT |
-| `apps/web/lib/backend-profile.ts` | `NEXT_PUBLIC_API_ORIGIN` | `http://localhost:4000` | ✅ CONSISTENT |
-| `apps/web/lib/backend-auth.ts` | `NEXT_PUBLIC_API_ORIGIN` | `http://localhost:4000` | ✅ CONSISTENT |
-| `apps/web/lib/backend-conversation.ts` | `NEXT_PUBLIC_API_ORIGIN` | `http://localhost:4000` | ✅ CONSISTENT |
-| `apps/web/app/components/ChatInterface.tsx` | Hardcoded | `http://localhost:4000` | ✅ CONSISTENT |
+| File                                        | Environment Variable     | Fallback                | Status        |
+| ------------------------------------------- | ------------------------ | ----------------------- | ------------- |
+| `apps/web/lib/avatar-service.ts`            | `NEXT_PUBLIC_API_URL`    | `http://localhost:4000` | ✅ FIXED      |
+| `apps/web/lib/api-client.ts`                | `NEXT_PUBLIC_API_URL`    | `http://localhost:4000` | ✅ CONSISTENT |
+| `apps/web/lib/backend-profile.ts`           | `NEXT_PUBLIC_API_ORIGIN` | `http://localhost:4000` | ✅ CONSISTENT |
+| `apps/web/lib/backend-auth.ts`              | `NEXT_PUBLIC_API_ORIGIN` | `http://localhost:4000` | ✅ CONSISTENT |
+| `apps/web/lib/backend-conversation.ts`      | `NEXT_PUBLIC_API_ORIGIN` | `http://localhost:4000` | ✅ CONSISTENT |
+| `apps/web/app/components/ChatInterface.tsx` | Hardcoded                | `http://localhost:4000` | ✅ CONSISTENT |
 
 **Conclusion**: ✅ All API clients now use `localhost:4000` as the fallback hostname. This ensures authentication cookies are sent consistently.
 
@@ -59,6 +60,7 @@
 ## Cookie Behavior Analysis
 
 **Cookie Configuration**:
+
 - Name: `nexus_session`
 - Domain: Not set (defaults to current hostname)
 - Path: `/`
@@ -67,6 +69,7 @@
 - HttpOnly: `true`
 
 **Expected Behavior After Fix**:
+
 1. User logs in via `localhost:4000` → Cookie set for `localhost` domain
 2. Avatar upload uses `localhost:4000` → Browser sends cookie ✅
 3. Backend receives cookie → Session validated → Upload succeeds ✅
@@ -76,6 +79,7 @@
 ## Required User Testing
 
 ### Test 1: Authenticated Upload
+
 1. Open browser: http://127.0.0.1:55130
 2. Log in with credentials
 3. Navigate to Profile
@@ -85,6 +89,7 @@
 7. Verify image appears immediately
 
 ### Test 2: Persistence
+
 1. Refresh the page
 2. Verify profile picture persists
 3. Log out
@@ -92,16 +97,19 @@
 5. Verify profile picture persists
 
 ### Test 3: Mobile/Desktop
+
 1. Test on desktop viewport
 2. Test on mobile viewport
 3. Verify image displays correctly in both
 
 ### Test 4: Unauthenticated Access
+
 1. Log out
 2. Attempt to upload avatar
 3. Verify 401 Unauthorized error
 
 ### Test 5: Storage Verification
+
 1. After successful upload, check backend logs
 2. Verify Neon Object Storage `upload` bucket received the file
 3. Verify PostgreSQL `user_profiles.avatar_storage_path` was updated
@@ -113,6 +121,7 @@
 **Status**: ⏳ PENDING
 
 Run:
+
 ```bash
 cd apps/web
 pnpm run typecheck
@@ -159,6 +168,7 @@ No automated tests exist for avatar upload functionality (as documented in Phase
 **Current Status**: ⏳ PENDING USER TESTING
 
 **Waiting For**:
+
 1. User to test avatar upload in browser preview
 2. User to report success or failure
 3. Backend logs showing upload attempt
@@ -166,6 +176,7 @@ No automated tests exist for avatar upload functionality (as documented in Phase
 5. Verification of PostgreSQL update
 
 **Do Not Declare Success Until**:
+
 - User confirms upload works
 - Backend logs show successful storage upload
 - PostgreSQL shows avatar_storage_path updated

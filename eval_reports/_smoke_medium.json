@@ -71,9 +71,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "greet_bn",
@@ -106,9 +104,7 @@
           },
           "generated_chars": 116,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "greet_bg",
@@ -141,9 +137,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "greet_mix",
@@ -176,9 +170,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_en",
@@ -211,9 +203,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_bn",
@@ -246,9 +236,7 @@
           },
           "generated_chars": 88,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "conv_bg",
@@ -281,9 +269,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "conv_mix",
@@ -316,9 +302,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_en",
@@ -351,9 +335,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_bn",
@@ -386,9 +368,7 @@
           },
           "generated_chars": 97,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "know_bg",
@@ -421,9 +401,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "know_mix",
@@ -456,9 +434,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_en",
@@ -491,9 +467,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_bn",
@@ -526,9 +500,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_bg",
@@ -561,9 +533,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "reason_mix",
@@ -596,9 +566,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_en",
@@ -631,9 +599,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_bn",
@@ -666,9 +632,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_bg",
@@ -701,9 +665,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "math_mix",
@@ -736,9 +698,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_en",
@@ -771,9 +731,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_bn",
@@ -806,9 +764,7 @@
           },
           "generated_chars": 69,
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ]
+          "quality_flags": ["MECHANICAL_OK"]
         },
         {
           "test_id": "ctx_bg",
@@ -841,9 +797,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         },
         {
           "test_id": "ctx_mix",
@@ -876,9 +830,7 @@
           },
           "generated_chars": 0,
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ]
+          "quality_flags": ["EMPTY"]
         }
       ],
       "errors": [],
@@ -901,10 +853,7 @@
         "tokenizer_type": "sentencepiece_bpe",
         "vocab_size": 8000,
         "max_len": 128,
-        "languages": [
-          "en",
-          "bn"
-        ],
+        "languages": ["en", "bn"],
         "ram_mb_est": 60,
         "status": "fallback",
         "training_run": "Phase 10 (1,812 samples)",

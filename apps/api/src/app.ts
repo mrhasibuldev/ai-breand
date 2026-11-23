@@ -49,7 +49,7 @@ export async function buildApp(
   await app.register(cors, {
     origin: config.webOrigin || 'http://localhost:3000',
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
@@ -58,7 +58,7 @@ export async function buildApp(
   if (!cookieSecret) {
     throw new Error(
       'COOKIE_SECRET is required for session cookie signing. ' +
-      'Set it in your environment variables.'
+        'Set it in your environment variables.',
     );
   }
   await app.register(cookie, {
@@ -304,6 +304,7 @@ export async function buildApp(
       const { knowledgeSourceRoutes } = await import('./routes/knowledge-sources.js');
       const { collectionRoutes } = await import('./routes/collection.js');
       const { trainingRoutes } = await import('./routes/training.js');
+      const { developerRoutes } = await import('./routes/developer.js');
       authRoutes(app);
       profileRoutes(app);
       conversationRoutes(app);
@@ -316,6 +317,7 @@ export async function buildApp(
       knowledgeSourceRoutes(app);
       collectionRoutes(app);
       trainingRoutes(app);
+      developerRoutes(app);
       console.log('[API] Database-backed auth routes registered');
     } catch (error) {
       console.log('[API] Database-backed routes not available:', error);
@@ -376,7 +378,8 @@ export async function buildApp(
       const scope = await identity.logoutReplayScope(request).catch(() => {
         throw new FoundationHttpError(503, 'auth_dependency_unavailable', 'Request failed');
       });
-      if (!scope) throw new FoundationHttpError(401, 'unauthenticated', 'Authentication is required');
+      if (!scope)
+        throw new FoundationHttpError(401, 'unauthenticated', 'Authentication is required');
       await enforceRateBuckets([
         { key: `auth:logout:ip:${request.ip}`, maximumAttempts: 20, windowSeconds: 60 },
         { key: `auth:logout:session:${scope}`, maximumAttempts: 20, windowSeconds: 60 },

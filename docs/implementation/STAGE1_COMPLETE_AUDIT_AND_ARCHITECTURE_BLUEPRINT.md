@@ -12,6 +12,7 @@
 This report presents the results of a comprehensive forensic repository audit and complete architecture blueprint for NexusAI. The objective was to design a production-oriented architecture for an independently developed AI technology platform with its own neural network architecture, AI model parameters, tokenizer, training datasets, inference engine, and public Model API platform.
 
 **Key Findings**:
+
 - **Current State**: Phase 1 Foundation Repair - PARTIAL ACCEPTED (Memory Consent runtime verification BLOCKED)
 - **Repository Status**: 54% of components fully implemented and verified
 - **Core AI Status**: Independent AI core is working (MediumTransformer, SentencePiece BPE 8K, trained checkpoint)
@@ -19,6 +20,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - **Critical Blocker**: Memory consent runtime verification BLOCKED (no isolated PostgreSQL test environment)
 
 **Deliverables**:
+
 1. Comprehensive forensic repository audit
 2. Complete target architecture design
 3. Detailed architecture gap analysis (126 components assessed)
@@ -58,24 +60,31 @@ This report presents the results of a comprehensive forensic repository audit an
 ### Packages
 
 **Core Infrastructure** (4):
+
 - config, contracts, database-core, domain
 
 **Authentication & Security** (3):
+
 - auth-core, safety-core, policy
 
 **Data Access** (1):
+
 - repositories
 
 **Application Logic** (3):
+
 - app-core, memory-core, storage-core
 
 **AI/ML** (1):
+
 - ai-core (neural architecture, tokenizer, training, inference)
 
 **Infrastructure** (2):
+
 - observability, worker-core
 
 ### File Count
+
 - Total files: 367 (338 hidden from listing)
 - Documentation: 40+ MD files at root
 - Phase 1 reports: Multiple verification and audit reports
@@ -87,6 +96,7 @@ This report presents the results of a comprehensive forensic repository audit an
 ### Verified Architecture Components
 
 **Layer A - Client Applications**:
+
 - ✅ NexusAI Web App (Next.js, React 19)
 - ✅ Chat Interface
 - ✅ Authentication UI
@@ -96,6 +106,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Developer Dashboard (MISSING)
 
 **Layer B - Application Backend**:
+
 - ✅ Fastify Server
 - ✅ CORS Configuration
 - ✅ Cookie Plugin (HTTP-only)
@@ -107,6 +118,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ⚠️ Developer Routes (MISSING)
 
 **Layer C - AI Orchestration**:
+
 - ✅ Intelligence Engine
 - ✅ Context Builder
 - ✅ Memory Service
@@ -118,6 +130,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Source Attribution (MISSING)
 
 **Layer D - Independent AI Core**:
+
 - ✅ Medium Transformer (architecture exists)
 - ✅ Small Transformer (legacy)
 - ✅ Trained Checkpoint (2.47M params, 18.76 MB)
@@ -139,6 +152,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Compatibility Checks (MISSING)
 
 **Layer E - Knowledge and Memory**:
+
 - ✅ Memory Repository
 - ✅ Consent Record Repository
 - ✅ Memory Service
@@ -157,6 +171,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Keyword Retrieval (MISSING)
 
 **Layer F - Reasoning and Execution**:
+
 - ❌ Multi-Step Planning (MISSING)
 - ⚠️ Context Management (PARTIAL)
 - ❌ Structured Reasoning Workflows (MISSING)
@@ -168,6 +183,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Result Validation (MISSING)
 
 **Layer G - Model Serving**:
+
 - ✅ Model Loading
 - ✅ Model Configuration
 - ✅ Inference Requests
@@ -180,6 +196,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Checkpoint Protection (MISSING)
 
 **Layer H - Public Model API Platform**:
+
 - ❌ Versioned API Routes (MISSING)
 - ❌ API Key Validation (MISSING)
 - ❌ Permission Checks (MISSING)
@@ -190,6 +207,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ⚠️ Standard Error Responses (PARTIAL)
 
 **Layer I - Developer Platform**:
+
 - ❌ Developer Registration (MISSING)
 - ❌ Developer Dashboard UI (MISSING)
 - ❌ API Key Management UI (MISSING)
@@ -202,6 +220,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ❌ Quota Visibility (MISSING)
 
 **Layer J - Database Layer**:
+
 - ✅ accounts Table
 - ✅ auth_sessions Table
 - ✅ user_profiles Table
@@ -229,6 +248,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ✅ Indexes
 
 **Layer K - Infrastructure**:
+
 - ✅ Neon PostgreSQL Connection
 - ✅ Migration System
 - ✅ Database Pool
@@ -258,6 +278,7 @@ This report presents the results of a comprehensive forensic repository audit an
 **Parameters**: 2,468,928
 **Architecture**: MediumTransformer (trained with smaller config)
 **Config**:
+
 - vocab_size: 8000
 - d_model: 128
 - n_layers: 2
@@ -273,6 +294,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - device: cpu
 
 **Training Results**:
+
 - Dataset: Phase 10 (1,812 samples)
 - Training Loss: 1.0018 (epoch 3)
 - Validation Loss: 1.0941 (epoch 3)
@@ -299,6 +321,7 @@ This report presents the results of a comprehensive forensic repository audit an
 **Status**: ✅ MOSTLY COMPLETE
 
 **Implemented**:
+
 - ✅ Training script (`train_phase1_medium.py`)
 - ✅ Dataset loader (`dataset.py`)
 - ✅ Tokenization (BPE)
@@ -310,6 +333,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ✅ Resume Training
 
 **Missing**:
+
 - ❌ Early Stopping
 - ❌ Experiment Tracking (MLflow/Weights & Biases)
 - ❌ Hardware-Aware Training (dynamic batch size, gradient accumulation)
@@ -317,6 +341,7 @@ This report presents the results of a comprehensive forensic repository audit an
 ### Dataset
 
 **Current**: Phase 10 dataset (1,812 samples)
+
 - Training: 1,449
 - Validation: 181
 - Test: 182
@@ -404,6 +429,7 @@ This report presents the results of a comprehensive forensic repository audit an
 ### Security
 
 **Implemented**:
+
 - ✅ HTTP-only cookies
 - ✅ CSRF protection (Origin/Referer validation)
 - ✅ Security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy)
@@ -414,6 +440,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ✅ Input validation
 
 **Missing**:
+
 - ❌ API key authentication (required for public API)
 - ❌ API key permissions
 - ❌ Database-backed rate limiting (current is in-memory)
@@ -430,6 +457,7 @@ This report presents the results of a comprehensive forensic repository audit an
 **Status**: ⚠️ IMPLEMENTED BUT NOT VERIFIED
 
 **Code Implementation**: ✅ CORRECT
+
 - Memory Repository
 - Consent Record Repository
 - Memory Service with consent check
@@ -439,6 +467,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - Append-only consent history
 
 **Runtime Verification**: ❌ BLOCKED
+
 - No isolated PostgreSQL test environment available
 - Database contains production-like data (24 accounts, 2 consent records, 2 memory records)
 - Cannot create test records safely
@@ -452,11 +481,13 @@ This report presents the results of a comprehensive forensic repository audit an
 **Status**: ⚠️ PARTIALLY IMPLEMENTED
 
 **Implemented**:
+
 - ✅ Knowledge tables (documents, chunks, sources)
 - ✅ Knowledge source registry
 - ⚠️ Knowledge ingestion (incomplete)
 
 **Missing**:
+
 - ❌ Document chunking
 - ❌ Embedding generation (pgvector)
 - ❌ Semantic retrieval
@@ -473,6 +504,7 @@ This report presents the results of a comprehensive forensic repository audit an
 **Status**: ✅ IMPLEMENTED AND VERIFIED
 
 **Implemented**:
+
 - ✅ Request normalization
 - ✅ Context construction (history + memory)
 - ✅ Python ML service integration
@@ -480,6 +512,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - ✅ Safety enforcement
 
 **Missing**:
+
 - ❌ Model selection (hardcoded to ML service URL)
 - ❌ Source attribution (neural vs deterministic vs fallback)
 
@@ -488,6 +521,7 @@ This report presents the results of a comprehensive forensic repository audit an
 **Status**: ✅ IMPLEMENTED AND VERIFIED
 
 **Implemented**:
+
 - ✅ Database-backed conversation history
 - ✅ Guest mode in-memory context
 - ✅ Context token estimation
@@ -502,6 +536,7 @@ This report presents the results of a comprehensive forensic repository audit an
 **Status**: ❌ NOT READY
 
 **Missing Components**:
+
 - ❌ Versioned API routes (/api/v1/*)
 - ❌ API key generation and validation
 - ❌ API key permissions
@@ -584,25 +619,25 @@ This report presents the results of a comprehensive forensic repository audit an
 
 ### By Implementation Status
 
-| Status | Count | Percentage |
-|--------|-------|------------|
-| ✅ IMPLEMENTED AND VERIFIED | 68 | 54% |
-| ⚠️ IMPLEMENTED BUT NOT VERIFIED | 3 | 2% |
-| ⚠️ PARTIALLY IMPLEMENTED | 15 | 12% |
-| ❌ MISSING | 39 | 31% |
-| ❌ BLOCKED | 1 | 1% |
-| **TOTAL** | **126** | **100%** |
+| Status                          | Count   | Percentage |
+| ------------------------------- | ------- | ---------- |
+| ✅ IMPLEMENTED AND VERIFIED     | 68      | 54%        |
+| ⚠️ IMPLEMENTED BUT NOT VERIFIED | 3       | 2%         |
+| ⚠️ PARTIALLY IMPLEMENTED        | 15      | 12%        |
+| ❌ MISSING                      | 39      | 31%        |
+| ❌ BLOCKED                      | 1       | 1%         |
+| **TOTAL**                       | **126** | **100%**   |
 
 ### By Priority
 
-| Priority | Count | Percentage |
-|----------|-------|------------|
-| CRITICAL | 3 | 2% |
-| HIGH | 36 | 29% |
-| MEDIUM | 25 | 20% |
-| LOW | 6 | 5% |
-| N/A | 56 | 44% |
-| **TOTAL** | **126** | **100%** |
+| Priority  | Count   | Percentage |
+| --------- | ------- | ---------- |
+| CRITICAL  | 3       | 2%         |
+| HIGH      | 36      | 29%        |
+| MEDIUM    | 25      | 20%        |
+| LOW       | 6       | 5%         |
+| N/A       | 56      | 44%        |
+| **TOTAL** | **126** | **100%**   |
 
 ### Critical Gaps
 
@@ -621,11 +656,13 @@ This report presents the results of a comprehensive forensic repository audit an
 ### Architecture Layers
 
 **Layer A - Client Applications**:
+
 - NexusAI Web App (✅ EXISTS)
 - Developer Dashboard (❌ MISSING)
 - Public API Consumers (❌ MISSING)
 
 **Layer B - Application Backend**:
+
 - Fastify API Server (✅ EXISTS)
 - Authentication (✅ EXISTS)
 - Authorization (✅ EXISTS for sessions, ❌ MISSING for API keys)
@@ -635,6 +672,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - Reasoning Service (❌ MISSING)
 
 **Layer C - AI Orchestration**:
+
 - Request Normalization (✅ EXISTS)
 - Context Construction (✅ EXISTS)
 - Memory Consent Enforcement (⚠️ CODE CORRECT, RUNTIME BLOCKED)
@@ -645,6 +683,7 @@ This report presents the results of a comprehensive forensic repository audit an
 - Source Attribution (❌ MISSING)
 
 **Layer D - Independent AI Core**:
+
 - Model Serving Layer (⚠️ PARTIAL)
 - Neural Models (✅ EXISTS, needs larger model)
 - Tokenizer (✅ EXISTS, needs versioning)
@@ -652,30 +691,37 @@ This report presents the results of a comprehensive forensic repository audit an
 - Evaluation Framework (⚠️ PARTIAL)
 
 **Layer E - Knowledge and Memory**:
+
 - Memory Engine (⚠️ CODE CORRECT, RUNTIME BLOCKED)
 - Knowledge Engine (⚠️ PARTIAL)
 
 **Layer F - Reasoning and Execution**:
+
 - Reasoning Framework (❌ MISSING)
 - Tool Framework (❌ MISSING)
 
 **Layer G - Model Serving**:
+
 - Model Registry (❌ MISSING)
 - Model Serving Layer (⚠️ PARTIAL)
 
 **Layer H - Public Model API Platform**:
+
 - Public API Gateway (❌ MISSING)
 - API Key Management (❌ MISSING)
 
 **Layer I - Developer Platform**:
+
 - Developer Dashboard (❌ MISSING)
 
 **Layer J - Database Layer**:
+
 - Core Tables (✅ EXISTS)
 - Developer Tables (❌ MISSING)
 - Platform Tables (❌ MISSING)
 
 **Layer K - Infrastructure**:
+
 - Neon PostgreSQL (✅ EXISTS)
 - Object Storage (✅ EXISTS)
 - Background Jobs (⚠️ PARTIAL)
@@ -719,6 +765,7 @@ nexusai/
 ### Proposed Structure (No Changes Recommended)
 
 The current structure is well-organized. No structural changes are recommended. Additions will be:
+
 - `apps/developer-dashboard/` (new app)
 - `packages/model-serving/` (new package)
 - `packages/ai-orchestration/` (new package)
@@ -744,10 +791,12 @@ The current structure is well-organized. No structural changes are recommended. 
 ### Proposed Tables (Add)
 
 **Model Domain**:
+
 - model_registry (model metadata, lifecycle status)
 - model_versions (version details, evaluation results)
 
 **Developer Domain**:
+
 - developer_accounts (developer registration)
 - api_keys (API key hashes, permissions)
 - api_key_permissions (permission scopes)
@@ -755,6 +804,7 @@ The current structure is well-organized. No structural changes are recommended. 
 - request_logs (request logging)
 
 **Operational Domain**:
+
 - rate_limit_state (rate limit state)
 - audit_logs (audit trail)
 
@@ -769,19 +819,24 @@ See `docs/architecture/DATABASE_ARCHITECTURE.md` for detailed table definitions.
 ### Proposed API Routes
 
 **Chat**:
+
 - `POST /api/v1/ai/chat` - Chat completion with context
 
 **Generation**:
+
 - `POST /api/v1/ai/generate` - Text generation
 
 **Models**:
+
 - `GET /api/v1/models` - List available models
 - `GET /api/v1/models/{id}` - Get model details
 
 **Health**:
+
 - `GET /api/v1/health` - Health check
 
 **Account**:
+
 - `GET /api/v1/account/usage` - Usage statistics
 
 ### Authentication
@@ -808,6 +863,7 @@ See `docs/architecture/DATABASE_ARCHITECTURE.md` for detailed table definitions.
 ### Error Responses
 
 Standard format:
+
 ```json
 {
   "error": {
@@ -875,30 +931,35 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 ### Phase Sequence
 
 **Phase A**: Architecture and Repository Foundation (1-2 weeks)
+
 - Documentation organization
 - Package boundary documentation
 - README update
 - Architecture docs creation
 
 **Phase B**: Codebase Boundary and Infrastructure Stabilization (2-3 weeks)
+
 - Remove deprecated code
 - API versioning (/api/v1/*)
 - Package boundary enforcement
 - Repository consolidation
 
 **Phase C**: Independent AI Core Stabilization (2-3 weeks)
+
 - Fix architecture/config discrepancy
 - Add GPU support
 - Tokenizer versioning
 - Inference engine improvements
 
 **Phase D**: Data and Training Pipeline Improvement (4-6 weeks)
+
 - Dataset expansion to 10,000+ samples
 - Dataset versioning
 - Training pipeline improvements
 - Experiment tracking
 
 **Phase E**: Model Quality and Evaluation (6-8 weeks)
+
 - Train larger model (10M+ params)
 - Increase context window (256-512 tokens)
 - Evaluation framework
@@ -906,6 +967,7 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 - Latency and resource profiling
 
 **Phase F**: Knowledge and Memory Engine (4-6 weeks)
+
 - Memory consent runtime verification (CRITICAL BLOCKER)
 - Document chunking
 - Embedding generation
@@ -913,6 +975,7 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 - Keyword retrieval
 
 **Phase G**: AI Orchestration and Reasoning Framework (4-6 weeks)
+
 - AI orchestration service
 - Reasoning framework
 - Tool framework
@@ -920,6 +983,7 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 - Safety enforcement
 
 **Phase H**: Model Registry and Model Serving (3-4 weeks)
+
 - Model registry
 - Approval workflow
 - Model serving layer
@@ -927,6 +991,7 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 - Health checks
 
 **Phase I**: Public Model API Platform (4-6 weeks)
+
 - Public API routes
 - API key management
 - API key authentication
@@ -935,6 +1000,7 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 - Error standards
 
 **Phase J**: Developer Dashboard and Documentation (3-4 weeks)
+
 - Developer dashboard application
 - API key management UI
 - Usage analytics
@@ -943,6 +1009,7 @@ See `docs/api/API_OVERVIEW.md` for detailed API specification.
 - Integration examples
 
 **Phase K**: Security, Performance, and Production Readiness (4-6 weeks)
+
 - Security hardening
 - Performance optimization
 - Monitoring and observability
@@ -965,32 +1032,38 @@ See `docs/implementation/IMPLEMENTATION_ROADMAP.md` for detailed phase specifica
 ### Testing Categories
 
 **Unit Tests**:
+
 - Repository methods
 - Service logic
 - Utility functions
 
 **Integration Tests**:
+
 - Database integration
 - API integration
 - ML service integration
 
 **Database Integration Tests**:
+
 - CRUD operations
 - Foreign key constraints
 - Triggers
 - Migrations
 
 **API Contract Tests**:
+
 - Request/response validation
 - Error handling
 - Authentication tests
 
 **Authorization Tests**:
+
 - Session-based authorization
 - API key authorization
 - Permission checks
 
 **Memory Consent Tests**:
+
 - Granted consent
 - Denied consent
 - Revoked consent
@@ -1002,21 +1075,25 @@ See `docs/implementation/IMPLEMENTATION_ROADMAP.md` for detailed phase specifica
 - Consent changes
 
 **Cross-User Isolation Tests**:
+
 - User A cannot access User B's data
 - Guest cannot access authenticated data
 
 **Model Inference Tests**:
+
 - Checkpoint loading
 - Tokenizer compatibility
 - Generation parameters
 - Output quality
 
 **Training Reproducibility Tests**:
+
 - Same seed produces same results
 - Dataset versioning
 - Configuration tracking
 
 **Model Evaluation Tests**:
+
 - Bengali quality
 - English quality
 - Instruction following
@@ -1027,11 +1104,13 @@ See `docs/implementation/IMPLEMENTATION_ROADMAP.md` for detailed phase specifica
 - Generation stability
 
 **Load Tests**:
+
 - API endpoint performance
 - Database query performance
 - ML service throughput
 
 **Security Tests**:
+
 - SQL injection
 - XSS
 - CSRF
@@ -1039,6 +1118,7 @@ See `docs/implementation/IMPLEMENTATION_ROADMAP.md` for detailed phase specifica
 - API key security
 
 **Frontend Regression Tests**:
+
 - UI functionality
 - Authentication flow
 - API integration
@@ -1061,18 +1141,22 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 ### Created in Stage 1
 
 **Architecture Documentation**:
+
 - `docs/architecture/SYSTEM_OVERVIEW.md` - System overview and architecture diagrams
 
 **Implementation Documentation**:
+
 - `docs/implementation/ARCHITECTURE_GAP_ANALYSIS.md` - Detailed gap analysis (126 components)
 - `docs/implementation/IMPLEMENTATION_ROADMAP.md` - Phased implementation roadmap (11 phases)
 
 **This Report**:
+
 - `docs/implementation/STAGE1_COMPLETE_AUDIT_AND_ARCHITECTURE_BLUEPRINT.md` - This report
 
 ### Existing Documentation (Preserved)
 
 **Phase 1 Reports**:
+
 - `docs/implementation/PHASE_1_FOUNDATION_REPAIR_REPORT.md`
 - `docs/implementation/PHASE_1_COMPLETION_VERIFICATION.md`
 - `docs/implementation/PHASE_1_INFERENCE_FAILURE_ROOT_CAUSE_AND_REPAIR.md`
@@ -1084,6 +1168,7 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 - `docs/implementation/PHASE_1_PARTIAL_ACCEPTANCE_DOCUMENTATION_UPDATE.md`
 
 **AI Core Documentation**:
+
 - `packages/ai-core/CHECKPOINT_COMPATIBILITY.md`
 - `packages/ai-core/RUNTIME_ARCHITECTURE.md`
 - `packages/ai-core/SYSTEM_PROMPT.md`
@@ -1092,6 +1177,7 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 - `packages/ai-core/models/README.md`
 
 **Root Documentation**:
+
 - `README.md`
 - Various audit and repair reports
 
@@ -1102,6 +1188,7 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 ### Stage 1 Changes
 
 **Documentation Only** (No Code Changes):
+
 - Created `docs/architecture/SYSTEM_OVERVIEW.md`
 - Created `docs/implementation/ARCHITECTURE_GAP_ANALYSIS.md`
 - Created `docs/implementation/IMPLEMENTATION_ROADMAP.md`
@@ -1157,6 +1244,7 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 ### Before Phase A (Architecture Foundation)
 
 **Decision 1**: Approve Stage 1 audit and blueprint?
+
 - Review this report
 - Review gap analysis
 - Review implementation roadmap
@@ -1165,12 +1253,14 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 ### Before Phase D (Data and Training)
 
 **Decision 2**: Dataset Acquisition Strategy
+
 - How to acquire 10,000+ samples?
 - Data sources?
 - Budget for data acquisition?
 - Data licensing approach?
 
 **Decision 3**: Training Hardware
+
 - GPU availability?
 - Cloud vs on-prem?
 - Budget for training?
@@ -1178,12 +1268,14 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 ### Before Phase I (Public API)
 
 **Decision 4**: API Pricing Strategy
+
 - Free tier limits?
 - Paid tiers?
 - Pricing model?
 - Billing integration?
 
 **Decision 5**: Developer Onboarding
+
 - Approval process?
 - Manual vs automatic?
 - KYC requirements?
@@ -1191,6 +1283,7 @@ Each phase has specific acceptance criteria defined in the implementation roadma
 ### Before Phase K (Production)
 
 **Decision 6**: Deployment Strategy
+
 - Cloud provider?
 - Region selection?
 - High availability requirements?

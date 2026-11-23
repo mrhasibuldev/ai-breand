@@ -41,11 +41,13 @@ M apps/web/app/components/MainContent.tsx
 ### State Update Analysis
 
 **A. Stale React State** ✅ NO ISSUE
+
 - `addMessage` uses functional state update: `setConversations(prev => ...)`
 - No stale closure issues detected
 - `activeRequestId` prevents duplicate submissions
 
 **B. Full History Replacement** ⚠️ POTENTIAL ISSUE
+
 - `loadConversationsFromBackend` (lines 25-67 in useConversationManager.ts) creates conversations with empty message arrays:
   ```tsx
   convMap.set(conv.id, {
@@ -59,22 +61,26 @@ M apps/web/app/components/MainContent.tsx
 - This could wipe out locally added messages if triggered after message submission
 
 **C. Optimistic Message Reconciliation** ✅ NO ISSUE
+
 - No optimistic UI with temporary IDs
 - Messages are added to local state immediately
 - Backend persistence happens after local state update
 - No temporary/final message ID reconciliation
 
 **D. Message ID Mismatch** ✅ NO ISSUE
+
 - All messages use `crypto.randomUUID()` for IDs
 - No temporary client IDs vs backend IDs
 - No ID-based filtering or removal
 
 **E. Streaming/Final Response Logic** ✅ NO ISSUE
+
 - No streaming implementation
 - Simple request/response pattern
 - No streaming completion callbacks
 
 **F. Conversation History Synchronization** ⚠️ CRITICAL ISSUE
+
 - `loadConversationsFromBackend` (line 117) runs on mount when authenticated
 - It restores last active conversation from localStorage (line 54)
 - **Comment says**: `// Load messages for the restored conversation (will be loaded separately)` (line 56)
@@ -84,6 +90,7 @@ M apps/web/app/components/MainContent.tsx
 - This means if a conversation reload occurs, messages will not be loaded
 
 **G. Backend Persistence** ✅ WORKING CORRECTLY
+
 - `addMessage` persists to backend after local state update (line 227-233)
 - Backend creates messages correctly
 - `getConversation` retrieves messages correctly (line 80-96 in backend-conversation.ts)
@@ -114,6 +121,7 @@ The bug as described (first user message disappearing after AI reply) could occu
 **However**: There is no useEffect or automatic trigger in the current code that would cause step 6-9 to happen. The ChatInterface component does not call `loadConversationsFromBackend` or `loadMessagesForConversation` after message submission.
 
 **Conclusion**: The bug may have been:
+
 - Fixed in a previous change
 - Specific to a browser scenario not reproducible via code review
 - Related to a specific user interaction pattern not covered in code review
@@ -127,6 +135,7 @@ The bug as described (first user message disappearing after AI reply) could occu
 **Conversation API**: Inspected via code review
 
 **Message Persistence Flow**:
+
 1. Frontend calls `createMessage(conversationId, { senderRole, content })` (line 122-138 in backend-conversation.ts)
 2. Backend POST to `/api/v1/conversations/${conversationId}/messages`
 3. Backend creates message in database
@@ -134,6 +143,7 @@ The bug as described (first user message disappearing after AI reply) could occu
 5. Frontend logs successful persistence (line 235 in useConversationManager.ts)
 
 **Message Retrieval Flow**:
+
 1. Frontend calls `getConversation(id)` (line 80-96 in backend-conversation.ts)
 2. Backend GET `/api/v1/conversations/${id}`
 3. Backend returns conversation with all messages
@@ -151,6 +161,7 @@ The bug as described (first user message disappearing after AI reply) could occu
 
 **Recommended Future Enhancement** (not implemented in this task):
 Add automatic message loading when active conversation is set:
+
 ```tsx
 useEffect(() => {
   if (activeConversationId && isAuthenticated) {
@@ -160,6 +171,7 @@ useEffect(() => {
 ```
 
 **Note**: This was not implemented because:
+
 1. The reported bug was not reproduced
 2. This could introduce unnecessary API calls
 3. The current design (explicit message loading via `selectConversation`) may be intentional
@@ -176,27 +188,32 @@ All verification was performed via code review. No automated tests were executed
 **Code Review Verification**:
 
 **Test A: One user message + one assistant response**
+
 - User message added via `addMessage` ✅
 - AI response added via `addMessage` ✅
 - Both should remain visible (no state reset detected) ✅
 
 **Test B: Two complete exchanges**
+
 - First exchange: same as Test A ✅
 - Second exchange: same as Test A ✅
 - Both should remain visible (no state reset detected) ✅
 
 **Test C: Failed AI request**
+
 - Error handling in place (lines 380-417 in ChatInterface.tsx) ✅
 - Error message added to conversation instead of resetting ✅
 - Existing conversation not erased ✅
 
 **Test D: Refresh**
+
 - On mount, `loadConversationsFromBackend` runs ✅
 - Last active conversation restored from localStorage ✅
 - Messages NOT loaded automatically (potential issue) ⚠️
 - Could cause message disappearance on refresh
 
 **Test E: Homepage-to-chat pending message**
+
 - Pending message stored in localStorage ✅
 - Auto-submit effect handles pending message ✅
 - Closure stale-state bug fixed (pendingMessageRef) ✅
@@ -250,6 +267,7 @@ All verification was performed via code review. No automated tests were executed
 **NOT REPRODUCED**
 
 **Summary**:
+
 - ✅ Message lifecycle traced: Correct implementation
 - ✅ State updates: Functional updates, no stale closures
 - ✅ Backend persistence: Correct implementation
@@ -257,6 +275,7 @@ All verification was performed via code review. No automated tests were executed
 - ✅ The reported bug (first message disappearing after AI reply) was not reproduced
 
 **Potential Root Cause**: If the bug occurs, it may be due to:
+
 - A specific browser interaction pattern not covered in code review
 - A race condition that only occurs in the browser environment
 - An issue that was fixed in a previous change

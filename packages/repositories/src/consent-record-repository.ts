@@ -19,15 +19,15 @@ export class ConsentRecordRepository {
   /**
    * Repository for consent_records table operations
    */
-  
+
   constructor(private readonly db: DatabaseClient) {}
-  
+
   /**
    * Find the most recent consent record for an account and consent type
    */
   async findLatestByAccountAndType(
     accountId: string,
-    consentType: string
+    consentType: string,
   ): Promise<ConsentRecord | null> {
     const result = await this.db.query<ConsentRecord>(
       `
@@ -38,33 +38,30 @@ export class ConsentRecordRepository {
       ORDER BY captured_at DESC
       LIMIT 1
       `,
-      [accountId, consentType]
+      [accountId, consentType],
     );
-    
+
     return result.rows[0] || null;
   }
-  
+
   /**
    * Check if consent is currently granted (not denied or revoked)
    */
-  async isGranted(
-    accountId: string,
-    consentType: string
-  ): Promise<boolean> {
+  async isGranted(accountId: string, consentType: string): Promise<boolean> {
     const record = await this.findLatestByAccountAndType(accountId, consentType);
-    
+
     if (!record) {
       return false; // No consent record = not granted
     }
-    
+
     if (record.decision !== 'granted') {
       return false; // Not granted
     }
-    
+
     if (record.revokedAt !== null) {
       return false; // Revoked
     }
-    
+
     return true; // Granted and not revoked
   }
 }

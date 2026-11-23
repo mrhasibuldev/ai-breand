@@ -1,6 +1,6 @@
 /**
  * Migration Runner
- * 
+ *
  * Executes SQL migrations in version order.
  * Migrations are idempotent and versioned.
  */
@@ -37,12 +37,12 @@ export class MigrationRunner implements IMigrationRunner {
 
     // Get applied migrations
     const result = await this.client.query<MigrationRecord>(
-      'SELECT id FROM nexus.schema_migrations ORDER BY id'
+      'SELECT id FROM nexus.schema_migrations ORDER BY id',
     );
 
-    const appliedIds = new Set(result.rows.map(r => r.id));
+    const appliedIds = new Set(result.rows.map((r) => r.id));
 
-    return this.migrations.map(m => ({
+    return this.migrations.map((m) => ({
       id: m.id,
       applied: appliedIds.has(m.id),
     }));
@@ -53,8 +53,8 @@ export class MigrationRunner implements IMigrationRunner {
    */
   async applyPending(): Promise<void> {
     const currentStatus = await this.status();
-    const pending = this.migrations.filter(m => {
-      const status = currentStatus.find(s => s.id === m.id);
+    const pending = this.migrations.filter((m) => {
+      const status = currentStatus.find((s) => s.id === m.id);
       return !status?.applied;
     });
 
@@ -85,7 +85,7 @@ export class MigrationRunner implements IMigrationRunner {
       // Record migration
       await session.query(
         'INSERT INTO nexus.schema_migrations (id, applied_at) VALUES ($1, NOW())',
-        [migration.id]
+        [migration.id],
       );
     });
 

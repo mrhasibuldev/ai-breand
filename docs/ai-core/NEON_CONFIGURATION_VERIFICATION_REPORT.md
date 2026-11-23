@@ -22,12 +22,15 @@ A comprehensive repository audit was performed to identify and verify the Neon P
 ## TASK 1 — DATABASE CONNECTION
 
 ### Required Environment Variable
+
 **Variable Name**: `DATABASE_URL`
 
 ### Database Configuration Implementation
+
 **File**: `packages/database-core/src/config.ts`
 
 **Configuration Code**:
+
 ```typescript
 export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): DatabaseConfig {
   const provider = (env.DATABASE_PROVIDER || 'postgresql') as 'supabase' | 'postgresql';
@@ -36,9 +39,9 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
   if (!connectionString) {
     throw new Error(
       `DATABASE_URL is required for provider '${provider}'. ` +
-      `For Neon, get it from the Neon dashboard. ` +
-      `For Supabase, get it from the Supabase dashboard (Settings > Database). ` +
-      `For self-hosted, provide your PostgreSQL connection string.`
+        `For Neon, get it from the Neon dashboard. ` +
+        `For Supabase, get it from the Supabase dashboard (Settings > Database). ` +
+        `For self-hosted, provide your PostgreSQL connection string.`,
     );
   }
 
@@ -51,6 +54,7 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
 ```
 
 ### Environment Variable Status
+
 - **.env.example**: `DATABASE_URL=` (blank placeholder)
 - **.env file**: EXISTS, contains `DATABASE_URL` (value not checked for security)
 - **Configuration Read Location**:
@@ -59,14 +63,18 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
   - `apps/api/src/app.ts` — Conditional route registration based on DATABASE_URL presence
 
 ### Database Connection Format
+
 **Expected Format**: `postgresql://[user].[project_id]:[password]@[neon-hostname]/[database]?sslmode=verify-full`
 
 ### Schema Target
+
 **Schema Name**: `nexus`
 **Schema Location**: `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 
 ### Compatibility Verification
+
 ✅ **Compatible with Neon PostgreSQL**
+
 - Uses standard PostgreSQL connection string
 - SSL mode: `verify-full` (recommended for Neon)
 - Pool size configurable via `DATABASE_POOL_SIZE` (default 20)
@@ -74,7 +82,9 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
 - No migration conflicts detected
 
 ### Database Configuration Status
+
 **VERIFIED AND WORKING** (infrastructure exists)
+
 - Configuration infrastructure: IMPLEMENTED ✅
 - DATABASE_URL environment variable: PRESENT in .env ✅
 - Compatibility with Neon: VERIFIED ✅
@@ -89,6 +99,7 @@ export function readDatabaseConfig(env: NodeJS.ProcessEnv = process.env): Databa
 Based on Neon's S3 Client documentation, the standard environment variables are:
 
 **Expected Environment Variables**:
+
 - `AWS_ACCESS_KEY_ID` — S3 access key ID
 - `AWS_SECRET_ACCESS_KEY` — S3 secret access key
 - `AWS_ENDPOINT_URL_S3` — S3 endpoint URL
@@ -96,6 +107,7 @@ Based on Neon's S3 Client documentation, the standard environment variables are:
 - `AWS_BUCKET` — Bucket name
 
 **Alternative Names (if using .env convention)**:
+
 - `S3_ACCESS_KEY_ID` or `OBJECT_STORAGE_ACCESS_KEY_ID`
 - `S3_SECRET_ACCESS_KEY` or `OBJECT_STORAGE_SECRET_ACCESS_KEY`
 - `S3_ENDPOINT` or `OBJECT_STORAGE_ENDPOINT`
@@ -103,7 +115,9 @@ Based on Neon's S3 Client documentation, the standard environment variables are:
 - `S3_BUCKET` or `OBJECT_STORAGE_BUCKET`
 
 ### Repository Status
+
 **Current .env.example Variables**:
+
 ```
 OBJECT_STORAGE_ENDPOINT=
 OBJECT_STORAGE_BUCKET=
@@ -111,17 +125,21 @@ OBJECT_STORAGE_REGION=
 ```
 
 **Missing Variables in .env.example**:
+
 - Access key ID variable
 - Secret access key variable
 
 ### Implementation Status
+
 **S3/Object Storage Code**: NOT FOUND ❌
+
 - No S3 client implementation in repository
 - No AWS SDK dependencies in package.json files
 - No object storage service files
 - No storage provider abstraction layer
 
 **Current Storage Implementation**:
+
 - **Method**: localStorage (development only)
 - **File**: `apps/web/lib/avatar-service.ts`
 - **Comment**: "Supabase Storage dependency removed"
@@ -130,12 +148,14 @@ OBJECT_STORAGE_REGION=
 ### Critical Discrepancy
 
 **Task Description Claims**:
+
 - Neon Object Storage exists
 - Bucket name: `upload`
 - Bucket configured as public
 - S3-compatible interface
 
 **Repository Reality**:
+
 - No Neon Object Storage configuration found
 - No "upload" bucket mentioned anywhere
 - No S3-compatible client code
@@ -145,7 +165,9 @@ OBJECT_STORAGE_REGION=
 **Conclusion**: The repository has NO object storage integration implemented. The Neon Object Storage claimed in the task description is not integrated into the codebase.
 
 ### Object Storage Configuration Status
+
 **NOT IMPLEMENTED** ❌
+
 - S3 client code: NOT FOUND
 - AWS SDK dependencies: NOT INSTALLED
 - Storage provider abstraction: NOT IMPLEMENTED
@@ -159,23 +181,27 @@ OBJECT_STORAGE_REGION=
 ### DATABASE_URL Usage Locations
 
 **Files Reading DATABASE_URL**:
+
 1. `packages/database-core/src/config.ts` — Primary configuration reader
 2. `packages/config/src/index.ts` — Runtime configuration validation
 3. `apps/api/src/app.ts` — Conditional route registration
 
 **Database Connection Files**:
+
 - `packages/database-core/src/postgres-client.ts` — PostgreSQL client
 - `packages/database-core/src/index.ts` — Database module exports
 
 ### S3/Object Storage Support Status
 
 **Search Results**:
+
 - No S3 client files found
 - No storage service files found
 - No AWS SDK in dependencies
 - No object storage implementation
 
 **Environment Variable References**:
+
 - `OBJECT_STORAGE_ENDPOINT` — referenced in .env.example only
 - `OBJECT_STORAGE_BUCKET` — referenced in .env.example only
 - `OBJECT_STORAGE_REGION` — referenced in .env.example only
@@ -206,6 +232,7 @@ OBJECT_STORAGE_REGION=
    - **Status**: BACKWARD COMPATIBILITY — Compatible with both providers
 
 **Classification Summary**:
+
 - **Active Runtime Dependencies**: NONE
 - **Legacy/Unused Code**: Error message in auth.ts (harmless)
 - **Configuration Only**: Provider enum in config.ts (backward compatibility)
@@ -216,6 +243,7 @@ OBJECT_STORAGE_REGION=
 ### Frontend Storage Access
 
 **Current Implementation**:
+
 - **File**: `apps/web/lib/avatar-service.ts`
 - **Method**: localStorage (browser-side only)
 - **No Direct Storage Access**: Frontend does not access cloud storage
@@ -224,6 +252,7 @@ OBJECT_STORAGE_REGION=
 ### Backend-Only Storage Access
 
 **Current Status**: NOT IMPLEMENTED
+
 - No backend storage service exists
 - No storage API endpoints exist
 - No backend-controlled upload flow exists
@@ -231,6 +260,7 @@ OBJECT_STORAGE_REGION=
 ### Files Requiring Modification for Object Storage Integration
 
 **New Files Required**:
+
 1. `packages/storage-core/src/storage-provider.ts` — Storage provider interface
 2. `packages/storage-core/src/s3-provider.ts` — S3-compatible implementation
 3. `packages/storage-core/src/dataset-storage-service.ts` — Dataset storage service
@@ -238,6 +268,7 @@ OBJECT_STORAGE_REGION=
 5. `apps/api/src/routes/datasets.ts` — Dataset management endpoints
 
 **Files to Modify**:
+
 1. `.env` — Add S3 environment variables
 2. `.env.example` — Add S3 environment variable documentation
 3. `apps/web/lib/avatar-service.ts` — Update to use backend storage API
@@ -248,20 +279,26 @@ OBJECT_STORAGE_REGION=
 ## TASK 4 — SECURITY
 
 ### Database Security
+
 ✅ **SECURE**
+
 - DATABASE_URL in .env file (not in code)
 - No hardcoded credentials found
 - SQL queries parameterized
 - .env should be in .gitignore (verify)
 
 ### Object Storage Security
+
 ⚠️ **CANNOT VERIFY** (no implementation exists)
+
 - No storage credentials in code ✅
 - Cannot verify credential management (no implementation)
 - Cannot verify public/private bucket configuration (no access)
 
 ### Sensitive Value Handling
+
 ✅ **FOLLOWING BEST PRACTICES**
+
 - No secrets in code ✅
 - Environment variables used for configuration ✅
 - This report does not expose secret values ✅
@@ -273,6 +310,7 @@ OBJECT_STORAGE_REGION=
 ### A. Neon PostgreSQL Testing
 
 **Test 1: Database Connection**
+
 ```bash
 # Set DATABASE_URL in .env
 # Run database connection test
@@ -280,6 +318,7 @@ pnpm --filter @nexusai/database-core test
 ```
 
 **Test 2: Harmless Read-Only Query**
+
 ```sql
 -- Verify nexus schema exists
 SELECT schema_name FROM information_schema.schemata WHERE schema_name = 'nexus';
@@ -289,6 +328,7 @@ SELECT table_name FROM information_schema.tables WHERE table_schema = 'nexus';
 ```
 
 **Test 3: Verify Existing Data Integrity**
+
 ```sql
 -- Check accounts exist
 SELECT COUNT(*) FROM nexus.accounts;
@@ -304,6 +344,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 **Prerequisites**: S3 client must be implemented first
 
 **Test 1: Access Verification**
+
 ```typescript
 // Verify connection to S3 endpoint
 // Verify bucket exists
@@ -311,6 +352,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 ```
 
 **Test 2: List Test**
+
 ```typescript
 // List objects in upload bucket
 // Verify access permissions
@@ -318,6 +360,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 ```
 
 **Test 3: Controlled Test Upload**
+
 ```typescript
 // Create unique test object key: `nexusai-test-verification-[timestamp].txt`
 // Upload small test file (< 1KB)
@@ -326,6 +369,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 ```
 
 **Test 4: Object Retrieval**
+
 ```typescript
 // Download the test object
 // Verify content matches
@@ -333,6 +377,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 ```
 
 **Test 5: Cleanup**
+
 ```typescript
 // Delete ONLY the test object created in Test 3
 // Verify deletion succeeded
@@ -340,6 +385,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 ```
 
 **Test 6: Unauthorized Access Rejection**
+
 ```typescript
 // Attempt upload without authentication
 // Verify request is rejected
@@ -348,6 +394,7 @@ SELECT COUNT(*) FROM nexus.conversations;
 ```
 
 **Implementation Required Before Testing**:
+
 - S3 client implementation
 - Storage provider abstraction
 - Environment variable configuration
@@ -358,20 +405,24 @@ SELECT COUNT(*) FROM nexus.conversations;
 ## TASK 6 — SUPABASE
 
 ### Supabase Is NOT the Target Infrastructure
+
 ✅ ACKNOWLEDGED — Supabase is not the target
 
 ### Remaining Supabase References
 
 **Classification**:
+
 1. **Active Runtime Dependencies**: NONE
 2. **Legacy/Unused Code**: 1 error message in auth.ts
 3. **Configuration Only**: Provider enum in config.ts
 4. **Documentation Only**: Comments in avatar-service.ts
 
 ### Recommended Action
+
 **DO NOT REMOVE** — These references are harmless and provide backward compatibility documentation
 
 **Future Cleanup** (optional, not required):
+
 - Update error message in auth.ts to be provider-agnostic
 - Update comment in avatar-service.ts after object storage integration
 - Keep provider enum for backward compatibility
@@ -381,14 +432,18 @@ SELECT COUNT(*) FROM nexus.conversations;
 ## FINAL REPORT
 
 ### Database Configuration Status
+
 **VERIFIED AND WORKING**
+
 - DATABASE_URL environment variable: PRESENT ✅
 - Configuration infrastructure: IMPLEMENTED ✅
 - Schema compatibility: VERIFIED ✅
 - No conflicts detected ✅
 
 ### Object Storage Configuration Status
+
 **NOT IMPLEMENTED** ❌
+
 - S3 client code: NOT FOUND
 - AWS SDK dependencies: NOT INSTALLED
 - Storage provider abstraction: NOT IMPLEMENTED
@@ -396,7 +451,9 @@ SELECT COUNT(*) FROM nexus.conversations;
 - Connection configuration: MISSING
 
 ### Existing "upload" Bucket Status
+
 **CANNOT VERIFY** ❌
+
 - No evidence in repository
 - No object storage integration
 - Requires owner clarification
@@ -404,12 +461,14 @@ SELECT COUNT(*) FROM nexus.conversations;
 ### Exact Required Environment Variable NAMES
 
 **For Database**:
+
 - `DATABASE_URL` — PostgreSQL connection string
 - `DATABASE_PROVIDER` — Provider type (default: postgresql)
 - `DATABASE_POOL_SIZE` — Connection pool size (default: 20)
 
 **For Object Storage** (NEON S3 CLIENT):
 Based on Neon S3 Client documentation, use these exact names:
+
 - `AWS_ACCESS_KEY_ID` — S3 access key ID
 - `AWS_SECRET_ACCESS_KEY` — S3 secret access key
 - `AWS_ENDPOINT_URL_S3` — S3 endpoint URL
@@ -417,6 +476,7 @@ Based on Neon S3 Client documentation, use these exact names:
 - `AWS_BUCKET` — Bucket name (should be "upload")
 
 **Alternative .env Convention** (if preferred):
+
 - `OBJECT_STORAGE_ACCESS_KEY_ID`
 - `OBJECT_STORAGE_SECRET_ACCESS_KEY`
 - `OBJECT_STORAGE_ENDPOINT`
@@ -424,20 +484,25 @@ Based on Neon S3 Client documentation, use these exact names:
 - `OBJECT_STORAGE_BUCKET`
 
 ### Repository Integration Status
+
 **DATABASE**: READY ✅
+
 - Configuration exists
 - DATABASE_URL present
 - Compatible with Neon
 - No implementation needed
 
 **OBJECT STORAGE**: NOT READY ❌
+
 - No S3 client implementation
 - No storage service
 - No API endpoints
 - Requires full implementation
 
 ### Remaining Supabase References
+
 **HARMLESS** — No removal required
+
 - Comments and enum for backward compatibility
 - One legacy error message
 - No active dependencies
@@ -445,6 +510,7 @@ Based on Neon S3 Client documentation, use these exact names:
 ### Files That Would Need Changes
 
 **For Object Storage Integration**:
+
 1. `.env` — Add S3 credentials
 2. `.env.example` — Document S3 variables
 3. `packages/storage-core/` — NEW: Create storage package
@@ -454,16 +520,19 @@ Based on Neon S3 Client documentation, use these exact names:
 7. `packages/database-core/migrations/` — Add dataset registry tables
 
 ### Safe Testing Results
+
 **NOT EXECUTED** — Cannot test without object storage implementation
 
 ### Blockers
 
 **BLOCKER 1: OBJECT STORAGE INTEGRATION MISSING**
+
 - No S3 client code exists
 - No storage service exists
 - Full implementation required before testing
 
 **BLOCKER 2: S3 CREDENTIALS REQUIRED**
+
 - AWS_ACCESS_KEY_ID not provided
 - AWS_SECRET_ACCESS_KEY not provided
 - AWS_ENDPOINT_URL_S3 not provided
@@ -471,6 +540,7 @@ Based on Neon S3 Client documentation, use these exact names:
 - AWS_BUCKET name not confirmed
 
 **BLOCKER 3: BUCKET DISCREPANCY**
+
 - Task description claims "upload" bucket exists
 - Repository has no evidence of this bucket
 - Owner clarification required
@@ -478,12 +548,14 @@ Based on Neon S3 Client documentation, use these exact names:
 ### Exact Next Steps
 
 **STEP 1: Owner Must Provide**
+
 1. Confirm Neon Object Storage is configured in Neon console
 2. Confirm bucket name is "upload"
 3. Provide exact environment variable names from Neon S3 Client configuration
 4. Provide S3 credentials (access key ID, secret access key, endpoint, region)
 
 **STEP 2: Implement Object Storage Integration**
+
 1. Install AWS SDK for JavaScript v3
 2. Create storage provider abstraction layer
 3. Implement S3-compatible adapter for Neon
@@ -492,6 +564,7 @@ Based on Neon S3 Client documentation, use these exact names:
 6. Update .env and .env.example with S3 variables
 
 **STEP 3: Testing**
+
 1. Add S3 credentials to .env
 2. Run database connection tests
 3. Run object storage connection tests
@@ -499,6 +572,7 @@ Based on Neon S3 Client documentation, use these exact names:
 5. Verify retrieval and cleanup
 
 **STEP 4: Implementation Verification**
+
 1. Verify existing database functionality preserved
 2. Verify user data intact
 3. Verify authentication working
@@ -511,6 +585,7 @@ Based on Neon S3 Client documentation, use these exact names:
 **BLOCKED — OBJECT STORAGE INTEGRATION MISSING**
 
 **Summary**:
+
 - Database infrastructure: READY ✅
 - Object storage infrastructure: NOT IMPLEMENTED ❌
 - S3 client code: NOT FOUND ❌
@@ -518,16 +593,19 @@ Based on Neon S3 Client documentation, use these exact names:
 - S3 credentials: NOT PROVIDED ❌
 
 **Cannot Proceed Until**:
+
 1. Owner confirms Neon Object Storage configuration details
 2. Owner provides S3 credentials from Neon console
 3. Object storage integration is implemented
 
 **Can Proceed With**:
+
 - Database connection testing (once DATABASE_URL is verified to be correct)
 - Schema verification (read-only queries)
 - Object storage implementation design
 
 **Cannot Proceed With**:
+
 - Object storage connection (no implementation)
 - Object storage testing (no implementation)
 - Dataset storage integration (no storage layer)

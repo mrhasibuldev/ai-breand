@@ -41,7 +41,9 @@ export default function LogoutConfirmDialog({
         {/* Content */}
         <div className="logout-confirm-content">
           <p>Are you sure you want to log out?</p>
-          <p className="logout-confirm-subtext">You will need to sign in again to access your account.</p>
+          <p className="logout-confirm-subtext">
+            You will need to sign in again to access your account.
+          </p>
         </div>
 
         {/* Footer */}

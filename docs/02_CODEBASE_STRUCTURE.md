@@ -8,32 +8,32 @@ C:\Users\Nusaiba\Desktop\Ai Breand\
 
 ### Root Configuration Files
 
-| File | Purpose |
-|------|---------|
-| `package.json` | Root package.json with pnpm workspace configuration |
-| `pnpm-workspace.yaml` | Workspace configuration (apps/*, packages/*) |
-| `tsconfig.json` | Root TypeScript configuration |
-| `tsconfig.base.json` | Base TypeScript configuration for all packages |
-| `.env.example` | Environment variable template (names only) |
-| `.gitignore` | Git ignore patterns |
-| `.prettierrc.json` | Prettier formatting configuration |
-| `eslint.config.mjs` | ESLint configuration |
-| `.editorconfig` | Editor configuration |
-| `.vscode/settings.json` | VSCode settings |
-| `.vscode/extensions.json` | VSCode recommended extensions |
-| `.github/workflows/ci.yml` | GitHub Actions CI workflow |
+| File                       | Purpose                                             |
+| -------------------------- | --------------------------------------------------- |
+| `package.json`             | Root package.json with pnpm workspace configuration |
+| `pnpm-workspace.yaml`      | Workspace configuration (apps/_, packages/_)        |
+| `tsconfig.json`            | Root TypeScript configuration                       |
+| `tsconfig.base.json`       | Base TypeScript configuration for all packages      |
+| `.env.example`             | Environment variable template (names only)          |
+| `.gitignore`               | Git ignore patterns                                 |
+| `.prettierrc.json`         | Prettier formatting configuration                   |
+| `eslint.config.mjs`        | ESLint configuration                                |
+| `.editorconfig`            | Editor configuration                                |
+| `.vscode/settings.json`    | VSCode settings                                     |
+| `.vscode/extensions.json`  | VSCode recommended extensions                       |
+| `.github/workflows/ci.yml` | GitHub Actions CI workflow                          |
 
 ### Root Scripts (package.json)
 
-| Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start all apps in parallel (web, api, worker) |
-| `pnpm build` | Build all packages and apps |
-| `pnpm typecheck` | Type check all packages and apps |
-| `pnpm lint` | Run ESLint on entire codebase |
-| `pnpm format` | Format code with Prettier |
-| `pnpm test` | Run Vitest tests |
-| `pnpm check` | Run format:check, lint, typecheck, test, build |
+| Script           | Description                                    |
+| ---------------- | ---------------------------------------------- |
+| `pnpm dev`       | Start all apps in parallel (web, api, worker)  |
+| `pnpm build`     | Build all packages and apps                    |
+| `pnpm typecheck` | Type check all packages and apps               |
+| `pnpm lint`      | Run ESLint on entire codebase                  |
+| `pnpm format`    | Format code with Prettier                      |
+| `pnpm test`      | Run Vitest tests                               |
+| `pnpm check`     | Run format:check, lint, typecheck, test, build |
 
 ## Apps Directory
 
@@ -66,6 +66,7 @@ apps/api/
 #### Key Files
 
 **src/server.ts**
+
 - Entry point for the API server
 - Loads environment variables from .env
 - Builds Fastify app
@@ -73,6 +74,7 @@ apps/api/
 - Handles graceful shutdown (SIGINT, SIGTERM)
 
 **src/app.ts**
+
 - Main Fastify application builder
 - Registers CORS and cookie plugins
 - Sets up authentication middleware
@@ -83,6 +85,7 @@ apps/api/
 - When DATABASE_URL is not set: uses in-memory DevAuthService
 
 **src/routes/auth.ts**
+
 - POST /api/v1/auth/register - User registration
 - POST /api/v1/auth/login - User login
 - POST /api/v1/auth/logout - User logout
@@ -91,12 +94,14 @@ apps/api/
 - HTTP-only cookie session management
 
 **src/routes/profile.ts**
+
 - GET /api/v1/profile - Get user profile
 - POST /api/v1/profile - Create profile
 - PUT /api/v1/profile - Update profile
 - Uses ProfileRepository from @nexusai/repositories
 
 **src/routes/conversations.ts**
+
 - GET /api/v1/conversations - List conversations
 - POST /api/v1/conversations - Create conversation
 - GET /api/v1/conversations/:id - Get conversation with messages
@@ -105,12 +110,14 @@ apps/api/
 - Uses ConversationRepository and MessageRepository
 
 **src/routes/ai.ts**
+
 - POST /api/v1/ai/chat - Proxy to AI service
 - GET /api/v1/ai/health - AI service health check
 - Forwards requests to http://127.0.0.1:8000
 - 10-second timeout on AI requests
 
 **src/middleware/auth.ts**
+
 - authMiddleware - Requires valid session
 - optionalAuthMiddleware - Optional session
 - Validates HTTP-only nexus_session cookie
@@ -159,6 +166,7 @@ apps/web/
 #### Key Files
 
 **app/page.tsx**
+
 - Main application entry point
 - Combines Sidebar and MainContent
 - Manages navigation state
@@ -167,17 +175,20 @@ apps/web/
 - Guest mode support
 
 **app/layout.tsx**
+
 - Root layout component
 - Sets up HTML structure
 - Includes global styles
 
 **app/globals.css**
+
 - Global CSS styles
 - CSS variables for theming
 - Responsive design
 - Mobile-specific styles
 
 **app/components/AuthContext.tsx**
+
 - Authentication context provider
 - Manages user authentication state
 - Session refresh on visibility change
@@ -185,12 +196,14 @@ apps/web/
 - Guest mode support
 
 **app/components/AuthModal.tsx**
+
 - Login/registration modal
 - Email/password form
 - Validation (8 character minimum password)
 - Error handling
 
 **app/components/ChatInterface.tsx**
+
 - Chat UI component
 - Message display
 - Input field
@@ -201,6 +214,7 @@ apps/web/
 - Error handling (Bangla error messages)
 
 **app/components/Sidebar.tsx**
+
 - Sidebar navigation
 - Profile display
 - Navigation items (Home, History, Settings)
@@ -208,6 +222,7 @@ apps/web/
 - Logout button
 
 **app/components/MainContent.tsx**
+
 - Main content area
 - Routes based on activeNav
 - Home page with chat
@@ -215,6 +230,7 @@ apps/web/
 - Profile edit modal
 
 **app/components/useConversationManager.ts**
+
 - Custom hook for conversation management
 - Loads conversations from backend
 - Creates new conversations
@@ -222,12 +238,14 @@ apps/web/
 - Manages active conversation state
 
 **lib/api-client.ts**
+
 - HTTP client for API calls
 - GET, POST, PUT, DELETE methods
 - Error handling
 - Account ID header support
 
 **lib/avatar-service.ts**
+
 - Avatar upload service
 - localStorage implementation (dev only)
 - File validation (5MB max, JPEG/PNG/WebP/GIF)
@@ -235,14 +253,17 @@ apps/web/
 - Data URL format (base64)
 
 **lib/backend-auth.ts**
+
 - Authentication API calls
 - register(), login(), logout(), getSession()
 
 **lib/backend-conversation.ts**
+
 - Conversation API calls
 - listConversations(), createConversation(), addMessage()
 
 **lib/backend-profile.ts**
+
 - Profile API calls
 - getProfile(), createProfile(), updateProfile()
 
@@ -299,18 +320,21 @@ packages/database-core/
 #### Key Files
 
 **src/config.ts**
+
 - Reads DATABASE_URL from environment
 - Supports 'supabase' and 'postgresql' providers
 - Pool size configuration
 - Connection string validation
 
 **src/postgres-client.ts**
+
 - PostgreSQL client implementation
 - Query execution
 - Connection management
 - Error handling
 
 **src/migration-runner.ts**
+
 - Migration execution system
 - Tracks applied migrations
 - Idempotent migration application
@@ -333,6 +357,7 @@ packages/repositories/
 #### Key Files
 
 **profile-repository.ts**
+
 - findByAccountId()
 - create()
 - update()
@@ -340,6 +365,7 @@ packages/repositories/
 - Soft delete support
 
 **conversation-repository.ts**
+
 - findById()
 - listByAccountId()
 - create()
@@ -348,6 +374,7 @@ packages/repositories/
 - delete()
 
 **message-repository.ts**
+
 - findById()
 - listByConversationId()
 - create()
@@ -523,18 +550,21 @@ tests/
 ## Import Patterns
 
 ### Relative Imports
+
 ```typescript
 import { something } from './local-file';
 import { something } from '../parent-folder/file';
 ```
 
 ### Package Imports
+
 ```typescript
 import { DatabaseClient } from '@nexusai/database-core';
 import { ProfileRepository } from '@nexusai/repositories';
 ```
 
 ### Next.js Imports
+
 ```typescript
 import { useState, useEffect } from 'react';
 import { useAuth } from './components/AuthContext';
@@ -558,6 +588,7 @@ Environment variables are defined in `.env` (not committed) and documented in `.
 ## Summary
 
 The NexusAI codebase is organized as a monorepo with:
+
 - 3 applications (api, web, worker)
 - ~15 shared packages
 - Clear separation between frontend, backend, and shared logic
@@ -566,6 +597,7 @@ The NexusAI codebase is organized as a monorepo with:
 - Comprehensive documentation
 
 For more details, see:
+
 - [03_SYSTEM_ARCHITECTURE.md](./03_SYSTEM_ARCHITECTURE.md) - Architecture diagrams
 - [05_BACKEND_API_REFERENCE.md](./05_BACKEND_API_REFERENCE.md) - API endpoints
 - [06_DATABASE_GUIDE.md](./06_DATABASE_GUIDE.md) - Database schema

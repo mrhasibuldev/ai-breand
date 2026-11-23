@@ -12,6 +12,7 @@
 **Investigation Scope**: Complete forensic audit of the NexusAI AI Brain, including model architecture, tokenizer, datasets, training pipeline, checkpoints, inference engine, and API integration.
 
 **Key Findings**:
+
 - **Model Status**: VERIFIED - Model loads successfully (2,468,928 parameters)
 - **Architecture**: VERIFIED - PyTorch TransformerEncoder (2 layers, 128 d_model, 2 heads, 512 FFN)
 - **Tokenizer**: VERIFIED - SentencePiece BPE 8K (excellent Bengali/English support)
@@ -21,6 +22,7 @@
 - **Root Cause**: VERIFIED - Insufficient training (3 epochs, small model 2.4M params, high math content in data)
 
 **Critical Issues**:
+
 1. Model too small (2.4M parameters) for meaningful language generation
 2. Training insufficient (only 3 epochs, validation loss still high at 6.009)
 3. Dataset small (1,449 samples) with 28.6% math content
@@ -44,6 +46,7 @@
 **File Path**: `packages/ai-core/neural/medium_transformer.py`
 
 **Source Defaults** (not used at runtime):
+
 - d_model: 256
 - n_layers: 6
 - n_heads: 8
@@ -51,6 +54,7 @@
 - max_len: 512
 
 **Runtime Configuration** (from checkpoint):
+
 - d_model: 128
 - n_layers: 2
 - n_heads: 2
@@ -64,6 +68,7 @@
 **VERIFIED**: 2,468,928 parameters
 
 **Breakdown**:
+
 - token_embedding.embedding.weight: 1,024,000
 - positional_encoding.pe: 16,384
 - transformer_blocks.0.self_attention (Q, K, V, O): 65,536
@@ -82,6 +87,7 @@
 **File Path**: `packages/ai-core/neural/small_transformer.py` (lines 14-56)
 
 **Architecture**:
+
 - Self-attention mechanism
 - Feed-forward network
 - Layer normalization (pre-norm style)
@@ -129,6 +135,7 @@
 **VERIFIED**: Standard multi-head self-attention
 
 **Components**:
+
 - Query, Key, Value projections
 - Scaled dot-product attention
 - Output projection
@@ -169,6 +176,7 @@
 **File Path**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
 
 **Config Keys**:
+
 - vocab_size: 8000
 - d_model: 128
 - n_layers: 2
@@ -190,6 +198,7 @@
 **File Path**: `packages/ai-core/ml-service/main.py` (lines 244-458)
 
 **Process**:
+
 1. Load checkpoint from file
 2. Extract config from checkpoint
 3. Instantiate MediumTransformer with checkpoint config
@@ -201,6 +210,7 @@
 **VERIFIED**: One production checkpoint
 
 **Checkpoints Available**:
+
 - final_model.pt (primary, 29.5 MB)
 - best_model.pt (backup, 29.5 MB)
 - checkpoint_epoch_1.pt through checkpoint_epoch_5.pt (older, 57.9 MB each)
@@ -216,6 +226,7 @@
 **VERIFIED**: 2,468,928 parameters
 
 **Calculation**:
+
 - Embedding: 1,024,000 (8000 vocab × 128 d_model)
 - Positional: 16,384 (128 max_len × 128 d_model)
 - Attention (2 layers × 2 heads): 131,072
@@ -228,6 +239,7 @@
 ### C.2 Parameter Efficiency
 
 **Analysis**: 2.4M parameters is very small for a language model
+
 - GPT-2 Small: 117M parameters
 - GPT-2 Medium: 345M parameters
 - Modern LLMs: 7B+ parameters
@@ -237,6 +249,7 @@
 ### C.3 Memory Footprint
 
 **Estimated**: ~10 MB in memory (float32)
+
 - 2,468,928 params × 4 bytes = 9.9 MB
 
 **Impact**: Low memory footprint, suitable for CPU inference
@@ -274,6 +287,7 @@
 **File Path**: `packages/ai-core/ml-service/main.py` (lines 346-364)
 
 **Special Token IDs**:
+
 - pad_id: 0
 - unk_id: 1
 - bos_id: 2 (Beginning of Sequence)
@@ -293,6 +307,7 @@
 **File Path**: `packages/ai-core/ml-service/main.py` (lines 354-358)
 
 **Process**:
+
 1. Call SentencePiece.encode()
 2. Prepend BOS token (2)
 3. Append EOS token (3)
@@ -304,6 +319,7 @@
 **File Path**: `packages/ai-core/ml-service/main.py` (lines 360-364)
 
 **Process**:
+
 1. Filter special tokens (0, 1, 2, 3)
 2. Call SentencePiece.decode()
 
@@ -331,6 +347,7 @@
 **VERIFIED**: Tokenizer is NOT the cause of gibberish
 
 **Evidence**:
+
 - Tokenizer round-trips work correctly (verified in previous audits)
 - Bengali and English encode/decode without unknown tokens
 - Gibberish originates from model training, not tokenization
@@ -344,11 +361,13 @@
 **VERIFIED**: Multiple dataset files exist
 
 **Primary Dataset**:
+
 - `packages/ai-core/data/experimental/phase10/datasets/train.json` (1,449 samples)
 - `packages/ai-core/data/experimental/phase10/datasets/val.json` (validation split)
 - `packages/ai-core/data/experimental/phase10/datasets/test.json` (test split)
 
 **Other Datasets**:
+
 - `packages/ai-core/data/train_v2.json`
 - `packages/ai-core/data/train_final.json`
 - `packages/ai-core/data/public_datasets/v1.0/train.json`
@@ -385,6 +404,7 @@
 **VERIFIED**: JSON format with pre-tokenized data
 
 **Format**:
+
 ```json
 {
   "text": "তুমি কীভাবে বিশ্রাম নাও? আমি গান শুনে এবং বই পড়ে বিশ্রাম নেই। তুমি?",
@@ -566,6 +586,7 @@
 **VERIFIED**: 3 epochs completed
 
 **Results**:
+
 - Epoch 1: train_loss=7.79, val_loss=7.35
 - Epoch 2: train_loss=6.85, val_loss=6.69
 - Epoch 3: train_loss=6.04, val_loss=6.01
@@ -587,6 +608,7 @@
 **VERIFIED**: Multiple checkpoints exist
 
 **Paths**:
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` (primary)
 - `packages/ai-core/models/checkpoints_medium/best_model.pt` (backup)
 - `packages/ai-core/models/checkpoints_medium/checkpoint_epoch_1.pt` through `checkpoint_epoch_5.pt` (older)
@@ -594,6 +616,7 @@
 ### G.2 File Sizes
 
 **VERIFIED**:
+
 - final_model.pt: 29.5 MB
 - best_model.pt: 29.5 MB
 - checkpoint_epoch_1-5.pt: 57.9 MB each (larger due to optimizer state)
@@ -657,6 +680,7 @@
 **File Path**: `packages/ai-core/ml-service/main.py` (lines 623-629)
 
 **Process**:
+
 1. Read request body as bytes
 2. Remove UTF-8 BOM if present
 3. Decode as UTF-8 with error replacement
@@ -777,6 +801,7 @@
 **VERIFIED**: Insufficient training, not inference bug
 
 **Evidence**:
+
 - Inference pipeline is technically correct
 - Model parameters are loaded correctly
 - Tokenizer works correctly
@@ -787,6 +812,7 @@
 **VERIFIED**: Inference test performed via API
 
 **Test**:
+
 - Input: "hello"
 - Output: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 - Source: DETERMINISTIC_HANDLER (not neural model)
@@ -886,6 +912,7 @@
 **File Path**: `packages/ai-core/ml-service/main.py`
 
 **Endpoints**:
+
 - /health (health check)
 - /model/status (model status)
 - /inference (inference endpoint)
@@ -1072,6 +1099,7 @@
 ### M.1 Critical Issues
 
 **1. Model Too Small (CRITICAL)**
+
 - **Problem**: 2.4M parameters insufficient for meaningful language generation
 - **Evidence**: Parameter count (2,468,928), gibberish output
 - **File Path**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
@@ -1081,6 +1109,7 @@
 - **Dependencies**: Dataset expansion, training infrastructure
 
 **2. Training Insufficient (CRITICAL)**
+
 - **Problem**: Only 3 epochs, validation loss still high (6.01)
 - **Evidence**: Training log shows 3 epochs, high validation loss
 - **File Path**: `packages/ai-core/data/experimental/phase10/logs/training_log.json`
@@ -1090,6 +1119,7 @@
 - **Dependencies**: Learning rate scheduling, validation monitoring
 
 **3. Dataset Too Small (CRITICAL)**
+
 - **Problem**: 1,449 samples insufficient for training
 - **Evidence**: Dataset count analysis
 - **File Path**: `packages/ai-core/data/experimental/phase10/datasets/train.json`
@@ -1101,6 +1131,7 @@
 ### M.2 High Issues
 
 **4. High Math Content (HIGH)**
+
 - **Problem**: 28.6% math content (arithmetic symbols)
 - **Evidence**: Dataset analysis shows 415 math samples
 - **File Path**: `packages/ai-core/data/experimental/phase10/datasets/train.json`
@@ -1110,6 +1141,7 @@
 - **Dependencies**: Data cleaning, retraining
 
 **5. No Learning Rate Scheduling (HIGH)**
+
 - **Problem**: Fixed learning rate (0.0003)
 - **Evidence**: Training config shows no scheduler
 - **File Path**: `packages/ai-core/data/train_phase10.py`
@@ -1119,6 +1151,7 @@
 - **Dependencies**: Training pipeline update
 
 **6. No Early Stopping (HIGH)**
+
 - **Problem**: No early stopping mechanism
 - **Evidence**: Training script has no early stopping
 - **File Path**: `packages/ai-core/data/train_phase10.py`
@@ -1130,6 +1163,7 @@
 ### M.3 Medium Issues
 
 **7. Greedy Decoding (MEDIUM)**
+
 - **Problem**: Greedy decoding (no sampling)
 - **Evidence**: Inference uses argmax by default
 - **File Path**: `packages/ai-core/ml-service/main.py` (lines 418-421)
@@ -1139,6 +1173,7 @@
 - **Dependencies**: Inference configuration update
 
 **8. Repetition Penalty Disabled (MEDIUM)**
+
 - **Problem**: Repetition penalty disabled (1.0)
 - **Evidence**: Default repetition_penalty=1.0
 - **File Path**: `packages/ai-core/ml-service/main.py`
@@ -1150,6 +1185,7 @@
 ### M.4 Low Issues
 
 **9. Model Naming Inconsistency (LOW)**
+
 - **Problem**: Class named "MediumTransformer" but instantiated with SMALL config
 - **Evidence**: Source defaults (256 d_model, 6 layers) vs runtime (128 d_model, 2 layers)
 - **File Path**: `packages/ai-core/neural/medium_transformer.py`
@@ -1159,6 +1195,7 @@
 - **Dependencies**: None (cosmetic)
 
 **10. No Perplexity Calculation (LOW)**
+
 - **Problem**: Perplexity not computed
 - **Evidence**: Training logs show only loss, not perplexity
 - **File Path**: `packages/ai-core/data/experimental/phase10/logs/training_log.json`
@@ -1249,24 +1286,28 @@
 ## P. PRIORITY-WISE DEVELOPMENT ROADMAP
 
 ### P.1 Phase 0: Stabilization (1-2 days)
+
 - Verify Git state
 - Verify application working
 - Create backup
 - Document baseline
 
 ### P.2 Phase 1: Independent AI Foundation (1-2 weeks)
+
 - Implement NEXUSAI-MEDIUM architecture
 - Clean and expand dataset (10,000+ samples)
 - Build evaluation suite
 - Prepare training pipeline
 
 ### P.3 Phase 2: First Functional AI Brain (2-4 weeks)
+
 - Train NEXUSAI-MEDIUM model
 - Evaluate quality
 - Integrate into ML service
 - Deploy to staging
 
 ### P.4 Phase 3: Enhancement (2-3 weeks)
+
 - Add learning rate scheduling
 - Add early stopping
 - Improve inference (sampling, repetition penalty)
@@ -1324,18 +1365,22 @@
 ## T. QUESTIONS REQUIRING OWNER APPROVAL
 
 ### T.1 Model Size Strategy
+
 - Should we train NEXUSAI-MEDIUM (9-10M params) or larger?
 - What is the target parameter count?
 
 ### T.2 Training Infrastructure
+
 - Should we use local CPU training (40-60 hours) or cloud GPU (10-20 hours)?
 - What is the budget for cloud GPU?
 
 ### T.3 Dataset Strategy
+
 - Should we remove math content or perform controlled experiment?
 - What is the target dataset size (10,000+ or more)?
 
 ### T.4 Evaluation Criteria
+
 - What are the target metrics (perplexity, human score)?
 - What is the minimum acceptable quality threshold?
 
@@ -1344,6 +1389,7 @@
 ## U. COMPLETE INSPECTED FILE INVENTORY
 
 ### U.1 Model Architecture
+
 - `packages/ai-core/neural/small_transformer.py` (VERIFIED)
 - `packages/ai-core/neural/medium_transformer.py` (VERIFIED)
 - `packages/ai-core/neural/embedding.py` (VERIFIED)
@@ -1351,10 +1397,12 @@
 - `packages/ai-core/neural/ffn.py` (VERIFIED)
 
 ### U.2 Tokenizer
+
 - `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model` (VERIFIED)
 - `packages/ai-core/tokenizer/tokenizer.py` (VERIFIED)
 
 ### U.3 Dataset
+
 - `packages/ai-core/data/experimental/phase10/datasets/train.json` (VERIFIED)
 - `packages/ai-core/data/experimental/phase10/datasets/val.json` (VERIFIED)
 - `packages/ai-core/data/experimental/phase10/datasets/test.json` (VERIFIED)
@@ -1362,11 +1410,13 @@
 - `packages/ai-core/data/train_final.json` (VERIFIED)
 
 ### U.4 Training
+
 - `packages/ai-core/data/train_phase10.py` (VERIFIED)
 - `packages/ai-core/data/experimental/phase10/logs/training_log.json` (VERIFIED)
 - `packages/ai-core/training/pipeline.py` (VERIFIED)
 
 ### U.5 Checkpoints
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` (VERIFIED)
 - `packages/ai-core/models/checkpoints_medium/best_model.pt` (VERIFIED)
 - `packages/ai-core/models/checkpoints_medium/checkpoint_epoch_1.pt` (VERIFIED)
@@ -1376,18 +1426,22 @@
 - `packages/ai-core/models/checkpoints_medium/checkpoint_epoch_5.pt` (VERIFIED)
 
 ### U.6 Inference
+
 - `packages/ai-core/ml-service/main.py` (VERIFIED)
 - `packages/ai-core/inference/generator.py` (VERIFIED)
 
 ### U.7 API Integration
+
 - `apps/api/src/intelligence-engine.ts` (VERIFIED)
 - `apps/web/app/components/ChatInterface.tsx` (VERIFIED)
 
 ### U.8 Configuration
+
 - `.env` (VERIFIED)
 - `package.json` (VERIFIED)
 
 ### U.9 Documentation
+
 - `docs/audit/NEXUSAI_AI_BRAIN_FUNCTIONALITY_INVESTIGATION_REPORT.md` (VERIFIED)
 - `docs/audit/NEXUSAI_AI_BRAIN_DEEP_DIAGNOSTIC_AND_RETRAINING_READINESS.md` (VERIFIED)
 - `docs/audit/NEXUSAI_DATASET_AND_TOKENIZER_AUDIT.md` (VERIFIED)
@@ -1395,6 +1449,7 @@
 - `docs/audit/NEXUSAI_MODEL_TRAINING_READINESS.md` (VERIFIED)
 
 ### U.10 Files Not Inspected
+
 - `packages/ai-core/data/.venv/` (skipped - Python virtual environment, not relevant)
 - `packages/ai-core/data/collected/` (partially inspected - large dataset collection)
 - `packages/ai-core/data/experimental/phase7/` (not inspected - older experimental phase)
@@ -1423,6 +1478,7 @@ The NexusAI AI Brain infrastructure is technically correct and functional. All c
 ### V.3 Root Cause of Poor Quality
 
 The poor quality (gibberish generation) is caused by:
+
 1. Model too small (2.4M parameters)
 2. Training insufficient (3 epochs, validation loss 6.01)
 3. Dataset too small (1,449 samples)

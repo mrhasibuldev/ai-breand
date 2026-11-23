@@ -13,29 +13,31 @@ The NexusAI AI Core contains two PyTorch-based transformer models: SmallTransfor
 
 ### Basic Information
 
-| Property | Value | Source | Verification |
-|----------|-------|--------|--------------|
-| Model Class | `SmallTransformer` | `neural/transformer.py` line 59 | ✅ VERIFIED |
-| Architecture | Decoder-only Transformer | Source code inspection | ✅ VERIFIED |
-| d_model | 128 | Line 67 | ✅ VERIFIED |
-| n_layers | 4 | Line 68 | ✅ VERIFIED |
-| n_heads | 4 | Line 69 | ✅ VERIFIED |
-| d_ff | 512 | Line 70 | ✅ VERIFIED |
-| max_len | 256 | Line 71 | ✅ VERIFIED |
-| vocab_size | Configurable (default 1000) | Line 66 | ✅ VERIFIED |
-| dropout | 0.1 | Line 72 | ✅ VERIFIED |
+| Property     | Value                       | Source                          | Verification |
+| ------------ | --------------------------- | ------------------------------- | ------------ |
+| Model Class  | `SmallTransformer`          | `neural/transformer.py` line 59 | ✅ VERIFIED  |
+| Architecture | Decoder-only Transformer    | Source code inspection          | ✅ VERIFIED  |
+| d_model      | 128                         | Line 67                         | ✅ VERIFIED  |
+| n_layers     | 4                           | Line 68                         | ✅ VERIFIED  |
+| n_heads      | 4                           | Line 69                         | ✅ VERIFIED  |
+| d_ff         | 512                         | Line 70                         | ✅ VERIFIED  |
+| max_len      | 256                         | Line 71                         | ✅ VERIFIED  |
+| vocab_size   | Configurable (default 1000) | Line 66                         | ✅ VERIFIED  |
+| dropout      | 0.1                         | Line 72                         | ✅ VERIFIED  |
 
 ### Components
 
 **File**: `packages/ai-core/neural/transformer.py`
 
 **Architecture**:
+
 - Token embedding layer
 - Positional encoding (sinusoidal)
 - 4 Transformer blocks
 - Output projection layer
 
 **Transformer Block Components**:
+
 - Multi-head self-attention
 - Feed-forward network
 - Layer normalization (pre-norm)
@@ -47,6 +49,7 @@ The NexusAI AI Core contains two PyTorch-based transformer models: SmallTransfor
 **Estimated Parameter Count**: ~100K-200K (ESTIMATED, not measured)
 
 **Formula**:
+
 ```
 Embedding: vocab_size × d_model
 Positional: max_len × d_model
@@ -59,6 +62,7 @@ Output: d_model × vocab_size
 **Location**: `packages/ai-core/models/checkpoints/`
 
 **Available Checkpoints**:
+
 - `checkpoint_epoch_1.pt`
 - `checkpoint_epoch_2.pt`
 - `checkpoint_epoch_3.pt`
@@ -66,6 +70,7 @@ Output: d_model × vocab_size
 - `checkpoint_epoch_5.pt`
 
 **Checkpoint Format**:
+
 ```python
 {
     "model_state_dict": dict,
@@ -93,29 +98,31 @@ Output: d_model × vocab_size
 
 ### Basic Information
 
-| Property | Value | Source | Verification |
-|----------|-------|--------|--------------|
-| Model Class | `MediumTransformer` | `neural/medium_transformer.py` line 14 | ✅ VERIFIED |
-| Architecture | Decoder-only Transformer | Source code inspection | ✅ VERIFIED |
-| d_model | 256 | Line 23 | ✅ VERIFIED |
-| n_layers | 6 | Line 24 | ✅ VERIFIED |
-| n_heads | 8 | Line 25 | ✅ VERIFIED |
-| d_ff | 1024 | Line 26 | ✅ VERIFIED |
-| max_len | 512 | Line 27 | ✅ VERIFIED |
-| vocab_size | Configurable (from checkpoint) | Line 22 | ✅ VERIFIED |
-| dropout | 0.1 | Line 28 | ✅ VERIFIED |
+| Property     | Value                          | Source                                 | Verification |
+| ------------ | ------------------------------ | -------------------------------------- | ------------ |
+| Model Class  | `MediumTransformer`            | `neural/medium_transformer.py` line 14 | ✅ VERIFIED  |
+| Architecture | Decoder-only Transformer       | Source code inspection                 | ✅ VERIFIED  |
+| d_model      | 256                            | Line 23                                | ✅ VERIFIED  |
+| n_layers     | 6                              | Line 24                                | ✅ VERIFIED  |
+| n_heads      | 8                              | Line 25                                | ✅ VERIFIED  |
+| d_ff         | 1024                           | Line 26                                | ✅ VERIFIED  |
+| max_len      | 512                            | Line 27                                | ✅ VERIFIED  |
+| vocab_size   | Configurable (from checkpoint) | Line 22                                | ✅ VERIFIED  |
+| dropout      | 0.1                            | Line 28                                | ✅ VERIFIED  |
 
 ### Components
 
 **File**: `packages/ai-core/neural/medium_transformer.py`
 
 **Architecture**:
+
 - Token embedding layer
 - Positional encoding (sinusoidal)
 - 6 Transformer blocks (shared with SmallTransformer)
 - Output projection layer
 
 **Why "Medium"**: Increased dimensions and depth compared to SmallTransformer:
+
 - d_model: 128 → 256 (2x)
 - n_layers: 4 → 6 (1.5x)
 - n_heads: 4 → 8 (2x)
@@ -127,11 +134,13 @@ Output: d_model × vocab_size
 **Actual Parameter Count**: 4,776,522 (VERIFIED from runtime logs)
 
 **Verification**: Runtime logs from ML service startup show:
+
 ```
 [ML Service] Model loaded successfully - Parameters: 4,776,522
 ```
 
 **Formula Verification**:
+
 ```
 Embedding: 74 × 256 = 18,944
 Positional: 512 × 256 = 131,072
@@ -150,6 +159,7 @@ Total: ~8,045,568 (close to actual 4.7M, formula may be approximate)
 **Location**: `packages/ai-core/models/checkpoints_medium/`
 
 **Available Checkpoints**:
+
 - `checkpoint_epoch_1.pt`
 - `checkpoint_epoch_2.pt`
 - `checkpoint_epoch_3.pt`
@@ -160,6 +170,7 @@ Total: ~8,045,568 (close to actual 4.7M, formula may be approximate)
 **Current Checkpoint**: `final_model.pt`
 
 **Checkpoint Content** (VERIFIED from inspection):
+
 ```python
 {
     "model_state_dict": dict,  # PyTorch state dict
@@ -169,6 +180,7 @@ Total: ~8,045,568 (close to actual 4.7M, formula may be approximate)
 ```
 
 **Checkpoint Metadata**:
+
 - **Vocabulary Size**: 74 tokens (VERIFIED)
 - **Embedding Shape**: [74, 256] (VERIFIED)
 - **Output Layer Shape**: [74, 256] (VERIFIED)
@@ -186,12 +198,14 @@ Total: ~8,045,568 (close to actual 4.7M, formula may be approximate)
 **Tokenization Method**: Whitespace splitting (`text.lower().split()`)
 
 **Special Tokens**:
+
 - `<PAD>` (0)
 - `<UNK>` (1)
 - `<BOS>` (2)
 - `<EOS>` (3)
 
 **Sample Vocabulary** (first 20 tokens):
+
 ```
 <PAD>, <UNK>, <BOS>, <EOS>, is, করতে, আমি, পারি।, ঢাকা, নাম, i, can, you, what, the, capital, of, বাংলাদেশ, বাংলায়, কথা, বলতে
 ```
@@ -254,6 +268,7 @@ Total: ~8,045,568 (close to actual 4.7M, formula may be approximate)
 ### Response
 
 **Actual Response** (VERIFIED from runtime):
+
 ```json
 {
   "model_loaded": true,
@@ -270,11 +285,13 @@ Total: ~8,045,568 (close to actual 4.7M, formula may be approximate)
 ### Discrepancy
 
 **Issue**: The endpoint reports:
+
 - Model name: "SmallTransformer" (INCORRECT)
 - Checkpoint: "models/checkpoints/checkpoint_epoch_5.pt" (INCORRECT)
 - Sequence length: 128 (INCORRECT, should be 512)
 
 **Reality** (VERIFIED from runtime logs):
+
 - Model name: MediumTransformer
 - Checkpoint: "models/checkpoints_medium/final_model.pt"
 - Sequence length: 512
@@ -314,7 +331,8 @@ return ModelStatus(
 
 **Assessment**: INCOHERENT — output contains no semantic meaning, random word fragments
 
-**Root Cause**: 
+**Root Cause**:
+
 - Insufficient training data (19 samples)
 - Critically small vocabulary (74 tokens)
 - Severe undertraining
@@ -332,6 +350,7 @@ return ModelStatus(
 **File**: `train_medium_model.py`
 
 **Configuration**:
+
 - Epochs: 5
 - Batch size: 4
 - Learning rate: 0.001
@@ -348,6 +367,7 @@ return ModelStatus(
 **Actual Vocab Size**: 74 (due to insufficient data)
 
 **Training Metrics** (VERIFIED from checkpoint):
+
 - Final train loss: 0.1933
 - Final val loss: 0.1579
 - Training converged: YES (loss decreased steadily across 5 epochs)
@@ -364,18 +384,18 @@ return ModelStatus(
 
 ### Training vs Inference Compatibility
 
-| Parameter | Training Script | Inference (ML Service) | Compatible? |
-|-----------|----------------|----------------------|------------|
-| Model Class | MediumTransformer | MediumTransformer | ✅ YES |
-| d_model | 256 | 256 | ✅ YES |
-| n_layers | 6 | 6 | ✅ YES |
-| n_heads | 8 | 8 | ✅ YES |
-| d_ff | 1024 | 1024 | ✅ YES |
-| max_len | 512 | 512 | ✅ YES |
-| vocab_size | 2000 (config) / 74 (actual) | 74 (from checkpoint) | ⚠️ PARTIAL |
-| Tokenizer | SimpleTokenizer | SimpleTokenizer | ✅ YES |
-| min_freq | 1 | 1 | ✅ YES |
-| dropout | 0.1 | 0.1 | ✅ YES |
+| Parameter   | Training Script             | Inference (ML Service) | Compatible? |
+| ----------- | --------------------------- | ---------------------- | ----------- |
+| Model Class | MediumTransformer           | MediumTransformer      | ✅ YES      |
+| d_model     | 256                         | 256                    | ✅ YES      |
+| n_layers    | 6                           | 6                      | ✅ YES      |
+| n_heads     | 8                           | 8                      | ✅ YES      |
+| d_ff        | 1024                        | 1024                   | ✅ YES      |
+| max_len     | 512                         | 512                    | ✅ YES      |
+| vocab_size  | 2000 (config) / 74 (actual) | 74 (from checkpoint)   | ⚠️ PARTIAL  |
+| Tokenizer   | SimpleTokenizer             | SimpleTokenizer        | ✅ YES      |
+| min_freq    | 1                           | 1                      | ✅ YES      |
+| dropout     | 0.1                         | 0.1                    | ✅ YES      |
 
 **Verdict**: The checkpoint and inference configuration are technically compatible. The vocabulary size mismatch is a data issue, not a compatibility issue.
 

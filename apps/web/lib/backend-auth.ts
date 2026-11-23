@@ -28,7 +28,11 @@ export interface SessionResponse {
 /**
  * Fetch with timeout
  */
-async function fetchWithTimeout(url: string, options: RequestInit = {}, timeout = REQUEST_TIMEOUT): Promise<Response> {
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit = {},
+  timeout = REQUEST_TIMEOUT,
+): Promise<Response> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
 
@@ -112,6 +116,9 @@ export async function getSession(): Promise<SessionResponse> {
   const response = await fetchWithTimeout(`${API_BASE}/api/v1/auth/session`, {
     method: 'GET',
     credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+    },
   });
 
   // Only a definitive 401 means "not authenticated". Any other failure

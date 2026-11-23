@@ -22,10 +22,12 @@ Local storage verified. Neon database and Object Storage not tested in this phas
 ### A.2 Dataset Storage Usage
 
 **Raw Datasets**: ~17.17 MB
+
 - GSM8K: 4.69 MB
 - Dolly: 12.48 MB
 
 **Cleaned Datasets**: ~17.16 MB (after duplicate removal)
+
 - GSM8K: 4.69 MB (no change)
 - Dolly: ~12.47 MB (reduced by 232 duplicates)
 
@@ -36,6 +38,7 @@ Local storage verified. Neon database and Object Storage not tested in this phas
 ### A.3 Directory Structure
 
 **Created**:
+
 - `collected/raw/` - Original raw datasets
 - `collected/cleaned/` - Cleaned datasets
 - `collected/approved/` - Approved datasets (empty)
@@ -51,6 +54,7 @@ Local storage verified. Neon database and Object Storage not tested in this phas
 **Status**: ❌ NOT_VERIFIED
 
 **Evidence**:
+
 - Configuration exists in `.env`
 - Schema exists in `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
 - No database writes performed in this phase
@@ -65,6 +69,7 @@ Local storage verified. Neon database and Object Storage not tested in this phas
 **Status**: ❌ NOT_VERIFIED
 
 **Evidence**:
+
 - Configuration exists in `.env`
 - Storage abstraction exists in `packages/storage-core/`
 - No uploads performed in this phase

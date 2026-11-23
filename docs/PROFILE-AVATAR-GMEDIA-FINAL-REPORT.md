@@ -1,4 +1,5 @@
 # NEXUSAI - PROFILE, AVATAR & G-MEDIA IMPLEMENTATION REPORT
+
 **Date:** 2026-10-15
 **Status:** PARTIALLY COMPLETE - CODE IMPLEMENTED, MANUAL SETUP REQUIRED
 
@@ -7,7 +8,9 @@
 ## A. ROOT CAUSES
 
 ### PROFILE
+
 **Why mobile editing fails:**
+
 - ProfileEdit UI works correctly on mobile
 - Save handler fires correctly
 - BUT: `handleProfileSave` only updates React state (line 60-64 in page.tsx)
@@ -16,6 +19,7 @@
 - Changes lost on refresh
 
 **Why desktop editing fails:**
+
 - Same issue as mobile - only React state
 - Same code path
 - No persistence to Supabase
@@ -26,41 +30,52 @@
 **UI reloads saved data:** ❌ NO (only reloads from props/state)
 
 ### AVATAR
+
 **Whether file reaches Supabase Storage:**
+
 - ❌ NO - Original code used FileReader to create blob: URLs
 - Line 49 in ProfileEdit.tsx: `setPhotoUrl(reader.result as string)`
 - blob: URLs are temporary and invalid after refresh
 
 **Whether database stores file path:**
+
 - ❌ NO - No database record created
 - No avatar_storage_path field existed (now added via migration)
 
 **Storage policy allows retrieval:**
+
 - ❌ N/A - No Storage bucket configured
 
 **Application reconstructs URL after refresh:**
+
 - ❌ NO - blob URLs don't survive refresh
 - No avatar path stored in database to reconstruct
 
 **Why avatar disappears after refresh:**
+
 - Uses temporary blob: URLs instead of Supabase Storage
 - No database record of file path
 - Cannot reconstruct after refresh
 
 ### G-MEDIA
+
 **Where media currently lives:**
+
 - ❌ DOES NOT EXIST - Feature not implemented
 - No G-Media component found
 - No G-Media table
 - No G-Media UI
 
 **Storage mechanism:**
+
 - ❌ N/A - Feature doesn't exist
 
 **Refresh destroys state:**
+
 - ❌ N/A - Nothing to destroy
 
 **File-size limitation:**
+
 - ❌ N/A - No validation exists (feature doesn't exist)
 
 ---
@@ -68,19 +83,23 @@
 ## B. IMPLEMENTATION COMPLETED
 
 ### Profile Persistence
+
 ✅ **CODE IMPLEMENTED**
 
 **Files Created:**
+
 1. `apps/web/lib/profile-service.ts` - Profile load/save functions
 2. Updated `apps/web/app/page.tsx` - Integrated profile service
 3. Updated `apps/web/app/components/ProfileEdit.tsx` - Added error handling
 
 **What Works:**
+
 - Load profile from Supabase on authentication
 - Save profile to Supabase
 - Display saved data after refresh (when database is available)
 
 **Code Changes:**
+
 ```typescript
 // page.tsx - Now saves to Supabase
 const handleProfileSave = async (name: string, email: string, photoUrl: string | null) => {
@@ -91,7 +110,7 @@ const handleProfileSave = async (name: string, email: string, photoUrl: string |
 
   try {
     const storagePath = photoUrl ? `${user.id}/avatar.webp` : null;
-    
+
     await saveProfile(user.id, {
       display_name: name,
       avatar_storage_path: storagePath,
@@ -108,14 +127,17 @@ const handleProfileSave = async (name: string, email: string, photoUrl: string |
 ```
 
 ### Avatar Upload
+
 ✅ **CODE IMPLEMENTED**
 
 **Files Created:**
+
 1. `apps/web/lib/avatar-service.ts` - Supabase Storage upload functions
 2. Updated `apps/web/app/components/ProfileEdit.tsx` - Integrated upload service
 3. Updated `apps/web/app/globals.css` - Added error styling
 
 **What Works:**
+
 - Upload image to Supabase Storage
 - Get public URL from Storage
 - Store storage path in database
@@ -123,6 +145,7 @@ const handleProfileSave = async (name: string, email: string, photoUrl: string |
 - Disable save button during upload
 
 **Code Changes:**
+
 ```typescript
 // ProfileEdit.tsx - Now uploads to Supabase Storage
 const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -148,9 +171,11 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 ```
 
 ### G-Media
+
 ❌ **NOT IMPLEMENTED**
 
 **Reason:**
+
 - Feature does not exist in current codebase
 - Requires full implementation from scratch:
   - UI components
@@ -161,6 +186,7 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
   - All this is blocked by missing database schema
 
 **SQL Migration Created:**
+
 - `011_create_g_media_table.sql` - Table structure created
 - `012_g_media_rls_policies.sql` - RLS policies created
 - But cannot be tested until schema is applied to Supabase
@@ -169,29 +195,30 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 
 ## C. STATUS TABLE
 
-| Feature | Status | Evidence |
-|---------|--------|----------|
-| **Supabase Auth** | ⚠️ BLOCKED | Client configured, but needs database schema |
-| **Profile Load** | ⚠️ BLOCKED | Code implemented, needs database schema |
-| **Profile Edit Mobile** | ⚠️ BLOCKED | UI works, save needs database schema |
-| **Profile Edit Desktop** | ⚠️ BLOCKED | UI works, save needs database schema |
-| **Profile Save** | ⚠️ BLOCKED | Code implemented, needs database schema |
-| **Avatar Upload** | ⚠️ BLOCKED | Code implemented, needs Storage bucket |
-| **Avatar Persistence** | ⚠️ BLOCKED | Code implemented, needs Storage bucket |
-| **Avatar Replacement** | ⚠️ BLOCKED | Code implemented, needs Storage bucket |
-| **G-Media Upload** | ❌ BLOCKED | Feature doesn't exist, needs full implementation |
-| **G-Media Save** | ❌ BLOCKED | Feature doesn't exist |
-| **G-Media Refresh Persistence** | ❌ BLOCKED | Feature doesn't exist |
-| **G-Media Edit** | ❌ BLOCKED | Feature doesn't exist |
-| **G-Media Delete** | ❌ BLOCKED | Feature doesn't exist |
-| **RLS** | ⚠️ BLOCKED | SQL ready, needs manual execution |
-| **Cross-User Isolation** | ⚠️ BLOCKED | RLS policies ready, needs manual execution |
-| **TypeScript** | ✅ PASS | Builds successfully |
-| **Lint** | ⚠️ PENDING | Not tested |
-| **Tests** | ⚠️ PENDING | Not tested |
-| **Production Build** | ⚠️ PENDING | Not tested |
+| Feature                         | Status     | Evidence                                         |
+| ------------------------------- | ---------- | ------------------------------------------------ |
+| **Supabase Auth**               | ⚠️ BLOCKED | Client configured, but needs database schema     |
+| **Profile Load**                | ⚠️ BLOCKED | Code implemented, needs database schema          |
+| **Profile Edit Mobile**         | ⚠️ BLOCKED | UI works, save needs database schema             |
+| **Profile Edit Desktop**        | ⚠️ BLOCKED | UI works, save needs database schema             |
+| **Profile Save**                | ⚠️ BLOCKED | Code implemented, needs database schema          |
+| **Avatar Upload**               | ⚠️ BLOCKED | Code implemented, needs Storage bucket           |
+| **Avatar Persistence**          | ⚠️ BLOCKED | Code implemented, needs Storage bucket           |
+| **Avatar Replacement**          | ⚠️ BLOCKED | Code implemented, needs Storage bucket           |
+| **G-Media Upload**              | ❌ BLOCKED | Feature doesn't exist, needs full implementation |
+| **G-Media Save**                | ❌ BLOCKED | Feature doesn't exist                            |
+| **G-Media Refresh Persistence** | ❌ BLOCKED | Feature doesn't exist                            |
+| **G-Media Edit**                | ❌ BLOCKED | Feature doesn't exist                            |
+| **G-Media Delete**              | ❌ BLOCKED | Feature doesn't exist                            |
+| **RLS**                         | ⚠️ BLOCKED | SQL ready, needs manual execution                |
+| **Cross-User Isolation**        | ⚠️ BLOCKED | RLS policies ready, needs manual execution       |
+| **TypeScript**                  | ✅ PASS    | Builds successfully                              |
+| **Lint**                        | ⚠️ PENDING | Not tested                                       |
+| **Tests**                       | ⚠️ PENDING | Not tested                                       |
+| **Production Build**            | ⚠️ PENDING | Not tested                                       |
 
 **Legend:**
+
 - ✅ PASS: Feature works and tested
 - ⚠️ BLOCKED: Code implemented, blocked by missing infrastructure
 - ❌ BLOCKED: Feature doesn't exist or needs full implementation
@@ -201,6 +228,7 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 ## D. FILES CHANGED
 
 ### Created Files (9 files)
+
 1. `packages/database-core/migrations/010_add_avatar_storage_path.sql` - Add avatar field to profiles
 2. `packages/database-core/migrations/011_create_g_media_table.sql` - Create G-Media table
 3. `packages/database-core/migrations/012_g_media_rls_policies.sql` - G-Media RLS policies
@@ -210,6 +238,7 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 7. `docs/PROFILE-AVATAR-GMEDIA-AUDIT.md` - Audit report
 
 ### Modified Files (4 files)
+
 8. `apps/web/app/page.tsx` - Integrated profile service, load profile on auth
 9. `apps/web/app/components/ProfileEdit.tsx` - Integrated avatar upload, error handling
 10. `apps/web/app/components/MainContent.tsx` - Pass initialPhotoUrl to ProfileEdit
@@ -223,23 +252,27 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 ## E. DATABASE CHANGES
 
 ### Tables Modified
+
 1. **nexus.user_profiles**
    - Added column: `avatar_storage_path varchar(500)`
    - Purpose: Store Supabase Storage path for avatar
 
 ### Tables Created
+
 2. **nexus.g_media** (NEW)
    - Columns: id, account_id, media_type, title, description, storage_path, file_name, mime_type, file_size_bytes, width, height, duration_seconds, thumbnail_path, metadata, status, created_at, updated_at, deleted_at
    - Indexes: account_id+created_at, media_type, status
    - Trigger: updated_at auto-update
 
 ### RLS Policies Created
+
 3. **nexus.g_media RLS** (NEW)
    - 4 policies: SELECT, INSERT, UPDATE, DELETE
    - All restricted to `account_id = auth.uid()`
    - Restricted to authenticated users
 
 ### Storage Policies Created
+
 4. **avatars bucket policies** (SQL ready)
    - 4 policies: INSERT, SELECT, UPDATE, DELETE
    - All restricted to user's own folder
@@ -256,18 +289,19 @@ const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 
 ### Primary SQL Files
 
-| File | Purpose | Execution Order | Status |
-|------|---------|-----------------|--------|
-| `COMPLETE_SCHEMA.sql` | All tables including new ones | 1 (first) | LOCAL ONLY |
-| `RLS_POLICIES.sql` | All RLS policies | 2 (second) | LOCAL ONLY |
-| `010_add_avatar_storage_path.sql` | Add avatar field | Included in COMPLETE_SCHEMA | LOCAL ONLY |
-| `011_create_g_media_table.sql` | Create G-Media table | Included in COMPLETE_SCHEMA | LOCAL ONLY |
-| `012_g_media_rls_policies.sql` | G-Media RLS | Included in RLS_POLICIES | LOCAL ONLY |
-| `STORAGE-SETUP.sql` | Storage buckets and policies | 3 (after RLS) | LOCAL ONLY |
+| File                              | Purpose                       | Execution Order             | Status     |
+| --------------------------------- | ----------------------------- | --------------------------- | ---------- |
+| `COMPLETE_SCHEMA.sql`             | All tables including new ones | 1 (first)                   | LOCAL ONLY |
+| `RLS_POLICIES.sql`                | All RLS policies              | 2 (second)                  | LOCAL ONLY |
+| `010_add_avatar_storage_path.sql` | Add avatar field              | Included in COMPLETE_SCHEMA | LOCAL ONLY |
+| `011_create_g_media_table.sql`    | Create G-Media table          | Included in COMPLETE_SCHEMA | LOCAL ONLY |
+| `012_g_media_rls_policies.sql`    | G-Media RLS                   | Included in RLS_POLICIES    | LOCAL ONLY |
+| `STORAGE-SETUP.sql`               | Storage buckets and policies  | 3 (after RLS)               | LOCAL ONLY |
 
 ### Execution Instructions
 
 **Step 1: Apply Database Schema**
+
 ```bash
 File: packages/database-core/migrations/COMPLETE_SCHEMA.sql
 Location: Supabase SQL Editor
@@ -277,6 +311,7 @@ Status: NOT APPLIED - LOCAL ONLY
 ```
 
 **Step 2: Apply RLS Policies**
+
 ```bash
 File: packages/database-core/migrations/RLS_POLICIES.sql
 Location: Supabase SQL Editor
@@ -286,6 +321,7 @@ Status: NOT APPLIED - LOCAL ONLY
 ```
 
 **Step 3: Configure Storage Buckets**
+
 ```bash
 File: docs/STORAGE-SETUP.sql
 Location: Supabase Dashboard Storage section
@@ -295,6 +331,7 @@ Status: NOT APPLIED - LOCAL ONLY
 ```
 
 ### Verification
+
 ```sql
 -- Check all tables exist
 SELECT table_name FROM information_schema.tables WHERE table_schema = 'nexus';
@@ -335,6 +372,7 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
    - Verify 8 Storage policies created
 
 ### All Other Work Can Be Done Programmatically:
+
 - Profile persistence (code complete, needs database)
 - Avatar upload (code complete, needs Storage)
 - G-Media implementation (needs full development)
@@ -345,26 +383,26 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 
 ### Tests Run
 
-| Test | Status | Evidence |
-|------|--------|----------|
-| TypeScript build | ✅ PASS | Builds successfully |
-| Profile service code | ✅ PASS | Code implemented |
-| Avatar service code | ✅ PASS | Code implemented |
+| Test                     | Status     | Evidence              |
+| ------------------------ | ---------- | --------------------- |
+| TypeScript build         | ✅ PASS    | Builds successfully   |
+| Profile service code     | ✅ PASS    | Code implemented      |
+| Avatar service code      | ✅ PASS    | Code implemented      |
 | Profile save to Supabase | ❌ BLOCKED | Needs database schema |
-| Avatar upload to Storage | ❌ BLOCKED | Needs Storage bucket |
-| Profile persistence | ❌ BLOCKED | Needs database schema |
-| Avatar persistence | ❌ BLOCKED | Needs Storage bucket |
-| G-Media any test | ❌ BLOCKED | Feature doesn't exist |
+| Avatar upload to Storage | ❌ BLOCKED | Needs Storage bucket  |
+| Profile persistence      | ❌ BLOCKED | Needs database schema |
+| Avatar persistence       | ❌ BLOCKED | Needs Storage bucket  |
+| G-Media any test         | ❌ BLOCKED | Feature doesn't exist |
 
 ### Tests Blocked by Missing Infrastructure
 
-| Test | Blocker |
-|------|---------|
-| Profile save/load | Database schema not applied |
-| Avatar upload/reload | Storage bucket not configured |
-| G-Media creation | Database schema not applied + feature doesn't exist |
-| G-Media persistence | Database schema not applied + feature doesn't exist |
-| Cross-user isolation | RLS policies not applied |
+| Test                 | Blocker                                             |
+| -------------------- | --------------------------------------------------- |
+| Profile save/load    | Database schema not applied                         |
+| Avatar upload/reload | Storage bucket not configured                       |
+| G-Media creation     | Database schema not applied + feature doesn't exist |
+| G-Media persistence  | Database schema not applied + feature doesn't exist |
+| Cross-user isolation | RLS policies not applied                            |
 
 ---
 
@@ -415,6 +453,7 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 ## J. FINAL ACCEPTANCE CRITERIA
 
 ### Profile
+
 - ❌ Guest → Account/Login/Signup (✅ CODE FIXED, BLOCKED BY DATABASE)
 - ❌ Authenticated user → Profile (⚠️ PARTIAL - UI works, no persistence)
 - ❌ Profile editing works on mobile (⚠️ PARTIAL - UI works, no save)
@@ -424,6 +463,7 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 - ❌ Logout/login does not erase profile (⚠️ CODE READY, BLOCKED BY DATABASE)
 
 ### Avatar
+
 - ❌ Image uploads successfully (⚠️ CODE READY, BLOCKED BY STORAGE)
 - ❌ Image stored in Supabase Storage (⚠️ CODE READY, BLOCKED BY STORAGE)
 - ❌ Profile stores Storage reference (⚠️ CODE READY, BLOCKED BY DATABASE)
@@ -432,6 +472,7 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 - ❌ Replacement works safely (⚠️ CODE READY, BLOCKED BY STORAGE+DATABASE)
 
 ### G-Media
+
 - ❌ Media uploads to persistent Storage (❌ FEATURE DOESN'T EXIST)
 - ❌ Metadata saved in Supabase Database (❌ FEATURE DOESN'T EXIST)
 - ❌ Refresh does NOT erase G-Media (❌ N/A - doesn't exist)
@@ -441,6 +482,7 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 - ❌ Large media uses correct architecture (❌ N/A - doesn't exist)
 
 ### Security
+
 - ❌ RLS is enabled (⚠️ SQL READY, NOT APPLIED)
 - ❌ Users can access only their own private data (⚠️ SQL READY, NOT APPLIED)
 - ❌ No service-role secret exposed (✅ CONFIRMED)
@@ -452,6 +494,7 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 ## K. CONCLUSION
 
 ### What Has Been Implemented
+
 ✅ **Profile Persistence Code** - Load/save functions using Supabase client
 ✅ **Avatar Upload Code** - Upload to Supabase Storage
 ✅ **Database Schema** - avatar field and G-Media table migrations
@@ -461,12 +504,14 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 ✅ **Type Safety** - All code builds successfully
 
 ### What Remains Blocked
+
 ❌ **Database Schema Applied** - Requires manual SQL Editor execution (1 minute)
 ❌ **RLS Policies Applied** - Requires manual SQL Editor execution (30 seconds)
 ❌ **Storage Buckets Configured** - Requires manual Dashboard setup (10 minutes)
 ❌ **G-Media Feature Implementation** - Requires 8-12 hours of development
 
 ### Time to Complete
+
 - **Manual Setup:** 11 minutes (you must do this)
 - **Profile Persistence:** Ready to test after database
 - **Avatar Upload:** Ready to test after Storage
@@ -475,12 +520,15 @@ SELECT * FROM pg_policies WHERE schemaname = 'nexus';
 - **Total:** ~12-16 hours after manual setup
 
 ### Critical Finding
+
 The main blocker is the database schema and Storage not being applied to Supabase. This is 11 minutes of manual work. Once this is done:
+
 - Profile persistence will work immediately
 - Avatar upload will work immediately
 - G-Media can be implemented (8-12 hours of additional work)
 
 ### Safety Confirmation
+
 - ✅ No secrets printed
 - ✅ No destructive SQL operations
 - ✅ SQL files are idempotent

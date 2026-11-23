@@ -13,6 +13,7 @@ This document describes the fixes applied to resolve chat functionality issues f
 ### Root Cause
 
 The primary issue was in the Row Level Security (RLS) policies in Supabase. The policies were incorrectly checking `account_id = auth.uid()`, but:
+
 - `account_id` is a UUID from the `nexus.accounts` table
 - `auth.uid()` is the Supabase Auth user ID
 - These are different values - the application maps them via the `auth_subject` field in the accounts table
@@ -26,21 +27,24 @@ The primary issue was in the Row Level Security (RLS) policies in Supabase. The 
 All RLS policies have been updated to correctly check account ownership by joining with the accounts table:
 
 **Before (Incorrect)**:
+
 ```sql
 USING (account_id = auth.uid())
 ```
 
 **After (Correct)**:
+
 ```sql
 USING (
   account_id IN (
-    SELECT id FROM nexus.accounts 
+    SELECT id FROM nexus.accounts
     WHERE auth_subject = auth.uid()
   )
 )
 ```
 
 **For messages table (with conversation join)**:
+
 ```sql
 USING (
   conversation_id IN (
@@ -52,6 +56,7 @@ USING (
 ```
 
 **Tables Updated**:
+
 - `nexus.accounts` (new RLS policies added)
 - `nexus.user_profiles`
 - `nexus.conversations`
@@ -132,27 +137,30 @@ The application automatically creates accounts when users first authenticate, bu
 If issues persist after applying the fixes:
 
 1. **Check RLS Policies**:
+
    ```sql
-   SELECT 
+   SELECT
      schemaname,
      tablename,
      policyname,
      cmd,
      qual
-   FROM pg_policies 
+   FROM pg_policies
    WHERE schemaname = 'nexus'
    ORDER BY tablename, policyname;
    ```
 
 2. **Check Account Records**:
+
    ```sql
-   SELECT id, auth_subject, email_normalized, status 
+   SELECT id, auth_subject, email_normalized, status
    FROM nexus.accounts;
    ```
 
 3. **Check Conversation Records**:
+
    ```sql
-   SELECT id, account_id, title, status 
+   SELECT id, account_id, title, status
    FROM nexus.conversations;
    ```
 

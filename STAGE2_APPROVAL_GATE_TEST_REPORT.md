@@ -1,7 +1,7 @@
 # STAGE2_APPROVAL_GATE_TEST_REPORT
 
 **Date**: 2026-10-29  
-**Purpose**: Report on approval gate testing for training adapter  
+**Purpose**: Report on approval gate testing for training adapter
 
 ---
 
@@ -22,6 +22,7 @@ The training adapter correctly rejects all ineligible record types. No pending, 
 ### Test Dataset
 
 Created test dataset with 4 records:
+
 1. Pending record (TEST-PENDING-001)
 2. Rejected record (TEST-REJECTED-001)
 3. Unverified license record (TEST-UNVERIFIED-001)
@@ -97,15 +98,18 @@ The adapter correctly produces an empty result when no eligible records exist. I
 **Answer**: YES - This is a DESIGN LIMITATION.
 
 **Current Design**:
+
 - Schema does not cryptographically verify reviewer identity
 - No chain of custody or signature verification
 - A human with file access could manually edit `review_status` from "pending" to "approved"
 
 **Impact Assessment**:
+
 - **Acceptable for**: Small project with trusted reviewers
 - **Not sufficient for**: Large-scale production or high-security requirements
 
 **Recommendation**:
+
 1. Document this limitation
 2. Restrict write access to approved datasets
 3. Consider cryptographic signatures for future scale
@@ -124,6 +128,7 @@ The adapter correctly produces an empty result when no eligible records exist. I
 ### Eligibility Criteria
 
 A record is eligible if:
+
 1. `review_status == ReviewStatus.APPROVED`
 2. `license_status == LicenseStatus.PROJECT_OWNED`
 3. `privacy_status != PrivacyStatus.CONTAINS_PII`
@@ -131,6 +136,7 @@ A record is eligible if:
 ### Exclusion Tracking
 
 The adapter records:
+
 - Excluded record IDs
 - Exclusion reasons
 - Source dataset checksum

@@ -11,6 +11,7 @@
 This document defines the target architecture for NexusAI after complete Supabase removal and Neon PostgreSQL migration. The architecture maintains the existing frontend and backend applications while replacing Supabase with self-managed infrastructure.
 
 **Key Changes:**
+
 - Database: Supabase PostgreSQL → Neon PostgreSQL
 - Authentication: Supabase Auth → Self-managed password-based auth with HTTP-only cookies
 - Storage: Supabase Storage → Local storage abstraction (development) / Object storage (future)
@@ -93,12 +94,14 @@ This document defines the target architecture for NexusAI after complete Supabas
 ### 1.2 Component Responsibilities
 
 **Frontend (Next.js):**
+
 - UI rendering and user interaction
 - Session cookie storage (HTTP-only, set by backend)
 - API communication (never direct database access)
 - Client-side validation
 
 **Backend API (Fastify):**
+
 - Authentication (signup, login, logout)
 - Session management (HTTP-only cookies)
 - Authorization (account ownership checks)
@@ -107,6 +110,7 @@ This document defines the target architecture for NexusAI after complete Supabas
 - ML service orchestration
 
 **Neon PostgreSQL:**
+
 - Persistent data storage
 - User accounts and sessions
 - Conversations and messages
@@ -114,6 +118,7 @@ This document defines the target architecture for NexusAI after complete Supabas
 - Memory and consent records
 
 **Python ML Service:**
+
 - Text generation
 - Knowledge retrieval (RAG)
 - Memory integration
@@ -128,11 +133,13 @@ This document defines the target architecture for NexusAI after complete Supabas
 **Method:** Password-based authentication with HTTP-only cookies
 
 **Password Hashing:**
+
 - Library: `bcrypt` or `argon2` (industry standard)
 - Salt: Automatic (handled by library)
 - Cost factor: 12 (bcrypt) or default (argon2)
 
 **Session Management:**
+
 - Storage: Neon PostgreSQL (`nexus.auth_sessions`)
 - Token: Random UUID
 - Cookie: HTTP-only, SameSite=Lax, Secure (HTTPS)
@@ -140,6 +147,7 @@ This document defines the target architecture for NexusAI after complete Supabas
 - Rotation: Refresh on sensitive operations
 
 **Session Storage Schema:**
+
 ```sql
 CREATE TABLE nexus.auth_sessions (
   id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -158,6 +166,7 @@ CREATE TABLE nexus.auth_sessions (
 ### 2.2 Authentication Flow
 
 **Signup Flow:**
+
 ```
 1. User submits email/password to /api/v1/auth/register
 2. Backend validates input, checks email uniqueness
@@ -169,6 +178,7 @@ CREATE TABLE nexus.auth_sessions (
 ```
 
 **Login Flow:**
+
 ```
 1. User submits email/password to /api/v1/auth/login
 2. Backend validates input
@@ -180,6 +190,7 @@ CREATE TABLE nexus.auth_sessions (
 ```
 
 **Session Validation Flow:**
+
 ```
 1. Middleware extracts session cookie
 2. Backend finds session by token hash
@@ -190,6 +201,7 @@ CREATE TABLE nexus.auth_sessions (
 ```
 
 **Logout Flow:**
+
 ```
 1. User requests /api/v1/auth/logout
 2. Backend finds session by token hash
@@ -201,12 +213,14 @@ CREATE TABLE nexus.auth_sessions (
 ### 2.3 Authorization Strategy
 
 **Application-Level Authorization:**
+
 - All queries include `WHERE account_id = $1` clause
 - No RLS policies (application handles ownership)
 - Middleware validates session before route execution
 - Routes check account ownership explicitly
 
 **Example:**
+
 ```typescript
 // Before (untrusted header)
 const accountId = request.headers['x-account-id'];
@@ -223,11 +237,13 @@ const profile = await profileRepo.findByAccountId(accountId);
 ### 3.1 Neon PostgreSQL Configuration
 
 **Connection String Format:**
+
 ```
 postgresql://[user].[project_id]:[password]@[neon-hostname]/[database]?sslmode=require
 ```
 
 **Environment Variables:**
+
 ```bash
 DATABASE_PROVIDER=postgresql
 DATABASE_URL=postgresql://[neon-connection-string]
@@ -235,11 +251,13 @@ DATABASE_POOL_SIZE=20
 ```
 
 **Connection Pooling:**
+
 - Neon provides connection pooling via PgBouncer
 - Application uses `pg` library with built-in pooling
 - Pool size configurable via `DATABASE_POOL_SIZE`
 
 **SSL:**
+
 - Required: `sslmode=require`
 - Handled automatically by `pg` library
 
@@ -248,17 +266,20 @@ DATABASE_POOL_SIZE=20
 **Decision:** Preserve existing `nexus` schema
 
 **Rationale:**
+
 - Schema is already provider-independent
 - Migrations are standard SQL
 - No Supabase-specific features in schema (except RLS)
 - Minimal changes required
 
 **Schema Changes Required:**
+
 1. Remove RLS policies (use application-level auth)
 2. Add password_hash column to nexus.accounts
 3. Add index on accounts.email_normalized for login performance
 
 **Migration Additions:**
+
 ```sql
 -- Add password hash column
 ALTER TABLE nexus.accounts ADD COLUMN password_hash varchar(255);
@@ -274,6 +295,7 @@ CREATE INDEX IF NOT EXISTS accounts_email_idx
 **Approach:** Fresh schema on Neon (no data migration)
 
 **Steps:**
+
 1. Create Neon project
 2. Get Neon connection string
 3. Configure DATABASE_URL
@@ -282,12 +304,14 @@ CREATE INDEX IF NOT EXISTS accounts_email_idx
 6. Verify schema via health check
 
 **Excluded Migrations:**
+
 - `COMPLETE_SCHEMA.sql` - Consolidated, not needed
 - `RLS_POLICIES.sql` - Supabase-specific, use app-level auth
 
 ### 3.4 Database Health Check
 
 **Implementation:**
+
 ```typescript
 // packages/database-core/src/index.ts
 async healthCheck(): Promise<{ status: 'ok' | 'error'; latency?: number }> {
@@ -302,6 +326,7 @@ async healthCheck(): Promise<{ status: 'ok' | 'error'; latency?: number }> {
 ```
 
 **API Endpoint:**
+
 ```typescript
 // apps/api/src/app.ts
 app.get('/health/database', async () => {
@@ -317,6 +342,7 @@ app.get('/health/database', async () => {
 ### 4.1 Storage Abstraction Design
 
 **Interface:**
+
 ```typescript
 interface StorageProvider {
   upload(file: File, path: string): Promise<{ url: string; path: string }>;
@@ -326,11 +352,13 @@ interface StorageProvider {
 ```
 
 **Development Implementation (Local):**
+
 - Store files in `public/uploads/` directory
 - Serve via Next.js static file serving
 - Not production-ready for multi-instance
 
 **Future Production Implementation:**
+
 - AWS S3 adapter
 - Cloudflare R2 adapter
 - Google Cloud Storage adapter
@@ -338,6 +366,7 @@ interface StorageProvider {
 ### 4.2 File Metadata Storage
 
 **Database Table:**
+
 ```sql
 CREATE TABLE nexus.file_metadata (
   id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -355,6 +384,7 @@ CREATE TABLE nexus.file_metadata (
 ```
 
 **API Endpoints:**
+
 - `POST /api/v1/files/upload` - Upload file
 - `DELETE /api/v1/files/:id` - Delete file
 - `GET /api/v1/files/:id` - Get file metadata
@@ -362,6 +392,7 @@ CREATE TABLE nexus.file_metadata (
 ### 4.3 Avatar Flow
 
 **Upload Flow:**
+
 ```
 1. User selects avatar file
 2. Frontend validates file type/size
@@ -374,6 +405,7 @@ CREATE TABLE nexus.file_metadata (
 ```
 
 **Authorization:**
+
 - Only account owner can upload/update avatar
 - Backend validates account ownership
 - Files isolated by account_id
@@ -387,6 +419,7 @@ CREATE TABLE nexus.file_metadata (
 **Current Issue:** Direct ML service call, bypasses backend
 
 **Target Flow:**
+
 ```
 1. Guest submits message to /api/v1/chat/guest
 2. Backend validates request (no auth required)
@@ -397,6 +430,7 @@ CREATE TABLE nexus.file_metadata (
 ```
 
 **Backend Endpoint:**
+
 ```typescript
 // apps/api/src/routes/chat.ts
 app.post('/api/v1/chat/guest', async (request, reply) => {
@@ -415,6 +449,7 @@ app.post('/api/v1/chat/guest', async (request, reply) => {
 **Current Issue:** Direct Supabase access, bypasses backend
 
 **Target Flow:**
+
 ```
 1. Authenticated user submits message to /api/v1/chat/message
 2. Backend validates session (auth middleware)
@@ -428,6 +463,7 @@ app.post('/api/v1/chat/guest', async (request, reply) => {
 ```
 
 **Backend Endpoint:**
+
 ```typescript
 // apps/api/src/routes/chat.ts
 app.post('/api/v1/chat/message', async (request, reply) => {
@@ -479,6 +515,7 @@ app.post('/api/v1/chat/message', async (request, reply) => {
 **Issue:** Messages disappear on failed requests
 
 **Solution:**
+
 1. Add message to UI state optimistically
 2. Send request to backend
 3. If success: mark as persisted
@@ -486,6 +523,7 @@ app.post('/api/v1/chat/message', async (request, reply) => {
 5. Implement retry mechanism
 
 **Implementation:**
+
 ```typescript
 // Frontend ChatInterface.tsx
 const handleSubmit = async (message: string) => {
@@ -498,19 +536,15 @@ const handleSubmit = async (message: string) => {
     pending: true,
   };
 
-  setMessages(prev => [...prev, tempMessage]);
+  setMessages((prev) => [...prev, tempMessage]);
 
   try {
     const result = await api.sendMessage(message);
     // Replace temp message with persisted message
-    setMessages(prev => prev.map(m =>
-      m.id === tempMessage.id ? result.userMessage : m
-    ));
+    setMessages((prev) => prev.map((m) => (m.id === tempMessage.id ? result.userMessage : m)));
   } catch (error) {
     // Keep message for retry, show error
-    setMessages(prev => prev.map(m =>
-      m.id === tempMessage.id ? { ...m, isError: true } : m
-    ));
+    setMessages((prev) => prev.map((m) => (m.id === tempMessage.id ? { ...m, isError: true } : m)));
   }
 };
 ```
@@ -570,12 +604,14 @@ GET    /api/v1/files/:id           - Get file metadata
 ### 7.1 Security Boundaries
 
 **Frontend:**
+
 - No database credentials
 - No direct database access
 - Session storage via HTTP-only cookies only
 - Input validation
 
 **Backend:**
+
 - Never trusts client-provided account IDs
 - Validates session on every protected request
 - Checks account ownership for all data access
@@ -583,12 +619,14 @@ GET    /api/v1/files/:id           - Get file metadata
 - CORS restricted to frontend origin
 
 **Database:**
+
 - No direct frontend access
 - SSL required
 - Application-level authorization (no RLS)
 - Passwords hashed with bcrypt
 
 **ML Service:**
+
 - CORS restricted to backend API origin only
 - Not exposed to public internet
 - Internal communication only
@@ -596,6 +634,7 @@ GET    /api/v1/files/:id           - Get file metadata
 ### 7.2 Security Headers
 
 **Backend Headers:**
+
 ```typescript
 app.addHook('onRequest', async (request, reply) => {
   reply.header('x-content-type-options', 'nosniff');
@@ -610,10 +649,12 @@ app.addHook('onRequest', async (request, reply) => {
 ### 7.3 Rate Limiting
 
 **Auth Endpoints:**
+
 - IP-based rate limit: 20 attempts per minute
 - Email-based rate limit: 5 attempts per minute
 
 **Chat Endpoints:**
+
 - Account-based rate limit: 100 messages per hour
 
 ---
@@ -623,6 +664,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 2: Neon Database Access (Week 1)
 
 **Tasks:**
+
 1. Update `.env.example` with Neon format
 2. Add password_hash column migration
 3. Create database health check
@@ -631,11 +673,13 @@ app.addHook('onRequest', async (request, reply) => {
 6. Verify database connectivity
 
 **Files Changed:**
+
 - `.env.example`
 - `packages/database-core/migrations/016_add_password_hash.sql` (new)
 - `packages/database-core/src/index.ts` (health check)
 
 **Acceptance Criteria:**
+
 - Database connects to Neon successfully
 - All migrations applied
 - Health check returns { status: 'ok' }
@@ -643,6 +687,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 3: Backend Authentication (Week 2)
 
 **Tasks:**
+
 1. Install bcrypt package
 2. Implement password hashing utilities
 3. Create auth routes (signup, login, logout)
@@ -652,6 +697,7 @@ app.addHook('onRequest', async (request, reply) => {
 7. Replace DevAuthService with real auth
 
 **Files Changed:**
+
 - `apps/api/package.json` (add bcrypt)
 - `apps/api/src/routes/auth.ts` (new)
 - `apps/api/src/middleware/auth.ts` (new)
@@ -660,6 +706,7 @@ app.addHook('onRequest', async (request, reply) => {
 - `apps/api/src/routes/conversations.ts` (auth checks)
 
 **Acceptance Criteria:**
+
 - Signup creates account with hashed password
 - Login verifies password and sets cookie
 - Logout revokes session and clears cookie
@@ -669,6 +716,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 4: Frontend API Integration (Week 3)
 
 **Tasks:**
+
 1. Create API client for backend communication
 2. Replace Supabase Auth with backend auth
 3. Replace Supabase conversation service with API calls
@@ -678,6 +726,7 @@ app.addHook('onRequest', async (request, reply) => {
 7. Remove public Supabase environment variables
 
 **Files Changed:**
+
 - `apps/web/lib/api-client.ts` (new)
 - `apps/web/app/components/AuthContext.tsx` (backend auth)
 - `apps/web/lib/conversation-service.ts` (API calls)
@@ -687,6 +736,7 @@ app.addHook('onRequest', async (request, reply) => {
 - `apps/web/package.json` (remove @supabase/supabase-js)
 
 **Acceptance Criteria:**
+
 - Signup/login works via backend API
 - Conversations load via backend API
 - Messages save via backend API
@@ -696,6 +746,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 5: Storage Abstraction (Week 4)
 
 **Tasks:**
+
 1. Create storage interface
 2. Implement local storage provider
 3. Create file upload/delete API routes
@@ -703,12 +754,14 @@ app.addHook('onRequest', async (request, reply) => {
 5. Remove Supabase Storage dependency
 
 **Files Changed:**
+
 - `packages/storage-core/src/index.ts` (new package)
 - `apps/api/src/routes/files.ts` (new)
 - `apps/web/lib/avatar-service.ts` (storage abstraction)
 - `apps/web/lib/profile-service.ts` (remove Supabase Storage)
 
 **Acceptance Criteria:**
+
 - Avatar uploads work with local storage
 - Avatar deletion works
 - Storage abstraction interface defined
@@ -717,6 +770,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 6: Chat System Fix (Week 5)
 
 **Tasks:**
+
 1. Create guest chat API route
 2. Create authenticated chat API route
 3. Implement backend-to-ML service client
@@ -725,12 +779,14 @@ app.addHook('onRequest', async (request, reply) => {
 6. Restrict ML service CORS to backend origin
 
 **Files Changed:**
+
 - `apps/api/src/routes/chat.ts` (new)
 - `apps/api/src/ml-client.ts` (new)
 - `apps/web/app/components/ChatInterface.tsx` (backend API)
 - `packages/ai-core/ml-service/main.py` (CORS restriction)
 
 **Acceptance Criteria:**
+
 - Guest chat works without login
 - Authenticated chat works after login
 - Messages persist correctly
@@ -740,16 +796,19 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 7: Memory & AI Integration (Week 6)
 
 **Tasks:**
+
 1. Connect memory repository to backend
 2. Implement memory retrieval in orchestration
 3. Integrate RAG into ML service (if applicable)
 4. Add memory to chat context
 
 **Files Changed:**
+
 - `apps/api/src/routes/chat.ts` (memory integration)
 - `packages/ai-core/ml-service/main.py` (RAG integration)
 
 **Acceptance Criteria:**
+
 - Memory saves to database
 - Memory retrieves for relevant conversations
 - RAG provides context to model (if implemented)
@@ -757,6 +816,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 8: Cleanup (Week 7)
 
 **Tasks:**
+
 1. Remove all Supabase packages
 2. Remove Supabase environment variables
 3. Remove unused Supabase code
@@ -765,6 +825,7 @@ app.addHook('onRequest', async (request, reply) => {
 6. Remove RLS policies from migrations
 
 **Files Changed:**
+
 - `apps/web/package.json` (remove all Supabase)
 - `.env.example` (remove Supabase vars)
 - `packages/database-core/migrations/RLS_POLICIES.sql` (delete)
@@ -772,6 +833,7 @@ app.addHook('onRequest', async (request, reply) => {
 - `README.md` (update setup instructions)
 
 **Acceptance Criteria:**
+
 - No Supabase packages in lockfile
 - No Supabase environment variables
 - No Supabase imports in code
@@ -780,6 +842,7 @@ app.addHook('onRequest', async (request, reply) => {
 ### Phase 9: Verification (Week 8)
 
 **Tasks:**
+
 1. Run typecheck
 2. Run build
 3. Run unit tests
@@ -792,6 +855,7 @@ app.addHook('onRequest', async (request, reply) => {
 10. Repository-wide Supabase scan
 
 **Acceptance Criteria:**
+
 - Typecheck passes
 - Build succeeds
 - Tests pass
@@ -805,11 +869,13 @@ app.addHook('onRequest', async (request, reply) => {
 ### 9.1 Code Rollback
 
 **Git Strategy:**
+
 - Create branch before each phase
 - Commit after each phase
 - Tag major milestones
 
 **Rollback Commands:**
+
 ```bash
 # Rollback entire migration
 git checkout main
@@ -821,11 +887,13 @@ git checkout phase-2-start
 ### 9.2 Database Rollback
 
 **Strategy:**
+
 - Neon schema is fresh (no production data)
 - Delete Neon project if needed
 - Recreate with Supabase connection string
 
 **Steps:**
+
 1. Update DATABASE_URL to Supabase
 2. Change DATABASE_PROVIDER to 'supabase'
 3. Run Supabase migrations
@@ -870,17 +938,20 @@ git checkout phase-2-start
 ### 11.2 Risks
 
 **High Risk:**
+
 - Session security: HTTP-only cookies must be implemented correctly
 - Password hashing: Must use industry-standard library
 - SQL injection: Must use parameterized queries
 - CORS misconfiguration: ML service must be restricted
 
 **Medium Risk:**
+
 - Message persistence: Optimistic updates must handle failures
 - Storage migration: File migration path not defined
 - Session expiration: Must handle expired sessions gracefully
 
 **Low Risk:**
+
 - Local storage: Not production-ready, but acceptable for development
 - RLS removal: Application-level auth must be comprehensive
 
@@ -904,6 +975,7 @@ git checkout phase-2-start
 ### 12.2 Production Readiness Gap
 
 This migration does NOT achieve production readiness. Additional work required:
+
 - Email verification
 - Password reset
 - OAuth providers

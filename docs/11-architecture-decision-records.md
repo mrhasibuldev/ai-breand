@@ -47,23 +47,23 @@ Source-of-truth documents and related ADRs.
 
 ## 3. Approved Phase 11 ADR register
 
-| ADR | Topic | Preferred direction | Status |
-| --- | --- | --- | --- |
-| ADR-011 | Web framework | Next.js App Router + React + TypeScript | **Accepted — Phase 11** |
-| ADR-012 | API runtime/framework | Node.js LTS + TypeScript + Fastify | **Accepted — Phase 11** |
-| ADR-013 | Application topology | Modular monolith with separate worker deployment | **Accepted — Phase 11** |
-| ADR-014 | Database platform | Managed PostgreSQL; provider/region deferred | **Accepted category; provider/region TBD** |
-| ADR-015 | Data access | Drizzle ORM plus reviewed SQL escape hatch | **Accepted — Phase 11** |
-| ADR-016 | Authentication | Managed OIDC-capable identity adapter | **Accepted baseline; vendor/MFA TBD** |
-| ADR-017 | Browser session | Secure HttpOnly SameSite cookie session | **Accepted baseline; policy parameters TBD** |
-| ADR-018 | Queue/cache | PostgreSQL-backed jobs; no dedicated Redis initially | **Accepted — Phase 11; scale trigger defined** |
-| ADR-019 | Object storage | Private encrypted S3-compatible storage | **Accepted category; provider/region TBD** |
-| ADR-020 | AI provider | Commercial hosted model behind ModelGateway | **Accepted strategy; provider/terms TBD** |
-| ADR-021 | Retrieval | PostgreSQL structured retrieval; pgvector evaluation later | **Accepted — Phase 11** |
-| ADR-022 | Repository | TypeScript monorepo | **Accepted — Phase 11** |
-| ADR-023 | Deployment | Single-cloud managed services, AWS-light reference | **Accepted category; geography/provider TBD** |
-| ADR-024 | Observability | Redacted structured telemetry with exporter abstraction | **Accepted architecture; vendor TBD** |
-| ADR-025 | CI/CD | Native source-control CI with gated promotion | **Accepted foundation; host/tool TBD** |
+| ADR     | Topic                 | Preferred direction                                        | Status                                         |
+| ------- | --------------------- | ---------------------------------------------------------- | ---------------------------------------------- |
+| ADR-011 | Web framework         | Next.js App Router + React + TypeScript                    | **Accepted — Phase 11**                        |
+| ADR-012 | API runtime/framework | Node.js LTS + TypeScript + Fastify                         | **Accepted — Phase 11**                        |
+| ADR-013 | Application topology  | Modular monolith with separate worker deployment           | **Accepted — Phase 11**                        |
+| ADR-014 | Database platform     | Managed PostgreSQL; provider/region deferred               | **Accepted category; provider/region TBD**     |
+| ADR-015 | Data access           | Drizzle ORM plus reviewed SQL escape hatch                 | **Accepted — Phase 11**                        |
+| ADR-016 | Authentication        | Managed OIDC-capable identity adapter                      | **Accepted baseline; vendor/MFA TBD**          |
+| ADR-017 | Browser session       | Secure HttpOnly SameSite cookie session                    | **Accepted baseline; policy parameters TBD**   |
+| ADR-018 | Queue/cache           | PostgreSQL-backed jobs; no dedicated Redis initially       | **Accepted — Phase 11; scale trigger defined** |
+| ADR-019 | Object storage        | Private encrypted S3-compatible storage                    | **Accepted category; provider/region TBD**     |
+| ADR-020 | AI provider           | Commercial hosted model behind ModelGateway                | **Accepted strategy; provider/terms TBD**      |
+| ADR-021 | Retrieval             | PostgreSQL structured retrieval; pgvector evaluation later | **Accepted — Phase 11**                        |
+| ADR-022 | Repository            | TypeScript monorepo                                        | **Accepted — Phase 11**                        |
+| ADR-023 | Deployment            | Single-cloud managed services, AWS-light reference         | **Accepted category; geography/provider TBD**  |
+| ADR-024 | Observability         | Redacted structured telemetry with exporter abstraction    | **Accepted architecture; vendor TBD**          |
+| ADR-025 | CI/CD                 | Native source-control CI with gated promotion              | **Accepted foundation; host/tool TBD**         |
 
 ## 4. Decision-writing rules
 

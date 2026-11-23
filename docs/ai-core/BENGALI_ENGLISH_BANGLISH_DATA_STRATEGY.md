@@ -18,18 +18,21 @@ This document defines the strategy for building Bengali, English, and Banglish l
 ## Current Status
 
 ### Bengali
+
 - **Current Data**: 13 conversations (0.07% of 20,000 target)
 - **Public Datasets**: Multiple sources exist (B-CORE: 52 GB, bnnews: 755 MB)
 - **Blocker**: All have unclear licensing
 - **Strategy**: License verification + original data creation
 
 ### English
+
 - **Current Data**: 50 conversations (0.17% of 30,000 target)
 - **Public Datasets**: Several with clear licenses (Gab100MFinetune, helpful_instructions)
 - **Blocker**: Storage constraint for large datasets
 - **Strategy**: Download verified small datasets + original data creation
 
 ### Banglish
+
 - **Current Data**: 17 conversations (0.17% of 10,000 target)
 - **Public Datasets**: Very limited (Banglish-English: 14,000, BnSentMix: 20,000)
 - **Blocker**: All have unclear licensing + low quality
@@ -42,6 +45,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 ### Phase 1: License Verification (Immediate)
 
 **Target Datasets**:
+
 1. **B-CORE-bengali-corpus** (52 GB, 16.5M documents)
    - Publisher: nahid-hub
    - Size: Too large for current storage
@@ -58,6 +62,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
    - Action: License verification + size verification
 
 **Verification Process**:
+
 1. Review dataset README and license file
 2. Check if license allows commercial use
 3. Check if license allows modification
@@ -69,6 +74,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 **Target**: 5,000 Bengali conversations (Phase 1 baseline)
 
 **Data Types**:
+
 - Daily conversations (greetings, casual chat)
 - Question answering (what, how, why)
 - Storytelling and narrative
@@ -77,6 +83,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 - Formal and informal registers
 
 **Creation Process**:
+
 1. **Native Speakers**: Recruit native Bengali speakers
 2. **Authoring**: Write original conversations
 3. **Validation**: Grammar and spelling check
@@ -86,6 +93,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 7. **Approval**: Genuine human approval
 
 **Quality Standards**:
+
 - Native or highly proficient Bengali
 - Proper grammar and spelling
 - Natural conversation flow
@@ -99,6 +107,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 **Target**: 20,000 Bengali conversations total
 
 **Sources**:
+
 - Original data creation (primary)
 - Public datasets (if license verified)
 - User feedback collection (ongoing)
@@ -110,6 +119,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 ### Phase 1: Download Verified Datasets (Immediate)
 
 **Priority 1 Datasets**:
+
 1. **helpful_instructions** (59 MB, 185,269 examples)
    - License: Apache 2.0 ✅
    - Size: Fits in current storage
@@ -128,6 +138,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 **Total Estimated Size**: ~1 GB
 
 **Review Process**:
+
 1. Download dataset
 2. Inspect schema
 3. Check quality
@@ -141,6 +152,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 **Target**: 5,000 English conversations
 
 **Data Types**:
+
 - General conversation
 - Question answering
 - Instructions and explanations
@@ -156,6 +168,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 **Target**: 30,000 English conversations total
 
 **Sources**:
+
 - Public datasets (verified licenses)
 - Original data creation
 - User feedback collection
@@ -169,6 +182,7 @@ This document defines the strategy for building Bengali, English, and Banglish l
 **No high-quality Banglish text datasets with clear licenses exist in public repositories.**
 
 Available sources:
+
 - **Banglish-English** (14,000) — license unclear
 - **BnSentMix** (20,000) — license unclear
 - **Code-mixed Chaos** (10,234) — license unclear, toxicity-focused
@@ -181,6 +195,7 @@ Available sources:
 **Target**: 10,000 Banglish conversations
 
 **Data Types**:
+
 - Code-switched conversations
 - Mixed-language expressions
 - Transliterated Bengali
@@ -188,6 +203,7 @@ Available sources:
 - Natural Banglish expressions
 
 **Creation Process**:
+
 1. **Banglish Speakers**: Recruit native Banglish speakers
 2. **Authoring**: Write original Banglish conversations
 3. **Validation**: Natural code-switching patterns
@@ -197,6 +213,7 @@ Available sources:
 7. **Approval**: Genuine human approval
 
 **Quality Standards**:
+
 - Natural code-switching patterns
 - Authentic transliteration
 - Context-appropriate mixing
@@ -207,6 +224,7 @@ Available sources:
 ### Phase 2: Code-Switching Research (Long-term)
 
 **Research Focus**:
+
 - Study natural Banglish code-switching patterns
 - Analyze social media Banglish (with consent)
 - Develop Banglish-specific guidelines
@@ -217,18 +235,21 @@ Available sources:
 ## Language Distribution Targets
 
 ### Phase 1 (Immediate)
+
 - Bengali: 5,000 (original creation)
 - English: 10,000 (5,000 original + 5,000 from datasets)
 - Banglish: 2,000 (original creation)
 - **Total**: 17,000
 
 ### Phase 2 (Short-term)
+
 - Bengali: 10,000
 - English: 20,000
 - Banglish: 5,000
 - **Total**: 35,000
 
 ### Phase 3 (Long-term)
+
 - Bengali: 20,000
 - English: 30,000
 - Banglish: 10,000
@@ -239,6 +260,7 @@ Available sources:
 ## Data Quality Standards
 
 ### Bengali
+
 - Native or highly proficient language
 - Proper grammar and spelling
 - Cultural appropriateness
@@ -246,12 +268,14 @@ Available sources:
 - Bengali script (not transliterated)
 
 ### English
+
 - Correct grammar and spelling
 - Natural language use
 - Diverse vocabulary
 - Context appropriateness
 
 ### Banglish
+
 - Natural code-switching patterns
 - Authentic transliteration
 - Context-appropriate mixing
@@ -262,7 +286,9 @@ Available sources:
 ## Integration Strategy
 
 ### Schema Alignment
+
 All datasets must be converted to NexusAI dataset schema (v2.0):
+
 - record_id
 - conversation_id
 - messages (with role, content, language, turn_index)
@@ -274,14 +300,18 @@ All datasets must be converted to NexusAI dataset schema (v2.0):
 - privacy_status
 
 ### Language Detection
+
 Implement language detection for mixed-language conversations:
+
 - Unicode range detection
 - Bengali script detection
 - English detection
 - Mixed classification
 
 ### Metadata Tracking
+
 Track for each conversation:
+
 - Source (original_human, imported, etc.)
 - License
 - Reviewer
@@ -293,14 +323,17 @@ Track for each conversation:
 ## Storage Requirements
 
 ### Bengali
+
 - Original creation (5,000): ~10 MB
 - Public datasets (if used): 52 GB - 755 MB (need storage)
 
 ### English
+
 - Verified datasets (priority 1): ~1 GB
 - Original creation (5,000): ~10 MB
 
 ### Banglish
+
 - Original creation (10,000): ~20 MB
 
 **Total (Phase 1 without large public datasets)**: ~40 MB ✅ fits
@@ -312,15 +345,19 @@ Track for each conversation:
 ## Risks and Mitigation
 
 ### Risk 1: License Verification Fails
+
 **Mitigation**: Primary reliance on original data creation
 
 ### Risk 2: Insufficient Native Speakers
+
 **Mitigation**: Gradual collection, prioritize quality over quantity
 
 ### Risk 3: Banglish Quality Variability
+
 **Mitigation**: Strict quality guidelines, human review
 
 ### Risk 4: Storage Constraint
+
 **Mitigation**: Focus on original creation (smaller footprint), defer large datasets
 
 ---

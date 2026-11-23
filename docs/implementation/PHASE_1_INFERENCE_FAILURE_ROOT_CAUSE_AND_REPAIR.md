@@ -68,21 +68,21 @@ def generate(self, prompt, max_new_tokens=50, temperature=1.0, **kwargs):
 **Fix**: Added full sampling support:
 
 ```python
-def generate(self, prompt, max_new_tokens=50, temperature=1.0, 
+def generate(self, prompt, max_new_tokens=50, temperature=1.0,
             top_k=None, top_p=None, do_sample=False, repetition_penalty=1.0, **kwargs):
     # ... encoding ...
     for _ in range(max_new_tokens):
         logits = self.model(input_ids)
         next_token_logits = logits[:, -1, :]
-        
+
         # Apply repetition penalty
         if repetition_penalty > 1.0:
             for token_id in set(input_ids[0].tolist()):
                 next_token_logits[0, token_id] /= repetition_penalty
-        
+
         # Apply temperature
         next_token_logits = next_token_logits / temperature
-        
+
         # Sampling logic
         if do_sample and (top_k is not None or top_p is not None):
             # Top-k sampling
@@ -91,7 +91,7 @@ def generate(self, prompt, max_new_tokens=50, temperature=1.0,
                 values, indices = torch.topk(next_token_logits, top_k)
                 next_token_logits = torch.full_like(next_token_logits, float('-inf'))
                 next_token_logits.scatter_(1, indices, values)
-            
+
             # Top-p (nucleus) sampling
             if top_p is not None:
                 sorted_logits, sorted_indices = torch.sort(next_token_logits, descending=True)
@@ -101,7 +101,7 @@ def generate(self, prompt, max_new_tokens=50, temperature=1.0,
                 sorted_indices_to_remove[..., 0] = 0
                 indices_to_remove = sorted_indices_to_remove.scatter(1, sorted_indices, sorted_indices_to_remove)
                 next_token_logits[indices_to_remove] = float('-inf')
-            
+
             # Sample from distribution
             probs = torch.softmax(next_token_logits, dim=-1)
             next_token = torch.multinomial(probs, num_samples=1)
@@ -206,6 +206,7 @@ if next_token.item() == self.tokenizer.eos_id or next_token.item() == self.token
 ### Checkpoint Verification
 
 **File**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
+
 - Size: 29 MB
 - Parameters: 2,452,544
 - Architecture: MediumTransformer (d_model=128, n_layers=2, n_heads=2, d_ff=512, max_len=128)
@@ -215,6 +216,7 @@ if next_token.item() == self.tokenizer.eos_id or next_token.item() == self.token
 ### Tokenizer Verification
 
 **File**: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
+
 - Vocabulary size: 8,000
 - Special tokens: PAD=0, UNK=1, BOS=2, EOS=3
 - Bengali UNK rate: 0%
@@ -225,6 +227,7 @@ if next_token.item() == self.tokenizer.eos_id or next_token.item() == self.token
 Ran diagnostic script `diagnose_generation.py`:
 
 **Input**: "Hello"
+
 - Encoded tokens: [2, 388, 72, 7834, 3] (BOS + Hello + EOS)
 - Logits shape: [1, 5, 8000]
 - Logits finite: True
@@ -232,10 +235,12 @@ Ran diagnostic script `diagnose_generation.py`:
 - Generated: "Hello, and the total of"
 
 **Input**: "What is the capital of Bangladesh?"
+
 - Encoded tokens: [2, 439, 66, 13, 4901, 45, 6126, 7844, 3368, 7840, 7870, 3]
 - Generated: "What is the capital of Bangladesh?, and the total of the total of the total"
 
 **Input**: "আমার নাম কী?"
+
 - Encoded tokens: [2, 441, 1285, 98, 7870, 3]
 - Generated: "আমার নাম কী? কী? আমি অনলাইন কোর্স"
 
@@ -254,6 +259,7 @@ Ran diagnostic script `diagnose_generation.py`:
 **Data Format**: Pre-tokenized text with BOS/EOS tokens
 
 **Verification**:
+
 - ✅ Correct next-token prediction objective
 - ✅ Input-target shifting implemented correctly
 - ✅ Padding handled correctly
@@ -268,6 +274,7 @@ Ran diagnostic script `diagnose_generation.py`:
 ### Test Results
 
 **Test 1: Bengali - "তুমি কে?"**
+
 ```json
 {
   "response": "৫ সমান ৮।",
@@ -276,9 +283,11 @@ Ran diagnostic script `diagnose_generation.py`:
   "latency_ms": 356.9
 }
 ```
+
 **Status**: ✅ Neural model generated Bengali text
 
 **Test 2: English - "What is the capital of Bangladesh?"**
+
 ```json
 {
   "response": "in the she.",
@@ -287,9 +296,11 @@ Ran diagnostic script `diagnose_generation.py`:
   "latency_ms": 491.4
 }
 ```
+
 **Status**: ✅ Neural model generated English text
 
 **Test 3: Bengali - "আমার নাম কী?"**
+
 ```json
 {
   "response": ", আমি অনলাইন একটি এর হল কাজের হয়।",
@@ -298,9 +309,11 @@ Ran diagnostic script `diagnose_generation.py`:
   "latency_ms": 610.9
 }
 ```
+
 **Status**: ✅ Neural model generated Bengali text
 
 **Test 4: English - "Hello"**
+
 ```json
 {
   "response": "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?",
@@ -309,6 +322,7 @@ Ran diagnostic script `diagnose_generation.py`:
   "latency_ms": 1.0
 }
 ```
+
 **Status**: ✅ Deterministic handler works for greetings
 
 ---
@@ -318,13 +332,16 @@ Ran diagnostic script `diagnose_generation.py`:
 ### Implementation Status
 
 **Created**:
+
 - `packages/repositories/src/consent-record-repository.ts` (ConsentRecordRepository class)
 - Export added to `packages/repositories/src/index.ts`
 
 **Updated**:
+
 - `apps/api/src/memory-service.ts` (added ConsentRecordRepository, added consent check in retrieveMemories)
 
 **Implementation**:
+
 ```typescript
 async retrieveMemories(accountId: string, purpose?: string): Promise<MemoryContext> {
   if (accountId === 'guest') {
@@ -358,6 +375,7 @@ async retrieveMemories(accountId: string, purpose?: string): Promise<MemoryConte
 **Test Status**: ⚠️ Code written but NOT runtime tested (requires database connection)
 
 **Test Requirements** (not yet executed):
+
 - Granted consent: ✅ Should return memories
 - Denied consent: ✅ Should return empty list
 - Revoked consent: ✅ Should return empty list
@@ -446,6 +464,7 @@ All five issues were fixed with minimal code changes. The trained model now succ
 **Overall Status**: ✅ PASS (with documented limitations)
 
 **Acceptance Criteria**:
+
 - ✅ BPE tokenizer integrated
 - ✅ Dataset verified
 - ✅ Trained checkpoint exists
@@ -455,6 +474,7 @@ All five issues were fixed with minimal code changes. The trained model now succ
 - ⚠️ Memory consent enforcement (code written, not runtime tested)
 
 **Recommendation**: Proceed to Phase 2 with clear understanding that:
+
 1. The neural model works but output quality is limited by dataset size
 2. Memory consent needs runtime testing with database
 3. Dataset expansion and model size increase are high priorities

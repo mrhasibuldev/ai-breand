@@ -11,7 +11,7 @@ This guide helps new developers set up the NexusAI development environment on th
 - **Node.js**: Version >=22 and <25
   - Download from: https://nodejs.org/
   - Verify: `node --version` (should show v22.x.x or v24.x.x)
-  
+
 - **pnpm**: Version 11.19.0
   - Install: `npm install -g pnpm@11.19.0`
   - Verify: `pnpm --version` (should show 11.19.0)
@@ -127,9 +127,9 @@ cd packages/database-core
 To verify the schema:
 
 ```sql
-SELECT table_name 
-FROM information_schema.tables 
-WHERE table_schema = 'nexus' 
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'nexus'
 ORDER BY table_name;
 ```
 
@@ -144,6 +144,7 @@ pnpm dev
 ```
 
 This starts:
+
 - Web app on http://localhost:3000
 - API server on http://localhost:4000
 - Worker (if configured)
@@ -365,12 +366,14 @@ pnpm add <package-name>
 If port 3000 or 4000 is already in use:
 
 **Option 1**: Change port in `.env`:
+
 ```env
 WEB_PORT=3001
 API_PORT=4001
 ```
 
 **Option 2**: Kill process using the port:
+
 ```bash
 # Windows
 netstat -ano | findstr :3000
@@ -424,12 +427,14 @@ lsof -ti:3000 | xargs kill -9
 ### VS Code
 
 Recommended extensions (see `.vscode/extensions.json`):
+
 - ESLint
 - Prettier
 - TypeScript and JavaScript Language Features
 - Tailwind CSS IntelliSense (if using Tailwind)
 
 Recommended settings (see `.vscode/settings.json`):
+
 - Format on save
 - ESLint on save
 - TypeScript strict mode
@@ -446,6 +451,7 @@ Recommended settings (see `.vscode/settings.json`):
 ### Commit Convention
 
 Use conventional commits:
+
 - `feat:` New feature
 - `fix:` Bug fix
 - `docs:` Documentation changes
@@ -455,6 +461,7 @@ Use conventional commits:
 - `chore:` Maintenance tasks
 
 Example:
+
 ```bash
 git commit -m "feat: add user profile editing"
 git commit -m "fix: resolve session validation bug"
@@ -490,15 +497,15 @@ git commit -m "fix: resolve session validation bug"
 
 ## Useful Commands
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start all services |
-| `pnpm build` | Build all packages |
-| `pnpm typecheck` | Type check all |
-| `pnpm lint` | Lint all |
-| `pnpm format` | Format all |
-| `pnpm test` | Run tests |
-| `pnpm check` | Run all checks (format, lint, typecheck, test, build) |
+| Command          | Description                                           |
+| ---------------- | ----------------------------------------------------- |
+| `pnpm dev`       | Start all services                                    |
+| `pnpm build`     | Build all packages                                    |
+| `pnpm typecheck` | Type check all                                        |
+| `pnpm lint`      | Lint all                                              |
+| `pnpm format`    | Format all                                            |
+| `pnpm test`      | Run tests                                             |
+| `pnpm check`     | Run all checks (format, lint, typecheck, test, build) |
 
 ## Resources
 

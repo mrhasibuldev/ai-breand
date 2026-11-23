@@ -54,14 +54,14 @@ if conversation_history and isinstance(conversation_history, list):
             continue
         role = entry.get('role', '').lower()
         content = entry.get('content', '')
-        
+
         # Only accept valid roles and non-empty content
         if role in ['user', 'assistant'] and content and isinstance(content, str):
             # Truncate long messages to avoid exceeding sequence length
             if len(content) > 200:
                 content = content[:200]
             valid_history.append(f"{role}: {content}")
-    
+
     if valid_history:
         # Join history with newlines
         formatted_history = "\n".join(valid_history) + "\n"
@@ -70,6 +70,7 @@ if conversation_history and isinstance(conversation_history, list):
 ```
 
 **Implementation Details**:
+
 - Validates each history entry is a dictionary
 - Accepts only 'user' and 'assistant' roles (case-insensitive)
 - Rejects entries with empty or non-string content
@@ -93,6 +94,7 @@ else:
 ```
 
 **Implementation Details**:
+
 - System prompt always included
 - Validated history prepended to current message
 - Current message always marked as "User:"
@@ -108,6 +110,7 @@ else:
 **File**: `packages/ai-core/tokenizer/tokenizer.py`
 
 **Key Findings**:
+
 1. **Word-level tokenizer**: Simple whitespace-based tokenization (line 83)
 2. **74-token vocabulary**: Production model uses small vocabulary
 3. **UNK token handling**: Unknown words map to `<UNK>` token (line 107)
@@ -117,6 +120,7 @@ else:
 ### Impact on Conversation History
 
 **Limitations**:
+
 1. **Role labels as tokens**: "user:" and "assistant:" will be tokenized as separate words
 2. **Bengali support**: Bengali characters will be treated as separate tokens, likely UNK if not in vocabulary
 3. **Punctuation**: Punctuation preserved as part of words
@@ -132,6 +136,7 @@ else:
 ## D. Context Truncation Strategy
 
 **Strategy Applied**:
+
 1. **History count limit**: Last 5 messages only (from up to 10 sent by backend)
 2. **Message length limit**: 200 characters per message
 3. **Role-based filtering**: Only 'user' and 'assistant' roles accepted
@@ -139,6 +144,7 @@ else:
 5. **Empty content rejection**: Empty or non-string content skipped
 
 **Rationale**:
+
 - Model's 74-token vocabulary severely limits capacity
 - 5 messages × 200 chars ≈ 1000 chars is already pushing limits
 - Conservative limits prevent prompt overflow
@@ -151,6 +157,7 @@ else:
 **Inspection**: Deterministic handlers (lines 618-688) use keyword matching only.
 
 **Limitations**:
+
 - Deterministic handlers (greetings, farewells, identity questions) do NOT use conversation history
 - These handlers return hardcoded responses regardless of context
 - Only neural model path (line 696+) uses conversation history
@@ -168,6 +175,7 @@ else:
 ### Test A — Basic Continuity
 
 **Scenario**:
+
 ```
 User: "My name is Rahim."
 Assistant: [response]
@@ -176,6 +184,7 @@ Expected: Assistant recalls "Rahim"
 ```
 
 **Implementation Test**:
+
 ```python
 # Test data
 conversation_id = "test_basic_continuity"
@@ -195,7 +204,8 @@ request = {
 # Check if response contains "Rahim"
 ```
 
-**Expected Behavior with Current Model**: 
+**Expected Behavior with Current Model**:
+
 - ✅ History included in prompt: `user: My name is Rahim.\nassistant: Hello Rahim! How can I help you?\nUser: What is my name?\nAssistant:`
 - ⚠️ Model recall: Unknown - 74-token vocabulary may not support proper name recall
 - **Status**: Context integration implemented, model capability unknown without runtime test
@@ -203,6 +213,7 @@ request = {
 ### Test B — Multi-turn Context
 
 **Scenario**:
+
 ```
 User: "I want to improve my daily routine."
 Assistant: [response]
@@ -213,6 +224,7 @@ Expected: Assistant recalls "9 AM"
 ```
 
 **Implementation Test**:
+
 ```python
 history = [
     {"role": "user", "content": "I want to improve my daily routine."},
@@ -228,6 +240,7 @@ current_message = "What time did I say I wake up?"
 ### Test C — Context Separation
 
 **Scenario**:
+
 ```
 Conversation A: User states specific fact
 Conversation B: User asks about that fact
@@ -235,6 +248,7 @@ Expected: Conversation B cannot access Conversation A's data
 ```
 
 **Implementation Test**:
+
 ```python
 # Conversation A
 request_a = {
@@ -251,7 +265,8 @@ request_b = {
 }
 ```
 
-**Expected Behavior**: 
+**Expected Behavior**:
+
 - ✅ Backend enforcement: ContextBuilder checks ownership (context-builder.ts:56)
 - ✅ Conversation B history is empty
 - ✅ No cross-conversation leakage
@@ -262,6 +277,7 @@ request_b = {
 **Scenario**: New conversation with no history
 
 **Implementation Test**:
+
 ```python
 request = {
     "message": "Hello",
@@ -271,6 +287,7 @@ request = {
 ```
 
 **Expected Behavior**:
+
 - ✅ Code handles empty history (main.py:542)
 - ✅ Falls back to single-turn prompt (main.py:749)
 - ✅ No errors
@@ -281,11 +298,13 @@ request = {
 **Scenario**: More history than model can accept
 
 **Implementation Test**:
+
 ```python
 history = [{"role": "user", "content": f"Message {i}"} for i in range(20)]
 ```
 
 **Expected Behavior**:
+
 - ✅ Only last 5 messages used (main.py:544)
 - ✅ Each message truncated to 200 chars (main.py:556)
 - ✅ No prompt overflow
@@ -296,6 +315,7 @@ history = [{"role": "user", "content": f"Message {i}"} for i in range(20)]
 **Scenario**: Invalid roles, invalid content, malformed entries
 
 **Implementation Test**:
+
 ```python
 history = [
     {"role": "invalid_role", "content": "Test"},
@@ -308,6 +328,7 @@ history = [
 ```
 
 **Expected Behavior**:
+
 - ✅ Invalid roles rejected (main.py:551)
 - ✅ Missing roles handled (line 550)
 - ✅ Empty content rejected (line 552)
@@ -392,6 +413,7 @@ Both API and web builds include TypeScript compilation, which passed successfull
 **Status**: Ahead of origin/main by 1 commit
 
 **Modified Files** (Phase 2 changes):
+
 - `apps/api/src/context-builder.ts` (new, untracked)
 - `apps/api/src/intelligence-engine.ts` (new, untracked)
 - `apps/api/src/routes/ai.ts` (modified)
@@ -401,6 +423,7 @@ Both API and web builds include TypeScript compilation, which passed successfull
 - `apps/web/lib/avatar-service.ts` (modified - pre-existing)
 
 **Pre-existing Modified Files** (preserved):
+
 - `apps/api/src/app.ts`
 - `apps/api/src/middleware/auth.ts`
 - `apps/api/src/routes/auth.ts`
@@ -415,20 +438,20 @@ Both API and web builds include TypeScript compilation, which passed successfull
 
 ## M. Phase 2 Acceptance Criteria
 
-| Criterion | Status | Evidence |
-|-----------|--------|----------|
-| Backend loads correct conversation history | ✅ YES | ContextBuilder.buildContext loads from database (context-builder.ts:70) |
-| Backend sends history to Python | ✅ YES | IntelligenceEngine sends in `history` field (intelligence-engine.ts:87) |
-| Python validates history | ✅ YES | Python validates roles, content, types (main.py:542-565) |
-| Neural generation consumes history | ✅ YES | Python includes history in prompt (main.py:743-749) |
-| Context boundaries maintained | ✅ YES | Ownership check in ContextBuilder (context-builder.ts:56) |
-| User isolation maintained | ✅ YES | SQL query includes account_id filter (conversation-repository.ts:34) |
-| Context limits respected | ✅ YES | 5 messages, 200 chars per message (main.py:544, 556) |
-| Follow-up behavior tested | ⚠️ PARTIAL | Test scenarios documented, runtime test deferred to Phase 13 |
-| Empty history works | ✅ YES | Fallback to single-turn prompt (main.py:749) |
-| Web build succeeds | ✅ YES | Build passes after fixing import error |
-| API build succeeds | ✅ YES | Build passes |
-| No unrelated functionality broken | ✅ YES | Only history consumption and avatar import changed |
+| Criterion                                  | Status     | Evidence                                                                |
+| ------------------------------------------ | ---------- | ----------------------------------------------------------------------- |
+| Backend loads correct conversation history | ✅ YES     | ContextBuilder.buildContext loads from database (context-builder.ts:70) |
+| Backend sends history to Python            | ✅ YES     | IntelligenceEngine sends in `history` field (intelligence-engine.ts:87) |
+| Python validates history                   | ✅ YES     | Python validates roles, content, types (main.py:542-565)                |
+| Neural generation consumes history         | ✅ YES     | Python includes history in prompt (main.py:743-749)                     |
+| Context boundaries maintained              | ✅ YES     | Ownership check in ContextBuilder (context-builder.ts:56)               |
+| User isolation maintained                  | ✅ YES     | SQL query includes account_id filter (conversation-repository.ts:34)    |
+| Context limits respected                   | ✅ YES     | 5 messages, 200 chars per message (main.py:544, 556)                    |
+| Follow-up behavior tested                  | ⚠️ PARTIAL | Test scenarios documented, runtime test deferred to Phase 13            |
+| Empty history works                        | ✅ YES     | Fallback to single-turn prompt (main.py:749)                            |
+| Web build succeeds                         | ✅ YES     | Build passes after fixing import error                                  |
+| API build succeeds                         | ✅ YES     | Build passes                                                            |
+| No unrelated functionality broken          | ✅ YES     | Only history consumption and avatar import changed                      |
 
 ---
 
@@ -437,6 +460,7 @@ Both API and web builds include TypeScript compilation, which passed successfull
 **Status**: ✅ PASS
 
 **Rationale**:
+
 - All Phase 2 acceptance criteria met
 - Conversation history now consumed by neural generation
 - Web build error fixed
@@ -445,6 +469,7 @@ Both API and web builds include TypeScript compilation, which passed successfull
 - Runtime testing deferred to Phase 13 (appropriate for environment limitations)
 
 **Important Distinction**:
+
 - **Context Integration**: ✅ COMPLETE - History is validated, formatted, and included in model input
 - **Model Capability**: ⚠️ LIMITED - 74-token vocabulary may limit effective context use
 - **Recommendation**: Model capability to be addressed in Phase 6 (Model Gateway and Real Inference)

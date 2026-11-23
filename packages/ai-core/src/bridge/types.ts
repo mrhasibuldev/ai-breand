@@ -21,7 +21,7 @@ export interface InferenceResponse {
 export interface OrchestratorRequest {
   message: string;
   conversation_id?: string;
-  conversation_history?: Array<{role: string; content: string}>;
+  conversation_history?: Array<{ role: string; content: string }>;
   request_id?: string;
 }
 
@@ -31,7 +31,7 @@ export interface OrchestratorResponse {
   intent?: string;
   response_source?: string;
   language?: string;
-  diagnostics?: Array<{name: string; status: string; duration_ms?: number; skipReason?: string}>;
+  diagnostics?: Array<{ name: string; status: string; duration_ms?: number; skipReason?: string }>;
 }
 
 export interface ModelStatus {

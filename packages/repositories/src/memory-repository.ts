@@ -1,6 +1,6 @@
 /**
  * Memory Repository
- * 
+ *
  * Handles memory persistence with ownership validation
  */
 
@@ -41,7 +41,7 @@ export class MemoryRepository {
               category, purpose, value, status, created_at, updated_at, deleted_at
        FROM nexus.memory_records
        WHERE id = $1 AND account_id = $2 AND deleted_at IS NULL`,
-      [id, accountId]
+      [id, accountId],
     );
 
     return result.rows[0] || null;
@@ -92,19 +92,23 @@ export class MemoryRepository {
         record.purpose,
         record.value,
         record.status,
-      ]
+      ],
     );
   }
 
   /**
    * Change memory status
    */
-  async changeStatus(accountId: string, id: string, status: MemoryRecord['status']): Promise<boolean> {
+  async changeStatus(
+    accountId: string,
+    id: string,
+    status: MemoryRecord['status'],
+  ): Promise<boolean> {
     const result = await this.db.query(
       `UPDATE nexus.memory_records
        SET status = $1, updated_at = NOW()
        WHERE id = $2 AND account_id = $3 AND deleted_at IS NULL`,
-      [status, id, accountId]
+      [status, id, accountId],
     );
 
     return result.rowCount > 0;
@@ -118,7 +122,7 @@ export class MemoryRepository {
       `UPDATE nexus.memory_records
        SET deleted_at = NOW()
        WHERE account_id = $1 AND deleted_at IS NULL`,
-      [accountId]
+      [accountId],
     );
   }
 }

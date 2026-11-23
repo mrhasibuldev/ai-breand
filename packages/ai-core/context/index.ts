@@ -4,11 +4,7 @@
  * Manages context building for AI requests
  */
 
-import {
-  ContextManager,
-  ContextItem,
-  AIRequest,
-} from '../core/types';
+import { ContextManager, ContextItem, AIRequest } from '../core/types';
 
 /**
  * Context Manager Implementation

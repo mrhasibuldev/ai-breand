@@ -4,12 +4,7 @@
  * Registry for AI tools that can be called by the AI
  */
 
-import {
-  ToolRegistry,
-  ToolDefinition,
-  PermissionLevel,
-  RiskLevel,
-} from '../core/types';
+import { ToolRegistry, ToolDefinition, PermissionLevel, RiskLevel } from '../core/types';
 
 /**
  * Tool Registry Implementation

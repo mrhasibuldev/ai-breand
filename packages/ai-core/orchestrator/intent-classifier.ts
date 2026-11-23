@@ -65,12 +65,12 @@ export class IntentClassifier {
 
   private isGreeting(message: string): boolean {
     const greetings = ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'];
-    return greetings.some(g => message === g || message.startsWith(g + ' '));
+    return greetings.some((g) => message === g || message.startsWith(g + ' '));
   }
 
   private isFarewell(message: string): boolean {
     const farewells = ['bye', 'goodbye', 'see you', 'farewell', 'take care'];
-    return farewells.some(f => message === f || message.startsWith(f + ' '));
+    return farewells.some((f) => message === f || message.startsWith(f + ' '));
   }
 
   private isIdentityQuestion(message: string): boolean {
@@ -81,17 +81,12 @@ export class IntentClassifier {
       'what can you do',
       'how can you help',
     ];
-    return patterns.some(p => message.includes(p));
+    return patterns.some((p) => message.includes(p));
   }
 
   private isPersonalFactStatement(message: string): boolean {
-    const patterns = [
-      'my name is',
-      'i am',
-      "i'm",
-      'call me',
-    ];
-    return patterns.some(p => message.includes(p));
+    const patterns = ['my name is', 'i am', "i'm", 'call me'];
+    return patterns.some((p) => message.includes(p));
   }
 
   private isPersonalFactQuestion(message: string): boolean {
@@ -102,7 +97,7 @@ export class IntentClassifier {
       'do you remember',
       'remember my',
     ];
-    return patterns.some(p => message.includes(p));
+    return patterns.some((p) => message.includes(p));
   }
 
   private extractPersonalFact(message: string): Record<string, string> {

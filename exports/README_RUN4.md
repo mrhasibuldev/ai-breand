@@ -5,6 +5,7 @@ ONE ZIP contains EVERYTHING for Run4 preflight + training prep.
 (Colab may rename it to `... (1).zip` etc. — that is accepted automatically.)
 
 ## Contents
+
 - `manifest.json` — SHA-256 + size for every file (v2.2.0)
 - `cells/COLAB_RUN4_SINGLE_UPLOAD_CELL.py` — reference copy of the validator
   (authoritative cell is embedded in the Colab notebook)
@@ -17,6 +18,7 @@ ONE ZIP contains EVERYTHING for Run4 preflight + training prep.
   (106,777,501 B, sha `ad515cade…`)
 
 ## How to use (beginner)
+
 1. Open `docs/notebooks/NEXUSAI_CORE01_RUN4_SINGLE_UPLOAD.ipynb` in Colab
    (fresh tab, GPU runtime).
 2. Run the upload cell — it prints `[CELL_VERSION] v3.1`, accepts the ZIP
@@ -31,10 +33,12 @@ ONE ZIP contains EVERYTHING for Run4 preflight + training prep.
    starts training. `TRAINING_AUTHORIZED` stays False.
 
 ## Status meanings
+
 - `READY FOR USER REVIEW` / `READY WITH WARNINGS` — proceed to preflight
 - `BLOCKED` — a critical check failed; send the report, do not retry blindly
 
 ## Safety
+
 - Identical existing files are reused; different content → BLOCKED, never
   overwritten. The Run3 checkpoint is hash-verified and never modified.
 - Run4 outputs go only to `checkpoints/core01_run4/`.

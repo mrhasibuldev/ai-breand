@@ -13,6 +13,13 @@
     "dataset": "corpus_train.jsonl (385217021B, 216193 records, sha 5f8572ed...)",
     "preflight_cell": "UNIVERSAL_CLOUD_PREFLIGHT_CELL.py"
   },
-  "excluded": ["secrets", "git internals", "experimental checkpoints", "node_modules", "__pycache__", "other datasets"],
+  "excluded": [
+    "secrets",
+    "git internals",
+    "experimental checkpoints",
+    "node_modules",
+    "__pycache__",
+    "other datasets"
+  ],
   "missing": ["Drive-only step checkpoints (unverified, see recovery audit)"]
 }

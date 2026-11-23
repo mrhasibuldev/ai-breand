@@ -28,6 +28,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **Status**: ✅ ARCHITECTURE FULLY PRESERVED
 
 **Verified Components**:
+
 - ✅ Monorepo structure unchanged
 - ✅ Next.js frontend unchanged
 - ✅ Fastify backend unchanged (only route additions and CSRF hook)
@@ -50,6 +51,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **Status**: ✅ VERIFIED (Runtime)
 
 ### Connection
+
 - ✅ Database client connects successfully
 - ✅ Connection pool configured (size 20, timeout 10s)
 - ✅ SSL configuration via connection string
@@ -57,6 +59,7 @@ The existing architecture was fully preserved. All changes are additive and back
 - ✅ Transaction support functional
 
 ### Migration System
+
 - ✅ Migration loader functional
 - ✅ Migration runner functional
 - ✅ Migration status tracking functional
@@ -64,15 +67,18 @@ The existing architecture was fully preserved. All changes are additive and back
 - ✅ All migrations applied successfully
 
 ### Database Schema
+
 **Runtime Verification**: ✅ Tables created in actual Neon database
 
 **New Tables Created** (via migration 018):
+
 1. `nexus.dataset_registry` — Dataset metadata
 2. `nexus.dataset_versions` — Version history
 3. `nexus.dataset_approval_history` — Approval workflow
 4. `nexus.training_runs` — Training run metadata
 
 **Existing Tables** (17 tables):
+
 - accounts, auth_sessions, user_profiles, conversations, messages, consent_records, memory_records, notification_preferences, library_items, file_metadata, knowledge_sources, documents, document_chunks, document_metadata, ingestion_runs, knowledge_gaps
 
 ---
@@ -94,6 +100,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **Implementation**: Origin header validation in Fastify onRequest hook
 
 **Protected Endpoints**:
+
 - All POST, PUT, DELETE, PATCH requests (except GET/HEAD/OPTIONS)
 - Trusted origins: localhost:3000, 127.0.0.1:3000, and configured webOrigin
 - Development mode: Allows localhost without origin header
@@ -108,6 +115,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **Status**: ✅ VERIFIED (Already Implemented)
 
 **Configuration** (apps/api/src/routes/auth.ts):
+
 - httpOnly: true
 - secure: process.env.NODE_ENV === 'production'
 - sameSite: 'lax'
@@ -144,30 +152,36 @@ The existing architecture was fully preserved. All changes are additive and back
 ## Persistent Data Inventory
 
 ### User Data
+
 - ✅ Accounts: `nexus.accounts` (existing, runtime verified)
 - ✅ Profiles: `nexus.user_profiles` (existing)
 - ✅ Preferences: `nexus.notification_preferences` (existing)
 
 ### Authentication
+
 - ✅ Sessions: `nexus.auth_sessions` (existing, runtime verified)
 - ✅ Session expiry: expires_at field (existing)
 - ✅ Session revocation: revoked_at field (existing)
 
 ### Conversations
+
 - ✅ Conversation records: `nexus.conversations` (existing)
 - ✅ Messages: `nexus.messages` (existing)
 
 ### User Memory
+
 - ✅ Memory records: `nexus.memory_records` (existing)
 - ⚠️ Memory API endpoints: NOT IMPLEMENTED
 
 ### General Knowledge
+
 - ✅ Knowledge sources: `nexus.knowledge_sources` (existing)
 - ✅ Documents: `nexus.documents` (existing)
 - ✅ Document chunks: `nexus.document_chunks` (existing)
 - ⚠️ Knowledge retrieval API: NOT IMPLEMENTED
 
 ### Files
+
 - ✅ File metadata: `nexus.file_metadata` (existing)
 - ✅ Checksums: Added to dataset_registry (new)
 
@@ -182,6 +196,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **File**: `packages/database-core/migrations/018_dataset_registry_tables.sql`
 
 **Tables Created** (Runtime Verified):
+
 1. `dataset_registry` — Main dataset metadata with:
    - account_id (ownership)
    - dataset_name, description, category
@@ -219,6 +234,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **File**: `apps/api/src/routes/dataset-registry.ts`
 
 **Endpoints Created**:
+
 1. `POST /api/datasets/register` — Register dataset (placeholder, needs storage integration)
 2. `GET /api/datasets` — List user's datasets ✅ IMPLEMENTED
 3. `GET /api/datasets/:id` — Get specific dataset ✅ IMPLEMENTED
@@ -226,6 +242,7 @@ The existing architecture was fully preserved. All changes are additive and back
 5. `GET /api/datasets/training-eligible` — List training-eligible datasets ✅ IMPLEMENTED
 
 **Runtime Verification**:
+
 - ✅ `GET /api/datasets` returns empty array for authenticated user
 - ✅ Unauthenticated request returns 401
 - ⚠️ Registration endpoint returns 501 (requires storage integration)
@@ -293,33 +310,41 @@ The existing architecture was fully preserved. All changes are additive and back
 ## Tests and Actual Results
 
 ### TypeScript Compilation
+
 - ✅ PASSED — `pnpm build` successful (both database-core and API)
 
 ### Migration Execution
+
 - ✅ PASSED — Migration 018 executed successfully
 - ✅ VERIFIED — All 18 migrations applied
 
 ### API Startup
+
 - ✅ PASSED — Server starts successfully
 - ✅ VERIFIED — Dataset registry routes registered
 
 ### Health Endpoint
+
 - ✅ PASSED — `/health/live` returns ok
 
 ### CSRF Protection
+
 - ✅ IMPLEMENTED — Origin validation in onRequest hook
 - ⚠️ NOT TESTED — No malicious origin test performed
 
 ### Avatar Download Authentication
+
 - ✅ PASSED — Returns 401 without authentication
 - ⚠️ NOT TESTED — No authenticated retrieval test performed
 
 ### Dataset Registry API
+
 - ✅ PASSED — GET /api/datasets returns empty array for authenticated user
 - ✅ PASSED — Unauthenticated request returns 401
 - ⚠️ PARTIAL — Registration endpoint returns 501 (placeholder)
 
 ### Cross-User Authorization
+
 - ❌ NOT TESTED
 
 ---
@@ -336,16 +361,19 @@ The existing architecture was fully preserved. All changes are additive and back
 ## Remaining Blockers
 
 ### Critical
+
 1. **Complete Dataset Registration**: Integrate with storage upload to capture storage_key and checksum
 2. **Training Pipeline Integration**: Connect training pipeline to backend storage and dataset registry
 
 ### High Priority
+
 3. **Memory API Endpoints**: Implement memory CRUD operations
 4. **Knowledge Retrieval API**: Implement backend retrieval endpoints
 5. **Ingestion API**: Implement backend endpoint to trigger ingestion
 6. **Cross-User Runtime Testing**: Perform actual two-user authorization testing
 
 ### Medium Priority
+
 7. **Checksum in file_metadata**: Add checksum field to file_metadata table
 8. **Dataset Version Management**: Implement version selection and rollback logic
 9. **Test Account Cleanup**: Unable to verify test account status
@@ -357,6 +385,7 @@ The existing architecture was fully preserved. All changes are additive and back
 **Status**: SUBSTANTIALLY COMPLETED
 
 **Completed**:
+
 - ✅ Critical security fixes (CSRF protection, avatar download authentication)
 - ✅ Dataset registry database schema (4 tables) — EXECUTED
 - ✅ Dataset registry API endpoints (5 endpoints) — IMPLEMENTED
@@ -367,6 +396,7 @@ The existing architecture was fully preserved. All changes are additive and back
 - ✅ Migration execution verified
 
 **Not Completed**:
+
 - ❌ Dataset registration-storage integration (returns 501)
 - ❌ Training pipeline-backend integration
 - ❌ Memory API endpoints

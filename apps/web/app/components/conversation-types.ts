@@ -20,6 +20,9 @@ export interface Conversation {
   messages: ConversationMessage[];
   createdAt: Date;
   updatedAt: Date;
+  isPinned?: boolean;
+  messageCount?: number;
+  lastMessagePreview?: string | undefined;
 }
 
 export interface ConversationState {

@@ -179,16 +179,16 @@ The synchronous path prevents future use immediately. The asynchronous path reco
 
 ## 8. Data classification and movement rules
 
-| Data | Classification | Allowed movement | Prohibited default movement |
-| --- | --- | --- | --- |
-| Account/session identifiers | Personal/security | Auth and ownership services; opaque correlation | Provider prompts, logs, notifications |
-| Profile/wellness fields | Personal/restricted wellness | Purpose-specific context after consent/policy | Unrelated provider calls, metrics labels |
-| Goals/plans/tasks/check-ins | Restricted wellness | Planning/progress context for the same account | Cross-account access, unrestricted support views |
-| Chat messages | Restricted wellness | Current conversation and approved bounded context | Raw logs, provider telemetry, support by default |
-| Approved memory values | Restricted wellness/security | Eligible retrieval for stated purpose | Unconsented retrieval, notification text, raw telemetry |
-| Safety metadata | Restricted security | Safety/audit/operations with least privilege | Classifier scores or raw content to clients |
-| Provider usage metadata | Operational | `ai_usage_events`, metrics, cost controls | Prompts, completions, credentials |
-| Tool results | Depends on source | Validated downstream context/action response | Unvalidated model context or durable copies by default |
+| Data                        | Classification               | Allowed movement                                  | Prohibited default movement                             |
+| --------------------------- | ---------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
+| Account/session identifiers | Personal/security            | Auth and ownership services; opaque correlation   | Provider prompts, logs, notifications                   |
+| Profile/wellness fields     | Personal/restricted wellness | Purpose-specific context after consent/policy     | Unrelated provider calls, metrics labels                |
+| Goals/plans/tasks/check-ins | Restricted wellness          | Planning/progress context for the same account    | Cross-account access, unrestricted support views        |
+| Chat messages               | Restricted wellness          | Current conversation and approved bounded context | Raw logs, provider telemetry, support by default        |
+| Approved memory values      | Restricted wellness/security | Eligible retrieval for stated purpose             | Unconsented retrieval, notification text, raw telemetry |
+| Safety metadata             | Restricted security          | Safety/audit/operations with least privilege      | Classifier scores or raw content to clients             |
+| Provider usage metadata     | Operational                  | `ai_usage_events`, metrics, cost controls         | Prompts, completions, credentials                       |
+| Tool results                | Depends on source            | Validated downstream context/action response      | Unvalidated model context or durable copies by default  |
 
 ## 9. Observability data flow
 
@@ -207,16 +207,16 @@ Safety and lifecycle events use the approved `safety_events`, `audit_events`, `s
 
 ## 11. Failure paths
 
-| Failure point | Data-flow response |
-| --- | --- |
-| Auth/ownership failure | Stop before context loading; return safe API error |
-| Consent unavailable | Use empty memory/context or fail closed for the operation |
-| Safety unavailable | Block high-risk generation, memory write, and tool use; preserve independent features |
-| Provider timeout | Discard incomplete result, expose safe temporary-unavailability state, preserve idempotency |
-| Output validation failure | Do not display/persist unsafe response; use reviewed fallback |
-| Tool partial failure | Preserve source-of-truth state and report eventual status; do not blind replay |
-| Memory store failure | Do not claim memory saved; keep candidate ephemeral |
-| Lifecycle cleanup failure | Keep retrieval blocked and lifecycle status incomplete until evidence exists |
+| Failure point             | Data-flow response                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| Auth/ownership failure    | Stop before context loading; return safe API error                                          |
+| Consent unavailable       | Use empty memory/context or fail closed for the operation                                   |
+| Safety unavailable        | Block high-risk generation, memory write, and tool use; preserve independent features       |
+| Provider timeout          | Discard incomplete result, expose safe temporary-unavailability state, preserve idempotency |
+| Output validation failure | Do not display/persist unsafe response; use reviewed fallback                               |
+| Tool partial failure      | Preserve source-of-truth state and report eventual status; do not blind replay              |
+| Memory store failure      | Do not claim memory saved; keep candidate ephemeral                                         |
+| Lifecycle cleanup failure | Keep retrieval blocked and lifecycle status incomplete until evidence exists                |
 
 ## 12. Future data-flow extensions
 

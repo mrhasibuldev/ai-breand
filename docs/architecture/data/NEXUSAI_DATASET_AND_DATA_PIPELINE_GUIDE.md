@@ -1,6 +1,7 @@
 # NEXUSAI DATASET & DATA PIPELINE GUIDE
 
 ## Beginner glossary
+
 - **Dataset** = the textbook the model studies.
 - **Raw data** = untouched collected text.
 - **Cleaning** = removing duplicates, junk, broken text.
@@ -12,6 +13,7 @@
 - **Checkpoint** = saved progress (weights + optimizer + step) you can resume from.
 
 ## Actual pipeline (real paths)
+
 1. **Collect** → `packages/ai-core/data/raw_bangla/`, `raw_english/` (immutable)
 2. **Clean** → `data/cleaned_bangla/` via `clean_bangla_batch1_v2.py` (dedup, HTML strip, BN-script filter, license metadata, reject logs)
 3. **Reasoning** → `data/phase2/reasoning/` via `generate_reasoning_dataset.py` (deterministic, code-verified answers)
@@ -21,12 +23,12 @@
 
 ## Current corpus composition (verified)
 
-| Source | Docs | ~Tokens | Lang |
-|---|---|---|---|
-| Bangla Wikipedia | 45,000 | 26.1M | bn |
-| Sangraha BN | 9,000 | 6.5M | bn |
-| BongChat | 30,000 | 3.5M | bn/mixed |
-| english_first | 61,960 | 7.2M | en |
-| TinyStories | 60,000 | 16.5M | en |
-| reasoning_v1 ×3 | 10,233 | ~0.6M | en/bn/banglish/mixed |
-| **Total** | **216,193** | **~60.4M** | BN≈60% |
+| Source           | Docs        | ~Tokens    | Lang                 |
+| ---------------- | ----------- | ---------- | -------------------- |
+| Bangla Wikipedia | 45,000      | 26.1M      | bn                   |
+| Sangraha BN      | 9,000       | 6.5M       | bn                   |
+| BongChat         | 30,000      | 3.5M       | bn/mixed             |
+| english_first    | 61,960      | 7.2M       | en                   |
+| TinyStories      | 60,000      | 16.5M      | en                   |
+| reasoning_v1 ×3  | 10,233      | ~0.6M      | en/bn/banglish/mixed |
+| **Total**        | **216,193** | **~60.4M** | BN≈60%               |

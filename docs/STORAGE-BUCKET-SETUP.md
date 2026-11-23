@@ -7,12 +7,14 @@ This error occurs when the `avatars` bucket doesn't exist in Supabase Storage.
 ## Solution: Create the Bucket
 
 ### Step 1: Check Existing Buckets
+
 1. Go to Supabase Dashboard: https://app.supabase.com
 2. Select project: qzfynpuvbybqgmbaccu
 3. Click **Storage** in the left sidebar
 4. Check if "avatars" bucket exists in the list
 
 ### Step 2: Create avatars Bucket (if not exists)
+
 1. Click **Create a new bucket**
 2. Fill in:
    - **Name:** `avatars` (exact lowercase)
@@ -22,6 +24,7 @@ This error occurs when the `avatars` bucket doesn't exist in Supabase Storage.
 3. Click **Create bucket**
 
 ### Step 3: Create g-media Bucket (if not exists)
+
 1. Click **Create a new bucket**
 2. Fill in:
    - **Name:** `g-media` (exact lowercase with hyphen)
@@ -31,6 +34,7 @@ This error occurs when the `avatars` bucket doesn't exist in Supabase Storage.
 3. Click **Create bucket**
 
 ### Step 4: Apply Storage Policies
+
 1. Go to **SQL Editor**
 2. Copy contents of `docs/STORAGE-SETUP.sql`
 3. Paste and Run
@@ -39,6 +43,7 @@ This error occurs when the `avatars` bucket doesn't exist in Supabase Storage.
 ## Verification
 
 After setup, verify buckets exist:
+
 ```sql
 SELECT id, name, public, file_size_limit
 FROM storage.buckets
@@ -67,6 +72,7 @@ If you still get "bucket not found" error:
 ## Expected Console Logs
 
 On successful upload:
+
 ```
 [Avatar] Starting upload for user: <user-id>
 [Avatar] File: image.jpg Size: 12345 Type: image/jpeg
@@ -77,6 +83,7 @@ On successful upload:
 ```
 
 On bucket not found:
+
 ```
 [Avatar] Bucket check failed: Bucket not found
 [Avatar] Starting upload for user: <user-id>

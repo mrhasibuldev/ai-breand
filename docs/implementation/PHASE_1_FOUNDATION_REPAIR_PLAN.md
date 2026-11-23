@@ -13,6 +13,7 @@
 **Readiness Status**: ✅ READY for foundation repair
 
 **Key Findings**:
+
 1. ✅ **Validated BPETokenizer exists**: Phase 9.2 BPE 8K tokenizer fully validated (0% UNK, 100% round-trip)
 2. ✅ **Dataset ready**: Phase 10 dataset has 1,812 samples (train: 1,449, val: 181, test: 182)
 3. ✅ **Model architecture sound**: MediumTransformer with 2.4M parameters
@@ -31,6 +32,7 @@
 **Location**: `packages/ai-core/tokenizer/tokenizer.py`
 
 **Verified Implementation**:
+
 - Type: Word-level tokenizer
 - Tokenization: `text.lower().split()`
 - Special tokens: PAD, UNK, BOS, EOS
@@ -38,12 +40,14 @@
 - Actual production vocab: **74 tokens** (confirmed from previous audit)
 
 **Production Usage**:
+
 ```python
 # packages/ai-core/ml-service/main.py line 288
 tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ```
 
 **Issues**:
+
 - 74-token vocabulary causes 60-80% UNK rate
 - No Bengali support
 - Punctuation not preserved
@@ -54,6 +58,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/tokenizer/bpe_tokenizer.py`
 
 **Verified Implementation**:
+
 - Type: Byte-Pair Encoding (subword)
 - Special tokens: PAD, UNK, BOS, EOS, USER, ASSISTANT, SEP
 - Unicode-aware for Bengali and English
@@ -61,6 +66,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 - Configurable vocab_size (default 32000)
 
 **Validation Status** (from Phase 9.3):
+
 ```json
 {
   "phase9_2_bpe_8k": {
@@ -76,11 +82,13 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ```
 
 **Location of Validated Tokenizer**:
+
 - Path: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 - Vocab size: 8,000 tokens
 - Status: **FULLY VALIDATED AND READY FOR EXPERIMENTAL MODEL TRAINING**
 
 **Tokenizer Statistics**:
+
 - Bengali UNK rate: 0%
 - English UNK rate: 0%
 - Mixed language UNK rate: 0%
@@ -92,6 +100,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/data/experimental/phase7/tokenizer_models/`
 
 **Available Models**:
+
 - `sp_8k_bpe.model` (8,000 tokens, BPE)
 - `sp_8k_unigram.model` (8,000 tokens, Unigram)
 - `sp_16k_bpe.model` (16,000 tokens, BPE)
@@ -103,6 +112,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### A.4 Recommendation
 
 **Use Phase 9.2 BPE 8K tokenizer** because:
+
 1. Fully validated with 0% UNK rate
 2. 100% round-trip accuracy
 3. Tested on Bengali, English, and mixed text
@@ -110,6 +120,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 5. Reasonable vocabulary size (8,000 tokens)
 
 **Vocabulary Size Justification**:
+
 - 8,000 tokens provides good coverage without excessive model size
 - Smaller than 16K/32K (faster training, less memory)
 - Larger than 2K/4K (better language representation)
@@ -124,6 +135,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/data/public_datasets/v1.0/`
 
 **Verified Statistics**:
+
 ```json
 {
   "train_samples": 19,
@@ -134,6 +146,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ```
 
 **Sample Content**:
+
 - Bengali: "ঢাকা কী?", "আমার নাম NexusAI।"
 - English: "I can have conversations, answer questions..."
 - Mixed: Conversational pairs
@@ -145,6 +158,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/data/experimental/phase9_2/corpus/`
 
 **Verified Statistics**:
+
 ```json
 {
   "bengali_texts": 726,
@@ -159,6 +173,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ```
 
 **Language Distribution**:
+
 - Bengali: 39.2%
 - English: 60.0%
 - Mixed: 0.8%
@@ -172,6 +187,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/data/experimental/phase10/datasets/`
 
 **Verified Statistics**:
+
 ```json
 {
   "tokenizer": {
@@ -199,6 +215,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ```
 
 **Data Quality**:
+
 - Random seed: 42 (reproducible)
 - Max length: 128 tokens
 - Normalization: NFC
@@ -209,15 +226,16 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 
 ### B.4 Dataset Comparison
 
-| Dataset | Total Samples | Train | Val | Test | Status |
-|---------|---------------|-------|-----|-----|--------|
-| Production v1.0 | 24 | 19 | 2 | 3 | ❌ Too small |
-| Phase 9.2 Corpus | 1,851 | - | - | - | ⚠️ No split |
-| Phase 10 Dataset | 1,812 | 1,449 | 181 | 182 | ✅ Ready |
+| Dataset          | Total Samples | Train | Val | Test | Status       |
+| ---------------- | ------------- | ----- | --- | ---- | ------------ |
+| Production v1.0  | 24            | 19    | 2   | 3    | ❌ Too small |
+| Phase 9.2 Corpus | 1,851         | -     | -   | -    | ⚠️ No split  |
+| Phase 10 Dataset | 1,812         | 1,449 | 181 | 182  | ✅ Ready     |
 
 ### B.5 Recommendation
 
 **Use Phase 10 dataset** because:
+
 1. Proper train/validation/test split
 2. Tokenized with validated BPE 8K tokenizer
 3. Filtered for quality
@@ -235,6 +253,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/neural/small_transformer.py`
 
 **Verified Architecture**:
+
 - Type: Decoder-only Transformer
 - Layers: 4
 - Attention heads: 4
@@ -244,6 +263,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 - Dropout: 0.1
 
 **Parameter Count** (estimated):
+
 - Embedding: vocab_size × 128
 - Attention: 4 heads × 128²
 - FFN: 128 × 512 × 2
@@ -257,6 +277,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 **Location**: `packages/ai-core/neural/medium_transformer.py`
 
 **Verified Architecture**:
+
 - Type: Decoder-only Transformer
 - Layers: 6
 - Attention heads: 8
@@ -266,6 +287,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 - Dropout: 0.1
 
 **Parameter Count** (calculated):
+
 - Token embedding: 8,000 × 256 = 2,048,000
 - Positional encoding: 512 × 256 = 131,072
 - 6 Transformer blocks:
@@ -280,6 +302,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### C.3 Phase 10 Experimental Model
 
 **Configuration** (from training log):
+
 ```json
 {
   "vocab_size": 8000,
@@ -293,6 +316,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ```
 
 **Training Results**:
+
 - Epoch 1: train_loss=7.79, val_loss=7.35
 - Epoch 2: train_loss=6.85, val_loss=6.69
 - Epoch 3: train_loss=6.04, val_loss=6.01
@@ -300,6 +324,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 - Perplexity: 474.4
 
 **Generation Quality** (from evaluation):
+
 - English: Poor ("Hello =80 = = = = = + = = = = = =.")
 - Bengali: Some coherent but repetitive ("তুমি কেমন ক্ষেত্রে কাজ পছন্দ করো?")
 
@@ -308,12 +333,14 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### C.4 Embedding and Output Layer Compatibility
 
 **Current Issue**:
+
 - SimpleTokenizer has 74 tokens
 - BPETokenizer has 8,000 tokens
 - Embedding layer dimension: vocab_size × d_model
 - Incompatible vocab sizes require reinitialization
 
 **Solution**:
+
 - Reinitialize embedding layer with 8,000-token vocab size
 - Reinitialize output layer with 8,000-token vocab size
 - Retrain from scratch (no checkpoint transfer possible)
@@ -321,6 +348,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### C.5 Recommendation
 
 **Use MediumTransformer** with:
+
 - Vocab size: 8,000 (matches BPE 8K tokenizer)
 - d_model: 256
 - n_layers: 6
@@ -329,6 +357,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 - max_len: 512
 
 **Justification**:
+
 - 10.5M parameters appropriate for dataset size
 - Larger than Phase 10 experimental model (2.4M params)
 - Better capacity for Bengali-English understanding
@@ -341,6 +370,7 @@ tokenizer = SimpleTokenizer(vocab_size=vocab_size)
 ### D.1 Verified Hardware
 
 **System Information**:
+
 ```
 PyTorch version: 2.14.1+cpu
 CUDA available: False
@@ -356,6 +386,7 @@ Total RAM: 7.93 GB
 ### D.2 Memory Requirements
 
 **MediumTransformer with 8K vocab**:
+
 - Model parameters: ~10.5M
 - Parameter memory: 10.5M × 4 bytes = ~42 MB
 - Batch size 4, max_len 512: 4 × 512 × 4 bytes = ~8 MB
@@ -370,6 +401,7 @@ Total RAM: 7.93 GB
 ### D.3 Training Duration Estimates
 
 **MediumTransformer (10.5M params)**:
+
 - Dataset: 1,812 samples
 - Batch size: 4
 - Batches per epoch: 1,812 / 4 = 453
@@ -379,6 +411,7 @@ Total RAM: 7.93 GB
 - **Total time**: 20-80 minutes (5-10 epochs)
 
 **Phase 10 Experimental Model (2.4M params)**:
+
 - Actual time: 62 + 58 + 57 = 177 seconds (3 epochs)
 - Time per epoch: ~59 seconds
 - **Total time for 10 epochs**: ~10 minutes
@@ -388,6 +421,7 @@ Total RAM: 7.93 GB
 ### D.4 Storage Requirements
 
 **Checkpoints**:
+
 - Model state: ~42 MB
 - Optimizer state: ~126 MB
 - Training metadata: ~1 MB
@@ -400,12 +434,14 @@ Total RAM: 7.93 GB
 ### D.5 CPU Fallback
 
 **Feasibility**: ✅ CPU training is feasible
+
 - 4 CPU cores sufficient
 - 8 GB RAM sufficient
 - Training time acceptable (30-60 minutes)
 - No GPU required for initial training
 
 **Optimization**:
+
 - Use smaller batch size if memory issues
 - Reduce epochs if overfitting
 - Consider mixed precision if CPU supports (unlikely)
@@ -413,6 +449,7 @@ Total RAM: 7.93 GB
 ### D.6 Recommendation
 
 **Proceed with CPU training**:
+
 - MediumTransformer will train in 30-60 minutes
 - No GPU required
 - RAM sufficient
@@ -427,6 +464,7 @@ Total RAM: 7.93 GB
 ### E.1 Current Memory Pipeline
 
 **Verified Flow**:
+
 1. MemoryService.retrieveMemories() calls MemoryRepository.listApproved()
 2. MemoryRepository queries: `WHERE account_id = $1 AND status = 'approved'`
 3. No consent_records table check
@@ -439,6 +477,7 @@ Total RAM: 7.93 GB
 **Location**: Database schema `COMPLETE_SCHEMA.sql`
 
 **Verified Schema**:
+
 ```sql
 CREATE TABLE nexus.consent_records (
     id uuid PRIMARY KEY,
@@ -457,6 +496,7 @@ CREATE TABLE nexus.consent_records (
 ### E.3 Consent Enforcement Gap
 
 **Missing Components**:
+
 1. No ConsentRecordRepository to query consent_records
 2. No implementation of MemoryConsentBoundary.isMemoryEnabled()
 3. MemoryService does not check consent before retrieval
@@ -465,6 +505,7 @@ CREATE TABLE nexus.consent_records (
 ### E.4 Implementation Plan (Deferred to After Foundation)
 
 **Required Changes**:
+
 1. Create ConsentRecordRepository
 2. Implement MemoryConsentBoundary class
 3. Update MemoryService.retrieveMemories() to check consent
@@ -497,6 +538,7 @@ CREATE TABLE nexus.consent_records (
 **File**: `packages/ai-core/ml-service/main.py`
 
 **Changes Required**:
+
 ```python
 # OLD (line 51)
 from tokenizer.tokenizer import SimpleTokenizer
@@ -522,6 +564,7 @@ tokenizer.load("packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k")
 **File**: `packages/ai-core/training/train_phase1_medium.py` (new)
 
 **Requirements**:
+
 - Load BPETokenizer from Phase 9.2
 - Load Phase 10 dataset
 - Initialize MediumTransformer with 8K vocab
@@ -530,6 +573,7 @@ tokenizer.load("packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k")
 - Save to production location: `models/checkpoints_medium/final_model.pt`
 
 **Configuration**:
+
 ```python
 model = MediumTransformer(
     vocab_size=8000,
@@ -548,6 +592,7 @@ model = MediumTransformer(
 **Expected Duration**: 30-60 minutes on CPU
 
 **Validation Criteria**:
+
 - Training loss decreases
 - Validation loss decreases
 - No overfitting (val loss not much higher than train loss)
@@ -559,6 +604,7 @@ model = MediumTransformer(
 **Create Directory**: `packages/ai-core/models/checkpoints_medium/`
 
 **Save Checkpoint**:
+
 ```python
 checkpoint = {
     "model_state_dict": model.state_dict(),
@@ -576,6 +622,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **File**: `packages/ai-core/models/production/current.json` (new)
 
 **Content**:
+
 ```json
 {
   "model_name": "MediumTransformer",
@@ -594,6 +641,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 #### Step 6: Verify ML Service Loads Checkpoint
 
 **Test**: Start ML service and verify:
+
 - Checkpoint loads successfully
 - BPETokenizer loads successfully
 - Inference produces coherent text
@@ -603,6 +651,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 #### Step 7: Runtime Verification
 
 **Test Scenarios**:
+
 1. Bengali input → Bengali response
 2. English input → English response
 3. Memory retrieval → Memory in prompt
@@ -616,21 +665,25 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### G.1 High Risk
 
 **Risk 1: Training Failure**
+
 - Model may not converge
 - Loss may not decrease
 - Generation may be poor
 
 **Mitigation**:
+
 - Start with 5 epochs
 - Monitor loss closely
 - Try different learning rates if needed
 - Reduce model size if needed
 
 **Risk 2: Checkpoint Incompatibility**
+
 - Old code may expect 74-token vocab
 - ML service may fail to load checkpoint
 
 **Mitigation**:
+
 - Update ML service before training
 - Test checkpoint loading
 - Have rollback procedure
@@ -638,18 +691,22 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### G.2 Medium Risk
 
 **Risk 3: Data Quality Issues**
+
 - Phase 10 dataset may have noise
 - Bengali text may have encoding issues
 
 **Mitigation**:
+
 - Validate dataset before training
 - Use NFC normalization
 - Monitor training for anomalies
 
 **Risk 4: Training Time Exceeded**
+
 - CPU training may take longer than estimated
 
 **Mitigation**:
+
 - Use smaller batch size
 - Reduce epochs
 - Consider subset of data for testing
@@ -657,9 +714,11 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### G.3 Low Risk
 
 **Risk 5: Storage Issues**
+
 - Checkpoint may be larger than expected
 
 **Mitigation**:
+
 - Monitor storage usage
 - Clean old artifacts if needed
 
@@ -670,6 +729,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### H.1 Backup Plan
 
 **Before Changes**:
+
 1. Archive `packages/ai-core/ml-service/main.py`
 2. Archive `packages/ai-core/tokenizer/tokenizer.py`
 3. Archive production dataset v1.0
@@ -678,11 +738,13 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### H.2 Rollback Procedure
 
 **If training fails**:
+
 1. Restore archived ML service code
 2. Restore SimpleTokenizer usage
 3. Continue with current system (random weights)
 
 **If ML service fails to load**:
+
 1. Use old checkpoint (if exists)
 2. Fallback to random initialization
 3. Debug BPETokenizer loading
@@ -690,6 +752,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### H.3 Rollout Strategy
 
 **Phased Rollout**:
+
 1. Update ML service code only (no training yet)
 2. Test BPETokenizer loading
 3. Train model in experimental directory
@@ -766,26 +829,31 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ## K. Estimated Timeline
 
 ### Phase 1.1: Preparation (30 minutes)
+
 - Backup existing code
 - Create training script
 - Set up directories
 
 ### Phase 1.2: Code Updates (1 hour)
+
 - Update ML service to use BPETokenizer
 - Test BPETokenizer loading
 - Verify dataset loading
 
 ### Phase 1.3: Training (30-60 minutes)
+
 - Run training script
 - Monitor loss
 - Save checkpoint
 
 ### Phase 1.4: Integration (30 minutes)
+
 - Move checkpoint to production location
 - Update production designation
 - Test ML service loading
 
 ### Phase 1.5: Verification (1-2 hours)
+
 - Test inference
 - Test Bengali and English
 - Test memory and context
@@ -802,6 +870,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **Question**: Will MediumTransformer (10.5M params) on 1,812 samples produce coherent text?
 
 **Uncertainty**: Moderate
+
 - Phase 10 model (2.4M params) on same dataset produced poor results
 - Larger model may help but dataset is still small
 - May need more data for good quality
@@ -813,6 +882,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **Question**: Is 1,812 samples sufficient for meaningful training?
 
 **Uncertainty**: High
+
 - Most language models trained on millions of samples
 - 1,812 samples may be insufficient for generalization
 - May overfit to training data
@@ -824,6 +894,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **Question**: Will model understand Bengali semantics or just token patterns?
 
 **Uncertainty**: High
+
 - Tokenizer handles Bengali correctly
 - But model may not learn Bengali semantics from 737 samples
 - May produce Bengali-looking but meaningless text
@@ -860,6 +931,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### N.1 Proceed with Phase 1 Foundation Repair
 
 **Authorization Requested**:
+
 1. Update ML service to use Phase 9.2 BPE 8K tokenizer
 2. Train MediumTransformer (10.5M params) on Phase 10 dataset (1,812 samples)
 3. Save checkpoint to production location
@@ -867,6 +939,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 5. Verify inference quality
 
 **Rationale**:
+
 - BPETokenizer fully validated (0% UNK, 100% round-trip)
 - Dataset ready (1,812 samples with proper split)
 - Model architecture sound (MediumTransformer)
@@ -884,12 +957,14 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 ### N.3 Success Criteria
 
 **Minimum Success**:
+
 - Checkpoint saves and loads
 - Inference produces coherent text (better than random)
 - Bengali and English both work
 - No regression in existing features
 
 **Ideal Success**:
+
 - Perplexity < 100
 - Bengali generation meaningful
 - English generation meaningful
@@ -902,6 +977,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **No files changed** - This is a planning document only.
 
 **Files to be changed after authorization**:
+
 1. `packages/ai-core/ml-service/main.py` (update tokenizer)
 2. `packages/ai-core/training/train_phase1_medium.py` (new)
 3. `packages/ai-core/models/production/current.json` (new)
@@ -914,6 +990,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **No builds or tests run** - This is a planning document only.
 
 **After authorization**, will run:
+
 - API build test
 - ML service start test
 - BPETokenizer loading test
@@ -927,6 +1004,7 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **No production behavior changed** - This is a planning document only.
 
 **After authorization**, production behavior will change:
+
 - ML service will use BPETokenizer instead of SimpleTokenizer
 - ML service will load trained checkpoint instead of random weights
 - Inference quality should improve (if training successful)
@@ -938,9 +1016,11 @@ torch.save(checkpoint, "models/checkpoints_medium/final_model.pt")
 **Phase 1 Foundation Repair Readiness Investigation Complete.**
 
 **Documents Created**:
+
 1. This plan: `docs/implementation/PHASE_1_FOUNDATION_REPAIR_PLAN.md`
 
 **Awaiting Founder Authorization** to proceed with:
+
 - BPETokenizer integration
 - MediumTransformer training
 - Production checkpoint deployment

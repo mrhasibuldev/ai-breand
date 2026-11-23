@@ -14,7 +14,7 @@ describe('Current UI accessibility contract', () => {
 
     // Main prompt input and chat composer must be labeled
     expect(main).toContain('aria-label="AI input"');
-    expect(chat).toContain('aria-label={isTyping ? "Cancel request" : "Send message"}');
+    expect(chat).toContain("aria-label={isTyping ? 'Cancel request' : 'Send message'}");
     expect(main).toContain('aria-label="Send message"');
 
     // Navigation landmarks must be labeled

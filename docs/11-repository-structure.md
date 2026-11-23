@@ -58,22 +58,22 @@ The tree records the Phase 11 design target; current implementation is limited t
 
 ## 3. Top-level ownership
 
-| Directory | Owner boundary | Rules |
-| --- | --- | --- |
-| `apps/web` | Frontend | Calls public API; cannot access secrets, database or provider SDKs |
-| `apps/api` | Backend/domain | Owns REST adapters and module composition; enforces authz/policy |
-| `apps/worker` | Platform/domain | Owns job consumers; uses scoped service identity and idempotency |
-| `packages/contracts` | API governance | One source for schemas/errors; changes require contract review |
-| `packages/domain` | Architecture | Interfaces/types only unless explicitly owned by a module |
-| `packages/policy` | Security/privacy/safety | No policy bypass; versioned and audited |
-| `packages/ai-core` | AI architecture | Provider-neutral; no provider SDK imports |
-| `packages/auth-core` | Security | Principal/session abstraction; no raw secrets |
-| `packages/observability` | Security/operations | Redaction and allow-list defaults |
-| `database` | Data/platform | Mirrors approved 21-entity model and migration strategy |
-| `policies` | Product/security/safety | Review-required artifacts; no untracked prompt strings |
-| `tests` | Quality/security | Synthetic data only; evidence redaction required |
-| `infrastructure` | Platform | Environment and least-privilege definitions; no secrets in Git |
-| `docs` | Documentation owner | Phase source of truth and approval records |
+| Directory                | Owner boundary          | Rules                                                              |
+| ------------------------ | ----------------------- | ------------------------------------------------------------------ |
+| `apps/web`               | Frontend                | Calls public API; cannot access secrets, database or provider SDKs |
+| `apps/api`               | Backend/domain          | Owns REST adapters and module composition; enforces authz/policy   |
+| `apps/worker`            | Platform/domain         | Owns job consumers; uses scoped service identity and idempotency   |
+| `packages/contracts`     | API governance          | One source for schemas/errors; changes require contract review     |
+| `packages/domain`        | Architecture            | Interfaces/types only unless explicitly owned by a module          |
+| `packages/policy`        | Security/privacy/safety | No policy bypass; versioned and audited                            |
+| `packages/ai-core`       | AI architecture         | Provider-neutral; no provider SDK imports                          |
+| `packages/auth-core`     | Security                | Principal/session abstraction; no raw secrets                      |
+| `packages/observability` | Security/operations     | Redaction and allow-list defaults                                  |
+| `database`               | Data/platform           | Mirrors approved 21-entity model and migration strategy            |
+| `policies`               | Product/security/safety | Review-required artifacts; no untracked prompt strings             |
+| `tests`                  | Quality/security        | Synthetic data only; evidence redaction required                   |
+| `infrastructure`         | Platform                | Environment and least-privilege definitions; no secrets in Git     |
+| `docs`                   | Documentation owner     | Phase source of truth and approval records                         |
 
 ## 4. Import and dependency rules
 
@@ -86,10 +86,10 @@ The tree records the Phase 11 design target; current implementation is limited t
 
 ## 5. Monorepo versus multi-repo
 
-| Approach | Benefits | Costs/risks | Decision |
-| --- | --- | --- | --- |
-| Monorepo | Shared contracts, atomic changes, one security policy, simple local setup, unified CI and versioning | Larger CI graph over time, tooling discipline, accidental cross-package imports | **Preferred for MVP** |
-| Multi-repo | Independent ownership/deploys, smaller per-repo surface | Contract drift, duplicated tooling, difficult coordinated schema/API/AI/privacy changes, more credentials | Revisit after team/service boundaries emerge |
+| Approach   | Benefits                                                                                             | Costs/risks                                                                                               | Decision                                     |
+| ---------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Monorepo   | Shared contracts, atomic changes, one security policy, simple local setup, unified CI and versioning | Larger CI graph over time, tooling discipline, accidental cross-package imports                           | **Preferred for MVP**                        |
+| Multi-repo | Independent ownership/deploys, smaller per-repo surface                                              | Contract drift, duplicated tooling, difficult coordinated schema/API/AI/privacy changes, more credentials | Revisit after team/service boundaries emerge |
 
 The monorepo does not mean one runtime: web, API and worker remain independently deployable workloads.
 

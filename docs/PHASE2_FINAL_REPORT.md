@@ -17,6 +17,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ## 1. IMPLEMENTED
 
 ### Files Created:
+
 1. **apps/web/lib/conversation-service.ts** (170 lines)
    - createConversation() - Creates conversation in Supabase
    - loadConversations() - Loads user's conversations (RLS filtered)
@@ -31,6 +32,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
    - deleteMessage() - Soft deletes message
 
 ### Files Modified:
+
 1. **apps/web/lib/supabase-client.ts**
    - Added nexus schema configuration to Supabase client
    - Modified verifyNexusSchema() to check conversations table
@@ -63,15 +65,18 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ## 2. VERIFIED BY RUNTIME
 
 ### TypeScript Compilation:
+
 - ✅ **PASS** - `pnpm run typecheck` completed with no errors
 
 ### Build:
+
 - ✅ **PASS** - Next.js compiles successfully
 - ✅ **PASS** - Web app loads at http://localhost:3000
 - ✅ **PASS** - API loads at http://localhost:4000
 - ✅ **PASS** - ML service loads at http://127.0.0.1:8000
 
 ### Console Logs:
+
 - ✅ Supabase configuration loaded (URL present, key present)
 - ✅ Infrastructure loaded (schema verification deferred until authentication)
 - ✅ Nexus schema verification deferred (expected - requires authentication)
@@ -81,6 +86,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ## 3. VERIFIED BY CODE INSPECTION
 
 ### Authentication Flow:
+
 - ✅ AuthContext provides authentication state
 - ✅ useAuth() hook exposes user, isAuthenticated, signOut
 - ✅ Supabase client configured with nexus schema
@@ -88,6 +94,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 - ✅ ChatInterface checks isAuthenticated before sending messages
 
 ### Database Schema:
+
 - ✅ conversations table exists in nexus schema (from migration 004)
 - ✅ messages table exists in nexus schema (from migration 004)
 - ✅ RLS policies enforce auth.uid() isolation (from RLS_POLICIES.sql)
@@ -95,6 +102,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 - ✅ Foreign keys: conversations.account_id → accounts.id
 
 ### RLS Policies:
+
 - ✅ Users can READ own conversations (account_id = auth.uid())
 - ✅ Users can INSERT own conversations (account_id = auth.uid())
 - ✅ Users can UPDATE own conversations (account_id = auth.uid())
@@ -105,6 +113,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 - ✅ Users can DELETE own messages (via conversation.account_id)
 
 ### AI Pipeline:
+
 - ✅ ChatInterface → fetch() → ML service (http://127.0.0.1:8000/orchestrate)
 - ✅ ML service receives message, conversation_id, conversation_history
 - ✅ ML service returns response with response_source, intent, language
@@ -117,6 +126,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ## 4. NOT TESTED
 
 ### Runtime Tests (Require Manual Testing):
+
 - ❌ Login → create New Chat → verify database conversation exists
 - ❌ Send user message → verify database user message exists
 - ❌ Receive AI response → verify assistant message exists
@@ -131,6 +141,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 - ❌ Network/API failure → UI shows recoverable error
 
 ### Supabase Schema Access:
+
 - ❌ Actual Supabase authentication with real user account
 - ❌ Actual conversation creation in production database
 - ❌ Actual message persistence in production database
@@ -141,12 +152,14 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ## 5. BLOCKED
 
 ### Blocker 1: Supabase Schema Requires Authentication
+
 - **Issue**: Nexus schema cannot be accessed without authenticated session
 - **Impact**: Cannot test without real Supabase user account
 - **Solution**: User must sign in with real Supabase account
 - **Status**: EXPECTED (security feature, not a bug)
 
 ### Blocker 2: No Real User Account for Testing
+
 - **Issue**: Cannot test authentication flow without real Supabase user
 - **Impact**: Runtime tests cannot be automated
 - **Solution**: Manual testing required with real user account
@@ -159,6 +172,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ### Persistence Implementation:
 
 #### Conversations Table (nexus.conversations):
+
 ```typescript
 // Schema (from migration):
 - id: uuid (PK)
@@ -177,6 +191,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ```
 
 #### Messages Table (nexus.messages):
+
 ```typescript
 // Schema (from migration):
 - id: uuid (PK)
@@ -196,6 +211,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ```
 
 ### Ownership:
+
 - ✅ Conversations owned by account_id (auth.uid())
 - ✅ Messages owned via conversation.account_id
 - ✅ No client-controlled ownership bypass
@@ -206,6 +222,7 @@ Implementation of authenticated persistent chat history using Supabase has been 
 ## 7. AUTH
 
 ### Authentication Flow:
+
 ```
 User opens app
   ↓
@@ -245,12 +262,14 @@ User can now chat
 ```
 
 ### Session Restoration:
+
 - ✅ Supabase Auth automatically restores session on page load
 - ✅ AuthContext checks session on mount
 - ✅ Conversations loaded after session restoration
 - ✅ No race conditions (useEffect depends on isAuthenticated)
 
 ### Logout:
+
 - ✅ Supabase Auth.signOut() called
 - ✅ User object cleared
 - ✅ isAuthenticated = false
@@ -262,6 +281,7 @@ User can now chat
 ## 8. AI PIPELINE
 
 ### Current Path:
+
 ```
 ChatInterface
   ↓
@@ -293,6 +313,7 @@ UI updated
 ```
 
 ### AI Quality Issues (NOT Fixed in This Phase):
+
 - ❌ Model struggles with Bengali
 - ❌ Model struggles with English
 - ❌ Model struggles with mixed language
@@ -310,6 +331,7 @@ UI updated
 ## 9. SECURITY
 
 ### Cross-User Access Prevention:
+
 - ✅ RLS policies enforce auth.uid() at database level
 - ✅ Client cannot bypass RLS by changing user_id
 - ✅ User A cannot SELECT User B's conversations
@@ -321,6 +343,7 @@ UI updated
 - ✅ Database-level security boundary
 
 ### Authentication Security:
+
 - ✅ User ID comes from Supabase Auth session (auth.uid())
 - ✅ Client cannot choose another user's user_id
 - ✅ No mock authentication in chat persistence path
@@ -334,6 +357,7 @@ UI updated
 ## 10. RUNTIME TEST RESULTS
 
 ### Automated Tests:
+
 - ✅ TypeScript compilation: PASS
 - ✅ Next.js build: PASS
 - ✅ Web app loads: PASS
@@ -341,6 +365,7 @@ UI updated
 - ✅ ML service loads: PASS
 
 ### Manual Tests (Pending User Action):
+
 - ❌ TEST 1: Login → create New Chat → verify database conversation exists
 - ❌ TEST 2: Send user message → verify database user message exists
 - ❌ TEST 3: Receive AI response → verify assistant message exists
@@ -361,15 +386,18 @@ UI updated
 ## 11. BUILD RESULTS
 
 ### TypeScript:
+
 - ✅ TypeCheck: PASS (0 errors)
 - ✅ No TypeScript errors introduced
 
 ### Next.js:
+
 - ✅ Build: PASS
 - ✅ Compilation successful
 - ✅ No build errors
 
 ### Runtime:
+
 - ✅ Web app: Running at http://localhost:3000
 - ✅ API: Running at http://localhost:4000
 - ✅ ML service: Running at http://127.0.0.1:8000
@@ -379,6 +407,7 @@ UI updated
 ## 12. REMAINING AI QUALITY PROBLEMS
 
 ### Current Model Limitations:
+
 1. **Small Model Size**: Current transformer is too small for complex reasoning
 2. **Limited Training Data**: Only 502 training examples
 3. **No Fine-tuning**: Model not fine-tuned on domain-specific data
@@ -389,6 +418,7 @@ UI updated
 8. **No Reranking**: No advanced retrieval ranking
 
 ### Exact Reasons AI Struggles:
+
 - **Bengali**: Model not trained on Bengali data
 - **English**: Model too small for complex English queries
 - **Mixed Language**: No multilingual training
@@ -398,6 +428,7 @@ UI updated
 - **Reasoning**: Small model lacks reasoning capability
 
 ### Solutions (Future Phases):
+
 - Expand training dataset to 10,000+ examples
 - Implement semantic embeddings
 - Implement hybrid retrieval (keyword + semantic)
@@ -414,6 +445,7 @@ UI updated
 ### Recommended Next Phase: Knowledge Store & Retrieval Enhancement
 
 **Objectives:**
+
 1. Implement semantic embeddings (Sentence Transformers)
 2. Expand knowledge base to 1,000+ documents
 3. Implement hybrid retrieval (keyword + semantic)
@@ -422,6 +454,7 @@ UI updated
 6. Connect enhanced retrieval to AI pipeline
 
 **Rationale:**
+
 - Current simple retrieval is too limited
 - Semantic search will improve response quality
 - Hybrid retrieval will combine best of both approaches
@@ -429,6 +462,7 @@ UI updated
 - Does not require model retraining yet
 
 **After Knowledge Store:**
+
 - Then implement memory system
 - Then expand training dataset
 - Then evaluate improvement
@@ -501,6 +535,7 @@ To verify the implementation works:
 ### Phase 2 Status: ✅ IMPLEMENTATION COMPLETE
 
 **Successfully Implemented:**
+
 - ✅ Real Supabase Auth integration
 - ✅ Persistent conversation storage
 - ✅ Persistent message storage
@@ -510,11 +545,13 @@ To verify the implementation works:
 - ✅ Build successful
 
 **Pending:**
+
 - ⚠️ Manual runtime testing with real Supabase account
 - ⚠️ User isolation verification (requires two users)
 - ⚠️ RLS enforcement verification (requires two users)
 
 **AI Quality:**
+
 - ⚠️ AI still struggles with questions (model limitation)
 - ⚠️ Not addressed in this phase (as instructed)
 - ⚠️ Will be addressed in future knowledge/retrieval phase

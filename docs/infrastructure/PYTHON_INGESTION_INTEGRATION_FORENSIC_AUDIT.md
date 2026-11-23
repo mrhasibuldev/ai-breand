@@ -19,12 +19,14 @@ The Python ingestion pipeline exists but does NOT have database integration. It 
 **File**: `apps/api/src/routes/ingestion.ts`
 
 **Architecture**:
+
 - Direct database insertion via PostgreSQL client
 - SHA-256 checksum calculation in TypeScript
 - Chunk creation in TypeScript (paragraph-based)
 - No Python service communication
 
 **Workflow**:
+
 ```
 Client → Fastify API → PostgreSQL Direct → Neon Database
 ```
@@ -34,6 +36,7 @@ Client → Fastify API → PostgreSQL Direct → Neon Database
 **File**: `packages/ai-core/knowledge/pipeline/ingestion_pipeline.py`
 
 **Architecture**:
+
 - Processes documents locally
 - Saves to `knowledge/raw/` directory
 - Saves cleaned documents to `knowledge/cleaned/` directory
@@ -43,6 +46,7 @@ Client → Fastify API → PostgreSQL Direct → Neon Database
 - NO SQL queries
 
 **Workflow**:
+
 ```
 Input → Python Pipeline → Local JSON Files
 ```
@@ -54,6 +58,7 @@ Input → Python Pipeline → Local JSON Files
 **File**: `packages/ai-core/ml-service/main.py`
 
 **Architecture**:
+
 - FastAPI service on separate port
 - Inference endpoints
 - Data upload endpoints (local file storage)
@@ -61,6 +66,7 @@ Input → Python Pipeline → Local JSON Files
 - NO PostgreSQL integration
 
 **Evidence from code search**:
+
 - No `database`, `postgres`, `sql`, or `psycopg` imports in Python packages
 - Only local file operations (`os.path`, `json.dump`, etc.)
 
@@ -73,6 +79,7 @@ Input → Python Pipeline → Local JSON Files
 **Requirement**: "The API must actually communicate with the existing Python ingestion service or existing internal Python processing layer."
 
 **Reality**:
+
 - Python ingestion service has NO database integration
 - Python saves to local JSON files only
 - Neon PostgreSQL is the required persistent storage
@@ -83,16 +90,19 @@ Input → Python Pipeline → Local JSON Files
 To integrate Fastify with Python ingestion for Neon persistence, one of these would be required:
 
 **Option 1**: Add PostgreSQL integration to Python pipeline
+
 - **Impact**: Major architectural change
 - **Scope**: Add `psycopg2` or similar, modify ingestion pipeline to write to database
 - **Status**: Violates "Do not rebuild NexusAI" and "Do not redesign the architecture"
 
 **Option 2**: Modify Python to return structured data to Fastify
+
 - **Impact**: Moderate change
 - **Scope**: Change Python to return JSON instead of saving to files, have Fastify save to database
 - **Status**: Still requires modifying the Python pipeline's output behavior
 
 **Option 3**: Use Python for processing, then ingest its output
+
 - **Impact**: Complex
 - **Scope**: Fastify calls Python → Python saves to file → Fastify reads file → Fastify saves to database
 - **Status**: Rube Goldberg machine; inefficient; file cleanup issues
@@ -104,6 +114,7 @@ To integrate Fastify with Python ingestion for Neon persistence, one of these wo
 The TypeScript-based direct database ingestion actually achieves the functional goal:
 
 ✅ **What Works**:
+
 - Document ingestion
 - SHA-256 checksum
 - Chunk creation
@@ -112,6 +123,7 @@ The TypeScript-based direct database ingestion actually achieves the functional 
 - Dynamic knowledge updates
 
 ❌ **What Doesn't Meet the Requirement**:
+
 - Does NOT use Python ingestion service
 - Direct database insertion instead
 
@@ -120,12 +132,15 @@ The TypeScript-based direct database ingestion actually achieves the functional 
 ## Honest Assessment
 
 ### Functional Goal: ACHIEVED ✅
+
 The system can ingest, store, and retrieve knowledge dynamically without code changes.
 
 ### Requirement Compliance: FAILED ❌
+
 The implementation does NOT use the Python ingestion service as required.
 
 ### Root Cause
+
 The Python ingestion pipeline was never designed with database integration. It is a local file-based processing system.
 
 ---
@@ -144,11 +159,13 @@ The Python ingestion pipeline was never designed with database integration. It i
 ## Alternatives
 
 ### Alternative 1: Accept TypeScript Ingestion
+
 - Keep current implementation
 - Document that Python pipeline is file-based only
 - Note that database ingestion is intentionally in TypeScript for database integration
 
 ### Alternative 2: Add Database to Python (Future Work)
+
 - Add `psycopg2` to Python dependencies
 - Modify `ingestion_pipeline.py` to write to Neon
 - Modify data schema if needed
@@ -156,6 +173,7 @@ The Python ingestion pipeline was never designed with database integration. It i
 - This is a separate, larger task
 
 ### Alternative 3: Hybrid Approach
+
 - Python processes and saves to files (existing behavior)
 - Fastify reads Python output files
 - Fastify writes to database
@@ -171,6 +189,7 @@ The Python ingestion pipeline was never designed with database integration. It i
 **Reason**: Python ingestion pipeline has no database integration. Adding it would violate architecture lock. Current TypeScript implementation works functionally but does not meet the requirement to use Python service.
 
 **Honest Verdict**: The task cannot be completed as specified without either:
+
 1. Modifying the Python pipeline to add database integration (violates architecture lock)
 2. Or accepting the TypeScript ingestion as the working solution (deviates from requirement)
 

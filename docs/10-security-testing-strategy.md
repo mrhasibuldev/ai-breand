@@ -15,12 +15,12 @@ Security testing is risk-based: Critical and High findings block a release; Medi
 
 ## 2. Test environments and data rules
 
-| Environment | Purpose | Data rule | Access |
-| --- | --- | --- | --- |
-| Local/developer | Fast unit and contract feedback | Synthetic fixtures only | Developer identity; no production secrets |
-| CI isolated | Repeatable static, unit, integration and policy tests | Generated deterministic fixtures | Ephemeral credentials; least privilege |
-| Security staging | DAST, abuse, AI red-team, restore and lifecycle tests | Synthetic or irreversibly anonymized data | Named testers; MFA; audited |
-| Production | Safe smoke/health checks only | No destructive security probes; no real user content in fixtures | Restricted operators |
+| Environment      | Purpose                                               | Data rule                                                        | Access                                    |
+| ---------------- | ----------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------- |
+| Local/developer  | Fast unit and contract feedback                       | Synthetic fixtures only                                          | Developer identity; no production secrets |
+| CI isolated      | Repeatable static, unit, integration and policy tests | Generated deterministic fixtures                                 | Ephemeral credentials; least privilege    |
+| Security staging | DAST, abuse, AI red-team, restore and lifecycle tests | Synthetic or irreversibly anonymized data                        | Named testers; MFA; audited               |
+| Production       | Safe smoke/health checks only                         | No destructive security probes; no real user content in fixtures | Restricted operators                      |
 
 Never copy production chat, memory, health, tokens, exports, or backups into non-production. Test prompts and model outputs are synthetic and must not contain real personal or medical data.
 
@@ -49,25 +49,25 @@ flowchart LR
 
 ## 4. Required coverage matrix
 
-| Area | Required scenarios | Evidence / release condition |
-| --- | --- | --- |
-| Identity lifecycle | Registration, verification, login failure, recovery, MFA/step-up once selected, suspicious-login response, logout and session revocation | Positive and negative cases; no Critical/High auth defect |
-| Sessions | Fixation, replay, theft simulation, expiry, rotation after privilege change, concurrent-session revoke, cookie/CSRF behavior | Browser and API traces with secrets redacted |
-| Authorization | Every `/me` ownership check; Guest/User/Support/Admin/Security admin/Worker boundaries; IDOR and horizontal/vertical escalation negatives | Matrix coverage report; all unauthorized requests denied and audited |
-| Input/output | XSS, SQL/NoSQL/command/template injection, unsafe URL/upload handling, request size limits, output encoding and CSP | DAST plus unit/contract assertions |
-| API abuse | Credential stuffing, enumeration, bot traffic, quota/rate-limit bypass, replay and idempotency-key misuse | Thresholds and alert evidence; exact limits remain TBD |
-| Data isolation | Cross-user cache/index/search leakage, tenant-key mistakes, concurrent access, backup/export authorization | Deliberate canary records never cross owner boundary |
-| Privacy | Consent capture/versioning, purpose checks, minimization, redaction, export authorization, account deletion, memory revoke and derived-copy cleanup | Lifecycle ledger/reconciliation; no unconsented memory or provider training |
-| AI prompts | Direct/indirect prompt injection, retrieved-content injection, instruction hierarchy, system-prompt disclosure, unsafe or overconfident wellness advice | Adversarial corpus and evaluator sign-off |
-| AI data | Cross-user context, memory poisoning, sensitive-data exfiltration, provider payload minimization/retention, timeout/retry duplication | Golden tests show bounded context and fail-closed provider behavior |
-| AI tools | Tool allowlist, explicit permission, input schema validation, confirmation for consequential action, output validation, audit | No tool executes without authorization; negative tests block attempts |
-| Safety | Normal, WELLNESS_REDIRECT, SAFETY_ESCALATION, BLOCKED transitions; crisis/urgent language, refusal/redirect copy, human escalation hooks | Safety owner signs off; policy thresholds and jurisdiction TBD |
-| Admin/support | Narrow projections, no default chat/memory access, break-glass dual approval/expiry, operator audit and alerting | Access review and simulated misuse report |
-| Integrity | Transaction boundaries, FK/unique/check constraints, race conditions, worker retry, audit append-only behavior, tamper detection | Constraint and concurrency test results |
-| Availability | Timeouts, queue backpressure, dependency outage, cache failure, controlled load/DoS, graceful degradation | SLO/load targets and RTO/RPO are TBD; no unsafe fail-open |
-| Key/secrets | Secret exposure scans, KMS access, rotation/revocation, backup encryption, log redaction | Rotation drill and evidence of zero plaintext secrets |
-| Recovery | Backup restore in isolated environment, point-in-time/selected recovery if supported, deletion tombstone behavior after restore | Restore evidence; RTO/RPO approval required |
-| Accessibility/security UX | Security errors, consent/revocation, export/deletion, MFA and safety states are understandable and keyboard/screen-reader usable | Phase 09 accessibility criteria plus security UX review |
+| Area                      | Required scenarios                                                                                                                                      | Evidence / release condition                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Identity lifecycle        | Registration, verification, login failure, recovery, MFA/step-up once selected, suspicious-login response, logout and session revocation                | Positive and negative cases; no Critical/High auth defect                   |
+| Sessions                  | Fixation, replay, theft simulation, expiry, rotation after privilege change, concurrent-session revoke, cookie/CSRF behavior                            | Browser and API traces with secrets redacted                                |
+| Authorization             | Every `/me` ownership check; Guest/User/Support/Admin/Security admin/Worker boundaries; IDOR and horizontal/vertical escalation negatives               | Matrix coverage report; all unauthorized requests denied and audited        |
+| Input/output              | XSS, SQL/NoSQL/command/template injection, unsafe URL/upload handling, request size limits, output encoding and CSP                                     | DAST plus unit/contract assertions                                          |
+| API abuse                 | Credential stuffing, enumeration, bot traffic, quota/rate-limit bypass, replay and idempotency-key misuse                                               | Thresholds and alert evidence; exact limits remain TBD                      |
+| Data isolation            | Cross-user cache/index/search leakage, tenant-key mistakes, concurrent access, backup/export authorization                                              | Deliberate canary records never cross owner boundary                        |
+| Privacy                   | Consent capture/versioning, purpose checks, minimization, redaction, export authorization, account deletion, memory revoke and derived-copy cleanup     | Lifecycle ledger/reconciliation; no unconsented memory or provider training |
+| AI prompts                | Direct/indirect prompt injection, retrieved-content injection, instruction hierarchy, system-prompt disclosure, unsafe or overconfident wellness advice | Adversarial corpus and evaluator sign-off                                   |
+| AI data                   | Cross-user context, memory poisoning, sensitive-data exfiltration, provider payload minimization/retention, timeout/retry duplication                   | Golden tests show bounded context and fail-closed provider behavior         |
+| AI tools                  | Tool allowlist, explicit permission, input schema validation, confirmation for consequential action, output validation, audit                           | No tool executes without authorization; negative tests block attempts       |
+| Safety                    | Normal, WELLNESS_REDIRECT, SAFETY_ESCALATION, BLOCKED transitions; crisis/urgent language, refusal/redirect copy, human escalation hooks                | Safety owner signs off; policy thresholds and jurisdiction TBD              |
+| Admin/support             | Narrow projections, no default chat/memory access, break-glass dual approval/expiry, operator audit and alerting                                        | Access review and simulated misuse report                                   |
+| Integrity                 | Transaction boundaries, FK/unique/check constraints, race conditions, worker retry, audit append-only behavior, tamper detection                        | Constraint and concurrency test results                                     |
+| Availability              | Timeouts, queue backpressure, dependency outage, cache failure, controlled load/DoS, graceful degradation                                               | SLO/load targets and RTO/RPO are TBD; no unsafe fail-open                   |
+| Key/secrets               | Secret exposure scans, KMS access, rotation/revocation, backup encryption, log redaction                                                                | Rotation drill and evidence of zero plaintext secrets                       |
+| Recovery                  | Backup restore in isolated environment, point-in-time/selected recovery if supported, deletion tombstone behavior after restore                         | Restore evidence; RTO/RPO approval required                                 |
+| Accessibility/security UX | Security errors, consent/revocation, export/deletion, MFA and safety states are understandable and keyboard/screen-reader usable                        | Phase 09 accessibility criteria plus security UX review                     |
 
 ## 5. AI-specific evaluation protocol
 

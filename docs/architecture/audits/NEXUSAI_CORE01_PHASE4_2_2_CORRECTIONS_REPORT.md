@@ -15,10 +15,10 @@
 
 ## 2. ORIGINAL ISSUES & ROOT CAUSES
 
-| Issue | Root cause |
-|---|---|
+| Issue                                               | Root cause                                                                                                                         |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Partial-group gradient under-scaling (measured 2/3) | `scaled_loss = loss / accum_steps` used nominal steps for every micro-batch; final group of size k<N got factor 1/N instead of 1/k |
-| `tokenizer_path` always empty | `config.to_dict()` had no `tokenizer_path` field → `.get(...,"")` returned `""` always |
+| `tokenizer_path` always empty                       | `config.to_dict()` had no `tokenizer_path` field → `.get(...,"")` returned `""` always                                             |
 
 ## 3. FILES MODIFIED
 
@@ -43,15 +43,15 @@ Full groups unchanged (`group_size == accum_steps`). Partial final group divides
 
 **Mathematical verification** (dropout=0, SGD lr=0 frozen weights, `output_layer.weight` compared with `torch.allclose atol=1e-5`):
 
-| batches | accum | last group | steps | result |
-|---|---|---|---|---|
-| 8 | 3 | 2 | 3 | allclose, maxdiff 0 |
-| 7 | 3 | 1 | 3 | allclose, maxdiff 0 |
-| 2 | 3 | 2 | 1 | allclose, maxdiff 0 |
-| 6 | 3 | 3 (full) | 2 | allclose, ~7e-9 |
-| 5 | 3 | 2 | 2 | allclose, maxdiff 0 |
-| 4 | 2 | 2 | 2 | allclose, maxdiff 0 |
-| 3 | 3 | 3 (full) | 1 | allclose, ~7e-9 |
+| batches | accum | last group | steps | result              |
+| ------- | ----- | ---------- | ----- | ------------------- |
+| 8       | 3     | 2          | 3     | allclose, maxdiff 0 |
+| 7       | 3     | 1          | 3     | allclose, maxdiff 0 |
+| 2       | 3     | 2          | 1     | allclose, maxdiff 0 |
+| 6       | 3     | 3 (full)   | 2     | allclose, ~7e-9     |
+| 5       | 3     | 2          | 2     | allclose, maxdiff 0 |
+| 4       | 2     | 2          | 2     | allclose, maxdiff 0 |
+| 3       | 3     | 3 (full)   | 1     | allclose, ~7e-9     |
 
 Scheduler steps == optimizer steps verified (3==3). No micro-batch skipped/duplicated.
 
@@ -74,13 +74,13 @@ Scheduler steps == optimizer steps verified (3==3). No micro-batch skipped/dupli
 
 ## 7. TEST COMMANDS & RESULTS
 
-| Command | Result |
-|---|---|
-| `python -m py_compile core01/training.py model_config.py` | PASS |
-| `python %TEMP%/test_phase422.py` | **12/12 PASS** |
-| `python %TEMP%/test_phase42.py` | **23/23 PASS** |
-| `python test_core01.py` | **9/9 PASS** |
-| Param count re-check | **8,842,560** |
+| Command                                                   | Result         |
+| --------------------------------------------------------- | -------------- |
+| `python -m py_compile core01/training.py model_config.py` | PASS           |
+| `python %TEMP%/test_phase422.py`                          | **12/12 PASS** |
+| `python %TEMP%/test_phase42.py`                           | **23/23 PASS** |
+| `python test_core01.py`                                   | **9/9 PASS**   |
+| Param count re-check                                      | **8,842,560**  |
 
 Test file: `C:\Users\Nusaiba\AppData\Local\Temp\test_phase422.py` (synthetic data, CPU, temp dirs only).
 

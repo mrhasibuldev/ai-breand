@@ -66,33 +66,33 @@ Canonical hierarchy:
 
 Architecture-কে নিচের criteria-তে পর্যালোচনা করা হয়েছে:
 
-| Criterion | Review question |
-| --- | --- |
-| Product traceability | PRD-এর প্রতিটি MVP journey ও boundary architecture-এ দেখা যায় কি? |
-| Safety | Diagnosis/urgent/high-risk requests-এর আগে ও পরে enforcement আছে কি? |
-| Privacy | Consent, minimization, memory control, deletion, export ও retention-এর boundary আছে কি? |
-| Security | Authentication, authorization, tenant isolation, secrets, audit ও abuse controls আছে কি? |
-| Reliability | Provider outage, queue failure, deletion retry ও partial failure সামলানোর পথ আছে কি? |
-| Operability | Redacted logs, metrics, alerting এবং incident signals সংজ্ঞায়িত কি? |
-| Maintainability | Domain boundary ও provider adapter পরিবর্তনযোগ্য কি? |
-| Database readiness | Database Design শুরু করার মতো logical ownership ও lifecycle স্পষ্ট কি? |
+| Criterion            | Review question                                                                          |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| Product traceability | PRD-এর প্রতিটি MVP journey ও boundary architecture-এ দেখা যায় কি?                       |
+| Safety               | Diagnosis/urgent/high-risk requests-এর আগে ও পরে enforcement আছে কি?                     |
+| Privacy              | Consent, minimization, memory control, deletion, export ও retention-এর boundary আছে কি?  |
+| Security             | Authentication, authorization, tenant isolation, secrets, audit ও abuse controls আছে কি? |
+| Reliability          | Provider outage, queue failure, deletion retry ও partial failure সামলানোর পথ আছে কি?     |
+| Operability          | Redacted logs, metrics, alerting এবং incident signals সংজ্ঞায়িত কি?                     |
+| Maintainability      | Domain boundary ও provider adapter পরিবর্তনযোগ্য কি?                                     |
+| Database readiness   | Database Design শুরু করার মতো logical ownership ও lifecycle স্পষ্ট কি?                   |
 
 ## 4. Traceability review
 
-| PRD requirement | Architecture location | Assessment |
-| --- | --- | --- |
-| Guest limited demo | Context diagram; guest demo flow; edge throttling | **Pass with detail needed:** exact quota/abuse policy later |
-| Registration/onboarding | Auth, Profile, Policy containers; onboarding sequence | **Pass** |
-| Goals/routines/check-ins | Wellness, Progress, Reminder containers | **Pass** |
-| Progress tracking | Progress read model and check-in flow | **Pass with detail needed:** aggregation consistency later |
-| AI wellness chat | Chat orchestration, Safety/Consent Policy, Model adapter | **Pass with safety gate** |
-| Memory opt-in and user control | Memory Control + policy checks + revocation flow | **Pass with lifecycle gap:** copies/backup semantics required |
-| Secure authentication | Auth/session boundary, edge, scoped identities | **Partial:** auth method/MFA/session policy unresolved |
-| RBAC and support isolation | Container responsibility table; trust-boundary diagram | **Partial:** role matrix and break-glass procedure required |
-| Audit logs | Audit writer and append-only audit store | **Pass with detail needed:** event allowlist/retention later |
-| Backups and recovery | Deployment topology and failure table | **Partial:** RTO/RPO/restore authority unresolved |
-| Input validation/rate limiting | Browser hints, gateway/WAF, server-side policy | **Pass with detail needed:** validation rules belong in API phase |
-| Privacy by design | Data classes, minimization rule, deletion coordinator | **Partial:** jurisdiction/retention/provider terms unresolved |
+| PRD requirement                | Architecture location                                    | Assessment                                                        |
+| ------------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------- |
+| Guest limited demo             | Context diagram; guest demo flow; edge throttling        | **Pass with detail needed:** exact quota/abuse policy later       |
+| Registration/onboarding        | Auth, Profile, Policy containers; onboarding sequence    | **Pass**                                                          |
+| Goals/routines/check-ins       | Wellness, Progress, Reminder containers                  | **Pass**                                                          |
+| Progress tracking              | Progress read model and check-in flow                    | **Pass with detail needed:** aggregation consistency later        |
+| AI wellness chat               | Chat orchestration, Safety/Consent Policy, Model adapter | **Pass with safety gate**                                         |
+| Memory opt-in and user control | Memory Control + policy checks + revocation flow         | **Pass with lifecycle gap:** copies/backup semantics required     |
+| Secure authentication          | Auth/session boundary, edge, scoped identities           | **Partial:** auth method/MFA/session policy unresolved            |
+| RBAC and support isolation     | Container responsibility table; trust-boundary diagram   | **Partial:** role matrix and break-glass procedure required       |
+| Audit logs                     | Audit writer and append-only audit store                 | **Pass with detail needed:** event allowlist/retention later      |
+| Backups and recovery           | Deployment topology and failure table                    | **Partial:** RTO/RPO/restore authority unresolved                 |
+| Input validation/rate limiting | Browser hints, gateway/WAF, server-side policy           | **Pass with detail needed:** validation rules belong in API phase |
+| Privacy by design              | Data classes, minimization rule, deletion coordinator    | **Partial:** jurisdiction/retention/provider terms unresolved     |
 
 ## 5. Architecture strengths
 
@@ -109,20 +109,20 @@ Architecture-কে নিচের criteria-তে পর্যালোচন�
 
 Severity levels: **Critical** blocks the next phase; **High** requires an explicit decision/action before or during the next phase; **Medium** should be resolved before beta; **Low** is a later improvement.
 
-| ID | Severity | Finding | Impact | Required action / owner |
-| --- | --- | --- | --- | --- |
-| AR-01 | **Resolved** | The previous versions of `00-project-overview.md` and `01-product-discovery.md` described an operations copilot, conflicting with the Health Companion PRD/architecture. | Previously, developers or AI agents could implement the wrong product and safety posture. | **Resolved on 2026-08-28:** both documents were rewritten to the Health Companion direction and the old concept was marked `SUPERSEDED / HISTORICAL — NOT CURRENT PRODUCT REQUIREMENT`. **Owner: Product/Documentation.** |
-| AR-02 | **High** | Launch geography, minimum age, and applicable privacy/regulatory posture are **TBD / Pending Decision**. | Data collection, consent, retention, emergency guidance, and legal copy may be invalid for the target users. | Decide initial jurisdiction(s), age policy, and legal review gate before public beta. **Owner: Product + Legal/Privacy.** |
-| AR-03 | **High** | AI provider retention, training use, regional processing, and approved model are **TBD / Pending Decision**. | Restricted wellness/chat content could be retained or processed outside approved boundaries. | Select an approved provider policy and record contractual/data-processing requirements before provider integration. **Owner: Architecture + Privacy.** |
-| AR-04 | **High** | Memory revocation/deletion propagation to cache, queued jobs, derived context, provider requests, and backups is **TBD / Pending Decision** beyond the conceptual flow. | A user may revoke consent while stale copies remain usable. | Define a deletion/revocation propagation model, completion evidence, and backup exception policy in Database/Privacy phases. **Owner: Architecture + Privacy.** |
-| AR-05 | **High** | Authentication method, MFA requirement, session lifetime/rotation, and recovery assurance are **TBD / Pending Decision**. | Account takeover risk and inconsistent identity assumptions may leak private wellness data. | Approve an authentication baseline and threat model before API/authentication design. **Owner: Security.** |
-| AR-06 | **High** | Admin/support role matrix and exceptional (“break-glass”) access are **TBD / Pending Decision** beyond the principle-level boundary. | Over-broad admin access or unreviewed support actions could expose chat/memory. | Define roles, allowed operations, justification, expiry, and audit requirements before implementation. **Owner: Security + Operations.** |
-| AR-07 | **Medium** | Safety policy ownership, version lifecycle, and release approval are **TBD / Pending Decision**. | Prompt/policy changes may alter high-risk behavior without accountable review. | Name a safety owner, version policy artifacts, and require evaluation evidence for safety-affecting changes. **Owner: Product + Safety.** |
-| AR-08 | **Medium** | RTO/RPO, availability targets, beta scale, and cost budgets are **TBD / Pending Decision**. | Backup topology and async capacity cannot be validated against a measurable target. | Set beta SLOs, recovery targets, and budget envelopes before deployment planning. **Owner: Technical PM.** |
-| AR-09 | **Medium** | Data-store consistency and transaction boundaries for check-ins, progress, reminders, and deletion remain **TBD / Pending Decision**. | Progress or deletion status could become misleading if writes are partially committed. | In Phase 05, define aggregate consistency expectations and idempotent lifecycle operations at a conceptual level. **Owner: Data Architecture.** |
-| AR-10 | **Medium** | Log redaction is a principle, not yet an allowlist and testable rule set. | Sensitive free text, identifiers, or model prompts may enter logs/telemetry. | Create a structured event allowlist, redaction tests, and restricted diagnostic access plan. **Owner: Security + Observability.** |
-| AR-11 | **Medium** | Guest demo boundary is clear conceptually but quota, bot detection, and data expiry are **TBD / Pending Decision**. | Abuse and cost spikes could affect availability or create accidental persistence. | Define guest session TTL, quotas, abuse signals, and non-persistence tests. **Owner: Engineering.** |
-| AR-12 | **Low** | Container diagram does not yet define accessibility, localization, or client offline behavior. | UX quality and future expansion may require rework. | Capture WCAG target, locale/timezone policy, and offline stance during UI/UX and API phases. **Owner: Product + UX.** |
+| ID    | Severity     | Finding                                                                                                                                                                  | Impact                                                                                                       | Required action / owner                                                                                                                                                                                                   |
+| ----- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AR-01 | **Resolved** | The previous versions of `00-project-overview.md` and `01-product-discovery.md` described an operations copilot, conflicting with the Health Companion PRD/architecture. | Previously, developers or AI agents could implement the wrong product and safety posture.                    | **Resolved on 2026-08-28:** both documents were rewritten to the Health Companion direction and the old concept was marked `SUPERSEDED / HISTORICAL — NOT CURRENT PRODUCT REQUIREMENT`. **Owner: Product/Documentation.** |
+| AR-02 | **High**     | Launch geography, minimum age, and applicable privacy/regulatory posture are **TBD / Pending Decision**.                                                                 | Data collection, consent, retention, emergency guidance, and legal copy may be invalid for the target users. | Decide initial jurisdiction(s), age policy, and legal review gate before public beta. **Owner: Product + Legal/Privacy.**                                                                                                 |
+| AR-03 | **High**     | AI provider retention, training use, regional processing, and approved model are **TBD / Pending Decision**.                                                             | Restricted wellness/chat content could be retained or processed outside approved boundaries.                 | Select an approved provider policy and record contractual/data-processing requirements before provider integration. **Owner: Architecture + Privacy.**                                                                    |
+| AR-04 | **High**     | Memory revocation/deletion propagation to cache, queued jobs, derived context, provider requests, and backups is **TBD / Pending Decision** beyond the conceptual flow.  | A user may revoke consent while stale copies remain usable.                                                  | Define a deletion/revocation propagation model, completion evidence, and backup exception policy in Database/Privacy phases. **Owner: Architecture + Privacy.**                                                           |
+| AR-05 | **High**     | Authentication method, MFA requirement, session lifetime/rotation, and recovery assurance are **TBD / Pending Decision**.                                                | Account takeover risk and inconsistent identity assumptions may leak private wellness data.                  | Approve an authentication baseline and threat model before API/authentication design. **Owner: Security.**                                                                                                                |
+| AR-06 | **High**     | Admin/support role matrix and exceptional (“break-glass”) access are **TBD / Pending Decision** beyond the principle-level boundary.                                     | Over-broad admin access or unreviewed support actions could expose chat/memory.                              | Define roles, allowed operations, justification, expiry, and audit requirements before implementation. **Owner: Security + Operations.**                                                                                  |
+| AR-07 | **Medium**   | Safety policy ownership, version lifecycle, and release approval are **TBD / Pending Decision**.                                                                         | Prompt/policy changes may alter high-risk behavior without accountable review.                               | Name a safety owner, version policy artifacts, and require evaluation evidence for safety-affecting changes. **Owner: Product + Safety.**                                                                                 |
+| AR-08 | **Medium**   | RTO/RPO, availability targets, beta scale, and cost budgets are **TBD / Pending Decision**.                                                                              | Backup topology and async capacity cannot be validated against a measurable target.                          | Set beta SLOs, recovery targets, and budget envelopes before deployment planning. **Owner: Technical PM.**                                                                                                                |
+| AR-09 | **Medium**   | Data-store consistency and transaction boundaries for check-ins, progress, reminders, and deletion remain **TBD / Pending Decision**.                                    | Progress or deletion status could become misleading if writes are partially committed.                       | In Phase 05, define aggregate consistency expectations and idempotent lifecycle operations at a conceptual level. **Owner: Data Architecture.**                                                                           |
+| AR-10 | **Medium**   | Log redaction is a principle, not yet an allowlist and testable rule set.                                                                                                | Sensitive free text, identifiers, or model prompts may enter logs/telemetry.                                 | Create a structured event allowlist, redaction tests, and restricted diagnostic access plan. **Owner: Security + Observability.**                                                                                         |
+| AR-11 | **Medium**   | Guest demo boundary is clear conceptually but quota, bot detection, and data expiry are **TBD / Pending Decision**.                                                      | Abuse and cost spikes could affect availability or create accidental persistence.                            | Define guest session TTL, quotas, abuse signals, and non-persistence tests. **Owner: Engineering.**                                                                                                                       |
+| AR-12 | **Low**      | Container diagram does not yet define accessibility, localization, or client offline behavior.                                                                           | UX quality and future expansion may require rework.                                                          | Capture WCAG target, locale/timezone policy, and offline stance during UI/UX and API phases. **Owner: Product + UX.**                                                                                                     |
 
 ## 7. Risk heat summary
 
@@ -161,18 +161,18 @@ The diagram is a relative prioritization, not a quantitative risk calculation. L
 
 ### Cross-document consistency check — reaffirmed 2026-09-07
 
-| Check | Result | Notes |
-| --- | --- | --- |
-| Product identity | **Pass** | All active documents use NexusAI / Personal AI Health & Wellness Companion. |
-| Vision and mission | **Pass** | `00-project-overview.md` defines the personal companion vision and wellness MVP mission. |
-| Discovery rationale | **Pass** | `01-product-discovery.md` covers wellness users, jobs, hypotheses, validation and boundaries. |
-| PRD requirements | **Pass** | `02-prd-nexus-ai-health-companion-mvp.md` covers guest, account, onboarding, routines, chat, progress and memory. |
-| System boundaries | **Pass** | `03-system-architecture-outline.md` uses the same web-first, non-diagnostic, consent-based model. |
-| Memory scope | **Pass** | Minimal Memory is the only MVP memory level; Smart/Full Life Memory are future phases. |
-| AI direction | **Pass** | Provider/model abstraction is required; proprietary NexusAI AI is future direction, not an existing dependency. |
-| Safety boundary | **Pass** | No diagnosis, prescribing or emergency treatment claim appears as an active requirement. |
-| Historical concept | **Pass** | Operations-copilot language appears only in clearly marked historical notes and this resolved finding. |
-| Pending decisions | **Pass** | Geography, age, jurisdiction, provider policy, deletion, auth/MFA, roles, safety ownership, RTO/RPO, beta scale and budget remain `TBD / Pending Decision`. |
+| Check               | Result   | Notes                                                                                                                                                       |
+| ------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product identity    | **Pass** | All active documents use NexusAI / Personal AI Health & Wellness Companion.                                                                                 |
+| Vision and mission  | **Pass** | `00-project-overview.md` defines the personal companion vision and wellness MVP mission.                                                                    |
+| Discovery rationale | **Pass** | `01-product-discovery.md` covers wellness users, jobs, hypotheses, validation and boundaries.                                                               |
+| PRD requirements    | **Pass** | `02-prd-nexus-ai-health-companion-mvp.md` covers guest, account, onboarding, routines, chat, progress and memory.                                           |
+| System boundaries   | **Pass** | `03-system-architecture-outline.md` uses the same web-first, non-diagnostic, consent-based model.                                                           |
+| Memory scope        | **Pass** | Minimal Memory is the only MVP memory level; Smart/Full Life Memory are future phases.                                                                      |
+| AI direction        | **Pass** | Provider/model abstraction is required; proprietary NexusAI AI is future direction, not an existing dependency.                                             |
+| Safety boundary     | **Pass** | No diagnosis, prescribing or emergency treatment claim appears as an active requirement.                                                                    |
+| Historical concept  | **Pass** | Operations-copilot language appears only in clearly marked historical notes and this resolved finding.                                                      |
+| Pending decisions   | **Pass** | Geography, age, jurisdiction, provider policy, deletion, auth/MFA, roles, safety ownership, RTO/RPO, beta scale and budget remain `TBD / Pending Decision`. |
 
 **Remaining contradictions:** No active product-direction contradiction was found after the rewrite. The only intentional historical references are the superseded operations-copilot notes needed for traceability. The listed TBD decisions are unresolved choices, not contradictions.
 
@@ -225,7 +225,7 @@ Phase 04 approval opened Phase 05 documentation. `docs/05-database-design.md` do
 
 **Decision:** `APPROVED`  
 **Approver:** User (explicit approval in project conversation)  
-**Decision date:** 2026-09-07  
+**Decision date:** 2026-09-07
 
 **Approval conditions:**
 

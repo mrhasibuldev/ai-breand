@@ -5,7 +5,12 @@
  * Enforces consent boundaries
  */
 
-import { MemoryRepository, type MemoryRecord, type CreateMemoryInput, ConsentRecordRepository } from '@nexusai/repositories';
+import {
+  MemoryRepository,
+  type MemoryRecord,
+  type CreateMemoryInput,
+  ConsentRecordRepository,
+} from '@nexusai/repositories';
 import { readDatabaseConfig, createDatabaseClient } from '@nexusai/database-core';
 
 export interface MemoryContext {
@@ -19,7 +24,7 @@ export interface MemoryContext {
 
 /**
  * Memory Service for Phase 3
- * 
+ *
  * Handles memory retrieval with consent enforcement
  */
 export class NexusAIMemoryService {
@@ -72,10 +77,10 @@ export class NexusAIMemoryService {
       }
 
       const memories = await this.memoryRepo.listApproved(accountId, purpose);
-      
+
       return {
         accountId,
-        memories: memories.map(mem => ({
+        memories: memories.map((mem) => ({
           category: mem.category,
           purpose: mem.purpose,
           value: mem.value,
@@ -99,7 +104,7 @@ export class NexusAIMemoryService {
     try {
       await this.ensureDbConnected();
       const id = crypto.randomUUID();
-      
+
       // Build record with only defined optional fields
       const record: MemoryRecord = {
         id,

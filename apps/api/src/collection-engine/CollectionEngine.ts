@@ -3,7 +3,12 @@
  * Manages collection jobs and coordinates source adapters
  */
 
-import { SourceAdapter, SourceConfig, CollectionOptions, CollectionResult } from './SourceAdapter.js';
+import {
+  SourceAdapter,
+  SourceConfig,
+  CollectionOptions,
+  CollectionResult,
+} from './SourceAdapter.js';
 import { HttpSourceAdapter } from './HttpSourceAdapter.js';
 import { readDatabaseConfig, createDatabaseClient } from '@nexusai/database-core';
 
@@ -44,7 +49,7 @@ export class CollectionEngine {
        (source_id, job_type, status, created_at)
        VALUES ($1, $2, 'pending', NOW())
        RETURNING id`,
-      [config.sourceId, config.jobType]
+      [config.sourceId, config.jobType],
     );
 
     return result.rows[0].id;
@@ -55,7 +60,7 @@ export class CollectionEngine {
       `UPDATE nexus.collection_jobs
        SET status = 'running', started_at = NOW()
        WHERE id = $1`,
-      [jobId]
+      [jobId],
     );
   }
 
@@ -78,8 +83,8 @@ export class CollectionEngine {
         result.bytesDownloaded,
         result.errors.length > 0 ? JSON.stringify(result.errors) : null,
         JSON.stringify(result.metadata || {}),
-        jobId
-      ]
+        jobId,
+      ],
     );
   }
 
@@ -90,7 +95,7 @@ export class CollectionEngine {
            completed_at = NOW(),
            error_message = $1
        WHERE id = $2`,
-      [error, jobId]
+      [error, jobId],
     );
   }
 
@@ -100,7 +105,7 @@ export class CollectionEngine {
        SET status = 'cancelled',
            completed_at = NOW()
        WHERE id = $1 AND status = 'pending'`,
-      [jobId]
+      [jobId],
     );
   }
 
@@ -112,7 +117,7 @@ export class CollectionEngine {
       // Fetch source configuration
       const sourceResult = await this.db.query(
         `SELECT * FROM nexus.knowledge_sources WHERE id = $1`,
-        [config.sourceId]
+        [config.sourceId],
       );
 
       if (sourceResult.rows.length === 0) {
@@ -138,7 +143,7 @@ export class CollectionEngine {
         tosStatus: source.tos_status,
         language: source.language,
         trustLevel: source.trust_level,
-        metadata: source.metadata
+        metadata: source.metadata,
       };
 
       // Build collection options
@@ -147,7 +152,7 @@ export class CollectionEngine {
         maxDocuments: config.maxDocuments ?? undefined,
         maxDocumentSize: config.maxDocumentSize ?? undefined,
         maxRetries: config.maxRetries ?? undefined,
-        timeout: config.timeout ?? undefined
+        timeout: config.timeout ?? undefined,
       };
 
       // Validate source
@@ -167,11 +172,10 @@ export class CollectionEngine {
         `UPDATE nexus.knowledge_sources
          SET last_successful_collection = NOW()
          WHERE id = $1`,
-        [config.sourceId]
+        [config.sourceId],
       );
 
       return result;
-
     } catch (error) {
       // Update job status to failed
       await this.failJob(jobId, String(error));
@@ -180,10 +184,9 @@ export class CollectionEngine {
   }
 
   async getJobStatus(jobId: string): Promise<any> {
-    const result = await this.db.query(
-      `SELECT * FROM nexus.collection_jobs WHERE id = $1`,
-      [jobId]
-    );
+    const result = await this.db.query(`SELECT * FROM nexus.collection_jobs WHERE id = $1`, [
+      jobId,
+    ]);
 
     if (result.rows.length === 0) {
       throw new Error('Job not found');
@@ -197,7 +200,7 @@ export class CollectionEngine {
       `SELECT * FROM nexus.collection_jobs
        ORDER BY created_at DESC
        LIMIT $1`,
-      [limit]
+      [limit],
     );
 
     return result.rows;

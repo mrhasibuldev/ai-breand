@@ -9,12 +9,14 @@
 ## Phase 1: Repository Inspection Results
 
 ### Repository Identity
+
 - **Directory**: C:\Users\Nusaiba\Desktop\Ai Breand
 - **Remote**: https://github.com/mrhasibuldev/ai-breand.git
 - **Branch**: main
 - **Status**: 1 commit ahead of origin/main
 
 ### Commit History
+
 - **Latest commit**: 44d3126 (docs: add post-push backup verification report)
 - **Previous commits**:
   - c988772 (docs: add GitHub sync report)
@@ -25,6 +27,7 @@
 ### Current Changes
 
 **Modified Files (24)**:
+
 1. README.md - Updated documentation
 2. apps/api/src/app.ts - Backend configuration
 3. apps/api/src/middleware/auth.ts - Auth middleware
@@ -34,24 +37,25 @@
 7. apps/web/app/components/ChatInterface.tsx - Chat UI
 8. apps/web/app/page.tsx - Main page
 9. apps/web/lib/avatar-service.ts - Avatar service
-10-15. packages/ai-core/bridge/* (6 files, DELETED)
-16. packages/ai-core/ml-service/main.py - ML service
-17. packages/ai-core/models/checkpoints_medium/final_model.pt - Checkpoint
-18. packages/ai-core/models/production/current.json - Metadata
-19. packages/ai-core/src/index.ts - AI core exports
-20. packages/ai-core/tsconfig.json - TypeScript config
-21. packages/database-core/migrations/COMPLETE_SCHEMA.sql - Schema
-22. packages/repositories/src/index.ts - Repository exports
-23-24. Python cache files (EXCLUDE)
+   10-15. packages/ai-core/bridge/* (6 files, DELETED)
+10. packages/ai-core/ml-service/main.py - ML service
+11. packages/ai-core/models/checkpoints_medium/final_model.pt - Checkpoint
+12. packages/ai-core/models/production/current.json - Metadata
+13. packages/ai-core/src/index.ts - AI core exports
+14. packages/ai-core/tsconfig.json - TypeScript config
+15. packages/database-core/migrations/COMPLETE_SCHEMA.sql - Schema
+16. packages/repositories/src/index.ts - Repository exports
+    23-24. Python cache files (EXCLUDE)
 
 **New Files (100+)**:
+
 - New AI orchestration components (context-builder, intelligence-engine, memory-service)
 - Consent repository
 - Architecture documentation (docs/architecture/)
 - Implementation documentation (docs/implementation/)
 - Audit documentation (docs/audit/)
 - AI Brain documentation (docs/ai-brain/)
-- Training scripts (packages/ai-core/data/*.py, packages/ai-core/training/*.py)
+- Training scripts (packages/ai-core/data/_.py, packages/ai-core/training/_.py)
 - ML service tests (packages/ai-core/ml-service/*.py)
 - Tokenizer implementations (packages/ai-core/tokenizer/*.py)
 - Virtual environment (EXCLUDE: packages/ai-core/data/.venv/)
@@ -60,6 +64,7 @@
 ### .gitignore Status
 
 **Current .gitignore patterns**:
+
 ```
 node_modules/
 dist/
@@ -110,16 +115,19 @@ hybrid-test-cookies.txt
 ### Files to Include (LEGITIMATE SOURCE CODE)
 
 **Frontend Source**:
+
 - apps/web/app/** (all React components and pages)
 - apps/web/lib/** (API clients, services)
 
 **Backend Source**:
+
 - apps/api/src/** (all API routes, middleware, services)
 - apps/api/src/context-builder.ts (NEW)
 - apps/api/src/intelligence-engine.ts (NEW)
 - apps/api/src/memory-service.ts (NEW)
 
 **AI Core Source**:
+
 - packages/ai-core/neural/** (neural architectures)
 - packages/ai-core/src/** (AI core exports)
 - packages/ai-core/ml-service/main.py (ML service)
@@ -128,17 +136,21 @@ hybrid-test-cookies.txt
 - packages/ai-core/data/*.py (data scripts, excluding .venv/)
 
 **Database**:
+
 - packages/database-core/src/** (database client)
 - packages/database-core/migrations/*.sql (all migrations)
 
 **Authentication**:
+
 - packages/auth-core/src/** (auth utilities)
 
 **Repositories**:
+
 - packages/repositories/src/** (data access layer)
 - packages/repositories/src/consent-record-repository.ts (NEW)
 
 **Configuration**:
+
 - All package.json files
 - All tsconfig.json files
 - .gitignore
@@ -146,6 +158,7 @@ hybrid-test-cookies.txt
 - .env.example
 
 **Documentation**:
+
 - README.md (updated)
 - docs/architecture/** (architecture docs)
 - docs/implementation/** (implementation docs)
@@ -154,24 +167,28 @@ hybrid-test-cookies.txt
 ### Files to Exclude (PRIVATE/GENERATED)
 
 **Environment Files**:
+
 - .env (never commit)
 - .env.local (never commit)
 
 **Generated Artifacts**:
-- packages/ai-core/ml-service/__pycache__/
-- packages/ai-core/training/__pycache__/
+
+- packages/ai-core/ml-service/**pycache**/
+- packages/ai-core/training/**pycache**/
 - packages/ai-core/data/.venv/
 - node_modules/
 - .next/
 - dist/
 
 **Large Model Files** (ALREADY IN GIT - NOTE):
+
 - packages/ai-core/models/checkpoints/*.pt (11 files already tracked)
 - packages/ai-core/models/checkpoints_medium/*.pt (6 files already tracked)
 
 **Note**: Checkpoint files are already in Git history from previous commits. The .gitignore now excludes them, but they remain in the repository. This is a known issue that cannot be fixed without rewriting Git history (which we will not do).
 
 **Optional Documentation** (MAY EXCLUDE):
+
 - docs/ai-brain/*.md (25 detailed reports - may be excessive for public repo)
 - packages/docs/ (may duplicate docs/)
 - training/ (may be temporary)
@@ -183,12 +200,14 @@ hybrid-test-cookies.txt
 ### Secret Scanning Results
 
 **Secrets in Source Code**: ✅ NONE FOUND
+
 - No DATABASE_URL values in source code
 - No passwords in source code
 - No API keys in source code
 - No access tokens in source code
 
 **Secrets in Documentation**: ✅ SAFE
+
 - Documentation contains variable names (DATABASE_URL, COOKIE_SECRET) but no actual values
 - This is normal and safe
 
@@ -196,6 +215,7 @@ hybrid-test-cookies.txt
 
 **Checkpoints Already in History**:
 ⚠️ **IMPORTANT**: The following .pt checkpoint files are already tracked in Git:
+
 - packages/ai-core/models/checkpoints/checkpoint_epoch_1.pt
 - packages/ai-core/models/checkpoints/checkpoint_epoch_2.pt
 - packages/ai-core/models/checkpoints/checkpoint_epoch_3.pt
@@ -227,6 +247,7 @@ hybrid-test-cookies.txt
 ### Blockers
 
 ⚠️ **Checkpoints Already in History**: 11 .pt files already tracked
+
 - This is not a blocker for the current backup
 - Cannot be fixed without rewriting history
 - .gitignore now excludes *.pt to prevent future additions
@@ -240,18 +261,21 @@ The repository is safe for backup. The checkpoint files in history are a known l
 ### Staging Strategy
 
 **Stage All Source Code**:
+
 - All modified source files
 - All new source files
 - All documentation
 - All configuration files
 
 **Exclude**:
+
 - .env, .env.local (already ignored)
-- __pycache__/ (already ignored)
+- **pycache**/ (already ignored)
 - .venv/ (already ignored)
 - node_modules/ (already ignored)
 
 **Optional to Exclude** (user decision):
+
 - docs/ai-brain/*.md (25 detailed reports)
 - packages/docs/ (may duplicate)
 - training/ (may be temporary)
@@ -282,6 +306,7 @@ Model checkpoints are already in Git history from previous commits.
 ## Awaiting User Approval
 
 Please confirm:
+
 1. Proceed with backup commit including all source code and documentation?
 2. Should detailed AI Brain reports (docs/ai-brain/*.md, 25 files) be included or excluded?
 3. Should packages/docs/ be included or excluded?

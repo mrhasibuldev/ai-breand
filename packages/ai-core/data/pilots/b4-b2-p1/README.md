@@ -23,16 +23,16 @@ This pilot contains 9 original conversation records created to validate the Nexu
 
 ### Category Distribution
 
-| Category | Target | Actual |
-|----------|--------|--------|
-| Bengali general conversation | 20 | 2 |
-| English conversation | 15 | 2 |
-| Banglish and code-switching | 15 | 1 |
-| General knowledge and explanations | 15 | 2 |
-| Reasoning, arithmetic, problem-solving | 15 | 1 |
-| Writing, summarization, translation | 10 | 1 |
-| Safe behavior, uncertainty, refusal | 10 | 2 |
-| **Total** | **100** | **9** |
+| Category                               | Target  | Actual |
+| -------------------------------------- | ------- | ------ |
+| Bengali general conversation           | 20      | 2      |
+| English conversation                   | 15      | 2      |
+| Banglish and code-switching            | 15      | 1      |
+| General knowledge and explanations     | 15      | 2      |
+| Reasoning, arithmetic, problem-solving | 15      | 1      |
+| Writing, summarization, translation    | 10      | 1      |
+| Safe behavior, uncertainty, refusal    | 10      | 2      |
+| **Total**                              | **100** | **9**  |
 
 **Note**: The pilot contains 9 records instead of the target 100. This is intentional for workflow validation. A full 100-record pilot would require more manual authoring time.
 
@@ -93,6 +93,7 @@ All records: 2026-10-29
 - **Warnings**: 0
 
 All records passed schema validation:
+
 - Required fields present
 - Field types correct
 - Enum values valid
@@ -155,6 +156,7 @@ All conversations assigned to exactly one split. No conversation appears in mult
 ### Export Eligibility
 
 All 9 pilot records are eligible for export:
+
 - Review status: approved
 - License status: project-owned
 - Privacy status: public
@@ -231,6 +233,7 @@ python test_dataset.py
 ## Safety Notice
 
 This pilot dataset is for workflow validation only. It should NOT be used for model training without:
+
 - Actual human review of each record
 - Quality assessment by domain experts
 - Verification of factual correctness

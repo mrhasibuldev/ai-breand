@@ -1,6 +1,6 @@
 /**
  * Profile Repository
- * 
+ *
  * Handles profile persistence with ownership validation
  */
 
@@ -46,7 +46,7 @@ export class ProfileRepository {
               created_at, updated_at, deleted_at
        FROM nexus.user_profiles
        WHERE account_id = $1 AND deleted_at IS NULL`,
-      [accountId]
+      [accountId],
     );
 
     return result.rows[0] || null;
@@ -67,7 +67,7 @@ export class ProfileRepository {
         input.ageBand || null,
         input.locale || null,
         input.timezone || null,
-      ]
+      ],
     );
 
     return result.rows[0];
@@ -111,7 +111,7 @@ export class ProfileRepository {
        WHERE account_id = $${paramIndex} AND deleted_at IS NULL
        RETURNING id, account_id, display_name, age_band, locale, timezone, avatar_storage_path as "avatarStoragePath",
                  created_at, updated_at, deleted_at`,
-      values
+      values,
     );
 
     return result.rows[0] || null;
@@ -125,7 +125,7 @@ export class ProfileRepository {
       `UPDATE nexus.user_profiles
        SET deleted_at = NOW()
        WHERE account_id = $1 AND deleted_at IS NULL`,
-      [accountId]
+      [accountId],
     );
 
     return result.rowCount > 0;

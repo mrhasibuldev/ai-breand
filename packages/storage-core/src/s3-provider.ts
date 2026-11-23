@@ -5,10 +5,23 @@
  * Follows Neon S3 Client configuration requirements.
  */
 
-import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, HeadObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
+import {
+  S3Client,
+  PutObjectCommand,
+  GetObjectCommand,
+  DeleteObjectCommand,
+  HeadObjectCommand,
+  ListObjectsV2Command,
+} from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Readable } from 'stream';
-import { StorageProvider, UploadResult, ObjectMetadata, UploadOptions, StorageException } from './storage-provider.js';
+import {
+  StorageProvider,
+  UploadResult,
+  ObjectMetadata,
+  UploadOptions,
+  StorageException,
+} from './storage-provider.js';
 
 export interface S3ProviderConfig {
   /**
@@ -67,7 +80,12 @@ export class S3Provider implements StorageProvider {
     this.client = new S3Client(clientConfig);
   }
 
-  async upload(key: string, data: Buffer | Uint8Array | string, contentType: string, options?: UploadOptions): Promise<UploadResult> {
+  async upload(
+    key: string,
+    data: Buffer | Uint8Array | string,
+    contentType: string,
+    options?: UploadOptions,
+  ): Promise<UploadResult> {
     try {
       const body = typeof data === 'string' ? Buffer.from(data) : data;
 
@@ -233,7 +251,11 @@ export class S3Provider implements StorageProvider {
     }
   }
 
-  private handleError(error: unknown, key: string | undefined, operation: string): StorageException {
+  private handleError(
+    error: unknown,
+    key: string | undefined,
+    operation: string,
+  ): StorageException {
     if (error instanceof Error) {
       const statusCode = (error as any).$metadata?.httpStatusCode;
       const code = (error as any).Code || (error as any).name;
@@ -242,16 +264,11 @@ export class S3Provider implements StorageProvider {
         `S3 ${operation} failed: ${error.message}`,
         code,
         statusCode,
-        key
+        key,
       );
     }
 
-    return new StorageException(
-      `S3 ${operation} failed: Unknown error`,
-      'UNKNOWN',
-      500,
-      key
-    );
+    return new StorageException(`S3 ${operation} failed: Unknown error`, 'UNKNOWN', 500, key);
   }
 }
 
@@ -269,7 +286,7 @@ export function createS3ProviderFromEnv(): S3Provider {
   if (!endpoint || !region || !accessKeyId || !secretAccessKey || !bucket) {
     throw new Error(
       'Missing required S3 environment variables. ' +
-      'Required: AWS_ENDPOINT_URL_S3, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_BUCKET'
+        'Required: AWS_ENDPOINT_URL_S3, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_BUCKET',
     );
   }
 

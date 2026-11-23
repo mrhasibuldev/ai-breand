@@ -9,21 +9,25 @@
 ## A. EXECUTIVE SUMMARY
 
 **Errors Investigated**: 3 Critical
+
 1. Database Connection Timeout (Cascading Failure)
 2. Python ML Service Unavailable
 3. Logo Image Loading
 
 **Root Causes Identified**:
+
 1. **Database Connection Timeout**: Neon PostgreSQL connection timing out (infrastructure issue)
 2. **Python ML Service**: Service not running at `http://127.0.0.1:8000`
 3. **Logo Image**: Path discrepancy - user reported `/image/logo.png` but code uses `/images/logo.png`
 
 **Status**:
+
 - Database: BLOCKED BY INFRASTRUCTURE (Neon PostgreSQL connectivity)
 - ML Service: BLOCKED BY INFRASTRUCTURE (service not running)
 - Logo: NOT TESTED (needs browser verification)
 
 **Frontend Code Status**: ✅ CORRECT
+
 - Authentication logic is correct
 - API integration is correct
 - Error handling is correct
@@ -34,6 +38,7 @@
 ## B. INITIAL GIT STATUS
 
 ### B.1 Modified Files (Pre-Existing)
+
 - `apps/api/src/routes/storage.ts`
 - `apps/web/app/components/MainContent.tsx`
 - `apps/web/app/components/Sidebar.tsx`
@@ -43,6 +48,7 @@
 - Python cache files
 
 ### B.2 New Components (Pre-Existing)
+
 - `LogoutConfirmDialog.tsx`
 - `MobileProfileScreen.tsx`
 - `MobileSettingsDetailScreen.tsx`
@@ -51,6 +57,7 @@
 - `ThemeProvider.tsx`
 
 ### B.3 Changes Made in This Session
+
 - None (read-only investigation)
 
 **All previous changes preserved.**
@@ -62,6 +69,7 @@
 ### C.1 ERROR 1: DATABASE CONNECTION TIMEOUT
 
 **Error Message**:
+
 ```
 [Auth] Session validation error: Error: Connection terminated due to connection timeout
     at PostgresClient.query
@@ -75,6 +83,7 @@
 **File**: `apps/api/src/routes/auth.ts:298`
 
 **Impact**:
+
 - Session validation intermittently fails
 - Memory service retrieval fails
 - Context building fails
@@ -85,6 +94,7 @@
 ### C.2 ERROR 2: MEMORY SERVICE DATABASE NOT CONNECTED
 
 **Error Message**:
+
 ```
 [MemoryService] Failed to retrieve memories: Error: Database not connected
     at PostgresClient.query
@@ -100,6 +110,7 @@
 **File**: `apps/api/src/memory-service.ts:51`
 
 **Impact**:
+
 - Memory retrieval fails for all AI requests
 - Consent checking fails
 - AI context lacks memory
@@ -109,6 +120,7 @@
 ### C.3 ERROR 3: CONTEXT BUILDER DATABASE NOT CONNECTED
 
 **Error Message**:
+
 ```
 [IntelligenceEngine] Failed to load context: Error: Database not connected
     at PostgresClient.query
@@ -123,6 +135,7 @@
 **File**: `apps/api/src/context-builder.ts:56`
 
 **Impact**:
+
 - Conversation history not loaded
 - AI lacks conversation context
 - Authenticated users get empty context
@@ -132,6 +145,7 @@
 ### C.4 ERROR 4: AI SERVICE UNAVAILABLE (ML SERVICE)
 
 **Error Message**:
+
 ```
 [AI] IntelligenceEngine error: Error: AI service unavailable: TypeError: fetch failed
     at NexusAIIntelligenceEngine.respond
@@ -144,6 +158,7 @@
 **File**: `apps/api/src/intelligence-engine.ts:131`
 
 **Impact**:
+
 - All AI requests fail
 - Frontend shows "AI service unavailable"
 - No AI responses generated
@@ -170,6 +185,7 @@ Neon PostgreSQL database connections are timing out intermittently with "Connect
 
 **Why is it happening?**
 Possible causes:
+
 1. Neon PostgreSQL service intermittent connectivity
 2. Network issues between local server and Neon cloud
 3. Database connection pool exhaustion
@@ -178,10 +194,12 @@ Possible causes:
 6. Neon account limits or throttling
 
 **Which component causes it?**
+
 - `packages/database-core/src/postgres-client.ts` (PostgreSQL client)
 - Neon PostgreSQL cloud service (infrastructure)
 
 **Which files are involved?**
+
 - `apps/api/src/routes/auth.ts` (session validation)
 - `apps/api/src/memory-service.ts` (memory retrieval)
 - `apps/api/src/context-builder.ts` (context building)
@@ -190,12 +208,14 @@ Possible causes:
 
 **Is it related to another error?**
 YES - Causes cascading failures:
+
 - Memory service errors (ERROR 2)
 - Context builder errors (ERROR 3)
 - AI service errors indirectly (when database fails for authenticated users)
 
 **What is the safest permanent solution?**
 This is an infrastructure issue requiring:
+
 1. Verify Neon PostgreSQL service status
 2. Check network connectivity to Neon
 3. Review Neon account status and limits
@@ -214,6 +234,7 @@ Python ML service at `http://127.0.0.1:8000` is not responding to health checks 
 
 **Why is it happening?**
 The service is not started. The monorepo dev command starts:
+
 - Next.js web server
 - Fastify API server
 - Worker process
@@ -221,10 +242,12 @@ The service is not started. The monorepo dev command starts:
 But does NOT start the Python ML service.
 
 **Which component causes it?**
+
 - `packages/ai-core/ml-service/main.py` (Python service)
 - Dev startup configuration (missing ML service)
 
 **Which files are involved?**
+
 - `packages/ai-core/ml-service/main.py`
 - `package.json` (dev scripts)
 - `.env` (AI_SERVICE_URL configuration)
@@ -233,6 +256,7 @@ But does NOT start the Python ML service.
 NO - Independent infrastructure issue
 
 **What is the safest permanent solution?**
+
 1. Start Python ML service manually: `cd packages/ai-core/ml-service && python main.py`
 2. Add ML service to dev startup script
 3. Verify ML service health endpoint responds
@@ -250,16 +274,19 @@ User reported error with `/image/logo.png` but code uses `/images/logo.png`.
 
 **Why is it happening?**
 One of:
+
 1. User misread the error (actual path is correct)
 2. There's a typo in another part of the codebase
 3. Browser cache issue
 4. HTTPS/localhost certificate issue
 
 **Which component causes it?**
+
 - `apps/web/app/components/Sidebar.tsx` (logo usage)
 - Next.js static asset serving
 
 **Which files are involved?**
+
 - `apps/web/app/components/Sidebar.tsx:111`
 - `apps/web/public/images/logo.png`
 
@@ -267,6 +294,7 @@ One of:
 NO - Independent asset loading issue
 
 **What is the safest permanent solution?**
+
 1. Verify actual browser error
 2. Check if image loads in browser
 3. Verify path is `/images/logo.png` not `/image/logo.png`
@@ -278,13 +306,13 @@ NO - Independent asset loading issue
 
 ## E. ROOT CAUSE MATRIX
 
-| ID | Error | Exact Root Cause | Affected Files | Evidence | Priority |
-|----|-------|-----------------|----------------|----------|----------|
-| 1 | Database Connection Timeout | Neon PostgreSQL connectivity issue (infrastructure) | postgres-client.ts, auth.ts, memory-service.ts, context-builder.ts, .env | Console logs show connection timeout errors | CRITICAL |
-| 2 | Memory Service Database Not Connected | Cascading from database timeout | memory-service.ts, postgres-client.ts | Console logs show "Database not connected" | CRITICAL (dependent on #1) |
-| 3 | Context Builder Database Not Connected | Cascading from database timeout | context-builder.ts, postgres-client.ts | Console logs show "Database not connected" | CRITICAL (dependent on #1) |
-| 4 | AI Service Unavailable | Python ML service not running at http://127.0.0.1:8000 | intelligence-engine.ts, main.py, package.json | Health check failed, fetch failed | HIGH |
-| 5 | Logo Image Error | Path discrepancy or user misread | Sidebar.tsx, public/images/logo.png | Code path is correct, user report differs | LOW |
+| ID  | Error                                  | Exact Root Cause                                       | Affected Files                                                           | Evidence                                    | Priority                   |
+| --- | -------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------- | -------------------------- |
+| 1   | Database Connection Timeout            | Neon PostgreSQL connectivity issue (infrastructure)    | postgres-client.ts, auth.ts, memory-service.ts, context-builder.ts, .env | Console logs show connection timeout errors | CRITICAL                   |
+| 2   | Memory Service Database Not Connected  | Cascading from database timeout                        | memory-service.ts, postgres-client.ts                                    | Console logs show "Database not connected"  | CRITICAL (dependent on #1) |
+| 3   | Context Builder Database Not Connected | Cascading from database timeout                        | context-builder.ts, postgres-client.ts                                   | Console logs show "Database not connected"  | CRITICAL (dependent on #1) |
+| 4   | AI Service Unavailable                 | Python ML service not running at http://127.0.0.1:8000 | intelligence-engine.ts, main.py, package.json                            | Health check failed, fetch failed           | HIGH                       |
+| 5   | Logo Image Error                       | Path discrepancy or user misread                       | Sidebar.tsx, public/images/logo.png                                      | Code path is correct, user report differs   | LOW                        |
 
 ---
 
@@ -293,6 +321,7 @@ NO - Independent asset loading issue
 ### F.1 Current Behavior
 
 **Observed**:
+
 - Session validation sometimes succeeds: `[Auth] Session validation - matched session: true`
 - Session validation sometimes fails: `[Auth] Session validation error: Error: Connection terminated due to connection timeout`
 
@@ -327,6 +356,7 @@ Backend API code is correct. All routes are properly registered. Middleware is c
 
 **Service Location**: `packages/ai-core/ml-service/main.py`
 **Expected Endpoints**:
+
 - `/health` - Health check
 - `/orchestrate` - AI inference
 - `/tokenize` - Tokenization
@@ -392,6 +422,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 **Status**: ✅ INTACT
 
 **Verification**:
+
 - ProfileEdit at page level: ✅ Verified
 - Settings uses `onProfileEditRequest` callback: ✅ Verified
 - Settings closes when ProfileEdit opens: ✅ Verified
@@ -461,6 +492,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 **Status**: NOT TESTED (no browser automation available)
 
 **Manual Testing Required**:
+
 - [ ] Verify logo image loads
 - [ ] Verify authentication works when database is responsive
 - [ ] Verify AI requests work when ML service is running
@@ -485,6 +517,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 **Status**: BLOCKED BY INFRASTRUCTURE
 **Root Cause**: Neon PostgreSQL connectivity issues
 **Required Action**:
+
 1. Verify Neon PostgreSQL service status
 2. Check network connectivity
 3. Review Neon account limits
@@ -501,6 +534,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 **Status**: BLOCKED BY INFRASTRUCTURE
 **Root Cause**: Service not started by dev command
 **Required Action**:
+
 1. Start ML service manually: `cd packages/ai-core/ml-service && python main.py`
 2. Add ML service to dev startup script
 3. Verify service health
@@ -516,6 +550,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 **Status**: NOT TESTED
 **Root Cause**: Needs browser verification
 **Required Action**:
+
 1. Verify actual browser error
 2. Check if image loads
 3. Verify path in browser
@@ -530,6 +565,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 ### V.1 Summary
 
 **Frontend Code Status**: ✅ CORRECT
+
 - Authentication logic is correct
 - API integration is correct
 - Error handling is correct
@@ -537,6 +573,7 @@ The code is correct. The user may have misread the error or there's a typo in an
 - All component logic is correct
 
 **Backend Code Status**: ✅ CORRECT
+
 - API routes are correct
 - Middleware is correct
 - Intelligence Engine is correct
@@ -544,19 +581,23 @@ The code is correct. The user may have misread the error or there's a typo in an
 - Memory Service is correct
 
 **Infrastructure Issues**: ❌ BLOCKING
+
 1. Database connection timeout (Neon PostgreSQL)
 2. Python ML service not running
 
 **Asset Issue**: ℹ️ NEEDS VERIFICATION
+
 1. Logo image path discrepancy
 
 ### V.2 Root Cause Summary
 
 **Confirmed Root Causes**:
+
 1. Database Connection Timeout - Neon PostgreSQL infrastructure issue
 2. Python ML Service Not Running - Service not started by dev command
 
 **Probable Root Causes**:
+
 1. Logo Image - Path discrepancy or user misread (needs verification)
 
 **Unresolved Findings**: None (all errors have been traced to root causes)
@@ -564,11 +605,13 @@ The code is correct. The user may have misread the error or there's a typo in an
 ### V.3 Recommended Actions
 
 **Immediate (Infrastructure)**:
+
 1. Verify Neon PostgreSQL service status and connectivity
 2. Start Python ML service manually
 3. Consider adding ML service to dev startup script
 
 **Verification Required**:
+
 1. Browser test for logo image
 2. Manual testing of all features once infrastructure is fixed
 

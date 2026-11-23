@@ -1,6 +1,6 @@
 /**
  * Migration Loader
- * 
+ *
  * Loads migration SQL files from the migrations directory
  */
 
@@ -19,8 +19,8 @@ export interface Migration {
 
 export function loadMigrations(): readonly Migration[] {
   const files = readdirSync(migrationsDir)
-    .filter(f => f.endsWith('.sql'))
-    .filter(f => {
+    .filter((f) => f.endsWith('.sql'))
+    .filter((f) => {
       // Exclude non-incremental migration files
       // COMPLETE_SCHEMA.sql and RLS_POLICIES.sql are for reference only
       // Only load numbered incremental migrations (001-999)
@@ -28,7 +28,7 @@ export function loadMigrations(): readonly Migration[] {
     })
     .sort(); // Sort by filename for consistent order
 
-  return files.map(file => {
+  return files.map((file) => {
     const id = file.replace('.sql', '');
     const sql = readFileSync(join(migrationsDir, file), 'utf-8');
     return {

@@ -1,6 +1,7 @@
 # Core-05 Evaluation & Acceptance Gates
 
 ## Benchmark design
+
 Per-capability unseen suites, ≥100 cases each where feasible:
 en/bn/banglish conversation, multi-turn context, reasoning, decision,
 math, knowledge, unknown-fact refusal, instruction following,

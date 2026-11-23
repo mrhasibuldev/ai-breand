@@ -76,37 +76,43 @@ This document inventories all modified and untracked files in the NexusAI reposi
 **Purpose**: Phase 1 - Inference Repairs
 
 15. `packages/ai-core/ml-service/main.py` - Modified
-   - Purpose: Python ML service
-   - Likely changes: Inference fixes, validation improvements
+
+- Purpose: Python ML service
+- Likely changes: Inference fixes, validation improvements
 
 16. `packages/ai-core/ml-service/__pycache__/main.cpython-314.pyc` - Modified
-   - Purpose: Python bytecode cache
-   - Recommendation: ❌ EXCLUDE from Git (already in .gitignore)
+
+- Purpose: Python bytecode cache
+- Recommendation: ❌ EXCLUDE from Git (already in .gitignore)
 
 ### E. Model Artifacts (2 files)
 
 **Purpose**: Phase 1 - Model Training
 
 17. `packages/ai-core/models/checkpoints_medium/final_model.pt` - Modified
-   - Purpose: Trained model checkpoint
-   - Size: 18.76 MB
-   - Recommendation: ⚠️ REVIEW - Large binary artifact, check if should be in Git
+
+- Purpose: Trained model checkpoint
+- Size: 18.76 MB
+- Recommendation: ⚠️ REVIEW - Large binary artifact, check if should be in Git
 
 18. `packages/ai-core/models/production/current.json` - Modified
-   - Purpose: Production model designation
-   - Recommendation: ✅ PRESERVE - Small JSON config
+
+- Purpose: Production model designation
+- Recommendation: ✅ PRESERVE - Small JSON config
 
 ### F. AI Core Changes (2 files)
 
 **Purpose**: Phase 1 - Package Configuration
 
 19. `packages/ai-core/src/index.ts` - Modified
-   - Purpose: Package exports
-   - Likely changes: Export updates after bridge removal
+
+- Purpose: Package exports
+- Likely changes: Export updates after bridge removal
 
 20. `packages/ai-core/tsconfig.json` - Modified
-   - Purpose: TypeScript configuration
-   - Likely changes: Path resolution
+
+- Purpose: TypeScript configuration
+- Likely changes: Path resolution
 
 **Recommendation**: ✅ PRESERVE - Legitimate configuration changes
 
@@ -124,14 +130,16 @@ This document inventories all modified and untracked files in the NexusAI reposi
 **Purpose**: Phase 1 - Schema Updates
 
 23. `packages/database-core/migrations/COMPLETE_SCHEMA.sql` - Modified
-   - Purpose: Complete schema file
-   - Likely changes: Schema updates
-   - Recommendation: ✅ PRESERVE - Legitimate schema changes
+
+- Purpose: Complete schema file
+- Likely changes: Schema updates
+- Recommendation: ✅ PRESERVE - Legitimate schema changes
 
 24. `packages/repositories/src/index.ts` - Modified
-   - Purpose: Repository exports
-   - Likely changes: Export updates for consent repository
-   - Recommendation: ✅ PRESERVE - Legitimate changes
+
+- Purpose: Repository exports
+- Likely changes: Export updates for consent repository
+- Recommendation: ✅ PRESERVE - Legitimate changes
 
 ---
 
@@ -221,13 +229,15 @@ This document inventories all modified and untracked files in the NexusAI reposi
 ### H. Database Migration (1 file)
 
 24. `packages/database-core/migrations/020_fix_storage_provider_default.sql` - New
-   - Purpose: Storage provider default fix
-   - Recommendation: ✅ PRESERVE - Legitimate migration
+
+- Purpose: Storage provider default fix
+- Recommendation: ✅ PRESERVE - Legitimate migration
 
 ### I. Virtual Environment (1 directory)
 
 25. `packages/ai-core/data/.venv/` - Virtual environment
-   - Recommendation: ❌ EXCLUDE from Git (already in .gitignore)
+
+- Recommendation: ❌ EXCLUDE from Git (already in .gitignore)
 
 ### J. Other
 
@@ -242,20 +252,24 @@ This document inventories all modified and untracked files in the NexusAI reposi
 ## Files to EXCLUDE from GitHub
 
 ### Generated/Cache Files
+
 - `__pycache__/*.pyc` - Python bytecode cache
 - `.venv/` - Virtual environment
 - `node_modules/` - Already in .gitignore
 
 ### Private/Secret Files
+
 - `.env` - Contains DATABASE_URL, API keys, secrets
 - Any files with credentials
 
 ### Large Binary Artifacts (Review)
+
 - `packages/ai-core/models/checkpoints_medium/*.pt` - Large checkpoint files
   - Should these be in Git LFS?
   - Or excluded and documented how to obtain?
 
 ### Private Datasets (Review)
+
 - `packages/ai-core/data/collected/` - May contain private data
 - Should be reviewed before publication
 
@@ -264,6 +278,7 @@ This document inventories all modified and untracked files in the NexusAI reposi
 ## Files to COMMIT to GitHub
 
 ### Code Changes (High Priority)
+
 1. Backend API changes (6 files)
 2. Frontend changes (4 files)
 3. Bridge deletion (6 files)
@@ -273,16 +288,19 @@ This document inventories all modified and untracked files in the NexusAI reposi
 7. Database changes (2 files)
 
 ### New Components (High Priority)
+
 8. New backend components (4 files)
 9. New repository (1 file)
 10. New migration (1 file)
 
 ### Documentation (Medium Priority)
+
 11. Stage 1 architecture docs (5 files)
 12. Phase 1 verification reports (30+ files)
 13. Updated README.md (to be created)
 
 ### Scripts and Tools (Medium Priority)
+
 14. ML service test scripts (10+ files)
 15. Tokenizer implementations (5+ files)
 16. Training scripts (8+ files)
@@ -293,18 +311,21 @@ This document inventories all modified and untracked files in the NexusAI reposi
 ## Files to REVIEW Before Decision
 
 ### Large Artifacts
+
 - `packages/ai-core/models/checkpoints_medium/final_model.pt` (18.76 MB)
 - `packages/ai-core/models/checkpoints_medium/checkpoint_epoch_*.pt` (55 MB each)
 
 **Question**: Should these be in Git LFS or excluded?
 
 ### Datasets
+
 - `packages/ai-core/data/collected/` - Review contents
 - `packages/ai-core/data/experimental/` - Review contents
 
 **Question**: Are these public datasets or private data?
 
 ### Other Directories
+
 - `packages/docs/` - Purpose?
 - `training/` - Purpose?
 
@@ -323,6 +344,7 @@ This document inventories all modified and untracked files in the NexusAI reposi
 ## Preservation Commitment
 
 **I commit to**:
+
 - ✅ Preserve all modified files (reviewed above)
 - ✅ Preserve all new components (context-builder, intelligence-engine, memory-service, consent-record-repository)
 - ✅ Preserve all documentation (Stage 1, Phase 1)

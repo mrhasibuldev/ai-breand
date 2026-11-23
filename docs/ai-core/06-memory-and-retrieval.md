@@ -18,11 +18,13 @@ This document describes the conversation context, memory systems, retrieval mech
 **Type**: In-memory session storage
 
 **Data Structure** (line 123):
+
 ```python
 conversation_contexts: Dict[str, List[Dict]] = {}
 ```
 
 **Storage Format**:
+
 ```python
 {
     "conversation_id": [
@@ -45,6 +47,7 @@ conversation_contexts: Dict[str, List[Dict]] = {}
 ### Context Storage Behavior
 
 **Storage** (lines 460-471):
+
 ```python
 if conversation_id:
     if conversation_id not in conversation_contexts:
@@ -61,6 +64,7 @@ if conversation_id:
 ```
 
 **Assistant Response Storage** (lines 712-720):
+
 ```python
 if conversation_id:
     if conversation_id in conversation_contexts:
@@ -87,6 +91,7 @@ if conversation_id:
 **Current Implementation**: Context is NOT passed to neural model
 
 **Code** (line 636):
+
 ```python
 augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"
 ```
@@ -111,7 +116,8 @@ augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"
 
 **Database Integration**: NONE in neural model or ML service
 
-**Application-Level Memory**: 
+**Application-Level Memory**:
+
 - NexusAI application has database tables for conversations and messages
 - Database: PostgreSQL (Neon)
 - Schema: `nexus` schema
@@ -130,6 +136,7 @@ augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"
 ### Memory Architecture Separation
 
 **Current Separation**:
+
 ```
 ┌─────────────────────────────────────┐
 │   NexusAI Application               │
@@ -154,6 +161,7 @@ augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"
 **Recommended Design**: AI Core should define memory interface for pluggable memory providers
 
 **Architecture**:
+
 ```
 AI Core
   ├─ Memory Interface (abstract)
@@ -190,6 +198,7 @@ AI Core
 **Data Format**: JSON files
 
 **Loading** (lines 34-54):
+
 ```python
 def load(self):
     # Load cleaned documents
@@ -197,7 +206,7 @@ def load(self):
         with open(file_path, 'r', encoding='utf-8') as f:
             doc = json.load(f)
             self.documents.append(doc)
-    
+
     # Load chunks
     chunks_file = self.cleaned_data_dir / "chunks.jsonl"
     if chunks_file.exists():
@@ -209,6 +218,7 @@ def load(self):
 ```
 
 **Data Loaded** (from runtime logs):
+
 - Documents: 20
 - Chunks: 24
 
@@ -219,6 +229,7 @@ def load(self):
 **Method**: Keyword overlap scoring
 
 **Algorithm**:
+
 1. Convert query to lowercase
 2. Extract keywords (remove stop words)
 3. Calculate keyword overlap with chunks
@@ -229,6 +240,7 @@ def load(self):
 **Stop Words**: Common words (is, a, an, the, and, or, but, in, on, at, to, for, of, with, by, from, what, how, why, when, where, who, tell, me, about, explain, define, describe)
 
 **Scoring**:
+
 ```python
 overlap = len(query_keywords & chunk_words)
 score = overlap / len(query_keywords) if query_keywords else 0
@@ -259,24 +271,26 @@ if query_lower in chunk_text:
 #### Implementation
 
 **Components**:
+
 1. **SimpleEmbedding** — Character-based embedding model
 2. **VectorStore** — In-memory vector store
 3. **RAGSystem** — Retrieval and prompt augmentation
 
 **Embedding Method** (lines 55-77):
+
 ```python
 def encode(self, text: str) -> np.ndarray:
     embedding = np.zeros(self.dimension)
-    
+
     for i, char in enumerate(text[:self.dimension]):
         idx = ord(char) % self.dimension
         embedding[idx] += 1.0
-    
+
     # Normalize
     norm = np.linalg.norm(embedding)
     if norm > 0:
         embedding = embedding / norm
-    
+
     return embedding
 ```
 
@@ -293,24 +307,25 @@ def encode(self, text: str) -> np.ndarray:
 **Search Method**: Cosine similarity
 
 **Code** (lines 132-165):
+
 ```python
 def search(self, query_embedding: np.ndarray, top_k: int = 5):
     if len(self.documents) == 0:
         return []
-    
+
     # Compute cosine similarity
     similarities = np.dot(self.embeddings, query_embedding)
-    
+
     # Get top-k indices
     top_indices = np.argsort(similarities)[::-1][:top_k]
-    
+
     # Filter by threshold
     results = []
     for idx in top_indices:
         score = similarities[idx]
         if score >= threshold:
             results.append((self.documents[idx], float(score)))
-    
+
     return results
 ```
 
@@ -335,6 +350,7 @@ def search(self, query_embedding: np.ndarray, top_k: int = 5):
 **Integration Flow**:
 
 1. **Simple Retrieval First** (lines 617-631):
+
 ```python
 if SIMPLE_RETRIEVAL_AVAILABLE and simple_retrieval is not None:
     try:
@@ -348,6 +364,7 @@ if SIMPLE_RETRIEVAL_AVAILABLE and simple_retrieval is not None:
 ```
 
 2. **RAG Augmentation** (lines 638-662):
+
 ```python
 if rag_loaded and rag_system is not None:
     try:
@@ -360,6 +377,7 @@ if rag_loaded and rag_system is not None:
 ```
 
 3. **Simple Retrieval Direct** (lines 663-680):
+
 ```python
 elif retrieved_context:
     results = simple_retrieval.retrieve(message, top_k=1)
@@ -372,6 +390,7 @@ elif retrieved_context:
 ```
 
 4. **Neural Model Only** (lines 681-690):
+
 ```python
 else:
     response_text = generator.generate(prompt=augmented_message, ...)
@@ -410,6 +429,7 @@ else:
 **Schema**: `nexus`
 
 **Tables**:
+
 - `conversations` — Conversation records
 - `messages` — Message records
 - `user_profiles` — User profile data
@@ -483,15 +503,17 @@ else:
 **Location**: `main.py` line 636
 
 **Current Code**:
+
 ```python
 augmented_message = f"{SYSTEM_PROMPT}\n\nUser: {message}\nAssistant:"
 ```
 
 **Expected Code**:
+
 ```python
 # Include conversation history
 context_text = "\n".join([
-    f"{msg['role']}: {msg['content']}" 
+    f"{msg['role']}: {msg['content']}"
     for msg in conversation_contexts.get(conversation_id, [])
 ])
 augmented_message = f"{SYSTEM_PROMPT}\n\n{context_text}\nUser: {message}\nAssistant:"

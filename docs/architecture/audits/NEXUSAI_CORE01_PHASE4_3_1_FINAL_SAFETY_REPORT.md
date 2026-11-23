@@ -26,6 +26,7 @@
 **Root cause**: `InstructionTuningEngine.__init__` accepted any model with no proof of pretraining.
 
 **Fix** (`core01/training.py`):
+
 - New `PRETRAINED_STATUSES` = {PRETRAINING_COMPLETED, INSTRUCTION_TUNING_IN_PROGRESS, INSTRUCTION_TUNING_COMPLETED, PRODUCTION_READY}. Rejects UNTRAINED, RANDOMLY_INITIALIZED, PRETRAINING_IN_PROGRESS.
 - New `validate_pretrained_checkpoint(path, config)` — checks: file exists → readable dict → non-empty tensor `model_state_dict` → `model_status` in allowed set → `config` metadata present → 6 architecture fields match (vocab/d_model/layers/heads/d_ff/max_len) → 4 special-token IDs match → returns data.
 - `InstructionTuningEngine.__init__(..., pretrained_checkpoint=None)` — `None` → ValueError; valid path → `model.load_state_dict(strict=True)` loads pretrained weights before optimizer creation. Strict load catches residual arch mismatch.
@@ -33,30 +34,31 @@
 - Exports added to `core01/__init__.py`.
 
 **Tests** (`test_phase431.py`, all PASS):
-| Case | Result |
-|---|---|
-| No checkpoint arg | ValueError ✅ |
-| Nonexistent path | FileNotFoundError ✅ |
-| UNTRAINED status | ValueError ✅ |
-| PRETRAINING_IN_PROGRESS | ValueError ✅ |
-| Arch mismatch (vocab 9000) | RuntimeError on strict load ✅ |
-| Missing config metadata | ValueError ✅ |
-| Special-token mismatch | ValueError ✅ |
-| Valid PRETRAINING_COMPLETED | accepted + weights loaded ✅ |
+
+| Case                        | Result                         |
+| --------------------------- | ------------------------------ |
+| No checkpoint arg           | ValueError ✅                  |
+| Nonexistent path            | FileNotFoundError ✅           |
+| UNTRAINED status            | ValueError ✅                  |
+| PRETRAINING_IN_PROGRESS     | ValueError ✅                  |
+| Arch mismatch (vocab 9000)  | RuntimeError on strict load ✅ |
+| Missing config metadata     | ValueError ✅                  |
+| Special-token mismatch      | ValueError ✅                  |
+| Valid PRETRAINING_COMPLETED | accepted + weights loaded ✅   |
 
 ### ISSUE B — Response-only masking needed deep validation
 
 **Verification** (not just "some labels are pad"): built `ref_targets()` — an independent manual construction `[BOS]+instr+resp+[EOS]` with prompt targets zeroed — and compared `input_ids`/`targets` tensors exactly.
 
-| Case | Result |
-|---|---|
-| short instr / short resp | exact match ✅ |
-| long instr / short resp | exact match ✅ |
-| special chars | exact match ✅ |
-| empty response | EOS target preserved ✅ |
-| instruction > max_len (truncated) | ≥1 real target kept ✅ |
-| response > max_len (truncated) | prompt masked, response kept ✅ |
-| mask_prompt=False | byte-identical to old joint format ✅ |
+| Case                              | Result                                |
+| --------------------------------- | ------------------------------------- |
+| short instr / short resp          | exact match ✅                        |
+| long instr / short resp           | exact match ✅                        |
+| special chars                     | exact match ✅                        |
+| empty response                    | EOS target preserved ✅               |
+| instruction > max_len (truncated) | ≥1 real target kept ✅                |
+| response > max_len (truncated)    | prompt masked, response kept ✅       |
+| mask_prompt=False                 | byte-identical to old joint format ✅ |
 
 Alignment proof: `targets[t]=token_ids[t+1]`; response tokens begin at index `len(instr_ids)+1`, so masking `targets[:len(instr_ids)]` removes exactly the instruction-prediction positions; EOS always survives (clamped `min(k, len-1)`).
 
@@ -70,7 +72,7 @@ Alignment proof: `targets[t]=token_ids[t+1]`; response tokens begin at index `le
 
 ### ISSUE D — DataLoader/sampler resume state
 
-**Assessment**: exact mid-epoch batch-position restoration is **not practical** without a custom sampler + iterator checkpoint (significant complexity, no DDP need). Epoch-level checkpoints + full RNG restore give *practically reproducible* order with `num_workers=0`, but **bit-exactness is NOT guaranteed** across PyTorch versions/GPU environments. **Status: NOT VERIFIED as exact — documented limitation retained.** Safe approximate resume preserved.
+**Assessment**: exact mid-epoch batch-position restoration is **not practical** without a custom sampler + iterator checkpoint (significant complexity, no DDP need). Epoch-level checkpoints + full RNG restore give _practically reproducible_ order with `num_workers=0`, but **bit-exactness is NOT guaranteed** across PyTorch versions/GPU environments. **Status: NOT VERIFIED as exact — documented limitation retained.** Safe approximate resume preserved.
 
 ## 4. FILES CHANGED
 
@@ -84,15 +86,15 @@ Alignment proof: `targets[t]=token_ids[t+1]`; response tokens begin at index `le
 
 ## 6. TEST COMMANDS & RESULTS
 
-| Command | Result |
-|---|---|
-| `python -m py_compile core01/training.py core01/__init__.py` | PASS |
-| `python %TEMP%/test_phase431.py` | **19/19 PASS** |
-| `python %TEMP%/test_phase422.py` (updated for gate) | 12/12 PASS |
-| `python %TEMP%/test_phase42.py` | 23/23 PASS |
-| `python %TEMP%/test_phase43.py` | 14/14 PASS |
-| `python test_core01.py` | 9/9 PASS |
-| **Total** | **77/77 PASS** |
+| Command                                                      | Result         |
+| ------------------------------------------------------------ | -------------- |
+| `python -m py_compile core01/training.py core01/__init__.py` | PASS           |
+| `python %TEMP%/test_phase431.py`                             | **19/19 PASS** |
+| `python %TEMP%/test_phase422.py` (updated for gate)          | 12/12 PASS     |
+| `python %TEMP%/test_phase42.py`                              | 23/23 PASS     |
+| `python %TEMP%/test_phase43.py`                              | 14/14 PASS     |
+| `python test_core01.py`                                      | 9/9 PASS       |
+| **Total**                                                    | **77/77 PASS** |
 
 ## 7. FINAL ANSWERS
 

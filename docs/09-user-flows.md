@@ -213,19 +213,19 @@ The exact copy, jurisdiction behavior, and ownership are `TBD / Pending Decision
 
 ## 16. Cross-flow state matrix
 
-| State | UX response |
-| --- | --- |
-| Loading | Skeleton/progress indicator with preserved user draft |
-| Empty | Explain the next safe action; never imply an error |
-| Success | Confirm source-of-truth result and offer next action |
-| Validation error | Inline field issue plus accessible summary |
-| Network/offline | Preserve safe draft; allow retry; do not duplicate side effects |
-| Unauthorized/session expired | Explain sign-in/reauthentication path without exposing data |
-| Rate limited | Calm message and retry timing without revealing thresholds |
-| AI unavailable | Offer manual wellness functions and safe retry |
-| Consent not granted | Explain what is omitted and how to enable it |
-| Deleted data | Show unavailable/deleted state; do not recover from stale cache |
-| Safety redirect/escalation/blocked | Use reviewed, calm mode-specific copy |
+| State                              | UX response                                                     |
+| ---------------------------------- | --------------------------------------------------------------- |
+| Loading                            | Skeleton/progress indicator with preserved user draft           |
+| Empty                              | Explain the next safe action; never imply an error              |
+| Success                            | Confirm source-of-truth result and offer next action            |
+| Validation error                   | Inline field issue plus accessible summary                      |
+| Network/offline                    | Preserve safe draft; allow retry; do not duplicate side effects |
+| Unauthorized/session expired       | Explain sign-in/reauthentication path without exposing data     |
+| Rate limited                       | Calm message and retry timing without revealing thresholds      |
+| AI unavailable                     | Offer manual wellness functions and safe retry                  |
+| Consent not granted                | Explain what is omitted and how to enable it                    |
+| Deleted data                       | Show unavailable/deleted state; do not recover from stale cache |
+| Safety redirect/escalation/blocked | Use reviewed, calm mode-specific copy                           |
 
 ## 17. Future voice continuity
 

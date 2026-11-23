@@ -16,6 +16,7 @@ Never reuse `checkpoints_core01..04`. Core-05 names make provenance unambiguous.
 ## 2. Checkpoint lifecycle (existing `CheckpointManager` already supports)
 
 Each checkpoint must record:
+
 - `model_state_dict`, `optimizer_state_dict`, `scheduler_state_dict`
 - `epoch`, `step`, `train_loss`, `val_loss`
 - `config` (full config dict incl. architecture fields)

@@ -667,3 +667,34 @@ No `LICENSE` file exists in the repository — **no license is currently declare
 - পরের ধাপ: Dataset V5 তৈরি → Core-01-কে SFT করা → ধীরে ধীরে capability বাড়ানো।
 
 বিস্তারিত বাংলা গাইড: `docs/BANGLA_DEVELOPMENT_GUIDE.md`
+
+---
+
+## 19. Current Verified Engineering Status (2026-11-22)
+
+Latest forensic verification — details in [`docs/architecture/audits/NEXUSAI_FINAL_COMPREHENSIVE_ENGINEERING_REPORT.md`](docs/architecture/audits/NEXUSAI_FINAL_COMPREHENSIVE_ENGINEERING_REPORT.md).
+
+### Verified working (browser + API tested)
+- Homepage → Chat one-click submission (guest + auth, EN/BN, mobile).
+- Auth session persistence across refresh/navigation; guest isolation; account-scoped conversations.
+- History: Resume, Pin, Unpin, Rename, Share (token URL), Delete — all persist after refresh.
+- Voice/Orbit: activation sound, browser-native ASR/TTS, mic/speaker mute, interrupt, full resource cleanup.
+- Production build + TypeScript checks pass.
+
+### Honest limitations
+- **Neural quality:** Core-01 generates but output is mostly rejected → deterministic/fallback responses dominate. This is a model-maturity limitation, not a routing bug.
+- **Voice:** uses browser-native speech services (vendor-dependent), not NexusAI-trained ASR/TTS. Real-device accuracy unverified.
+- **Migration runner:** migration 020 references `nexus.file_metadata` (defined only in `COMPLETE_SCHEMA.sql`) → runner stops; needs owner-approved schema fix.
+- **Disk:** ~4.4 GB free on C: — insufficient for local training; use planned cloud environment.
+
+### Status labels
+| Area | Status |
+|---|---|
+| App runtime / build | ✅ Verified |
+| Auth & conversations | ✅ Verified |
+| Voice (browser-native) | ⚠️ Partial — real-device untested |
+| Neural generation quality | ⚠️ Experimental — fallback-dominated |
+| Migration runner | ❌ Blocked by 020 (documented) |
+| Training | ⛔ Not started |
+
+**GitHub push: pending owner approval — not performed by the agent.**

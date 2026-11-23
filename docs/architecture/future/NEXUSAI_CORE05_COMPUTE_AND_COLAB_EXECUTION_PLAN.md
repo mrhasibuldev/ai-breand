@@ -4,21 +4,21 @@
 
 ## 1. Available resources (verified)
 
-| Resource | Status |
-|---|---|
-| Local CPU | torch 2.14.1+cpu, CUDA unavailable, 8.5GB RAM — training impractical even at 8.8M; inference feasible |
-| Free Colab T4 | 16GB VRAM, ~12h max session, disconnect risk — primary training target |
-| Paid GPU (A100/L4) | not currently available; optional future upgrade |
+| Resource           | Status                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| Local CPU          | torch 2.14.1+cpu, CUDA unavailable, 8.5GB RAM — training impractical even at 8.8M; inference feasible |
+| Free Colab T4      | 16GB VRAM, ~12h max session, disconnect risk — primary training target                                |
+| Paid GPU (A100/L4) | not currently available; optional future upgrade                                                      |
 
 ## 2. Memory estimates (45.9M model, AdamW, bf16 on T4)
 
-| Component | FP32 | BF16 |
-|---|---|---|
-| Weights | ~184 MB | ~92 MB |
-| Gradients | ~184 MB | ~92 MB |
-| AdamW states (m+v) | ~368 MB | ~184–368 MB |
-| Activations (dominant) | seq512·b8: ~2–4GB | ~1–2GB |
-| **Total typical** | ~3–5GB | ~1.5–3GB |
+| Component              | FP32              | BF16        |
+| ---------------------- | ----------------- | ----------- |
+| Weights                | ~184 MB           | ~92 MB      |
+| Gradients              | ~184 MB           | ~92 MB      |
+| AdamW states (m+v)     | ~368 MB           | ~184–368 MB |
+| Activations (dominant) | seq512·b8: ~2–4GB | ~1–2GB      |
+| **Total typical**      | ~3–5GB            | ~1.5–3GB    |
 
 Headroom exists for seq1024 with batch 4–8 + grad-accum.
 

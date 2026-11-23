@@ -11,6 +11,7 @@
 Phase 10 successfully trained an experimental Transformer model using the validated Phase 9.2 BPE 8K tokenizer. The model was trained on 1,812 examples (1,449 train, 181 validation, 182 test) for 3 epochs on CPU-only hardware. The final model achieved a test loss of 6.1621 and perplexity of 474.42. The model demonstrates basic language modeling capability but lacks genuine intelligence, reasoning, or instruction-following ability.
 
 **Key Achievements**:
+
 - ✅ Pre-training checks completed (storage, tokenizer, corpus, licenses verified)
 - ✅ Dataset prepared and split (1,812 examples, 80/10/10 split)
 - ✅ Transformer model created (2,468,928 parameters)
@@ -20,6 +21,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 - ✅ Sample generation tested
 
 **Critical Results**:
+
 - Model parameters: 2,468,928
 - Training time: 178 seconds (3 epochs)
 - Train loss: 6.0375 (epoch 3)
@@ -37,6 +39,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### Hardware Resources
 
 **Verified Resources**:
+
 - C: Drive: 119.2 GB total, 2.74 GB free (2.3% available)
 - D: Drive: 29.7 GB total, 50 MB free (0.2% available)
 - RAM: 8 GB
@@ -49,6 +52,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### Tokenizer Verification
 
 **Phase 9.2 BPE 8K Tokenizer**:
+
 - Path: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 - Size: 378.12 KB
 - SHA-256: `2fcc6a87c9ded27d1f8ad6c2dc0ff747...`
@@ -60,6 +64,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### Corpus Verification
 
 **Phase 9.2 Combined Corpus**:
+
 - Total lines: 1,867
 - Bengali lines: 738
 - English lines: 1,023
@@ -70,6 +75,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### License Verification
 
 **Phase 9.1 Datasets**:
+
 - bengali_chat_conv: MIT License (commercial use approved)
 - bengali_sft_v1: Apache-2.0 License (commercial use approved)
 - Successful: 2 datasets
@@ -90,11 +96,13 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 **After Length Filtering (max 128)**: 1,812 examples
 
 **Language Distribution**:
+
 - Bengali: 737 examples
 - English: 1,022 examples
 - Mixed: 19 examples
 
 **Train/Validation/Test Split** (80/10/10, seed=42):
+
 - Train: 1,449 examples (80.0%)
 - Validation: 181 examples (10.0%)
 - Test: 182 examples (10.0%)
@@ -110,6 +118,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### Configuration
 
 **Transformer Model**:
+
 - Vocabulary size: 8,000
 - Embedding dimension: 128
 - Attention heads: 2
@@ -120,6 +129,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 - Total parameters: 2,468,928
 
 **Training Configuration**:
+
 - Batch size: 4
 - Epochs: 3
 - Learning rate: 0.0003
@@ -131,6 +141,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 - Random seed: 42
 
 **Resource Estimates**:
+
 - Parameters: 2.47M
 - Memory: <2 GB RAM
 - Training time: ~60 seconds per epoch
@@ -143,11 +154,11 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 
 ### Epoch-by-Epoch Loss
 
-| Epoch | Train Loss | Val Loss | Time |
-|-------|------------|----------|------|
-| 1 | 7.7914 | 7.3537 | 62.56s |
-| 2 | 6.8466 | 6.6871 | 58.09s |
-| 3 | 6.0375 | 6.0092 | 57.03s |
+| Epoch | Train Loss | Val Loss | Time   |
+| ----- | ---------- | -------- | ------ |
+| 1     | 7.7914     | 7.3537   | 62.56s |
+| 2     | 6.8466     | 6.6871   | 58.09s |
+| 3     | 6.0375     | 6.0092   | 57.03s |
 
 **Total Training Time**: 178.00 seconds (2.97 minutes)
 **Best Validation Loss**: 6.0092 (epoch 3)
@@ -170,6 +181,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 **Perplexity**: 474.42
 
 **Interpretation**:
+
 - Perplexity of 474 indicates the model is still quite uncertain in its predictions
 - This is expected for a small model trained on limited data
 - Not production-ready performance
@@ -177,6 +189,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### Generation Samples
 
 **Test Prompts and Outputs**:
+
 1. Prompt: "Hello" → Generated: Repetitive English text
 2. Prompt: "তুমি কেমন" → Generated: Repetitive Bengali text
 3. Prompt: "I want to" → Generated: Repetitive English text
@@ -185,6 +198,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 6. Prompt: "আজকের" → Generated: Repetitive Bengali text
 
 **Generation Quality**:
+
 - All outputs show repetitive patterns
 - No coherent or meaningful text generation
 - No genuine language understanding
@@ -201,6 +215,7 @@ Phase 10 successfully trained an experimental Transformer model using the valida
 ### Capabilities NOT Demonstrated
 
 The model does NOT demonstrate:
+
 - ❌ Language understanding
 - ❌ Reasoning (mathematical or logical)
 - ❌ Instruction following
@@ -214,10 +229,12 @@ The model does NOT demonstrate:
 ### What Was Actually Tested
 
 ✅ **Tested**:
+
 - Next-token prediction (loss: 6.1621)
 - Basic text generation (repetitive, incoherent)
 
 ❌ **NOT Tested** (insufficient suitable evaluation data):
+
 - Mathematics reasoning
 - Logical reasoning
 - Instruction following
@@ -242,6 +259,7 @@ The model does NOT demonstrate:
 ### Reproducibility
 
 **Saved Artifacts**:
+
 - Model checkpoint
 - Training configuration
 - Dataset manifest
@@ -258,6 +276,7 @@ The model does NOT demonstrate:
 ### Storage Impact
 
 **Phase 10 Artifacts**:
+
 - Datasets: ~500 KB
 - Checkpoint: ~10 MB
 - Logs: ~5 KB
@@ -270,6 +289,7 @@ The model does NOT demonstrate:
 ### Resource Usage
 
 **Training Resources**:
+
 - RAM: <2 GB used (8 GB available)
 - CPU: 100% during training
 - Disk: ~10.5 MB for Phase 10 artifacts
@@ -282,32 +302,24 @@ The model does NOT demonstrate:
 ## I. Files Created
 
 **Scripts** (5):
+
 1. `pre_training_audit_phase10.py`
 2. `prepare_dataset_phase10.py`
 3. `model_phase10.py`
 4. `train_phase10.py`
 5. `evaluate_phase10.py`
 
-**Datasets** (3):
-6. `train.json`
-7. `val.json`
-8. `test.json`
+**Datasets** (3): 6. `train.json` 7. `val.json` 8. `test.json`
 
-**Checkpoints** (1):
-9. `best_model.pt`
+**Checkpoints** (1): 9. `best_model.pt`
 
-**Logs** (1):
-10. `training_log.json`
+**Logs** (1): 10. `training_log.json`
 
-**Evaluations** (1):
-11. `evaluation_results.json`
+**Evaluations** (1): 11. `evaluation_results.json`
 
-**Manifests** (2):
-12. `pre_training_audit.json`
-13. `dataset_manifest.json`
+**Manifests** (2): 12. `pre_training_audit.json` 13. `dataset_manifest.json`
 
-**Reports** (1):
-14. `docs/ai-brain/PHASE10_EXPERIMENTAL_TRANSFORMER_TRAINING.md` (this file)
+**Reports** (1): 14. `docs/ai-brain/PHASE10_EXPERIMENTAL_TRANSFORMER_TRAINING.md` (this file)
 
 ---
 
@@ -345,6 +357,7 @@ The model does NOT demonstrate:
 ## K. Production Isolation Verification
 
 **Confirmed Unchanged**:
+
 - ✅ Production Chat
 - ✅ Production Brain
 - ✅ Production tokenizer (SimpleTokenizer)
@@ -375,6 +388,7 @@ The model does NOT demonstrate:
 **Status**: EXPERIMENTAL BASELINE ONLY
 
 **Suitability**:
+
 - ✅ For: Experimental baseline demonstration
 - ✅ For: Further research and development
 - ❌ For: Production integration
@@ -384,6 +398,7 @@ The model does NOT demonstrate:
 ### Recommendations
 
 **Immediate Priority**:
+
 1. Acquire more Bengali data (target: 100K+ words)
 2. Acquire instruction-following datasets
 3. Acquire reasoning and mathematical datasets
@@ -392,6 +407,7 @@ The model does NOT demonstrate:
 6. Acquire GPU for faster training
 
 **Long-term Priority**:
+
 1. Develop domain-specific capabilities (health, wellness)
 2. Implement persistent memory mechanisms
 3. Develop instruction-following pipeline

@@ -4,13 +4,13 @@
 
 ## Active (registered) checkpoints
 
-| Model ID | Checkpoint path | SHA-256 | Params | Git policy |
-|---|---|---|---|---|
-| nexus-core-01 | `packages/ai-core/models/checkpoints_core01_run3/checkpoint_final.pt` | `ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830` | 8,842,560 | Git LFS (only LFS-tracked .pt) |
-| nexus-core-02 | `.../checkpoints_core02_sft_v2/checkpoint_final.pt` | `906d6024511f3e8ab48f36d077be391e2eae47573fa4ba29ba8e550c690cbb18` | 20,347,712 | gitignored `*.pt`; `.sha256` sidecar committed |
-| nexus-core-03 | `.../checkpoints_core03_sft_v2/checkpoint_final.pt` | `1ff83fb9ecd93944969c4086c206e2647c844c182c420b857e2f12b558d5e956` | 8,842,560 | same |
-| nexus-core-04 | `.../checkpoints_core04_sft_v3/checkpoint_final.pt` | `e46383195d328b9105950939f66b0c36c6363f5b6bc5247c210efa99b5d17c48` | 33,419,072 | same |
-| nexus-medium | `.../checkpoints_medium/final_model.pt` | prefix `4f592af9846b89652eb7` (full hash verified at load) | 2,452,544 | tracked historically |
+| Model ID      | Checkpoint path                                                       | SHA-256                                                            | Params     | Git policy                                     |
+| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------- | ---------------------------------------------- |
+| nexus-core-01 | `packages/ai-core/models/checkpoints_core01_run3/checkpoint_final.pt` | `ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830` | 8,842,560  | Git LFS (only LFS-tracked .pt)                 |
+| nexus-core-02 | `.../checkpoints_core02_sft_v2/checkpoint_final.pt`                   | `906d6024511f3e8ab48f36d077be391e2eae47573fa4ba29ba8e550c690cbb18` | 20,347,712 | gitignored `*.pt`; `.sha256` sidecar committed |
+| nexus-core-03 | `.../checkpoints_core03_sft_v2/checkpoint_final.pt`                   | `1ff83fb9ecd93944969c4086c206e2647c844c182c420b857e2f12b558d5e956` | 8,842,560  | same                                           |
+| nexus-core-04 | `.../checkpoints_core04_sft_v3/checkpoint_final.pt`                   | `e46383195d328b9105950939f66b0c36c6363f5b6bc5247c210efa99b5d17c48` | 33,419,072 | same                                           |
+| nexus-medium  | `.../checkpoints_medium/final_model.pt`                               | prefix `4f592af9846b89652eb7` (full hash verified at load)         | 2,452,544  | tracked historically                           |
 
 ## Superseded checkpoint generations (kept locally, not registered)
 

@@ -20,6 +20,7 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 **Status**: Up to date with origin/main
 
 **Uncommitted Changes**:
+
 - Phase 2: Collection engine, HTTP adapter, collection jobs table
 - Phase 3: Processing pipeline, normalization, validation, deduplication, quality scoring
 - Pre-existing: Frontend changes, Python ML service changes, storage-core package
@@ -33,12 +34,14 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 ### Phase 2: Collection Engine ✅ EXISTS
 
 **Files**:
+
 - `apps/api/src/collection-engine/SourceAdapter.ts`
 - `apps/api/src/collection-engine/HttpSourceAdapter.ts`
 - `apps/api/src/collection-engine/CollectionEngine.ts`
 - `apps/api/src/routes/collection.ts`
 
 **Capabilities Verified**:
+
 - ✅ HTTP collection with SSRF protection
 - ✅ Private network blocking
 - ✅ Cloud metadata blocking
@@ -55,10 +58,12 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 ### Phase 3: Data Processing ✅ EXISTS
 
 **Files**:
+
 - `apps/api/src/processing/DataProcessingPipeline.ts`
 - `apps/api/src/processing/ProcessingService.ts`
 
 **Capabilities Verified**:
+
 - ✅ Normalization (HTML stripping, whitespace, Unicode)
 - ✅ Validation (length, URL, HTTP status)
 - ✅ Deduplication (SHA-256 content hash, URL)
@@ -74,12 +79,14 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 **Migration**: `packages/database-core/migrations/018_dataset_registry_tables.sql`
 
 **Tables Verified**:
+
 - ✅ `nexus.dataset_registry` - Core dataset metadata
 - ✅ `nexus.dataset_versions` - Immutable version tracking
 - ✅ `nexus.dataset_approval_history` - Approval workflow
 - ✅ `nexus.training_runs` - Training metadata
 
 **Schema Includes**:
+
 - dataset_id, dataset_name, version, storage_key, checksum, license
 - approval_status, training_eligible
 - reviewer_id, reason, status history
@@ -92,11 +99,13 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 **File**: `apps/api/src/routes/dataset-registry.ts`
 
 **Endpoints**:
+
 - ✅ GET /api/datasets - List datasets (working)
 - ❌ POST /api/datasets/register - Returns 501 (not implemented)
 - ✅ Approval workflow endpoints exist
 
 **Missing**:
+
 - Complete registration implementation
 - Storage key verification
 - Checksum calculation
@@ -108,6 +117,7 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 ### Python Training Pipeline ✅ EXISTS
 
 **Files**:
+
 - `packages/ai-core/training/pipeline.py` - TrainingPipeline class
 - `packages/ai-core/training/dataset.py` - TextDataset, load_json_dataset
 - `packages/ai-core/training/checkpoint.py` - CheckpointManager
@@ -115,6 +125,7 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 - `packages/ai-core/neural/small_transformer.py` - SmallTransformer
 
 **Capabilities Verified**:
+
 - ✅ Training loop with epochs, batches, learning rate
 - ✅ Validation with separate dataset
 - ✅ Checkpoint saving (model, optimizer, epoch, loss)
@@ -131,6 +142,7 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 **File**: `packages/ai-core/knowledge/pipeline/ingestion_pipeline.py`
 
 **Capabilities**:
+
 - ✅ Text cleaning
 - ✅ Document chunking
 - ✅ Quality scoring
@@ -145,6 +157,7 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 **File**: `packages/ai-core/tokenizer/tokenizer.py`
 
 **Capabilities**:
+
 - ✅ Vocabulary management
 - ✅ Encoding/decoding
 - ✅ Special tokens (PAD, UNK, BOS, EOS)
@@ -157,6 +170,7 @@ This is a forensic inspection report for the NexusAI data-to-training pipeline t
 **File**: `packages/ai-core/training/checkpoint.py`
 
 **Capabilities**:
+
 - ✅ Save model state
 - ✅ Save optimizer state
 - ✅ Save metadata
@@ -272,19 +286,23 @@ Based on inspection, the required pipeline is:
 ## EXISTING FUNCTIONALITY VERIFICATION
 
 ### Collection Engine ✅ PASSED
+
 - Phase 2 report confirmed all capabilities working
 - Tests passed with example.com
 
 ### Processing Pipeline ✅ PASSED
+
 - Phase 3 report confirmed all capabilities working
 - 10/10 unit tests passed
 
 ### Database Schema ✅ PASSED
+
 - All required tables exist
 - Constraints and indexes present
 - No schema changes needed
 
 ### Python Training ✅ BLOCKED
+
 - Training code exists
 - Cannot test without training data
 - No API trigger
@@ -295,6 +313,7 @@ Based on inspection, the required pipeline is:
 ## TASK COMPLEXITY ASSESSMENT
 
 This task requires:
+
 1. Complete dataset registration API (medium)
 2. Create document-to-dataset aggregation (medium)
 3. Implement training data export (medium)
@@ -312,26 +331,31 @@ This task requires:
 Given the scope and complexity, this task should be broken into smaller, sequenced phases:
 
 **Phase A**: Complete Dataset Registration
+
 - Fix 501 endpoint
 - Integrate with storage
 - Test registration end-to-end
 
 **Phase B**: Document-to-Dataset Aggregation
+
 - Create dataset from processed documents
 - Implement dataset versioning
 - Test with small data
 
 **Phase C**: Training Data Generation
+
 - Export documents to JSON
 - Verify Python can load
 - Test with small data
 
 **Phase D**: Training Job API
+
 - Create API to trigger Python training
 - Implement safe job execution
 - Test with small data
 
 **Phase E**: End-to-End Training Run
+
 - Collect small dataset
 - Process and approve
 - Generate training data
@@ -339,6 +363,7 @@ Given the scope and complexity, this task should be broken into smaller, sequenc
 - Verify checkpoint
 
 **Phase F**: Evaluation Integration
+
 - Verify or implement evaluation
 - Measure training quality
 - Document results
@@ -348,6 +373,7 @@ Given the scope and complexity, this task should be broken into smaller, sequenc
 ## DEFINITION OF DONE STATUS
 
 ### DATA
+
 - ❌ Authorized sources can be collected: PARTIAL (Phase 2 exists, no human-useful sources registered)
 - ❌ Raw data is stored safely: NOT TESTED (Neon Object Storage integration unclear)
 - ✅ Data is normalized: PASSED (Phase 3)
@@ -357,6 +383,7 @@ Given the scope and complexity, this task should be broken into smaller, sequenc
 - ❌ Provenance is preserved: PARTIAL (in processing, not in datasets)
 
 ### DATASET
+
 - ✅ Dataset registry exists: PASSED (schema exists)
 - ❌ Dataset versions are immutable: NOT TESTED (schema exists, no implementation)
 - ❌ Checksums are recorded: NOT TESTED (schema exists, no implementation)
@@ -364,6 +391,7 @@ Given the scope and complexity, this task should be broken into smaller, sequenc
 - ❌ Training eligibility is explicit: NOT TESTED (schema exists, no enforcement)
 
 ### TRAINING
+
 - ❌ Approved dataset can become training data: BLOCKED (no mechanism)
 - ✅ Existing tokenizer is reused: PASSED
 - ✅ Existing training pipeline is reused: PASSED (code exists)
@@ -374,6 +402,7 @@ Given the scope and complexity, this task should be broken into smaller, sequenc
 - ❌ Existing checkpoint preservation: NOT TESTED
 
 ### ARCHITECTURE
+
 - ✅ Existing NexusAI architecture remains intact: PASSED
 - ✅ Neon PostgreSQL remains the primary database: PASSED
 - ❌ Neon Object Storage remains available: NOT TESTED

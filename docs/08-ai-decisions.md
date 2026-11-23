@@ -22,35 +22,35 @@ The Phase 08 documents add intelligence-layer behavior without changing approved
 
 ## 2. Confirmed architectural decisions
 
-| ID | Decision | Status | Rationale |
-| --- | --- | --- | --- |
-| AI-01 | NexusAI is a Personal AI Health & Wellness Companion; V1 is wellness-only | Confirmed | Matches canonical product, PRD, and safety boundary |
-| AI-02 | The MVP uses an `IntelligenceEngine`/`ModelGateway` abstraction | Confirmed | Allows current provider use without business-logic lock-in |
-| AI-03 | No proprietary foundation model or trained NexusAI LLM is claimed in V1 | Confirmed | Long-term vision is separated from current capability |
-| AI-04 | Application policy owns consent, memory, safety, authorization, and domain state | Confirmed | A model cannot become the source of truth or override controls |
-| AI-05 | Memory is Minimal Memory, off by default, purpose-bound, visible, editable, revocable, and deletable | Confirmed | Matches approved database/API lifecycle |
-| AI-06 | Guest AI use is ephemeral and non-sensitive | Confirmed | Prevents guest data entering private accounts/memory |
-| AI-07 | Safety is enforced before and after model calls | Confirmed | Supports normal, redirect, escalation, and blocked modes |
-| AI-08 | Planning is bounded and proposal-first; domain services commit state | Confirmed | Preserves user confirmation and ownership |
-| AI-09 | Tools are typed, allow-listed, permission-checked, validated, and audited | Confirmed | Prevents unrestricted autonomous access |
-| AI-10 | Raw prompts, completions, hidden reasoning, and provider payloads are not core business data | Confirmed | Least-data-necessary and provider replacement |
-| AI-11 | Private user content is not used for model training without separate explicit consent and approved policy | Confirmed | Matches PRD/privacy requirements |
-| AI-12 | No API/database schema changes are proposed by Phase 08 | Confirmed | Phase boundary and approved model are preserved |
+| ID    | Decision                                                                                                  | Status    | Rationale                                                      |
+| ----- | --------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------- |
+| AI-01 | NexusAI is a Personal AI Health & Wellness Companion; V1 is wellness-only                                 | Confirmed | Matches canonical product, PRD, and safety boundary            |
+| AI-02 | The MVP uses an `IntelligenceEngine`/`ModelGateway` abstraction                                           | Confirmed | Allows current provider use without business-logic lock-in     |
+| AI-03 | No proprietary foundation model or trained NexusAI LLM is claimed in V1                                   | Confirmed | Long-term vision is separated from current capability          |
+| AI-04 | Application policy owns consent, memory, safety, authorization, and domain state                          | Confirmed | A model cannot become the source of truth or override controls |
+| AI-05 | Memory is Minimal Memory, off by default, purpose-bound, visible, editable, revocable, and deletable      | Confirmed | Matches approved database/API lifecycle                        |
+| AI-06 | Guest AI use is ephemeral and non-sensitive                                                               | Confirmed | Prevents guest data entering private accounts/memory           |
+| AI-07 | Safety is enforced before and after model calls                                                           | Confirmed | Supports normal, redirect, escalation, and blocked modes       |
+| AI-08 | Planning is bounded and proposal-first; domain services commit state                                      | Confirmed | Preserves user confirmation and ownership                      |
+| AI-09 | Tools are typed, allow-listed, permission-checked, validated, and audited                                 | Confirmed | Prevents unrestricted autonomous access                        |
+| AI-10 | Raw prompts, completions, hidden reasoning, and provider payloads are not core business data              | Confirmed | Least-data-necessary and provider replacement                  |
+| AI-11 | Private user content is not used for model training without separate explicit consent and approved policy | Confirmed | Matches PRD/privacy requirements                               |
+| AI-12 | No API/database schema changes are proposed by Phase 08                                                   | Confirmed | Phase boundary and approved model are preserved                |
 
 ## 3. Product-to-intelligence traceability
 
-| Approved requirement | Architecture realization | Database/API alignment | Phase 08 disposition |
-| --- | --- | --- | --- |
-| Guest can try limited features | Ephemeral guest context and bounded gateway flow | Guest routes; no guest durable entity | Implementable design; TTL/quota TBD |
-| Registration/onboarding/personalization | Context assembler uses approved profile, wellness, consent, goals, routines, and preferences | `accounts`, `user_profiles`, `wellness_profiles`, `consent_records`; `/me/*` routes | In scope |
-| Healthy habits, routines, reminders | Planning graph and typed first-party capabilities | `goals`, `routines`, `daily_plans`, `tasks`, `reminders`, notification entities | In scope; recurrence/channels TBD |
-| Check-ins and progress | Progress-aware bounded planning suggestions | `check_ins`; derived progress API | In scope; no clinical inference |
-| AI wellness chat | Input/context/safety/gateway/output pipeline | `conversations`, `messages`, `safety_events`, `ai_usage_events`; chat routes | In scope |
-| Consent-based Minimal Memory | Candidate → consent → approved retrieval → revoke/delete lifecycle | `memory_records`, `consent_records`, `data_lifecycle_requests`, `audit_events`; memory routes | In scope; propagation TBD |
-| Safety and non-diagnostic guidance | Dual-gate safety policy and four response modes | `safety_events`; chat response modes | In scope; policy owner/copy TBD |
-| User-controlled deletion/export | Immediate read block plus bounded cleanup evidence | Lifecycle API and `data_lifecycle_requests` | In scope; provider/backup guarantees TBD |
-| Least-privilege support | No default private transcript/memory access | Support API, `support_access_events`, `audit_events` | In scope; role matrix TBD |
-| Future Personal AI capabilities | Stable gateway, memory, planning, tool, and policy seams | Existing model remains extensible | Explicitly FUTURE; not active MVP scope |
+| Approved requirement                    | Architecture realization                                                                     | Database/API alignment                                                                        | Phase 08 disposition                     |
+| --------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Guest can try limited features          | Ephemeral guest context and bounded gateway flow                                             | Guest routes; no guest durable entity                                                         | Implementable design; TTL/quota TBD      |
+| Registration/onboarding/personalization | Context assembler uses approved profile, wellness, consent, goals, routines, and preferences | `accounts`, `user_profiles`, `wellness_profiles`, `consent_records`; `/me/*` routes           | In scope                                 |
+| Healthy habits, routines, reminders     | Planning graph and typed first-party capabilities                                            | `goals`, `routines`, `daily_plans`, `tasks`, `reminders`, notification entities               | In scope; recurrence/channels TBD        |
+| Check-ins and progress                  | Progress-aware bounded planning suggestions                                                  | `check_ins`; derived progress API                                                             | In scope; no clinical inference          |
+| AI wellness chat                        | Input/context/safety/gateway/output pipeline                                                 | `conversations`, `messages`, `safety_events`, `ai_usage_events`; chat routes                  | In scope                                 |
+| Consent-based Minimal Memory            | Candidate → consent → approved retrieval → revoke/delete lifecycle                           | `memory_records`, `consent_records`, `data_lifecycle_requests`, `audit_events`; memory routes | In scope; propagation TBD                |
+| Safety and non-diagnostic guidance      | Dual-gate safety policy and four response modes                                              | `safety_events`; chat response modes                                                          | In scope; policy owner/copy TBD          |
+| User-controlled deletion/export         | Immediate read block plus bounded cleanup evidence                                           | Lifecycle API and `data_lifecycle_requests`                                                   | In scope; provider/backup guarantees TBD |
+| Least-privilege support                 | No default private transcript/memory access                                                  | Support API, `support_access_events`, `audit_events`                                          | In scope; role matrix TBD                |
+| Future Personal AI capabilities         | Stable gateway, memory, planning, tool, and policy seams                                     | Existing model remains extensible                                                             | Explicitly FUTURE; not active MVP scope  |
 
 **Traceability result:** Every major MVP AI capability maps to an approved PRD requirement and an existing architecture/database/API boundary. Future proprietary Brain capabilities are explicitly separated from the MVP.
 
@@ -107,19 +107,19 @@ These exclusions are consistent with the approved PRD and are not gaps.
 
 ## 6. Findings and risk register
 
-| Finding | Severity | Impact | Required treatment |
-| --- | --- | --- | --- |
-| No approved provider retention/training/deletion and regional-processing contract | Critical for launch | User content may be processed under unknown terms | Provider/legal/privacy decision and evidence before real user data is sent |
-| Safety policy owner, escalation authority, and jurisdictional guidance unresolved | High | Unsafe or inconsistent responses may reach users | Assign accountable owner, reviewed policy artifacts, and launch sign-off |
-| Memory deletion/revocation propagation across caches, queues, providers, exports, and backups unresolved | High | Revoked data could persist in derived copies | Define evidence-based lifecycle contract; retrieval must fail closed meanwhile |
-| Auth/MFA baseline and support/break-glass role matrix unresolved | High | Unauthorized access or unsafe operator visibility | Approve identity, step-up, scope, expiry, and audit model before implementation |
-| Model capability/quality bar and safety evaluation thresholds unresolved | High | Model may be overconfident or unreliable | Define evaluation set, acceptance thresholds, regression process, and rollback |
-| Durable idempotency store for non-lifecycle AI/tool mutations unresolved | Medium | Retries may duplicate a side effect | Decide gateway/cache versus durable ledger; never claim exactly-once without evidence |
-| Retrieval technology, embedding/index retention, and provenance explanation unresolved | Medium | Relevance, cost, and deletion behavior may vary | Keep deterministic metadata fallback; approve index/data lifecycle separately |
-| Context/token budgets, quotas, cost budget, latency/SLO, beta scale unresolved | Medium | Cost or performance may exceed safe operating limits | Capacity and budget decision before production rollout |
-| Tool confirmation rules and recurrence/channel semantics incomplete | Medium | User may receive unexpected reminders or plan changes | Product decision and contract tests before tool enablement |
-| Prompt/policy/version artifact ownership and release workflow not yet assigned | Medium | Inconsistent behavior and weak rollback/audit | Establish artifact registry, reviewer, effective time, and rollback process |
-| Localization and provenance UX details unresolved | Low | Users may misunderstand guidance or memory origin | Define copy/localization and usability testing before broad launch |
+| Finding                                                                                                  | Severity            | Impact                                                | Required treatment                                                                    |
+| -------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| No approved provider retention/training/deletion and regional-processing contract                        | Critical for launch | User content may be processed under unknown terms     | Provider/legal/privacy decision and evidence before real user data is sent            |
+| Safety policy owner, escalation authority, and jurisdictional guidance unresolved                        | High                | Unsafe or inconsistent responses may reach users      | Assign accountable owner, reviewed policy artifacts, and launch sign-off              |
+| Memory deletion/revocation propagation across caches, queues, providers, exports, and backups unresolved | High                | Revoked data could persist in derived copies          | Define evidence-based lifecycle contract; retrieval must fail closed meanwhile        |
+| Auth/MFA baseline and support/break-glass role matrix unresolved                                         | High                | Unauthorized access or unsafe operator visibility     | Approve identity, step-up, scope, expiry, and audit model before implementation       |
+| Model capability/quality bar and safety evaluation thresholds unresolved                                 | High                | Model may be overconfident or unreliable              | Define evaluation set, acceptance thresholds, regression process, and rollback        |
+| Durable idempotency store for non-lifecycle AI/tool mutations unresolved                                 | Medium              | Retries may duplicate a side effect                   | Decide gateway/cache versus durable ledger; never claim exactly-once without evidence |
+| Retrieval technology, embedding/index retention, and provenance explanation unresolved                   | Medium              | Relevance, cost, and deletion behavior may vary       | Keep deterministic metadata fallback; approve index/data lifecycle separately         |
+| Context/token budgets, quotas, cost budget, latency/SLO, beta scale unresolved                           | Medium              | Cost or performance may exceed safe operating limits  | Capacity and budget decision before production rollout                                |
+| Tool confirmation rules and recurrence/channel semantics incomplete                                      | Medium              | User may receive unexpected reminders or plan changes | Product decision and contract tests before tool enablement                            |
+| Prompt/policy/version artifact ownership and release workflow not yet assigned                           | Medium              | Inconsistent behavior and weak rollback/audit         | Establish artifact registry, reviewer, effective time, and rollback process           |
+| Localization and provenance UX details unresolved                                                        | Low                 | Users may misunderstand guidance or memory origin     | Define copy/localization and usability testing before broad launch                    |
 
 No Phase 08 finding requires changing the approved 21-entity database model or 77-operation API contract. The findings are gates, operational decisions, or later implementation controls.
 

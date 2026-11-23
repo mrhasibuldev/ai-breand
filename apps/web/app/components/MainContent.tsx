@@ -16,10 +16,22 @@
  */
 
 import { useState, useEffect } from 'react';
-import { Zap, Image, FileText, Send, Home, Compass, Library, MessageSquare } from 'lucide-react';
+import {
+  Zap,
+  Image,
+  FileText,
+  Send,
+  Home,
+  Compass,
+  Library,
+  MessageSquare,
+} from 'lucide-react';
 import ChatInterface from './ChatInterface';
 import HistoryPage from './HistoryPage';
+import PinnedPage from './PinnedPage';
 import ProfileEdit from './ProfileEdit';
+import { useConversationContext } from './ConversationContext';
+import DeveloperWorkspace from './DeveloperWorkspace';
 
 /**
  * Action pill configuration for input field
@@ -119,6 +131,13 @@ export default function MainContent({
   const [localProfileName, setLocalProfileName] = useState(propProfileName);
   const [localProfileEmail, setLocalProfileEmail] = useState(propProfileEmail);
   const [localProfilePhoto, setLocalProfilePhoto] = useState(propProfilePhoto);
+  const { startNewChat, setPendingMessage, pendingMessage } = useConversationContext();
+
+  // Log activeNav changes for debugging
+  useEffect(() => {
+    console.log('[MainContent] activeNav changed to:', activeNav);
+    console.log('[MainContent] Will render:', activeNav === 'chat' ? 'Chat page' : activeNav === 'home' ? 'Homepage' : 'Other');
+  }, [activeNav]);
 
   // Sync local profile state with props
   useEffect(() => {
@@ -131,11 +150,24 @@ export default function MainContent({
    * Handle form submission - redirect to chat with message
    */
   const handleSubmit = (e: React.FormEvent) => {
+    // CRITICAL FIX: Prevent default form submission to avoid page reload
     e.preventDefault();
     if (inputValue.trim()) {
-      // Store message in localStorage for ChatInterface to pick up (functional fix)
-      localStorage.setItem('nexusai_pending_message', inputValue);
-      onNavChange('chat');
+      console.log('[MainContent] handleSubmit called with message:', inputValue);
+      // Store the message for Chat to submit automatically
+      setPendingMessage(inputValue);
+      // Don't call startNewChat() for guest mode - let ChatInterface handle it
+      // For guest mode, we need to ensure guest conversation exists before navigation
+      if (!isAuthenticated) {
+        console.log('[MainContent] Guest mode - navigating to chat without clearing conversation');
+      } else {
+        startNewChat();
+      }
+      console.log('[MainContent] Calling onNavChange(chat) via setTimeout');
+      // Use setTimeout to ensure state updates complete before navigation
+      setTimeout(() => {
+        onNavChange('chat');
+      }, 0);
       setInputValue('');
     }
   };
@@ -162,13 +194,22 @@ export default function MainContent({
   };
 
   /**
+   * Handle New Chat action
+   */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const handleNewChat = () => {
+    startNewChat();
+    onNavChange('chat');
+  };
+
+  /**
    * Render Chat page
    */
   if (activeNav === 'chat') {
     return (
       <main className="main-content">
         <div className="content-area chat-mode">
-          <ChatInterface />
+          <ChatInterface initialMessage={pendingMessage} />
         </div>
         {/* Mobile Navigation */}
         <MobileNavigation
@@ -200,6 +241,68 @@ export default function MainContent({
     return (
       <main className="main-content">
         <HistoryPage onNavChange={onNavChange} />
+        {/* Mobile Navigation */}
+        <MobileNavigation
+          activeNav={activeNav}
+          onNavChange={onNavChange}
+          profileName={localProfileName}
+          profilePhoto={localProfilePhoto}
+          onProfileClick={handleProfileClick}
+        />
+
+        {/* Profile Edit Dialog */}
+        {isProfileEditOpen && (
+          <ProfileEdit
+            initialName={localProfileName}
+            initialEmail={localProfileEmail}
+            initialPhotoUrl={localProfilePhoto}
+            onSave={handleProfileSave}
+            onClose={onProfileEditClose || (() => {})}
+          />
+        )}
+      </main>
+    );
+  }
+
+  /**
+   * Render Pinned page
+   */
+  if (activeNav === 'pinned') {
+    return (
+      <main className="main-content">
+        <PinnedPage onNavChange={onNavChange} />
+        {/* Mobile Navigation */}
+        <MobileNavigation
+          activeNav={activeNav}
+          onNavChange={onNavChange}
+          profileName={localProfileName}
+          profilePhoto={localProfilePhoto}
+          onProfileClick={handleProfileClick}
+        />
+
+        {/* Profile Edit Dialog */}
+        {isProfileEditOpen && (
+          <ProfileEdit
+            initialName={localProfileName}
+            initialEmail={localProfileEmail}
+            initialPhotoUrl={localProfilePhoto}
+            onSave={handleProfileSave}
+            onClose={onProfileEditClose || (() => {})}
+          />
+        )}
+      </main>
+    );
+  }
+
+  /**
+   * Render Developer page
+   */
+  if (activeNav === 'developer') {
+    return (
+      <main className="main-content">
+        <div className="content-area developer-mode">
+          <DeveloperWorkspace />
+        </div>
         {/* Mobile Navigation */}
         <MobileNavigation
           activeNav={activeNav}
@@ -380,9 +483,7 @@ function InputSection({
                     key={pill.id}
                     type="button"
                     className={`action-pill ${activePill === pill.id ? 'active' : ''}`}
-                    onClick={() =>
-                      onPillToggle(activePill === pill.id ? null : pill.id)
-                    }
+                    onClick={() => onPillToggle(activePill === pill.id ? null : pill.id)}
                     aria-label={pill.label}
                     aria-pressed={activePill === pill.id}
                   >
@@ -394,11 +495,7 @@ function InputSection({
             </div>
 
             {/* Send Button */}
-            <button
-              type="submit"
-              className="send-button"
-              aria-label="Send message"
-            >
+            <button type="submit" className="send-button" aria-label="Send message">
               <Send size={24} />
             </button>
           </div>
@@ -447,11 +544,7 @@ function MobileNavigation({
           );
         })}
       </div>
-      <button
-        className="mobile-nav-profile"
-        onClick={onProfileClick}
-        aria-label="User profile"
-      >
+      <button className="mobile-nav-profile" onClick={onProfileClick} aria-label="User profile">
         <div className="mobile-nav-avatar">
           {profilePhoto ? (
             // eslint-disable-next-line @next/next/no-img-element

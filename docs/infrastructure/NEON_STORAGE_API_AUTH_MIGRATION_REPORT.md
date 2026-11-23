@@ -9,6 +9,7 @@
 ## Executive Summary
 
 This task addressed three main blockers identified in the previous verification report:
+
 1. API server startup issue ✅ FIXED
 2. Authentication integration ✅ COMPLETED
 3. Frontend avatar migration ❌ NOT COMPLETED
@@ -24,10 +25,12 @@ The API server now stays running successfully, and storage routes are integrated
 ### Repository State
 
 **Git Status**:
+
 - Modified files: `.env.example`, `apps/api/package.json`, `apps/api/src/app.ts`, `apps/api/src/server.ts`, `apps/web/app/components/*` (pre-existing), `pnpm-lock.yaml`
 - Untracked files: Storage routes, storage-core package, infrastructure documentation, test files
 
 **Secret Verification**: ✅ PASSED
+
 - `.env` correctly ignored
 - No secrets in source code
 - No secrets in documentation
@@ -35,12 +38,14 @@ The API server now stays running successfully, and storage routes are integrated
 ### Implementation Review
 
 **Storage Components** (all present and correct):
+
 - StorageProvider interface ✅
 - S3Provider implementation ✅
 - DatasetStorageService ✅
 - Storage API routes ✅
 
 **Authentication System** (examined):
+
 - `apps/api/src/routes/auth.ts` — Registration/login routes
 - `apps/api/src/middleware/auth.ts` — Session-based authentication
 - `apps/api/src/routes/profile.ts` — Profile routes with auth middleware
@@ -60,6 +65,7 @@ The API server now stays running successfully, and storage routes are integrated
 **Root Cause**: Node.js does not support top-level await by default (requires `--experimental-top-level-await` flag). The production build uses `node dist/server.js` which doesn't have this flag enabled.
 
 **Symptoms**:
+
 - Server started, registered routes, logged "Server listening", then exited
 - Exit code 13 (settled top-level await warning)
 - `timeout` command killed the process after 8 seconds
@@ -94,6 +100,7 @@ The API server now stays running successfully, and storage routes are integrated
 **Test**: `cd apps/api && node dist/server.js`
 
 **Result**: ✅ SERVER STAYS RUNNING
+
 ```
 [API] Config loaded: { apiHost: '127.0.0.1', apiPort: 4000 }
 [API] Building application...
@@ -139,6 +146,7 @@ The API server now stays running successfully, and storage routes are integrated
 **Mechanism**: HTTP-only session cookies with PostgreSQL session storage
 
 **Middleware**: `apps/api/src/middleware/auth.ts`
+
 - Validates `nexus_session` cookie
 - Checks session token hash against database
 - Sets `request.accountId` on successful authentication
@@ -149,6 +157,7 @@ The API server now stays running successfully, and storage routes are integrated
 **File Modified**: `apps/api/src/routes/storage.ts`
 
 **Changes**:
+
 1. Imported `authMiddleware` from `../middleware/auth.js`
 2. Added `preHandler: authMiddleware` to protected routes:
    - `POST /api/storage/avatar` (upload)
@@ -168,6 +177,7 @@ The API server now stays running successfully, and storage routes are integrated
 ### Authorization Enforcement
 
 **Avatar Delete**:
+
 ```typescript
 const requestUserId = request.accountId;
 const { userId, timestamp } = request.params as { userId: string; timestamp: string };
@@ -189,11 +199,13 @@ if (requestUserId !== userId) {
 **Current Implementation** (from `DatasetStorageService`):
 
 **Avatars**: `avatars/{userId}/{timestamp}.{ext}`
+
 - Uses authenticated user's ID
 - Timestamp prevents overwrites
 - File extension preserved
 
 **Datasets**: `datasets/{datasetId}/versions/{version}.{format}`
+
 - Uses dataset ID from user input
 - Version from user input
 - Format from user input
@@ -201,6 +213,7 @@ if (requestUserId !== userId) {
 ### Safety Mechanisms
 
 **Key Sanitization** (in `DatasetStorageService`):
+
 ```typescript
 sanitizeKey(key: string): string {
   // Remove path traversal attempts
@@ -219,6 +232,7 @@ sanitizeKey(key: string): string {
 **Frontend Location**: `apps/web/lib/avatar-service.ts`
 
 **Current Implementation**: localStorage (development only)
+
 - Key: `nexusai_avatar_{userId}`
 - Format: Data URLs (base64)
 - Size limit: 5MB
@@ -231,6 +245,7 @@ sanitizeKey(key: string): string {
 **Reason**: This phase focused on API startup and authentication integration. Frontend migration remains as a separate task.
 
 **Required Changes** (not implemented):
+
 1. Update `apps/web/lib/avatar-service.ts` to call backend API
 2. Remove localStorage dependency
 3. Add error handling
@@ -254,6 +269,7 @@ sanitizeKey(key: string): string {
 **Status**: ✅ ENDPOINTS CONFIGURED
 
 **Observations**:
+
 - Dataset storage endpoints are authenticated
 - Dataset ownership checks are NOT yet implemented (only userId is set, not enforced for delete)
 - Dataset registry database tables do not exist
@@ -266,23 +282,23 @@ sanitizeKey(key: string): string {
 
 ### Verification Checklist
 
-| Check | Status | Notes |
-|-------|--------|-------|
-| Server credentials server-side | ✅ VERIFIED | Credentials in .env only |
-| `.env` Git-ignored | ✅ VERIFIED | In .gitignore |
-| No secrets in source code | ✅ VERIFIED | No hardcoded secrets |
-| No secrets in documentation | ✅ VERIFIED | Only variable names |
-| No secrets in logs | ✅ VERIFIED | Safe logging |
-| No storage secrets to browser | ✅ VERIFIED | Backend-only |
-| Authentication required | ✅ VERIFIED | authMiddleware integrated |
-| Ownership enforced | ⚠️ PARTIAL | Avatar delete enforced, dataset delete not |
-| Path traversal prevented | ✅ VERIFIED | Key sanitization |
-| Unsafe object keys rejected | ✅ VERIFIED | Key sanitization |
-| File type validation | ✅ VERIFIED | MIME type checks |
-| File size limits | ✅ VERIFIED | 5MB avatars, 100MB datasets |
-| Unauthorized delete rejected | ⚠️ PARTIAL | Avatar delete enforced, dataset delete not |
-| Unauthorized download rejected | ❌ NOT TESTED | Requires auth session |
-| Cross-user avatar access rejected | ✅ VERIFIED | Ownership check in delete |
+| Check                             | Status        | Notes                                      |
+| --------------------------------- | ------------- | ------------------------------------------ |
+| Server credentials server-side    | ✅ VERIFIED   | Credentials in .env only                   |
+| `.env` Git-ignored                | ✅ VERIFIED   | In .gitignore                              |
+| No secrets in source code         | ✅ VERIFIED   | No hardcoded secrets                       |
+| No secrets in documentation       | ✅ VERIFIED   | Only variable names                        |
+| No secrets in logs                | ✅ VERIFIED   | Safe logging                               |
+| No storage secrets to browser     | ✅ VERIFIED   | Backend-only                               |
+| Authentication required           | ✅ VERIFIED   | authMiddleware integrated                  |
+| Ownership enforced                | ⚠️ PARTIAL    | Avatar delete enforced, dataset delete not |
+| Path traversal prevented          | ✅ VERIFIED   | Key sanitization                           |
+| Unsafe object keys rejected       | ✅ VERIFIED   | Key sanitization                           |
+| File type validation              | ✅ VERIFIED   | MIME type checks                           |
+| File size limits                  | ✅ VERIFIED   | 5MB avatars, 100MB datasets                |
+| Unauthorized delete rejected      | ⚠️ PARTIAL    | Avatar delete enforced, dataset delete not |
+| Unauthorized download rejected    | ❌ NOT TESTED | Requires auth session                      |
+| Cross-user avatar access rejected | ✅ VERIFIED   | Ownership check in delete                  |
 
 **Status**: ⚠️ ISSUES FOUND (dataset ownership not enforced)
 
@@ -292,25 +308,25 @@ sanitizeKey(key: string): string {
 
 ### Tests Performed
 
-| Test | Result | Evidence |
-|------|--------|----------|
-| TypeScript compilation | ✅ PASSED | `pnpm build` successful |
-| API startup test | ✅ PASSED | Server stays running |
-| API health test | ✅ PASSED | `/health/live` returns ok |
-| Storage health test | ✅ PASSED | `/api/storage/health` returns ok |
-| Storage upload test | ❌ NOT TESTED | Requires authentication |
-| Storage download test | ❌ NOT TESTED | Requires authentication |
-| Storage integrity test | ❌ NOT TESTED | Requires authentication |
-| Metadata test | ❌ NOT TESTED | Requires authentication |
-| Storage delete test | ❌ NOT TESTED | Requires authentication |
-| Authentication test | ⚠️ PARTIAL | Middleware integrated, not end-to-end tested |
-| Authorization test | ⚠️ PARTIAL | Avatar delete enforced, dataset delete not |
-| Avatar upload test | ❌ NOT TESTED | Requires authentication |
-| Avatar retrieval test | ❌ NOT TESTED | Requires authentication |
-| Avatar replacement test | ❌ NOT TESTED | Requires authentication |
-| Avatar deletion test | ❌ NOT TESTED | Requires authentication |
-| Frontend build | ❌ NOT TESTED | Out of scope |
-| Lint/tests | ❌ NOT TESTED | Out of scope |
+| Test                    | Result        | Evidence                                     |
+| ----------------------- | ------------- | -------------------------------------------- |
+| TypeScript compilation  | ✅ PASSED     | `pnpm build` successful                      |
+| API startup test        | ✅ PASSED     | Server stays running                         |
+| API health test         | ✅ PASSED     | `/health/live` returns ok                    |
+| Storage health test     | ✅ PASSED     | `/api/storage/health` returns ok             |
+| Storage upload test     | ❌ NOT TESTED | Requires authentication                      |
+| Storage download test   | ❌ NOT TESTED | Requires authentication                      |
+| Storage integrity test  | ❌ NOT TESTED | Requires authentication                      |
+| Metadata test           | ❌ NOT TESTED | Requires authentication                      |
+| Storage delete test     | ❌ NOT TESTED | Requires authentication                      |
+| Authentication test     | ⚠️ PARTIAL    | Middleware integrated, not end-to-end tested |
+| Authorization test      | ⚠️ PARTIAL    | Avatar delete enforced, dataset delete not   |
+| Avatar upload test      | ❌ NOT TESTED | Requires authentication                      |
+| Avatar retrieval test   | ❌ NOT TESTED | Requires authentication                      |
+| Avatar replacement test | ❌ NOT TESTED | Requires authentication                      |
+| Avatar deletion test    | ❌ NOT TESTED | Requires authentication                      |
+| Frontend build          | ❌ NOT TESTED | Out of scope                                 |
+| Lint/tests              | ❌ NOT TESTED | Out of scope                                 |
 
 **Status**: ⚠️ PARTIALLY TESTED
 
@@ -326,17 +342,20 @@ sanitizeKey(key: string): string {
 ### Post-Modification
 
 **Files Modified**:
+
 1. `apps/api/src/server.ts` — Fixed startup issue
 2. `apps/api/src/app.ts` — Added multipart plugin
 3. `apps/api/src/routes/storage.ts` — Integrated authentication, fixed route paths
 
 **Files Not Modified**:
+
 - No unrelated application functionality
 - No database schema
 - No frontend code
 - No AI Brain code
 
 **Secret Verification**: ✅ PASSED
+
 - No secrets added
 - No secrets in modified files
 - `.env` remains ignored
@@ -348,6 +367,7 @@ sanitizeKey(key: string): string {
 ## Final Report
 
 ### API Startup
+
 **Status**: ✅ VERIFIED
 
 **Root Cause**: Node.js does not support top-level await by default. Production build uses `node dist/server.js` without experimental flags.
@@ -357,6 +377,7 @@ sanitizeKey(key: string): string {
 **Evidence**: Server stays running, health endpoint responds correctly.
 
 ### API Storage Endpoints
+
 **Status**: ⚠️ PARTIALLY VERIFIED
 
 **Health Endpoint**: ✅ VERIFIED (`/api/storage/health` returns ok)
@@ -364,6 +385,7 @@ sanitizeKey(key: string): string {
 **Protected Endpoints**: ❌ NOT TESTED (require authenticated session)
 
 **Endpoints**:
+
 - `GET /api/storage/health` ✅ VERIFIED
 - `POST /api/storage/avatar` ❌ NOT TESTED (requires auth)
 - `GET /api/storage/avatar/:userId/:timestamp` ❌ NOT TESTED (requires auth)
@@ -374,36 +396,43 @@ sanitizeKey(key: string): string {
 - `DELETE /api/storage/dataset/:datasetId/:version` ❌ NOT TESTED (requires auth)
 
 ### Neon Object Storage
+
 **Status**: ✅ VERIFIED
 
 **Evidence**: Storage service initializes successfully, health endpoint returns ok. Previous verification confirmed actual S3 operations work.
 
 ### Upload
+
 **Status**: ❌ NOT TESTED
 
 **Reason**: Requires authenticated session. Storage layer upload was verified in previous phase.
 
 ### Download
+
 **Status**: ❌ NOT TESTED
 
 **Reason**: Requires authenticated session. Storage layer download was verified in previous phase.
 
 ### Content Integrity
+
 **Status**: ❌ NOT TESTED
 
 **Reason**: Requires authenticated session. Content integrity was verified in previous phase.
 
 ### Metadata
+
 **Status**: ❌ NOT TESTED
 
 **Reason**: Requires authenticated session. Metadata retrieval was verified in previous phase.
 
 ### Delete
+
 **Status**: ❌ NOT TESTED
 
 **Reason**: Requires authenticated session. Storage layer delete was verified in previous phase.
 
 ### Authentication
+
 **Status**: ✅ INTEGRATED
 
 **Mechanism**: HTTP-only session cookies with PostgreSQL session storage (`nexus_session` cookie)
@@ -413,6 +442,7 @@ sanitizeKey(key: string): string {
 **Evidence**: Auth middleware imported and registered, unauthenticated requests return 401.
 
 ### Authorization / Ownership
+
 **Status**: ⚠️ PARTIALLY IMPLEMENTED
 
 **Avatar Delete**: ✅ VERIFIED (ownership check: `requestUserId !== userId` returns 403)
@@ -422,6 +452,7 @@ sanitizeKey(key: string): string {
 **Cross-User Access**: ❌ NOT TESTED (requires authenticated sessions for multiple users)
 
 ### Frontend Avatar Integration
+
 **Status**: ❌ LEGACY STORAGE STILL USED
 
 **Current**: localStorage in `apps/web/lib/avatar-service.ts`
@@ -431,13 +462,16 @@ sanitizeKey(key: string): string {
 **Status**: Not completed in this phase.
 
 ### Security
+
 **Status**: ⚠️ ISSUES FOUND
 
 **Issues**:
+
 1. Dataset ownership not enforced in delete endpoint
 2. Cross-user access not tested (requires multiple authenticated sessions)
 
 **Passed**:
+
 - Credentials server-side
 - Path traversal prevented
 - File validation active
@@ -445,36 +479,39 @@ sanitizeKey(key: string): string {
 - Authentication required
 
 ### Build
+
 **Status**: ✅ PASSED
 
 **Evidence**: `pnpm build` successful, no TypeScript errors.
 
 ### Tests
 
-| Test | Result |
-|------|--------|
-| TypeScript compilation | ✅ PASSED |
-| API startup test | ✅ PASSED |
-| API health test | ✅ PASSED |
-| Storage health test | ✅ PASSED |
-| Storage upload test | ❌ NOT TESTED |
-| Storage download test | ❌ NOT TESTED |
-| Storage integrity test | ❌ NOT TESTED |
-| Metadata test | ❌ NOT TESTED |
-| Storage delete test | ❌ NOT TESTED |
-| Authentication test | ⚠️ PARTIAL (middleware integrated, not end-to-end) |
-| Authorization test | ⚠️ PARTIAL (avatar delete enforced, dataset delete not) |
-| Avatar upload test | ❌ NOT TESTED |
-| Avatar retrieval test | ❌ NOT TESTED |
-| Avatar replacement test | ❌ NOT TESTED |
-| Avatar deletion test | ❌ NOT TESTED |
-| Frontend build | ❌ NOT TESTED |
-| Lint/tests | ❌ NOT TESTED |
+| Test                    | Result                                                  |
+| ----------------------- | ------------------------------------------------------- |
+| TypeScript compilation  | ✅ PASSED                                               |
+| API startup test        | ✅ PASSED                                               |
+| API health test         | ✅ PASSED                                               |
+| Storage health test     | ✅ PASSED                                               |
+| Storage upload test     | ❌ NOT TESTED                                           |
+| Storage download test   | ❌ NOT TESTED                                           |
+| Storage integrity test  | ❌ NOT TESTED                                           |
+| Metadata test           | ❌ NOT TESTED                                           |
+| Storage delete test     | ❌ NOT TESTED                                           |
+| Authentication test     | ⚠️ PARTIAL (middleware integrated, not end-to-end)      |
+| Authorization test      | ⚠️ PARTIAL (avatar delete enforced, dataset delete not) |
+| Avatar upload test      | ❌ NOT TESTED                                           |
+| Avatar retrieval test   | ❌ NOT TESTED                                           |
+| Avatar replacement test | ❌ NOT TESTED                                           |
+| Avatar deletion test    | ❌ NOT TESTED                                           |
+| Frontend build          | ❌ NOT TESTED                                           |
+| Lint/tests              | ❌ NOT TESTED                                           |
 
 ### Git Safety
+
 **Status**: ✅ PASSED
 
 **Evidence**:
+
 - No secrets staged
 - No unrelated files modified
 - No destructive changes
@@ -483,6 +520,7 @@ sanitizeKey(key: string): string {
 ### Files Changed
 
 **Modified**:
+
 1. `apps/api/src/server.ts` — Fixed startup issue (wrapped in async IIFE)
 2. `apps/api/src/app.ts` — Added multipart plugin registration
 3. `apps/api/src/routes/storage.ts` — Integrated auth middleware, fixed route paths

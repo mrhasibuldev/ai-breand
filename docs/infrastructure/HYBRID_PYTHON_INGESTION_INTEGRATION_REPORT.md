@@ -9,12 +9,14 @@
 ## 1. EXECUTIVE SUMMARY
 
 Successfully implemented a hybrid Python + TypeScript ingestion workflow that:
+
 - Uses the existing Python ingestion pipeline for document processing (cleaning, chunking)
 - Uses the existing TypeScript persistence layer for Neon database storage
 - Preserves all existing architecture and functionality
 - Achieves the original objective without requiring Python to connect directly to Neon
 
 **Test Status**: PASSED
+
 - Python processing: PASSED
 - TypeScript persistence: PASSED
 - Neon database storage: PASSED
@@ -30,6 +32,7 @@ Successfully implemented a hybrid Python + TypeScript ingestion workflow that:
 **File**: `packages/ai-core/knowledge/pipeline/ingestion_pipeline.py`
 
 **Key Findings**:
+
 - The Python pipeline is file-based, not database-based
 - It writes processed documents to local JSON files (`knowledge/cleaned/`)
 - It writes chunks to a JSONL file (`knowledge/cleaned/chunks.jsonl`)
@@ -37,12 +40,14 @@ Successfully implemented a hybrid Python + TypeScript ingestion workflow that:
 - No SQL queries or database imports are present
 
 **Processing Capabilities**:
+
 - `DataCleaner`: Text normalization, whitespace removal, basic validation
 - `DocumentChunker`: Sentence boundary detection, token counting, chunk creation
 - `KnowledgeIngestionPipeline`: Orchestrates the full ingestion workflow
 - Schema validation using dataclasses (`RawDocument`, `CleanedDocument`, `Chunk`)
 
 **Output Format**:
+
 - Returns `IngestionResult` with: success, document_id, chunk_count, error, processing_time_ms, metadata
 - Cleaned document stored as JSON with all metadata
 - Chunks stored as JSONL with document_id references
@@ -52,6 +57,7 @@ Successfully implemented a hybrid Python + TypeScript ingestion workflow that:
 **File**: `apps/api/src/routes/ingestion.ts`
 
 **Key Findings**:
+
 - Previous implementation directly persisted documents to Neon
 - Did not invoke Python processing
 - Functional but deviated from requirement
@@ -75,6 +81,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 ### 3.2 Responsibilities
 
 **Fastify API (`apps/api/src/routes/ingestion.ts`)**:
+
 - Authentication and authorization
 - Request validation
 - Dataset ownership and approval verification
@@ -84,6 +91,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 - Track ingestion run status
 
 **Python ML Service (`packages/ai-core/ml-service/main.py`)**:
+
 - Receive document text and metadata
 - Invoke `KnowledgeIngestionPipeline.ingest_from_text()`
 - Perform cleaning and chunking
@@ -91,12 +99,14 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 - No database access required
 
 **TypeScript Persistence**:
+
 - Map Python output to Neon schema
 - Store document metadata in `nexus.documents`
 - Store chunks in `nexus.document_chunks`
 - Track ingestion runs in `nexus.ingestion_runs`
 
 **Neon PostgreSQL**:
+
 - Persistent source of truth
 - All knowledge metadata and chunks
 - Retrieval queries
@@ -117,6 +127,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 ### 4.1 Files Modified
 
 **`packages/ai-core/ml-service/main.py`**
+
 - Added `/ingestion/process` endpoint
 - Converts string source_type to enum
 - Invokes Python pipeline
@@ -124,6 +135,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 - Added traceback logging for debugging
 
 **`apps/api/src/routes/ingestion.ts`**
+
 - Modified to call Python service before persistence
 - Added Python service invocation with timeout
 - Added response validation
@@ -144,6 +156,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 **Method**: POST
 **Authentication**: Internal-only (no public exposure required)
 **Request Body**:
+
 ```json
 {
   "text": "Document content",
@@ -154,6 +167,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 ```
 
 **Response**:
+
 ```json
 {
   "success": true,
@@ -187,6 +201,7 @@ Client → Fastify API → Validation → Python Processing → TypeScript Persi
 ### 6.1 Test Document
 
 **Content**:
+
 ```
 NexusAI hybrid ingestion test. This document is processed by Python pipeline and persisted by TypeScript. The Python service performs cleaning and chunking, while TypeScript handles database persistence. This proves the integration works correctly.
 ```
@@ -230,6 +245,7 @@ The chunk preserved the original text with Python's cleaning applied.
 ### 7.2 Database Records
 
 **Document**: `nexus.documents`
+
 - ID: `b69950b7-8afd-4de9-818d-7adf5e155591`
 - Title: "Hybrid Test Document"
 - Content: Processed text
@@ -238,6 +254,7 @@ The chunk preserved the original text with Python's cleaning applied.
 - Status: active
 
 **Chunk**: `nexus.document_chunks`
+
 - ID: `cbd9f2f6-6629-49c2-898a-092b08bf7691`
 - Document ID: `b69950b7-8afd-4de9-818d-7adf5e155591`
 - Content: Full text chunk
@@ -245,6 +262,7 @@ The chunk preserved the original text with Python's cleaning applied.
 - Character count: > 0
 
 **Ingestion Run**: `nexus.ingestion_runs`
+
 - ID: `5600ec44-d327-4e13-9af6-4e17639b7762`
 - Status: completed
 - Documents inserted: 1
@@ -326,6 +344,7 @@ The chunk preserved the original text with Python's cleaning applied.
 ### 10.2 Knowledge Retrieval API
 
 **Status**: PASSED
+
 - Search endpoint works correctly
 - Returns Python-processed content
 
@@ -336,6 +355,7 @@ The chunk preserved the original text with Python's cleaning applied.
 ### 10.4 Dynamic Knowledge Updates
 
 **Status**: PASSED
+
 - New document added without code changes
 - Retrieved successfully
 
@@ -346,6 +366,7 @@ The chunk preserved the original text with Python's cleaning applied.
 ### 10.6 Authentication
 
 **Status**: PASSED
+
 - Login successful
 - Session cookies work
 
@@ -356,12 +377,14 @@ The chunk preserved the original text with Python's cleaning applied.
 ### 10.8 Backend Build
 
 **Status**: PASSED
+
 - TypeScript compilation successful
 - Server starts successfully
 
 ### 10.9 Python Service Startup
 
 **Status**: PASSED
+
 - Service starts on port 8000
 - No startup errors
 
@@ -376,6 +399,7 @@ The chunk preserved the original text with Python's cleaning applied.
 ### 11.2 Actual Training Pipeline
 
 **Status**: NOT CONNECTED
+
 - Training metadata API exists from previous work
 - Actual Python/PyTorch training pipeline is separate
 - No direct integration verified in this task
@@ -425,10 +449,12 @@ Untracked files:
 ### 12.2 Current Task Changes
 
 **Modified for this task**:
+
 - `packages/ai-core/ml-service/main.py` - Added `/ingestion/process` endpoint
 - `apps/api/src/routes/ingestion.ts` - Modified to call Python service
 
 **Created for this task**:
+
 - `docs/infrastructure/HYBRID_PYTHON_INGESTION_INTEGRATION_REPORT.md`
 
 ### 12.3 Pre-existing Changes
@@ -499,6 +525,7 @@ All objectives for NEXUSAI-HYBRID-INGESTION-006 have been achieved.
 
 **Summary**:
 The hybrid Python + TypeScript ingestion workflow has been successfully implemented and verified.
+
 - Python processing: PASSED
 - TypeScript persistence: PASSED
 - Neon database storage: PASSED

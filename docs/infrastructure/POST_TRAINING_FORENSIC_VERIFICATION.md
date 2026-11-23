@@ -17,6 +17,7 @@ The data-to-training pipeline infrastructure is functional, but **there is a cri
 **File**: `training/train.json`
 
 **Content Analysis**:
+
 - 10 synthetic ML-related sentences
 - Examples:
   - "Machine learning is a field of artificial intelligence that uses statistical techniques..."
@@ -25,6 +26,7 @@ The data-to-training pipeline infrastructure is functional, but **there is a cri
   - (8 more similar sentences)
 
 **Metadata**:
+
 ```json
 {
   "dataset_id": "verification-dataset",
@@ -38,6 +40,7 @@ The data-to-training pipeline infrastructure is functional, but **there is a cri
 **File**: `training/val.json`
 
 **Content Analysis**:
+
 - 2 synthetic ML-related sentences
 - Examples:
   - "Transfer learning is a research problem in machine learning..."
@@ -46,6 +49,7 @@ The data-to-training pipeline infrastructure is functional, but **there is a cri
 **Classification**: SYNTHETIC VERIFICATION DATA
 
 **Evidence**:
+
 - Metadata explicitly shows dataset_id: "verification-dataset"
 - Checksum is "verification" (not a real hash)
 - Content is manually written ML educational sentences
@@ -64,15 +68,15 @@ The data-to-training pipeline infrastructure is functional, but **there is a cri
 
 ## 2. Data Provenance Trace
 
-| Stage | Actual Source | Identifier | Verified? | Notes |
-|-------|--------------|------------|-----------|-------|
-| Collection | Wikipedia | https://en.wikipedia.org/wiki/Machine_learning | ✅ YES | 1.16MB collected |
-| Storage | Neon Object Storage | datasets/4f60581f-cd76-42f6-8a05-ad65da1292a0/... | ✅ YES | JSONL format |
-| Processing | nexus.documents | Document ID in PostgreSQL | ✅ YES | 1 document processed |
-| Dataset Registry | dataset_registry | ada876a2-f553-443c-b4dc-821b5cb1103a | ✅ YES | v1.0 approved |
-| Training Data Generation | API-generated | training/ada876a2..._train.json | ⚠️ DISCONNECTED | NOT used by training script |
-| Training Run | Synthetic data | training/train.json | ❌ NO | Verification dataset only |
-| Checkpoint | New checkpoint | checkpoint_epoch_2.pt | ✅ YES | From synthetic data |
+| Stage                    | Actual Source       | Identifier                                        | Verified?       | Notes                       |
+| ------------------------ | ------------------- | ------------------------------------------------- | --------------- | --------------------------- |
+| Collection               | Wikipedia           | https://en.wikipedia.org/wiki/Machine_learning    | ✅ YES          | 1.16MB collected            |
+| Storage                  | Neon Object Storage | datasets/4f60581f-cd76-42f6-8a05-ad65da1292a0/... | ✅ YES          | JSONL format                |
+| Processing               | nexus.documents     | Document ID in PostgreSQL                         | ✅ YES          | 1 document processed        |
+| Dataset Registry         | dataset_registry    | ada876a2-f553-443c-b4dc-821b5cb1103a              | ✅ YES          | v1.0 approved               |
+| Training Data Generation | API-generated       | training/ada876a2..._train.json                   | ⚠️ DISCONNECTED | NOT used by training script |
+| Training Run             | Synthetic data      | training/train.json                               | ❌ NO           | Verification dataset only   |
+| Checkpoint               | New checkpoint      | checkpoint_epoch_2.pt                             | ✅ YES          | From synthetic data         |
 
 **Critical Finding**: There is a DISCONNECT between stage 5 (Training Data Generation) and stage 6 (Training Run). The training script loads from `training/train.json` (synthetic) instead of the API-generated training data.
 
@@ -81,6 +85,7 @@ The data-to-training pipeline infrastructure is functional, but **there is a cri
 **File**: `packages/ai-core/training/run_training.py`
 
 **Configuration**:
+
 ```python
 TRAINING_DATA_PATH = "../../training/train.json"  # ← SYNTHETIC DATA
 VALIDATION_DATA_PATH = "../../training/val.json"  # ← SYNTHETIC DATA
@@ -94,6 +99,7 @@ MAX_LEN = 256
 ```
 
 **Model Architecture**:
+
 - SmallTransformer
 - vocab_size: 124 (from synthetic data)
 - d_model: 128
@@ -103,11 +109,13 @@ MAX_LEN = 256
 - max_len: 256
 
 **Tokenizer**:
+
 - SimpleTokenizer
 - Vocabulary built from the 10 synthetic sentences
 - Vocab size: 124 tokens
 
 **Initialization**:
+
 - Trained from scratch (no pre-existing checkpoint loaded)
 - No transfer learning
 - No resume from previous training
@@ -117,6 +125,7 @@ MAX_LEN = 256
 ## 4. Checkpoint Verification
 
 **Checkpoint Files**:
+
 - `checkpoint_epoch_1.pt` - Epoch 1 checkpoint
 - `checkpoint_epoch_2.pt` - Epoch 2 checkpoint (final)
 - `training_summary.json` - Training metadata
@@ -128,6 +137,7 @@ MAX_LEN = 256
 **Size**: ~3.3 MB
 
 **Model Configuration in Checkpoint**:
+
 - vocab_size: 124
 - model_parameters: 824,956
 - epoch: 2
@@ -154,16 +164,19 @@ Epoch 2:
 ```
 
 **Loss Decrease**:
+
 - Train loss decreased: 4.0393 → 2.5163 (37.7% reduction)
 - Val loss decreased: 2.7767 → 2.1183 (23.7% reduction)
 
 **Meaningfulness**: ⚠️ LIMITED MEANINGFULNESS
+
 - Dataset is extremely small (12 examples total)
 - 2 epochs is insufficient for stable training
 - Loss decrease is expected in early training even with random data
 - Cannot conclude model actually learned patterns
 
 **Overfitting Evidence**: ⚠️ NOT EVALUABLE
+
 - Dataset too small to detect overfitting
 - Validation set independent but extremely small (2 examples)
 
@@ -174,23 +187,27 @@ Epoch 2:
 **File**: `packages/ai-core/training/test_inference.py`
 
 **Test Configuration**:
+
 - Loads checkpoint from: `models/checkpoints/verification_run/checkpoint_epoch_2.pt`
 - Uses vocab_size: 124 (from training summary)
 - Rebuilds tokenizer from 2 test sentences (different from training vocab)
 - Uses SmallTransformer with same architecture
 
 **Test Execution**:
+
 - Test 1: "Machine learning" → Forward pass successful, output shape: torch.Size([1, 4, 124])
 - Test 2: "Artificial intelligence" → Forward pass successful, output shape: torch.Size([1, 4, 124])
 - Test 3: "Neural networks" → Forward pass successful, output shape: torch.Size([1, 4, 124])
 
 **What Was Tested**:
+
 - Checkpoint loads successfully ✅
 - Model forward pass executes ✅
 - Output tensor shape is correct ✅
 - No runtime errors ✅
 
 **What Was NOT Tested**:
+
 - Text generation quality
 - Coherence of responses
 - Reasoning capability
@@ -204,6 +221,7 @@ Epoch 2:
 **Current Production ML Service**: `packages/ai-core/ml-service/main.py`
 
 **Checkpoint Loading Logic** (lines 241-333):
+
 ```python
 def load_model_if_needed():
     # Tries to load from models/production/current.json
@@ -212,10 +230,12 @@ def load_model_if_needed():
 ```
 
 **Actual Production Checkpoint Path**:
+
 - Primary: `models/production/current.json` (designation file)
 - Fallback: `models/checkpoints_medium/final_model.pt`
 
 **New Checkpoint Path**:
+
 - `models/checkpoints/verification_run/checkpoint_epoch_2.pt`
 
 **Connection Status**: ❌ NOT CONNECTED
@@ -235,6 +255,7 @@ def load_model_if_needed():
 **Collected Wikipedia Content**: Machine Learning article
 
 **Classification**:
+
 - General knowledge: ✅ YES (ML/CS concepts)
 - Human behavior: ❌ NO
 - Human reasoning: ❌ NO
@@ -254,23 +275,23 @@ def load_model_if_needed():
 
 ## 9. Final Status Matrix
 
-| Component | Status | Evidence |
-|-----------|--------|----------|
-| Real collection | PASS | Wikipedia article collected (1.16MB) |
-| Neon storage | PASS | Data stored in Object Storage + PostgreSQL |
-| Processing | PASS | 1 document processed and stored |
-| Dataset registry | PASS | Dataset created, versioned, approved |
-| Dataset approval | PASS | Explicit approval workflow executed |
-| Training data generation | PASS | API generated training data files |
-| Data provenance | ❌ DISCONNECTED | Training script did NOT use API-generated data |
-| Actual Python training | PASS | Training executed successfully |
-| Training data source | ❌ SYNTHETIC | Used synthetic verification data, NOT Wikipedia |
-| New checkpoint | PASS | New checkpoint created (epoch 2) |
-| Checkpoint loading | PASS | Checkpoint loads successfully |
-| Inference test | PASS | Forward pass verified (quality not tested) |
-| Real NexusAI chat integration | ❌ NOT CONNECTED | Production ML service uses different checkpoint |
-| Evaluation | ⚠️ LIMITED | Loss decreased but dataset too small for conclusions |
-| Human-like capability | ❌ NOT TESTED | Only forward pass shape verified |
+| Component                     | Status           | Evidence                                             |
+| ----------------------------- | ---------------- | ---------------------------------------------------- |
+| Real collection               | PASS             | Wikipedia article collected (1.16MB)                 |
+| Neon storage                  | PASS             | Data stored in Object Storage + PostgreSQL           |
+| Processing                    | PASS             | 1 document processed and stored                      |
+| Dataset registry              | PASS             | Dataset created, versioned, approved                 |
+| Dataset approval              | PASS             | Explicit approval workflow executed                  |
+| Training data generation      | PASS             | API generated training data files                    |
+| Data provenance               | ❌ DISCONNECTED  | Training script did NOT use API-generated data       |
+| Actual Python training        | PASS             | Training executed successfully                       |
+| Training data source          | ❌ SYNTHETIC     | Used synthetic verification data, NOT Wikipedia      |
+| New checkpoint                | PASS             | New checkpoint created (epoch 2)                     |
+| Checkpoint loading            | PASS             | Checkpoint loads successfully                        |
+| Inference test                | PASS             | Forward pass verified (quality not tested)           |
+| Real NexusAI chat integration | ❌ NOT CONNECTED | Production ML service uses different checkpoint      |
+| Evaluation                    | ⚠️ LIMITED       | Loss decreased but dataset too small for conclusions |
+| Human-like capability         | ❌ NOT TESTED    | Only forward pass shape verified                     |
 
 ## 10. Important Conclusion
 
@@ -302,6 +323,7 @@ def load_model_if_needed():
 ## 12. Recommended Next Step
 
 **Immediate**: Modify `packages/ai-core/training/run_training.py` to:
+
 1. Download/load the API-generated training data from Neon Object Storage
 2. Use the collected Wikipedia content for training
 3. Ensure vocabulary matches the actual collected data

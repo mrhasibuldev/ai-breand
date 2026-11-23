@@ -11,6 +11,7 @@
 **The most important discovery**: NexusAI currently has **no trained model checkpoint**. The ML service is running with randomly initialized neural network weights.
 
 **What this means**:
+
 - The AI Brain is not actually trained
 - All "AI responses" are from random weights, not intelligence
 - Memory retrieval is ineffective (model cannot understand it)
@@ -18,6 +19,7 @@
 - The system cannot genuinely understand Bengali or English
 
 **Evidence**:
+
 - Searched entire repository for .pt/.pth checkpoint files: **None found**
 - Production designation references `models/checkpoints_medium/final_model.pt`: **Does not exist**
 - ML service fallback uses random initialization: **Confirmed in code**
@@ -27,26 +29,31 @@
 ## Critical Issues Summary
 
 ### 1. No Trained Model (CRITICAL)
+
 - **Impact**: AI Brain has no intelligence
 - **Status**: Random weights only
 - **Fix Required**: Train model with actual data
 
 ### 2. 74-Token Vocabulary (CRITICAL)
+
 - **Impact**: 60-80% UNK tokens, no Bengali support
 - **Status**: SimpleTokenizer too small
 - **Fix Required**: Switch to BPETokenizer with 2000+ tokens
 
 ### 3. Dataset Too Small (CRITICAL)
+
 - **Impact**: 24 samples insufficient for training
 - **Status**: Production dataset tiny
 - **Fix Required**: Use Phase9_3 corpus (10,000+ samples)
 
 ### 4. Consent Not Enforced (HIGH)
+
 - **Impact**: Memory retrieval ignores consent
 - **Status**: MemoryConsentBoundary not implemented
 - **Fix Required**: Implement runtime consent checks
 
 ### 5. BPETokenizer Not Used (HIGH)
+
 - **Impact**: Better tokenizer exists but not integrated
 - **Status**: BPETokenizer ready, just not in production
 - **Fix Required**: Update ML service to use BPETokenizer
@@ -80,12 +87,14 @@
 ### Phase 1: Foundation Repair (Immediate Priority)
 
 **1. Switch to BPETokenizer**
+
 - Already implemented in packages/ai-core/tokenizer/bpe_tokenizer.py
 - Train on Phase9_3 corpus (Bengali + English)
 - Target vocabulary: 2000-5000 tokens
 - Time: 10-30 minutes
 
 **2. Train Model**
+
 - Use MediumTransformer architecture
 - Train with BPETokenizer
 - Use Phase9_3 dataset (10,000+ samples)
@@ -93,12 +102,14 @@
 - Time: 2-4 hours (GPU) or 8-12 hours (CPU)
 
 **3. Update Production**
+
 - Update ML service to use BPETokenizer
 - Update production designation to point to actual checkpoint
 - Verify checkpoint loading
 - Time: 30 minutes
 
 **4. Verify**
+
 - Test inference with trained model
 - Test Bengali tokenization
 - Test memory formatting
@@ -110,11 +121,13 @@
 ### Phase 2: Memory and Consent (After Foundation Fixed)
 
 **1. Implement Consent Enforcement**
+
 - Create ConsentRecordRepository
 - Implement MemoryConsentBoundary
 - Update MemoryService to check consent
 
 **2. Improve Memory Integration**
+
 - Increase limits after vocab expansion
 - Test memory utilization with trained model
 
@@ -123,11 +136,13 @@
 ## Resource Requirements
 
 ### Compute
+
 - **GPU Preferred**: For faster training (2-4 hours)
 - **CPU Acceptable**: Will take longer (8-12 hours)
 - **Memory**: 4GB GPU VRAM recommended
 
 ### Storage
+
 - Checkpoint: ~50-100MB
 - Tokenizer: ~1-5MB
 - Dataset: ~10-50MB
@@ -138,16 +153,19 @@
 ## Risks
 
 ### Breaking Changes
+
 - Old checkpoints incompatible with new tokenizer
 - Must retrain model from scratch
 - No existing intelligence preserved (because none exists)
 
 ### Training Failure
+
 - Model may not converge
 - May need hyperparameter tuning
 - May need multiple training attempts
 
 ### Integration Failure
+
 - ML service may need adjustments
 - May need fallback to SimpleTokenizer
 
@@ -158,6 +176,7 @@
 ## What I Recommend
 
 **DO NOT** proceed with:
+
 - Phase 4 (Knowledge Engine)
 - Phase 5 (Safety Validation)
 - Phase 6 (Model Gateway)
@@ -167,6 +186,7 @@
 **BECAUSE**: These features depend on having a trained model that can actually understand language. Adding features to an untrained model is wasted effort.
 
 **DO** proceed with:
+
 1. Foundation repair (tokenizer + training)
 2. Memory consent enforcement
 3. Verification and testing
@@ -178,10 +198,12 @@
 ## Founder Decision Required
 
 Please review the following documents for full details:
+
 1. `docs/implementation/NEXUSAI_MASTER_ARCHITECTURE_AUDIT.md` - Complete system audit
 2. `docs/implementation/NEXUSAI_TOKENIZER_RESEARCH.md` - Tokenizer repair plan
 
 **Please authorize**:
+
 - [ ] Proceed with tokenizer repair (switch to BPETokenizer)
 - [ ] Proceed with model training (train MediumTransformer)
 - [ ] Proceed with memory consent enforcement

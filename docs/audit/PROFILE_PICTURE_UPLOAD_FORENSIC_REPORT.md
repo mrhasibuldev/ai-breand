@@ -9,6 +9,7 @@
 ## Executive Summary
 
 The Profile Picture Upload feature uses Neon Object Storage via the backend API. The implementation appears correct in code:
+
 - Frontend uses `avatar-service.ts` to upload to `/api/storage/avatar`
 - Backend uses Neon S3-compatible storage with proper authentication
 - Database stores `avatar_storage_path` in `user_profiles` table
@@ -21,6 +22,7 @@ However, the actual runtime error needs to be observed through browser testing t
 ## Phase 0: Safety & Existing Implementation Inspection
 
 ### Repository Status
+
 - **Directory**: C:\Users\Nusaiba\Desktop\Ai Breand
 - **Branch**: main
 - **Status**: Up to date with origin/main
@@ -29,6 +31,7 @@ However, the actual runtime error needs to be observed through browser testing t
 ### Existing Avatar Implementation
 
 **Frontend**: `apps/web/lib/avatar-service.ts`
+
 - ✅ Upload function exists (`uploadAvatar`)
 - ✅ Uses FormData with credentials
 - ✅ Validates file size (5MB max)
@@ -37,6 +40,7 @@ However, the actual runtime error needs to be observed through browser testing t
 - ✅ Constructs public URL from response
 
 **Backend**: `apps/api/src/routes/storage.ts`
+
 - ✅ POST `/api/storage/avatar` endpoint exists
 - ✅ Uses `authMiddleware` for authentication
 - ✅ Validates file type and size
@@ -46,12 +50,14 @@ However, the actual runtime error needs to be observed through browser testing t
 - ✅ DELETE `/api/storage/avatar/:userId/:timestamp` for deletion
 
 **Storage Core**: `packages/storage-core/`
+
 - ✅ S3Provider implements S3-compatible storage
 - ✅ DatasetStorageService handles avatar operations
 - ✅ Object key format: `avatars/{userId}/{timestamp}.{ext}`
 - ✅ Uses `createS3ProviderFromEnv` for configuration
 
 **Database**: `packages/database-core/migrations/`
+
 - ✅ `user_profiles` table has `avatar_storage_path` column
 - ✅ Migration 010 adds the column
 - ✅ Column type: varchar(500)
@@ -65,6 +71,7 @@ However, the actual runtime error needs to be observed through browser testing t
 **File**: `apps/web/lib/avatar-service.ts`
 
 **Upload Flow**:
+
 ```typescript
 export async function uploadAvatar(userId: string, file: File) {
   // 1. Validate file size (5MB max)
@@ -79,6 +86,7 @@ export async function uploadAvatar(userId: string, file: File) {
 **File**: `apps/web/app/components/ProfileEdit.tsx`
 
 **UI Flow**:
+
 ```typescript
 const handleFileSelect = async (e) => {
   const file = e.target.files?.[0];
@@ -93,6 +101,7 @@ const handleFileSelect = async (e) => {
 **Status**: ✅ Code appears correct
 
 **Potential Issues**:
+
 - None visible in code
 - Upload uses `credentials: 'include'` for cookies
 - Error handling exists
@@ -104,6 +113,7 @@ const handleFileSelect = async (e) => {
 **Endpoint**: POST `/api/storage/avatar`
 
 **Flow**:
+
 ```typescript
 1. Check storage service available
 2. Get userId from request.accountId (authMiddleware)
@@ -117,6 +127,7 @@ const handleFileSelect = async (e) => {
 ```
 
 **Storage Service Initialization**:
+
 ```typescript
 const s3Provider = createS3ProviderFromEnv();
 storageService = new DatasetStorageService(s3Provider);
@@ -126,6 +137,7 @@ storageService = new DatasetStorageService(s3Provider);
 **Health Check**: ✅ Returns `{"status":"ok","provider":"neon-s3"}`
 
 **Potential Issues**:
+
 - None visible in code
 - Error handling exists
 - Database update is non-blocking (continues even if DB update fails)
@@ -133,6 +145,7 @@ storageService = new DatasetStorageService(s3Provider);
 ### 1.3 Neon Object Storage Investigation
 
 **Environment Variables** (from .env):
+
 ```
 AWS_ENDPOINT_URL_S3=https://br-round-thunder-b4sivnc5.storage.c-6.us-east-2.aws.neon.tech
 AWS_ACCESS_KEY_ID=nak_live_f8c007c2419042de8750dbb92eda012d
@@ -145,6 +158,7 @@ AWS_BUCKET=upload
 **⚠️ SECURITY ALERT**: Credentials are in .env file but .gitignore excludes .env files
 
 **S3Provider Configuration**:
+
 ```typescript
 {
   endpoint: AWS_ENDPOINT_URL_S3,
@@ -159,6 +173,7 @@ AWS_BUCKET=upload
 **Status**: ✅ Configuration appears correct for Neon Object Storage
 
 **Potential Issues**:
+
 - Credentials may be invalid or expired
 - Bucket may not exist or be inaccessible
 - Endpoint may be incorrect
@@ -166,10 +181,12 @@ AWS_BUCKET=upload
 ### 1.4 PostgreSQL Investigation
 
 **Schema**: `nexus.user_profiles`
+
 - Column: `avatar_storage_path` varchar(500)
 - Foreign Key: `account_id` → `accounts.id`
 
 **Update Query**:
+
 ```sql
 UPDATE nexus.user_profiles
 SET avatar_storage_path = $1
@@ -179,6 +196,7 @@ WHERE account_id = $2
 **Status**: ✅ Schema and query appear correct
 
 **Potential Issues**:
+
 - User profile may not exist for authenticated user
 - Database connection may fail
 - Query may fail silently (error logged but not thrown)
@@ -186,6 +204,7 @@ WHERE account_id = $2
 ### 1.5 Authentication Investigation
 
 **Middleware**: `authMiddleware`
+
 - Checks HTTP-only `nexus_session` cookie
 - Validates session against database
 - Sets `request.accountId`
@@ -193,6 +212,7 @@ WHERE account_id = $2
 **Status**: ✅ Authentication appears correctly implemented
 
 **Potential Issues**:
+
 - Session may be invalid
 - Cookie may not be sent
 - User may not be authenticated
@@ -202,6 +222,7 @@ WHERE account_id = $2
 **Status**: ⏳ PENDING - Requires user to test in browser preview
 
 **Required Tests**:
+
 1. Open browser preview at http://127.0.0.1:50641
 2. Navigate to Profile
 3. Click "Change Profile Picture"
@@ -216,14 +237,14 @@ WHERE account_id = $2
 
 ### Code Review Results
 
-| Component | Status | Notes |
-|-----------|--------|-------|
-| Frontend upload logic | ✅ Correct | Validates size, type, uses FormData |
-| Backend API endpoint | ✅ Correct | Authentication, validation, storage call |
-| Storage service initialization | ✅ Correct | Returns health OK |
-| Database schema | ✅ Correct | avatar_storage_path column exists |
-| Environment variables | ✅ Configured | Neon S3 credentials present |
-| Authentication | ✅ Correct | HTTP-only cookie middleware |
+| Component                      | Status        | Notes                                    |
+| ------------------------------ | ------------- | ---------------------------------------- |
+| Frontend upload logic          | ✅ Correct    | Validates size, type, uses FormData      |
+| Backend API endpoint           | ✅ Correct    | Authentication, validation, storage call |
+| Storage service initialization | ✅ Correct    | Returns health OK                        |
+| Database schema                | ✅ Correct    | avatar_storage_path column exists        |
+| Environment variables          | ✅ Configured | Neon S3 credentials present              |
+| Authentication                 | ✅ Correct    | HTTP-only cookie middleware              |
 
 ### Potential Root Causes (Hypotheses)
 
@@ -263,6 +284,7 @@ WHERE account_id = $2
 **Response**: "Avatar upload failed" with status 401
 
 **Browser Console Log**:
+
 ```
 lib/avatar-service.ts:45 Upload failed: Error: Unauthorized
 app/components/ProfileEdit.tsx:51 async*handleFileSelect
@@ -279,30 +301,37 @@ app/components/ProfileEdit.tsx:51 async*handleFileSelect
 **Status**: ✅ CONFIRMED - Hostname Mismatch
 
 **The Problem**:
+
 - **Successful requests** use: `http://localhost:4000`
 - **Failed avatar request** uses: `http://127.0.0.1:4000`
 
 **Root Cause**:
+
 - File: `apps/web/lib/avatar-service.ts` line 13
 - Code: `const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';`
 - All other API clients use: `http://localhost:4000`
 
 **Why This Fails**:
+
 1. User logs in via `localhost:4000` → Browser sets `nexus_session` cookie for `localhost` domain
 2. Avatar upload uses `127.0.0.1:4000` → Browser does NOT send cookie (cookie scoped to `localhost`)
 3. Backend receives no session cookie → Returns 401 Unauthorized
 4. Other requests use `localhost:4000` → Browser sends cookie → Returns 200 OK
 
 **Evidence**:
+
 - Successful requests (conversations, chat): `POST http://localhost:4000/api/v1/*` → 200 OK
 - Failed request (avatar): `POST http://127.0.0.1:4000/api/storage/avatar` → 401 Unauthorized
 
 **Fix Applied**:
 Changed `apps/web/lib/avatar-service.ts` line 13 from:
+
 ```typescript
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 ```
+
 to:
+
 ```typescript
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ```
@@ -312,17 +341,21 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 ## Affected Files
 
 **Frontend**:
+
 - `apps/web/lib/avatar-service.ts`
 - `apps/web/app/components/ProfileEdit.tsx`
 
 **Backend**:
+
 - `apps/api/src/routes/storage.ts`
 
 **Storage**:
+
 - `packages/storage-core/src/s3-provider.ts`
 - `packages/storage-core/src/dataset-storage-service.ts`
 
 **Database**:
+
 - `packages/database-core/migrations/010_add_avatar_storage_path.sql`
 
 ---
@@ -342,6 +375,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 **Status**: ✅ COMPLETED
 
 **Fix Applied**:
+
 1. Changed `apps/web/lib/avatar-service.ts` line 13 from `127.0.0.1:4000` to `localhost:4000`
 2. Changed `apps/web/app/components/ChatInterface.tsx` 2 occurrences from hardcoded `localhost:4000` to use environment variable
 
@@ -366,6 +400,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 Root cause identified and fixed. The avatar upload now uses `localhost:4000` consistent with other API requests.
 
 **Files Modified**:
+
 1. `apps/web/lib/avatar-service.ts` - Changed 127.0.0.1:4000 to localhost:4000
 2. `apps/web/app/components/ChatInterface.tsx` - Changed hardcoded localhost:4000 to use environment variable
 

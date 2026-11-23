@@ -4,10 +4,7 @@
  * Manages model versions and rollback capability
  */
 
-import {
-  ModelVersioning,
-  ModelMetadata,
-} from '../core/types';
+import { ModelVersioning, ModelMetadata } from '../core/types';
 import { modelRegistry } from '../model-registry';
 
 /**

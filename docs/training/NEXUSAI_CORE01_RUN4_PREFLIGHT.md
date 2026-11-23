@@ -1,6 +1,7 @@
 # NexusAI Core-01 — Run4 Preflight Guide (Colab)
 
 ## Order of cells (fresh Colab notebook, GPU runtime)
+
 1. **GPU Setup** — `COLAB_GPU_SETUP_CELL.py` → must print `GPU_READY`.
    If `GPU_NOT_AVAILABLE`: Runtime → T4 GPU → re-run.
 2. **Clone + Recovery** — `COLAB_CLONE_RECOVERY_CELL.py` → checkpoint +
@@ -17,9 +18,11 @@
    bs8×accum4, fp16, output `checkpoints/core01_run4/`.
 
 ## What changed vs ZIP-only flow
+
 - Checkpoint no longer needs ZIP — comes from Git LFS via clone.
 - Dataset still needs the ZIP (too large for git) OR Drive copy.
 
 ## Disconnect recovery
+
 Re-run clone cell (idempotent), then resume cell picks latest checkpoint
 in `core01_run4/` automatically.

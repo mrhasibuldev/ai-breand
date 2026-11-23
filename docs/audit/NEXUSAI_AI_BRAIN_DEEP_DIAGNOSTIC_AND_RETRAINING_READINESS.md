@@ -11,6 +11,7 @@
 **AI Brain Status**: ❌ NOT PRODUCTION-READY
 
 **Root Cause**: Multiple factors contributing to poor output quality:
+
 1. **Architecture Mismatch**: Checkpoint uses SMALL architecture (2 layers, 128 d_model) but code defines MEDIUM architecture (6 layers, 256 d_model)
 2. **Training Data Quality**: 17% of training data is arithmetic/math problems (<<, =, *), not conversational
 3. **Insufficient Training**: Only 3 epochs with final loss still high (6.0)
@@ -18,6 +19,7 @@
 5. **Tokenizer Issues**: Simple word-level tokenizer, not optimal for Bengali/English
 
 **Retraining Readiness**: ⚠️ REQUIRES SIGNIFICANT WORK
+
 - Dataset cleaning required
 - Architecture alignment required
 - Retraining with more epochs required
@@ -32,6 +34,7 @@
 **Source**: `packages/ai-core/data/experimental/phase10/logs/training_log.json`
 
 **Actual Checkpoint Architecture**:
+
 ```json
 {
   "vocab_size": 8000,
@@ -54,6 +57,7 @@
 **Parameters**: 2,468,928 (2.4M)
 
 **Architecture Type**: SMALL Transformer
+
 - 2 layers
 - 128 hidden dimension
 - 2 attention heads
@@ -65,6 +69,7 @@
 **Source**: `packages/ai-core/neural/medium_transformer.py`
 
 **Code Defines**:
+
 ```python
 d_model = 256    # Increased from 128
 n_layers = 6     # Increased from 2
@@ -82,6 +87,7 @@ max_len = 512    # Increased from 128
 **Impact**: When the code tries to load the checkpoint into a MEDIUM model architecture, it fails silently or loads incorrectly, leading to poor inference.
 
 **Evidence**:
+
 - Checkpoint config: num_layers=2, d_model=128
 - Code default: num_layers=6, d_model=256
 - ML Service loads checkpoint successfully (compatibility fallback)
@@ -111,6 +117,7 @@ max_len = 512    # Increased from 128
 **Issue**: Simple word-level tokenizer splits Bengali words at boundaries, which may not handle Bengali compound words correctly.
 
 **Status**: ⚠️ SUBOPTIMAL
+
 - SentencePiece BPE is better than word-level
 - However, Bengali text still appears corrupted in transmission (UTF-8 issue)
 
@@ -124,11 +131,13 @@ max_len = 512    # Increased from 128
 **Total Samples**: 1,449
 
 **First 100 Samples Analysis**:
+
 - Bengali: 39 samples (39%)
 - English: 61 samples (61%)
 - Math/Arithmetic: 17 samples (17%)
 
 **Problem**: 17% of training data consists of arithmetic problems like:
+
 ```
 "After her pen collection doubles in the third week, Alex will have 2*8 = <<2*8=16>>16 pens."
 ```
@@ -138,6 +147,7 @@ This explains why the model generates mathematical symbols (`<<`, `=`, `$`) in i
 ### D.2 Data Quality Issues
 
 **Issues Identified**:
+
 1. **Mixed Content**: Dataset contains conversational text mixed with arithmetic problems
 2. **No Conversation Format**: Data is flat text, not message/response pairs
 3. **Inconsistent Quality**: Some samples are high-quality, others are low-quality
@@ -155,6 +165,7 @@ This explains why the model generates mathematical symbols (`<<`, `=`, `$`) in i
 **Source**: `packages/ai-core/data/experimental/phase10/logs/training_log.json`
 
 **Configuration**:
+
 - Epochs: 3
 - Batch Size: 4
 - Learning Rate: 0.0003
@@ -171,6 +182,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ```
 
 **Analysis**:
+
 - Loss decreased from 7.79 to 6.04 (22% reduction)
 - Final loss is still very high (6.04)
 - No evidence of overfitting (train and val loss similar)
@@ -185,6 +197,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### F.1 Inference Configuration
 
 **ML Service Generator**:
+
 - Temperature: 1.0 (default)
 - Top-k: None (disabled)
 - Top-p: None (disabled)
@@ -196,16 +209,19 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### F.2 Test Results
 
 **Test 1: English Greeting ("hello")**
+
 - Source: DETERMINISTIC_HANDLER (template)
 - Output: "Hello! I'm NexusAI, your personal AI assistant..."
 - Status: ✅ Good (but not neural inference)
 
 **Test 2: English Completion ("The sky is blue because")**
+
 - Source: NEURAL_MODEL
 - Output: "is the total of the first 4 = <<12 = $<< from the 2 = <<3ic."
 - Status: ❌ Gibberish with math symbols
 
 **Test 3: Bengali Question ("আমার নাম কি")**
+
 - Source: NEURAL_MODEL
 - Output: "= $<< পরিবর্তন এবং সেন এবং ই করে।"
 - Status: ❌ Gibberish with math symbols
@@ -213,16 +229,19 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### F.3 Root Cause of Gibberish
 
 **Primary Cause**: Training data contamination with arithmetic problems
+
 - Model learned patterns like `<<`, `=`, `$` from arithmetic data
 - Model applies these patterns to general text generation
 - Result: Meaningless text with mathematical symbols
 
 **Secondary Cause**: Insufficient training
+
 - Only 3 epochs
 - Final loss still high (6.04)
 - Model not fully trained
 
 **Tertiary Cause**: Small architecture
+
 - 2.4M parameters is minimal
 - Limited capacity to learn language patterns
 
@@ -233,22 +252,24 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### G.1 Evaluation Set
 
 **English Prompts**:
+
 1. "What is the capital of Bangladesh?"
 2. "Tell me about yourself"
 3. "How are you?"
 
 **Bengali Prompts**:
+
 1. "আমার নাম কি"
 2. "তুমি কী করতে পারো"
 3. "ধন্যবাদ"
 
 ### G.2 Expected vs Actual
 
-| Prompt | Expected | Actual | Status |
-|--------|----------|--------|--------|
-| "What is the capital of Bangladesh?" | "Dhaka" | Fallback response | ❌ Fallback |
-| "Tell me about yourself" | "I am NexusAI..." | Gibberish with math | ❌ Poor |
-| "আমার নাম কি" | "NexusAI" | Gibberish with math | ❌ Poor |
+| Prompt                               | Expected          | Actual              | Status      |
+| ------------------------------------ | ----------------- | ------------------- | ----------- |
+| "What is the capital of Bangladesh?" | "Dhaka"           | Fallback response   | ❌ Fallback |
+| "Tell me about yourself"             | "I am NexusAI..." | Gibberish with math | ❌ Poor     |
+| "আমার নাম কি"                        | "NexusAI"         | Gibberish with math | ❌ Poor     |
 
 ### G.3 Evaluation Metrics
 
@@ -293,6 +314,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### H.2 Dataset Requirements
 
 **Cleaning Required**:
+
 1. Remove arithmetic/math problems from training data
 2. Ensure proper conversation format (user/assistant pairs)
 3. Increase dataset size (aim for 10,000+ samples)
@@ -301,6 +323,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 6. Remove duplicates and low-quality samples
 
 **Recommended Datasets**:
+
 - English: General conversation, questions about topics
 - Bengali: General conversation, questions about topics
 - Avoid: Arithmetic, code, symbolic patterns
@@ -310,6 +333,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 **Current**: SentencePiece BPE 8K ✅ (good)
 
 **Recommendation**: Keep SentencePiece BPE, ensure:
+
 - Bengali characters properly encoded
 - Special tokens configured correctly
 - Vocabulary size appropriate (8K is good)
@@ -317,17 +341,20 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### H.4 Recommended Architecture
 
 **Option 1: Use SMALL Architecture Consistently**
+
 - 2 layers, 128 d_model, 2 heads
 - Retrain with cleaned data
 - Expected: Better than current, but still limited
 
 **Option 2: Use MEDIUM Architecture** (RECOMMENDED)
+
 - 6 layers, 256 d_model, 8 heads
 - Train from scratch with cleaned data
 - Expected: Much better quality
 - Parameters: ~10M+ (manageable on CPU)
 
 **Option 3: Use Pre-trained Model** (BEST)
+
 - Use a pre-trained small model (e.g., GPT-2 small)
 - Fine-tune on NexusAI data
 - Expected: Best quality with less training
@@ -335,6 +362,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### H.5 Training Configuration
 
 **Recommended**:
+
 - Epochs: 20-50 (start with 20)
 - Batch Size: 8-16 (if memory allows)
 - Learning Rate: 0.0003 (current is reasonable)
@@ -347,6 +375,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 **Current**: CPU training
 
 **Recommended**:
+
 - CPU training is possible for SMALL/MEDIUM models
 - 10M parameters on CPU: Slow but feasible
 - GPU would be much faster but not required
@@ -355,22 +384,26 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### H.7 Estimated Training Stages
 
 **Stage 1: Data Cleaning** (HIGH PRIORITY)
+
 - Remove arithmetic problems
 - Restructure to conversation format
 - Increase dataset size
 - Estimated time: 2-4 hours
 
 **Stage 2: Small Model Retraining** (MEDIUM PRIORITY)
+
 - Retrain SMALL architecture with cleaned data
 - 20 epochs
 - Estimated time: 10-20 hours on CPU
 
 **Stage 3: Medium Model Training** (HIGH PRIORITY)
+
 - Train MEDIUM architecture from scratch
 - 20 epochs
 - Estimated time: 20-40 hours on CPU
 
 **Stage 4: Fine-tuning Pre-trained Model** (BEST OPTION)
+
 - Use pre-trained GPT-2 small
 - Fine-tune on NexusAI data
 - 5-10 epochs
@@ -379,6 +412,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### H.8 Checkpoint Strategy
 
 **Strategy**:
+
 - Save checkpoint every 5 epochs
 - Keep best checkpoint (lowest validation loss)
 - Save final model separately
@@ -388,6 +422,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### H.9 Evaluation Criteria
 
 **Metrics**:
+
 - Validation loss
 - Perplexity
 - Human evaluation of sample outputs
@@ -396,6 +431,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 - Repetition rate
 
 **Pass Criteria**:
+
 - Validation loss < 3.0
 - Human evaluation: Coherent responses for >70% of prompts
 - Bengali: Intelligible Bengali text
@@ -408,6 +444,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### I.1 Summary
 
 **Root Causes**:
+
 1. CRITICAL: Architecture mismatch between checkpoint and code
 2. CRITICAL: Training data contaminated with arithmetic (17%)
 3. HIGH: Insufficient training (3 epochs, loss still high)
@@ -421,15 +458,18 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### I.2 Recommended Action Plan
 
 **Immediate** (Fix infrastructure):
+
 1. Align architecture (use SMALL consistently or MEDIUM consistently)
 2. Clean training data (remove arithmetic problems)
 3. Increase dataset size
 
 **Short-term** (Retrain):
+
 1. Retrain SMALL model with cleaned data (20 epochs)
 2. OR use pre-trained model fine-tuning (best option)
 
 **Long-term** (Improve):
+
 1. Train MEDIUM model from scratch
 2. Add more training data
 3. Consider GPU training for speed
@@ -437,6 +477,7 @@ Epoch 3: Train Loss: 6.04, Val Loss: 6.01
 ### I.3 Honest Assessment
 
 The current AI Brain is a prototype/experimental model that is not suitable for production use. The model generates gibberish because:
+
 - Training data is contaminated with arithmetic problems
 - Training was insufficient (3 epochs)
 - Architecture is very small (2.4M parameters)

@@ -11,6 +11,7 @@
 Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from scratch without external dependencies. The tokenizer is functional and tested on Bengali and English samples. However, data collection has not been executed in this session. The tokenizer requires additional refinement for whitespace preservation before production use.
 
 **Completed**:
+
 - ✅ BPE tokenizer implemented from scratch
 - ✅ Bengali tokenization working
 - ✅ English tokenization working
@@ -19,6 +20,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 - ✅ No external dependencies required
 
 **Remaining**:
+
 - ❌ Whitespace preservation (currently lost during decode)
 - ❌ Actual data collection from Wikipedia
 - ❌ Large-scale tokenizer training on real data
@@ -36,6 +38,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 **Location**: `packages/ai-core/tokenizer/bpe_tokenizer.py`
 
 **Implementation**:
+
 - Byte-Pair Encoding algorithm from scratch
 - No external dependencies (no SentencePiece required)
 - Unicode-aware for Bengali and English
@@ -44,6 +47,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 - Save/load functionality with metadata
 
 **Test Results**:
+
 ```
 [BPE Tokenizer] Training on 4 texts...
 [BPE Tokenizer] Training complete. Vocab size: 51
@@ -58,12 +62,14 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 ### A.2 Whitespace Issue
 
 **Problem**: Decoding loses whitespace between words
+
 - "আমার নাম" → "আমারনাম"
 - "My name" → "Myname"
 
 **Cause**: Basic BPE implementation does not preserve whitespace
 
 **Solution Options**:
+
 1. Add special whitespace token
 2. Encode whitespace explicitly in training data
 3. Use a more sophisticated tokenizer (SentencePiece)
@@ -75,6 +81,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 **Location**: `packages/ai-core/tokenizer/subword_tokenizer.py`
 
 **Implementation**:
+
 - SentencePiece wrapper for production use
 - Proper whitespace handling
 - Industry-standard tokenizer
@@ -91,6 +98,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 **Status**: ❌ NOT EXECUTED
 
 **Reasoning**:
+
 - Requires network access to Wikipedia API
 - Requires Neon database connection for registry
 - Requires time for API rate limiting
@@ -105,6 +113,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 **Location**: `docs/ai-brain/data_source_registry.md`
 
 **Sources Documented**:
+
 - Wikipedia (English and Bengali)
 - Wikibooks
 - Wikisource
@@ -122,6 +131,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 **Status**: ❌ NOT INTEGRATED
 
 **Required Changes**:
+
 1. Update `packages/ai-core/ml-service/main.py` to load new tokenizer
 2. Update checkpoint loading to handle new vocab size
 3. Update model initialization for new embedding/output layers
@@ -132,6 +142,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 **Status**: ❌ NOT INTEGRATED
 
 **Required Changes**:
+
 1. Update `packages/ai-core/training/run_training.py` to use new tokenizer
 2. Update dataset loading to handle subword tokenization
 3. Update checkpoint saving to include tokenizer metadata
@@ -144,6 +155,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 
 **Current**: Prototype functional, whitespace issue
 **Required for Production**:
+
 - ✅ Fix whitespace preservation
 - ✅ Train on real Bengali and English data (not 4 samples)
 - ✅ Evaluate vocabulary sizes (10K, 30K, 50K)
@@ -156,6 +168,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 
 **Current**: 19 samples (critically insufficient)
 **Required for Production**:
+
 - ❌ Collect Wikipedia articles (1000-5000 English, 500-1000 Bengali)
 - ❌ Collect instruction-following datasets (Alpaca, Dolly)
 - ❌ Collect reasoning datasets (GSM8K, MATH)
@@ -167,6 +180,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 
 **Current**: MediumTransformer (4.7M parameters)
 **Required for Production**:
+
 - ✅ Architecture ready
 - ❌ Must reinitialize embedding layer for new vocab size
 - ❌ Must reinitialize output layer for new vocab size
@@ -213,6 +227,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 ## F. COMPLETION CRITERIA STATUS
 
 ### F.1 Tokenizer
+
 - ✅ BPE tokenizer implemented
 - ⚠️ Whitespace preservation issue
 - ❌ Trained on real data
@@ -220,17 +235,20 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 - ❌ Integrated with ML service
 
 ### F.2 Data Collection
+
 - ❌ Wikipedia data collected
 - ❌ Instruction-following data collected
 - ❌ Reasoning data collected
 - ❌ Datasets registered
 
 ### F.3 Integration
+
 - ❌ ML service updated
 - ❌ Training scripts updated
 - ❌ Model reinitialized
 
 ### F.4 Testing
+
 - ✅ Tokenizer prototype tested
 - ❌ Real data tested
 - ❌ Integration tested
@@ -246,6 +264,7 @@ Phase 3 has successfully implemented a Byte-Pair Encoding (BPE) tokenizer from s
 Phase 3 has successfully implemented a BPE tokenizer prototype from scratch. The tokenizer is functional for Bengali and English tokenization but has a whitespace preservation issue that must be fixed before production use. Data collection has not been executed due to the need for database and network access. The foundation is ready for tokenizer refinement and dedicated data collection session.
 
 **What is Complete**:
+
 - ✅ BPE tokenizer implemented from scratch
 - ✅ Bengali tokenization working
 - ✅ English tokenization working
@@ -253,6 +272,7 @@ Phase 3 has successfully implemented a BPE tokenizer prototype from scratch. The
 - ✅ Save/load functionality
 
 **What Remains**:
+
 - ⚠️ Fix whitespace preservation
 - ❌ Train tokenizer on real data
 - ❌ Collect Wikipedia data

@@ -19,6 +19,7 @@ This document revalidates the NexusAI independent AI model status using fresh ev
 **File**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
 
 **Actual Config in Checkpoint**:
+
 ```
 vocab_size: 8000
 d_model: 128
@@ -42,6 +43,7 @@ device: cpu
 **File**: `packages/ai-core/neural/medium_transformer.py`
 
 **Default Configuration** (from code):
+
 ```python
 d_model: int = 256  # Increased from 128
 n_layers: int = 6    # Increased from 4
@@ -73,6 +75,7 @@ max_len: int = 512   # Increased from 256
 **Status**: ✅ EXISTS
 
 **Checkpoint Keys** (from inspection):
+
 - model_state_dict
 - optimizer_state_dict
 - epoch
@@ -110,6 +113,7 @@ max_len: int = 512   # Increased from 256
 ### Special Tokens
 
 From previous Phase 1 verification:
+
 - PAD: 0
 - UNK: 1
 - BOS: 2
@@ -146,6 +150,7 @@ From previous Phase 1 verification:
 ### Data Quality
 
 **Tests Required**:
+
 - Count actual samples
 - Verify Bengali coverage
 - Verify English coverage
@@ -167,6 +172,7 @@ From previous Phase 1 verification:
 ### Training Configuration
 
 From Phase 1 report:
+
 - epochs: 3
 - batch_size: 4
 - learning_rate: 0.0003
@@ -180,6 +186,7 @@ From Phase 1 report:
 ### Training Metrics
 
 **Reported in current.json**:
+
 - Perplexity: 2.83
 
 **Historical Discrepancy**: Previous reports mentioned perplexity ~474 vs 2.83
@@ -211,6 +218,7 @@ Frontend → Backend API → Python ML Service → Model → Response
 ### Actual Inference Test Required
 
 **Tests**:
+
 1. Start ML service
 2. Load checkpoint
 3. Load tokenizer
@@ -245,6 +253,7 @@ From Phase 1: ML service has fallback mechanism for empty/invalid output
 ### Evaluation Suite Required
 
 **Tests**:
+
 - Bengali language understanding
 - English language understanding
 - Instruction following
@@ -294,6 +303,7 @@ From Phase 1: ML service has fallback mechanism for empty/invalid output
 ### Model Architecture Summary
 
 **Trained Model Configuration**:
+
 - Architecture: MediumTransformer (small config)
 - Parameters: 2,468,928
 - Vocabulary: 8,000 (SentencePiece BPE)

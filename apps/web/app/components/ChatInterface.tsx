@@ -15,9 +15,13 @@
 
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { Send, Zap } from 'lucide-react';
-import { useConversationManager } from './useConversationManager';
 import { ConversationMessage, Conversation } from './conversation-types';
 import { useAuth } from './AuthContext';
+import { useConversationContext } from './ConversationContext';
+import Skeleton from './Skeleton';
+import { OrbitButton } from './OrbitButton';
+import { VoiceSessionManager, type VoiceSessionState } from './VoiceSessionManager';
+import { VoiceSessionOverlay } from './VoiceSessionOverlay';
 
 /**
  * Compact provenance label for assistant messages.
@@ -43,71 +47,67 @@ function provenanceLabel(source: string, modelUsed?: string | null): string {
 /**
  * Chat Interface Component
  */
-export default function ChatInterface() {
+interface ChatInterfaceProps {
+  initialMessage?: string | null;
+}
+
+export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {}) {
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [activeRequestId, setActiveRequestId] = useState<string | null>(null);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const submissionInFlightRef = useRef(false);
   const pendingMessageProcessed = useRef(false);
-  const pendingMessageRef = useRef<string | null>(null); // Track pending message for homepage navigation
   const isComposing = useRef(false); // Track IME composition state
 
   // Local state for guest mode (in-memory only)
-  const [guestConversations, setGuestConversations] = useState<Map<string, Conversation>>(new Map());
+  const [guestConversations, setGuestConversations] = useState<Map<string, Conversation>>(
+    new Map(),
+  );
   const [guestActiveConversationId, setGuestActiveConversationId] = useState<string | null>(null);
+
+  // Voice session state
+  const [voiceSessionState, setVoiceSessionState] = useState<VoiceSessionState>('IDLE');
+  const [voiceSessionError, setVoiceSessionError] = useState<string>('');
+
+  // Voice session manager
+  const voiceSession = VoiceSessionManager({
+    onStateChange: setVoiceSessionState,
+    onError: (error) => setVoiceSessionError(error.message),
+    onTranscript: (text) => {
+      console.log('[ChatInterface] Voice transcript:', text);
+      void submitMessage(text);
+    },
+  });
 
   // Auth and conversation manager
   const { isAuthenticated } = useAuth();
+  const conversationManager = useConversationContext();
   const {
     activeConversationId,
+    conversations,
     createConversation,
     addMessage,
     getActiveConversation,
     setConversations,
     loading: conversationLoading,
-  } = useConversationManager();
+    messagesLoading,
+    setPendingMessage,
+  } = conversationManager;
+  const previousActiveConversationIdRef = useRef<string | null | undefined>(undefined);
 
-  // Handle pending message from homepage navigation
+  // Handle initial message from homepage navigation
   useEffect(() => {
-    if (pendingMessageProcessed.current) return;
+    if (!initialMessage?.trim() || pendingMessageProcessed.current) return;
 
-    const pendingMessage = localStorage.getItem('nexusai_pending_message');
-    if (pendingMessage) {
-      console.log('[ChatInterface] Found pending message from homepage:', pendingMessage);
-      localStorage.removeItem('nexusai_pending_message');
-      pendingMessageProcessed.current = true;
-      pendingMessageRef.current = pendingMessage; // Store in ref to avoid closure stale state
-
-      // For guest users, submit immediately (no conversation needed)
-      if (!isAuthenticated) {
-        // Remove delay for instant response
-        handleGuestMessage(pendingMessage);
-      } else {
-        // Authenticated flow - set input and it will auto-submit when ready
-        setInputValue(pendingMessage);
-      }
-    }
-  }, [isAuthenticated]);
-
-  // Auto-submit pending message for authenticated users when conversation manager is ready
-  useEffect(() => {
-    if (!pendingMessageProcessed.current || !isAuthenticated) return;
-
-    // Use ref to get the pending message, not the stale inputValue from closure
-    const pendingMessage = pendingMessageRef.current;
-    if (!pendingMessage || !pendingMessage.trim()) return;
-
-    // Wait for conversation loading to complete before submitting
-    if (conversationLoading) return;
-
-    // Don't submit if already typing (means we already started processing)
-    if (isTyping) return;
-
-    // Submit immediately when ready (removed delay)
-    const formEvent = new Event('submit', { cancelable: true, bubbles: true });
-    handleSubmit(formEvent as unknown as React.FormEvent);
-  }, [isAuthenticated, conversationLoading, isTyping]); // Dependencies without inputValue
+    pendingMessageProcessed.current = true;
+    console.log('[ChatInterface] Found initialMessage from homepage:', initialMessage);
+    console.log('[ChatInterface] isAuthenticated:', isAuthenticated);
+    setPendingMessage(null);
+    void submitMessage(initialMessage, { forceNewConversation: true });
+  });
 
   // Get active conversation (guest if not authenticated)
   const activeConversation = useMemo(() => {
@@ -117,18 +117,40 @@ export default function ChatInterface() {
     return guestActiveConversationId ? guestConversations.get(guestActiveConversationId) : null;
   }, [isAuthenticated, getActiveConversation, guestActiveConversationId, guestConversations]);
 
-
-
   /**
    * Auto-scroll to bottom when messages change - use stable dependencies
    */
   const messagesLength = activeConversation?.messages.length || 0;
-  
+
   useEffect(() => {
     if (activeConversation && messagesLength > 0) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messagesLength, activeConversation]); // Only depends on message count
+
+  /**
+   * Reset local state only when an existing conversation is explicitly cleared.
+   * Initial mount with no active conversation must not erase a homepage submission.
+   */
+  useEffect(() => {
+    const hadActiveConversation = previousActiveConversationIdRef.current != null;
+    previousActiveConversationIdRef.current = activeConversationId;
+
+    if (activeConversationId !== null || !hadActiveConversation) return;
+
+    // Clear input
+    setInputValue('');
+    setSubmissionError(null);
+    // Reset typing state
+    setIsTyping(false);
+    setActiveRequestId(null);
+    // Cancel any pending request
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    console.log('[ChatInterface] Reset local state for New Chat');
+  }, [activeConversationId]);
 
   /**
    * Handle input change with debounced state update
@@ -140,14 +162,8 @@ export default function ChatInterface() {
   /**
    * Handle message submission
    */
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Prevent duplicate submissions
-    if (activeRequestId) {
-      console.log('[ChatInterface] Request already active, ignoring duplicate submission');
-      return;
-    }
 
     // If typing, treat as cancel
     if (isTyping) {
@@ -156,43 +172,7 @@ export default function ChatInterface() {
     }
 
     if (!inputValue.trim()) return;
-
-    // Clear pending message ref if this is the pending message submission
-    if (pendingMessageRef.current === inputValue) {
-      pendingMessageRef.current = null;
-    }
-
-    const message = inputValue;
-    console.log('[ChatInterface] Submitting message, authenticated:', isAuthenticated, 'activeConversationId:', activeConversationId);
-
-    // For guest mode, use in-memory state
-    if (!isAuthenticated) {
-      setInputValue(''); // Clear input after we know we're processing
-      await handleGuestMessage(message);
-      return;
-    }
-
-    // For authenticated users, use Supabase persistence
-    let convId = activeConversationId;
-    if (!convId) {
-      try {
-        console.log('[ChatInterface] Creating new conversation...');
-        convId = await createConversation(message);
-        console.log('[ChatInterface] Conversation created, ID:', convId);
-      } catch (error) {
-        console.error('[ChatInterface] Error creating conversation:', error);
-        // Show error to user
-        return;
-      }
-    }
-
-    if (convId) {
-      setInputValue(''); // Clear input only after we have a valid conversation
-      await handleSendMessage(message, convId);
-    } else {
-      console.error('[ChatInterface] Failed to create conversation - conversation ID is null');
-      // Input not cleared so user can retry
-    }
+    void submitMessage(inputValue);
   };
 
   /**
@@ -233,14 +213,16 @@ export default function ChatInterface() {
 
     // Get conversation history BEFORE updating state (Phase 2)
     const guestConv = guestConversations.get('guest');
-    const conversationHistory = guestConv ? guestConv.messages.map(msg => ({
-      role: msg.role,
-      content: msg.content,
-      timestamp: msg.timestamp.toISOString()
-    })) : [];
+    const conversationHistory = guestConv
+      ? guestConv.messages.map((msg) => ({
+          role: msg.role,
+          content: msg.content,
+          timestamp: msg.timestamp.toISOString(),
+        }))
+      : [];
 
     // Add to guest conversation state
-    setGuestConversations(prev => {
+    setGuestConversations((prev) => {
       const guestConvId = 'guest';
       const existing = prev.get(guestConvId);
       if (existing) {
@@ -275,7 +257,7 @@ export default function ChatInterface() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
-        
+
         // Distinguish between different error types
         if (response.status === 502) {
           throw new Error('AI service unavailable');
@@ -302,7 +284,7 @@ export default function ChatInterface() {
         modelUsed: data.modelUsed ?? data.model_used ?? null,
       };
 
-      setGuestConversations(prev => {
+      setGuestConversations((prev) => {
         const existing = prev.get('guest');
         if (existing) {
           return new Map(prev).set('guest', {
@@ -314,7 +296,13 @@ export default function ChatInterface() {
         return prev;
       });
 
-      console.log(`[ChatInterface] Guest request ${requestId} completed with ${conversationHistory.length} context messages`);
+      if (voiceSessionState !== 'IDLE' && voiceSessionState !== 'SESSION_ENDED') {
+        voiceSession.speak(data.response);
+      }
+
+      console.log(
+        `[ChatInterface] Guest request ${requestId} completed with ${conversationHistory.length} context messages`,
+      );
     } catch (error) {
       // Intentional user cancellation is not an error — no error bubble.
       if (!timedOut && (error as { name?: string })?.name === 'AbortError') {
@@ -327,25 +315,28 @@ export default function ChatInterface() {
       let errorMessage: string;
 
       if (timedOut || (error instanceof Error && error.name === 'AbortError')) {
-        errorMessage = "দুঃখিত, অনুরোধের সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+        errorMessage = 'দুঃখিত, অনুরোধের সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
       } else if (error instanceof Error) {
         if (error.message === 'AI service unavailable') {
-          errorMessage = "দুঃখিত, AI সার্ভিসটি বর্তমানে উপলব্ধ নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+          errorMessage =
+            'দুঃখিত, AI সার্ভিসটি বর্তমানে উপলব্ধ নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
         } else if (error.message === 'AI service timeout') {
-          errorMessage = "দুঃখিত, AI সার্ভিসটি সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+          errorMessage =
+            'দুঃখিত, AI সার্ভিসটি সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
         } else if (error.message === 'Backend server error') {
-          errorMessage = "দুঃখিত, সার্ভারে একটি ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+          errorMessage = 'দুঃখিত, সার্ভারে একটি ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
         } else if (error.message === 'Authentication required') {
-          errorMessage = "দুঃখিত, আপনার সেশন মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগ ইন করুন।";
+          errorMessage = 'দুঃখিত, আপনার সেশন মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগ ইন করুন।';
         } else if (error.message === 'Request timeout') {
-          errorMessage = "দুঃখিত, অনুরোধ সময় শেষ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।";
+          errorMessage = 'দুঃখিত, অনুরোধ সময় শেষ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
         } else if (error.message.includes('fetch') || error.message.includes('NetworkError')) {
-          errorMessage = "দুঃখিত, সিস্টেম ব্যাকএন্ডের সাথে যোগাযোগ করতে সমস্যা হচ্ছে। অনুগ্রহ করে সার্ভিসটি চালু আছে কিনা পরীক্ষা করুন।";
+          errorMessage =
+            'দুঃখিত, সিস্টেম ব্যাকএন্ডের সাথে যোগাযোগ করতে সমস্যা হচ্ছে। অনুগ্রহ করে সার্ভিসটি চালু আছে কিনা পরীক্ষা করুন।';
         } else {
-          errorMessage = "দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।";
+          errorMessage = 'দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
         }
       } else {
-        errorMessage = "দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।";
+        errorMessage = 'দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
       }
       const errorObj: ConversationMessage = {
         id: crypto.randomUUID(),
@@ -354,7 +345,7 @@ export default function ChatInterface() {
         timestamp: new Date(),
         isError: true,
       };
-      setGuestConversations(prev => {
+      setGuestConversations((prev) => {
         const existing = prev.get('guest');
         if (existing) {
           return new Map(prev).set('guest', {
@@ -402,14 +393,18 @@ export default function ChatInterface() {
     }, 60000);
 
     // Get conversation history for context (Phase 2)
-    const activeConv = getActiveConversation();
-    const conversationHistory = activeConv ? activeConv.messages.map(msg => ({
-      role: msg.role,
-      content: msg.content,
-      timestamp: msg.timestamp.toISOString()
-    })) : [];
+    const conversationForRequest = conversations.get(conversationId);
+    const conversationHistory = conversationForRequest
+      ? conversationForRequest.messages.map((msg) => ({
+          role: msg.role,
+          content: msg.content,
+          timestamp: msg.timestamp.toISOString(),
+        }))
+      : [];
 
-    console.log(`[ChatInterface] Sending ${conversationHistory.length} messages in context for conversation ${conversationId}`);
+    console.log(
+      `[ChatInterface] Sending ${conversationHistory.length} messages in context for conversation ${conversationId}`,
+    );
 
     try {
       // Persist user message first
@@ -436,7 +431,7 @@ export default function ChatInterface() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
-        
+
         // Distinguish between different error types
         if (response.status === 502) {
           throw new Error('AI service unavailable');
@@ -452,7 +447,9 @@ export default function ChatInterface() {
       }
 
       const data = await response.json();
-      console.log(`[ChatInterface] Request ${requestId} completed successfully with ${conversationHistory.length} context messages`);
+      console.log(
+        `[ChatInterface] Request ${requestId} completed successfully with ${conversationHistory.length} context messages`,
+      );
 
       // Add assistant message to conversation
       const aiMessage: ConversationMessage = {
@@ -465,6 +462,9 @@ export default function ChatInterface() {
       };
 
       await addMessage(conversationId, aiMessage);
+      if (voiceSessionState !== 'IDLE' && voiceSessionState !== 'SESSION_ENDED') {
+        voiceSession.speak(data.response);
+      }
     } catch (error) {
       // Intentional user cancellation is not an error — no error bubble.
       if (!timedOut && (error as { name?: string })?.name === 'AbortError') {
@@ -477,25 +477,28 @@ export default function ChatInterface() {
       let errorMessage: string;
 
       if (timedOut || (error instanceof Error && error.name === 'AbortError')) {
-        errorMessage = "দুঃখিত, অনুরোধের সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+        errorMessage = 'দুঃখিত, অনুরোধের সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
       } else if (error instanceof Error) {
         if (error.message === 'AI service unavailable') {
-          errorMessage = "দুঃখিত, AI সার্ভিসটি বর্তমানে উপলব্ধ নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+          errorMessage =
+            'দুঃখিত, AI সার্ভিসটি বর্তমানে উপলব্ধ নেই। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
         } else if (error.message === 'AI service timeout') {
-          errorMessage = "দুঃখিত, AI সার্ভিসটি সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+          errorMessage =
+            'দুঃখিত, AI সার্ভিসটি সময়সীমা অতিক্রম করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
         } else if (error.message === 'Backend server error') {
-          errorMessage = "দুঃখিত, সার্ভারে একটি ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।";
+          errorMessage = 'দুঃখিত, সার্ভারে একটি ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
         } else if (error.message === 'Authentication required') {
-          errorMessage = "দুঃখিত, আপনার সেশন মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগ ইন করুন।";
+          errorMessage = 'দুঃখিত, আপনার সেশন মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগ ইন করুন।';
         } else if (error.message === 'Request timeout') {
-          errorMessage = "দুঃখিত, অনুরোধ সময় শেষ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।";
+          errorMessage = 'দুঃখিত, অনুরোধ সময় শেষ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
         } else if (error.message.includes('fetch') || error.message.includes('NetworkError')) {
-          errorMessage = "দুঃখিত, সিস্টেম ব্যাকএন্ডের সাথে যোগাযোগ করতে সমস্যা হচ্ছে। অনুগ্রহ করে সার্ভিসটি চালু আছে কিনা পরীক্ষা করুন।";
+          errorMessage =
+            'দুঃখিত, সিস্টেম ব্যাকএন্ডের সাথে যোগাযোগ করতে সমস্যা হচ্ছে। অনুগ্রহ করে সার্ভিসটি চালু আছে কিনা পরীক্ষা করুন।';
         } else {
-          errorMessage = "দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।";
+          errorMessage = 'দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
         }
       } else {
-        errorMessage = "দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।";
+        errorMessage = 'দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
       }
 
       // Show error message in UI (not persisted to database)
@@ -508,7 +511,7 @@ export default function ChatInterface() {
       };
 
       // Add error message only to local state (not database)
-      setConversations(prev => {
+      setConversations((prev) => {
         const conv = prev.get(conversationId);
         if (!conv) return prev;
 
@@ -529,6 +532,77 @@ export default function ChatInterface() {
   };
 
   /**
+   * Submit an explicit message through the existing guest/auth pipelines.
+   * Homepage submissions pass forceNewConversation so they never reuse an old chat.
+   */
+  const submitMessage = async (
+    message: string,
+    options: { forceNewConversation?: boolean } = {},
+  ) => {
+    if (submissionInFlightRef.current) {
+      console.log('[ChatInterface] Submission already in flight, ignoring duplicate');
+      return;
+    }
+
+    if (!message.trim()) return;
+
+    submissionInFlightRef.current = true;
+    setSubmissionError(null);
+    setIsTyping(true);
+    console.log(
+      '[ChatInterface] Submitting message, authenticated:',
+      isAuthenticated,
+      'forceNewConversation:',
+      options.forceNewConversation === true,
+    );
+
+    try {
+      if (!isAuthenticated) {
+        setInputValue('');
+        await handleGuestMessage(message);
+        return;
+      }
+
+      let convId = options.forceNewConversation ? null : activeConversationId;
+      if (!convId) {
+        try {
+          console.log('[ChatInterface] Creating new conversation...');
+          convId = await createConversation(message);
+          console.log('[ChatInterface] Conversation created, ID:', convId);
+        } catch (error) {
+          console.error('[ChatInterface] Error creating conversation:', error);
+          setSubmissionError(
+            'দুঃখিত, কথোপকথন শুরু করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+          );
+          setInputValue((current) => (current.trim() ? current : message));
+          return;
+        }
+      }
+
+      if (!convId) {
+        console.error('[ChatInterface] Failed to create conversation - conversation ID is null');
+        setSubmissionError(
+          'দুঃখিত, কথোপকথন শুরু করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+        );
+        setInputValue((current) => (current.trim() ? current : message));
+        return;
+      }
+
+      setInputValue('');
+      await handleSendMessage(message, convId);
+    } catch (error) {
+      console.error('[ChatInterface] Submission failed:', error);
+      setSubmissionError(
+        'দুঃখিত, একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+      );
+      setInputValue((current) => (current.trim() ? current : message));
+    } finally {
+      submissionInFlightRef.current = false;
+      setIsTyping(false);
+    }
+  };
+
+  /**
    * Cancel active request
    */
   const handleCancelRequest = () => {
@@ -540,6 +614,19 @@ export default function ChatInterface() {
 
   return (
     <div className="chat-container">
+      {/* Voice Session Overlay */}
+      <VoiceSessionOverlay
+        state={voiceSessionState}
+        errorMessage={voiceSessionError}
+        onEndSession={() => {
+          voiceSession.endSession();
+          setVoiceSessionError('');
+        }}
+        onInterrupt={voiceSession.interrupt}
+        onMicMute={voiceSession.setMicMuted}
+        onSpeakerMute={voiceSession.setSpeakerMuted}
+      />
+
       {/* Messages Area */}
       <div className="chat-messages">
         {!activeConversation && (
@@ -550,33 +637,70 @@ export default function ChatInterface() {
             <h2>Welcome to NexusAI</h2>
             <p>Your intelligent AI assistant</p>
             <p className="chat-empty-hint">
-              {isAuthenticated ? "Start a conversation below" : "Guest mode - chats won't be saved. Sign in to save your history."}
+              {isAuthenticated
+                ? 'Start a conversation below'
+                : "Guest mode - chats won't be saved. Sign in to save your history."}
             </p>
           </div>
         )}
 
-        {activeConversation && activeConversation.messages.map((message) => (
-          <div
-            key={message.id}
-            className={`chat-message ${message.role === 'user' ? 'user' : 'assistant'} ${message.isError ? 'error' : ''}`}
-          >
+        {submissionError && (
+          <div className="chat-message assistant error">
             <div className="message-avatar">
-              {message.role === 'user' ? (
-                <div style={{ color: 'white', fontWeight: 600, fontSize: '14px' }}>
-                  U
-                </div>
-              ) : (
-                <Zap size={20} style={{ color: 'var(--accent-primary)' }} />
-              )}
+              <Zap size={20} style={{ color: 'var(--accent-primary)' }} />
             </div>
             <div className="message-content">
-              <div className="message-text">{message.content}</div>
-              {message.role === 'assistant' && !message.isError && message.responseSource && (
-                <div className="message-provenance">{provenanceLabel(message.responseSource, message.modelUsed)}</div>
-              )}
+              <div className="message-text">{submissionError}</div>
             </div>
           </div>
-        ))}
+        )}
+
+        {activeConversation && activeConversation.messages.length === 0 && messagesLoading && (
+          <div className="chat-messages-loading">
+            <Skeleton className="h-6 w-48 mb-2" />
+            <Skeleton className="h-4 w-32" />
+          </div>
+        )}
+
+        {activeConversation && activeConversation.messages.length === 0 && !messagesLoading && (
+          <div className="chat-messages-loading">No messages in this conversation yet.</div>
+        )}
+
+        {/* Show skeleton when conversationLoading is true but no messages yet */}
+        {conversationLoading && activeConversation && activeConversation.messages.length === 0 && (
+          <div className="chat-messages-loading">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="message-bubble">
+                <Skeleton className="h-16 w-64 mb-2" />
+                <Skeleton className="h-12 w-48" />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeConversation &&
+          activeConversation.messages.map((message) => (
+            <div
+              key={message.id}
+              className={`chat-message ${message.role === 'user' ? 'user' : 'assistant'} ${message.isError ? 'error' : ''}`}
+            >
+              <div className="message-avatar">
+                {message.role === 'user' ? (
+                  <div style={{ color: 'white', fontWeight: 600, fontSize: '14px' }}>U</div>
+                ) : (
+                  <Zap size={20} style={{ color: 'var(--accent-primary)' }} />
+                )}
+              </div>
+              <div className="message-content">
+                <div className="message-text">{message.content}</div>
+                {message.role === 'assistant' && !message.isError && message.responseSource && (
+                  <div className="message-provenance">
+                    {provenanceLabel(message.responseSource, message.modelUsed)}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
 
         {isTyping && (
           <div className="chat-message assistant">
@@ -606,8 +730,12 @@ export default function ChatInterface() {
               value={inputValue}
               onChange={handleInputChange}
               rows={1}
-              onCompositionStart={() => { isComposing.current = true; }}
-              onCompositionEnd={() => { isComposing.current = false; }}
+              onCompositionStart={() => {
+                isComposing.current = true;
+              }}
+              onCompositionEnd={() => {
+                isComposing.current = false;
+              }}
               onKeyDown={(e) => {
                 // Prevent submission during IME composition (Bengali/Banglish input)
                 if (isComposing.current) return;
@@ -617,12 +745,21 @@ export default function ChatInterface() {
                 }
               }}
             />
+            <OrbitButton
+              isActive={voiceSessionState !== 'IDLE' && voiceSessionState !== 'SESSION_ENDED'}
+              onStartSession={() => {
+                voiceSession.startSession();
+              }}
+              onEndSession={() => {
+                voiceSession.endSession();
+              }}
+            />
             <button
               type="submit"
               className="chat-send-button"
               disabled={!inputValue.trim() || isTyping}
-              aria-label={isTyping ? "Cancel request" : "Send message"}
-              title={isTyping ? "Cancel request" : "Send message"}
+              aria-label={isTyping ? 'Cancel request' : 'Send message'}
+              title={isTyping ? 'Cancel request' : 'Send message'}
             >
               <Send size={20} />
             </button>

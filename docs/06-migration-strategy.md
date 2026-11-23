@@ -19,19 +19,19 @@
 
 The initial schema is split into dependency-aware migration units. Exact filenames may follow the selected migration tool, but the order must remain equivalent.
 
-| Order | Migration unit | Contents | Dependency |
-| ---: | --- | --- | --- |
-| 001 | Bootstrap | `pgcrypto` extension, `nexus` schema, common trigger functions | Provider permission |
-| 002 | Identity | `accounts`, `auth_sessions` and identity indexes | Bootstrap |
-| 003 | Profile and consent | `user_profiles`, `wellness_profiles`, `consent_records`, append-only trigger | Identity |
-| 004 | Wellness planning | `goals`, `routines`, `daily_plans`, `tasks`, same-account keys and indexes | Identity/profile |
-| 005 | Progress | `check_ins` and indexes | Tasks |
-| 006 | Conversation | `conversations`, `messages`, ordered-message indexes | Identity |
-| 007 | Memory | `memory_records`, consent/source FKs, active fingerprint index | Consent/messages |
-| 008 | Notifications | `notification_preferences`, `reminders`, `notification_deliveries`, delivery indexes | Identity/tasks |
-| 009 | Safety and lifecycle | `safety_events`, `data_lifecycle_requests` | Conversations/messages/identity |
-| 010 | Governance and operations | `support_access_events`, `audit_events`, `ai_usage_events`, append-only triggers | Identity/conversations/messages |
-| 011 | Validation and grants | Constraint/index verification, least-privilege grants, migration ledger update | All prior units |
+| Order | Migration unit            | Contents                                                                             | Dependency                      |
+| ----: | ------------------------- | ------------------------------------------------------------------------------------ | ------------------------------- |
+|   001 | Bootstrap                 | `pgcrypto` extension, `nexus` schema, common trigger functions                       | Provider permission             |
+|   002 | Identity                  | `accounts`, `auth_sessions` and identity indexes                                     | Bootstrap                       |
+|   003 | Profile and consent       | `user_profiles`, `wellness_profiles`, `consent_records`, append-only trigger         | Identity                        |
+|   004 | Wellness planning         | `goals`, `routines`, `daily_plans`, `tasks`, same-account keys and indexes           | Identity/profile                |
+|   005 | Progress                  | `check_ins` and indexes                                                              | Tasks                           |
+|   006 | Conversation              | `conversations`, `messages`, ordered-message indexes                                 | Identity                        |
+|   007 | Memory                    | `memory_records`, consent/source FKs, active fingerprint index                       | Consent/messages                |
+|   008 | Notifications             | `notification_preferences`, `reminders`, `notification_deliveries`, delivery indexes | Identity/tasks                  |
+|   009 | Safety and lifecycle      | `safety_events`, `data_lifecycle_requests`                                           | Conversations/messages/identity |
+|   010 | Governance and operations | `support_access_events`, `audit_events`, `ai_usage_events`, append-only triggers     | Identity/conversations/messages |
+|   011 | Validation and grants     | Constraint/index verification, least-privilege grants, migration ledger update       | All prior units                 |
 
 The monolithic text in [06-ddl.md](06-ddl.md) follows the same dependency order and can be divided into these migration files without changing the logical model.
 
@@ -102,16 +102,16 @@ Potential future extensions—organization/household scope, additional notificat
 
 ## 10. Migration risks and mitigations
 
-| Risk | Mitigation |
-| --- | --- |
-| Long locks from indexes/constraints | Staging rehearsal, bounded timeouts, concurrent index builds, `NOT VALID` then validate |
-| Orphan/cross-account links | Composite same-account FKs, orphan queries, transaction-level ownership checks |
+| Risk                                    | Mitigation                                                                               |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Long locks from indexes/constraints     | Staging rehearsal, bounded timeouts, concurrent index builds, `NOT VALID` then validate  |
+| Orphan/cross-account links              | Composite same-account FKs, orphan queries, transaction-level ownership checks           |
 | Rollback cannot restore restricted data | Encrypted snapshot/PITR before change; forward-fix instead of destructive down migration |
-| Sensitive data in migration logs | Structured redaction, no row payload logging, restricted migration role |
-| Backfill duplicates or repeats | Idempotent checkpoints, unique constraints, deterministic keys, retry-safe batches |
-| Lifecycle job races | Pause/drain workers, leases, idempotency key, explicit schema compatibility |
-| Backup/replica retains deleted data | Document retention exception, track purge evidence, test derived-store cleanup |
-| Provider-specific SQL lock-in | Standard PostgreSQL features, isolated migration units, technology decision record |
+| Sensitive data in migration logs        | Structured redaction, no row payload logging, restricted migration role                  |
+| Backfill duplicates or repeats          | Idempotent checkpoints, unique constraints, deterministic keys, retry-safe batches       |
+| Lifecycle job races                     | Pause/drain workers, leases, idempotency key, explicit schema compatibility              |
+| Backup/replica retains deleted data     | Document retention exception, track purge evidence, test derived-store cleanup           |
+| Provider-specific SQL lock-in           | Standard PostgreSQL features, isolated migration units, technology decision record       |
 
 ## 11. Unresolved migration decisions
 

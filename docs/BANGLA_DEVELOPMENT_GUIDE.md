@@ -9,18 +9,19 @@
 NexusAI হলো একটি independent AI project — এর **নিজস্ব** Transformer model, **নিজস্ব** trained weights, **নিজস্ব** tokenizer এবং **নিজস্ব** inference engine আছে। এটি OpenAI/Gemini-র মতো কোনো external AI service ব্যবহার করে না — সব neural text আমাদের model-ই তৈরি করে।
 
 **মূল নীতি:**
+
 - কোনো third-party AI API নেই।
 - Deterministic handler (যেমন greeting) আলাদাভাবে label করা হয় — কখনো neural output-এর ভান করা হয় না।
 - প্রতিটি claim-এর পেছনে reproducible test বা benchmark report আছে।
 
 ## ২. বর্তমান status (সৎ মূল্যায়ন)
 
-| Core | কাজ | মান |
-|---|---|---|
-| Core-01 (8.8M) | base language model | undertrained — chat prompt-এ অনেক সময় খালি উত্তর |
-| Core-02 (20.3M) | reasoning specialist | template-bound — প্রায় সব প্রশ্নে একই response |
-| Core-03 (8.8M) | math specialist | শুধু number দেয়; held-out math accuracy ~৯% |
-| Core-04 (33.4M) | knowledge specialist | ছোট memorized KB — ভালো কিন্তু narrow |
+| Core            | কাজ                  | মান                                               |
+| --------------- | -------------------- | ------------------------------------------------- |
+| Core-01 (8.8M)  | base language model  | undertrained — chat prompt-এ অনেক সময় খালি উত্তর |
+| Core-02 (20.3M) | reasoning specialist | template-bound — প্রায় সব প্রশ্নে একই response   |
+| Core-03 (8.8M)  | math specialist      | শুধু number দেয়; held-out math accuracy ~৯%      |
+| Core-04 (33.4M) | knowledge specialist | ছোট memorized KB — ভালো কিন্তু narrow             |
 
 **মূল কথা:** model-গুলো technically কাজ করে (checkpoint load + neural generation verified), কিন্তু এখনো conversational quality সেখানে নেই।
 
@@ -86,4 +87,4 @@ python packages/ai-core/tests/four_core/test_generation_repairs.py
 
 ---
 
-*এই document-টি Markdown-এ render হবে। টেকনিক্যাল term-গুলো intentionally English-এ রাখা হয়েছে যাতে command copy-paste করা যায় এবংofficial nomenclature-এর সাথে মেলে।*
+_এই document-টি Markdown-এ render হবে। টেকনিক্যাল term-গুলো intentionally English-এ রাখা হয়েছে যাতে command copy-paste করা যায় এবংofficial nomenclature-এর সাথে মেলে।_

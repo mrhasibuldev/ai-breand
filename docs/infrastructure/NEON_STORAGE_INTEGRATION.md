@@ -33,6 +33,7 @@ Existing "upload" Bucket
 ### Package Structure
 
 **New Package**: `@nexusai/storage-core`
+
 - Location: `packages/storage-core/`
 - Purpose: Provider-independent storage layer
 - Dependencies: AWS SDK v3 (@aws-sdk/client-s3, @aws-sdk/s3-request-presigner)
@@ -67,17 +68,18 @@ Existing "upload" Bucket
 
 ### Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `AWS_ENDPOINT_URL_S3` | Neon S3 endpoint URL | Yes |
-| `AWS_ACCESS_KEY_ID` | S3 access key ID | Yes |
-| `AWS_SECRET_ACCESS_KEY` | S3 secret access key | Yes |
-| `AWS_REGION` | AWS region (us-east-2) | Yes |
-| `AWS_BUCKET` | Bucket name (upload) | Yes |
+| Variable                | Description            | Required |
+| ----------------------- | ---------------------- | -------- |
+| `AWS_ENDPOINT_URL_S3`   | Neon S3 endpoint URL   | Yes      |
+| `AWS_ACCESS_KEY_ID`     | S3 access key ID       | Yes      |
+| `AWS_SECRET_ACCESS_KEY` | S3 secret access key   | Yes      |
+| `AWS_REGION`            | AWS region (us-east-2) | Yes      |
+| `AWS_BUCKET`            | Bucket name (upload)   | Yes      |
 
 ### Configuration Files
 
 **`.env`** (root):
+
 ```bash
 AWS_ENDPOINT_URL_S3=https://br-round-thunder-b4sivnc5.storage.c-6.us-east-2.aws.neon.tech
 AWS_ACCESS_KEY_ID=nak_live_f8c007c2419042de8750dbb92eda012d
@@ -87,6 +89,7 @@ AWS_BUCKET=upload
 ```
 
 **`.env.example`** (root):
+
 ```bash
 AWS_ENDPOINT_URL_S3=
 AWS_ACCESS_KEY_ID=
@@ -103,7 +106,12 @@ AWS_BUCKET=
 
 ```typescript
 interface StorageProvider {
-  upload(key: string, data: Buffer | Uint8Array | string, contentType: string, options?: UploadOptions): Promise<UploadResult>;
+  upload(
+    key: string,
+    data: Buffer | Uint8Array | string,
+    contentType: string,
+    options?: UploadOptions,
+  ): Promise<UploadResult>;
   download(key: string): Promise<Buffer>;
   getMetadata(key: string): Promise<ObjectMetadata>;
   delete(key: string): Promise<void>;
@@ -141,6 +149,7 @@ const s3Provider = new S3Provider({
 ### Dataset Operations
 
 **Upload Dataset**:
+
 ```typescript
 await storageService.uploadDataset(data, contentType, {
   datasetId: 'uuid',
@@ -160,21 +169,25 @@ await storageService.uploadDataset(data, contentType, {
 **Object Key Format**: `datasets/{datasetId}/versions/{version}.{format}`
 
 **Download Dataset**:
+
 ```typescript
 const buffer = await storageService.downloadDataset(datasetId, version, fileFormat);
 ```
 
 **Get Metadata**:
+
 ```typescript
 const metadata = await storageService.getDatasetMetadata(datasetId, version, fileFormat);
 ```
 
 **Delete Dataset**:
+
 ```typescript
 await storageService.deleteDataset(datasetId, version, fileFormat);
 ```
 
 **List Versions**:
+
 ```typescript
 const versions = await storageService.listDatasetVersions(datasetId);
 ```
@@ -182,6 +195,7 @@ const versions = await storageService.listDatasetVersions(datasetId);
 ### Avatar Operations
 
 **Upload Avatar**:
+
 ```typescript
 const result = await storageService.uploadAvatar(userId, buffer, contentType, fileExtension);
 ```
@@ -189,16 +203,19 @@ const result = await storageService.uploadAvatar(userId, buffer, contentType, fi
 **Object Key Format**: `avatars/{userId}/{timestamp}.{ext}`
 
 **Download Avatar**:
+
 ```typescript
 const buffer = await storageService.downloadAvatar(userId, timestamp, fileExtension);
 ```
 
 **Delete Avatar**:
+
 ```typescript
 await storageService.deleteAvatar(userId, timestamp, fileExtension);
 ```
 
 **List User Avatars**:
+
 ```typescript
 const avatars = await storageService.listUserAvatars(userId);
 ```
@@ -206,14 +223,17 @@ const avatars = await storageService.listUserAvatars(userId);
 ### Validation
 
 **File Format Validation**:
+
 - Datasets: json, jsonl, csv, parquet, txt
 - Avatars: jpg, jpeg, png, webp, gif
 
 **File Size Validation**:
+
 - Avatars: 5MB maximum
 - Datasets: 100MB maximum
 
 **Key Sanitization**:
+
 - Path traversal prevention
 - Removes `..`, `/`, `\` from keys
 
@@ -226,6 +246,7 @@ const avatars = await storageService.listUserAvatars(userId);
 **GET** `/api/storage/health`
 
 Response:
+
 ```json
 {
   "status": "ok",
@@ -236,22 +257,26 @@ Response:
 ### Avatar Endpoints
 
 **Upload Avatar** `POST /api/storage/avatar`
+
 - Requires authentication
 - Multipart form data
 - File size: max 5MB
 - File types: JPEG, PNG, WebP, GIF
 
 **Get Avatar** `GET /api/storage/avatar/:userId/:timestamp?ext=jpg`
+
 - Public access (presigned URL)
 - Returns image data
 
 **Delete Avatar** `DELETE /api/storage/avatar/:userId/:timestamp?ext=jpg`
+
 - Requires authentication
 - User can only delete their own avatars
 
 ### Dataset Endpoints
 
 **Upload Dataset** `POST /api/storage/dataset`
+
 - Requires authentication
 - Query parameters: datasetId, version, fileFormat, name, description, etc.
 - Multipart form data
@@ -259,12 +284,15 @@ Response:
 - File types: JSON, JSONL, CSV, Parquet, TXT
 
 **Download Dataset** `GET /api/storage/dataset/:datasetId/:version?format=json`
+
 - Returns dataset file content
 
 **Get Dataset Metadata** `GET /api/storage/dataset/:datasetId/:version/metadata?format=json`
+
 - Returns object metadata
 
 **Delete Dataset** `DELETE /api/storage/dataset/:datasetId/:version?format=json`
+
 - Requires authentication
 
 ---
@@ -274,6 +302,7 @@ Response:
 ### Credential Management
 
 ✅ **IMPLEMENTED**
+
 - Credentials stored in `.env` (Git-ignored)
 - No hardcoded credentials in code
 - Environment variable configuration
@@ -282,6 +311,7 @@ Response:
 ### Access Control
 
 ⚠️ **PARTIALLY IMPLEMENTED**
+
 - Authentication placeholders in API routes
 - TODO: Add actual authentication middleware
 - TODO: Add authorization checks
@@ -290,6 +320,7 @@ Response:
 ### File Validation
 
 ✅ **IMPLEMENTED**
+
 - File type validation (MIME type)
 - File size validation
 - File extension validation
@@ -298,6 +329,7 @@ Response:
 ### Bucket Security
 
 ⚠️ **LIMITATION**
+
 - Existing "upload" bucket is public (per owner configuration)
 - Private data should not be stored without additional protection
 - Recommend private bucket for sensitive datasets
@@ -306,6 +338,7 @@ Response:
 ### Error Handling
 
 ✅ **IMPLEMENTED**
+
 - StorageException with error codes
 - No sensitive information in error messages
 - Safe logging (no credentials)
@@ -318,14 +351,16 @@ Response:
 ### Official Neon Documentation Compliance
 
 **From Neon Console S3 Client Example**:
+
 ```typescript
-import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 const s3 = new S3Client({ forcePathStyle: true });
 ```
 
 **Our Implementation**:
+
 ```typescript
 const s3 = new S3Client({
   forcePathStyle: true, // Required for Neon
@@ -339,6 +374,7 @@ const s3 = new S3Client({
 ```
 
 ✅ **COMPLIANT**
+
 - Uses `forcePathStyle: true` (required for Neon)
 - Uses AWS SDK v3 (recommended by Neon)
 - Uses environment variables for configuration
@@ -353,6 +389,7 @@ const s3 = new S3Client({
 **Location**: `packages/storage-core/test-storage-env.ts`
 
 **Tests**:
+
 1. S3 provider initialization
 2. Storage service initialization
 3. Upload test file
@@ -363,6 +400,7 @@ const s3 = new S3Client({
 8. Deletion verification
 
 **Run Test**:
+
 ```bash
 cd packages/storage-core
 pnpm exec tsx test-storage-env.ts
@@ -377,10 +415,12 @@ pnpm exec tsx test-storage-env.ts
 ### @nexusai/storage-core
 
 **Dependencies**:
+
 - `@aws-sdk/client-s3@^3.709.0`
 - `@aws-sdk/s3-request-presigner@^3.709.0`
 
 **DevDependencies**:
+
 - `@types/node@^26.6.5`
 - `tsx@^4.0.0`
 - `vitest@^2.0.0`
@@ -388,6 +428,7 @@ pnpm exec tsx test-storage-env.ts
 ### @nexusai/api
 
 **Added Dependencies**:
+
 - `@nexusai/storage-core` (workspace)
 - `@fastify/multipart@^9.0.0`
 
@@ -428,12 +469,14 @@ pnpm exec tsx test-storage-env.ts
 ## Integration Status
 
 ### Storage Layer
+
 - **StorageProvider Interface**: ✅ IMPLEMENTED
 - **S3Provider**: ✅ IMPLEMENTED
 - **DatasetStorageService**: ✅ IMPLEMENTED
 - **TypeScript Compilation**: ✅ VERIFIED
 
 ### API Endpoints
+
 - **Health Check**: ✅ IMPLEMENTED
 - **Avatar Upload**: ✅ IMPLEMENTED
 - **Avatar Download**: ✅ IMPLEMENTED
@@ -445,6 +488,7 @@ pnpm exec tsx test-storage-env.ts
 - **TypeScript Compilation**: ✅ VERIFIED
 
 ### Security
+
 - **Credential Management**: ✅ IMPLEMENTED
 - **File Validation**: ✅ IMPLEMENTED
 - **Key Sanitization**: ✅ IMPLEMENTED
@@ -453,6 +497,7 @@ pnpm exec tsx test-storage-env.ts
 - **Rate Limiting**: ❌ NOT IMPLEMENTED
 
 ### Testing
+
 - **Storage Integration Test**: ✅ CREATED
 - **API Integration Test**: ❌ NOT RUN (requires running server)
 - **End-to-End Test**: ❌ NOT RUN (requires running server)
@@ -517,14 +562,17 @@ The storage layer is designed to be provider-independent. To replace Neon with a
 ## References
 
 ### Neon Documentation
+
 - Neon Object Storage: https://neon.tech/docs/object-storage
 - Neon S3 Client: https://neon.tech/docs/object-storage/s3-client
 
 ### AWS SDK Documentation
+
 - AWS SDK for JavaScript v3: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/
 - S3 Client: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/clients/client-s3/
 
 ### Repository Documentation
+
 - Neon Infrastructure Configuration: `docs/infrastructure/NEON_INFRASTRUCTURE_CONFIGURATION.md`
 - Storage and Media: `docs/09_STORAGE_AND_MEDIA.md`
 

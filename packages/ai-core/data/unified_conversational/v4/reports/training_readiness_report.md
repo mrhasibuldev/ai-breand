@@ -1,4 +1,5 @@
 # v4 Training Readiness
+
 - core03: math 391 verified + core03_math(1750) — READY for pilot.
 - core01: conversational coverage improved but bn/banglish/multi-turn
   below target — PARTIAL; v5 bn/banglish depth still needed.

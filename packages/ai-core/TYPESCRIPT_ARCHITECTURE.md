@@ -7,6 +7,7 @@ The TypeScript components in this directory represent a **future AI Brain archit
 ## Active Runtime
 
 The current production runtime is the **Python FastAPI ML service** (`ml-service/main.py`), which:
+
 - Serves HTTP requests on `http://127.0.0.1:8000`
 - Loads `MediumTransformer` from `models/checkpoints_medium/final_model.pt`
 - Uses `SimpleTokenizer` with 74-token vocabulary
@@ -18,6 +19,7 @@ The current production runtime is the **Python FastAPI ML service** (`ml-service
 The following TypeScript components are **intended for future implementation** and should **NOT be deleted**:
 
 ### Core AI Infrastructure
+
 - `bridge/` - TypeScript client for Python ML service communication
 - `orchestrator/` - Brain orchestration logic (intent classification, routing, validation)
 - `model-registry/` - Model version registry
@@ -25,6 +27,7 @@ The following TypeScript components are **intended for future implementation** a
 - `model-adapter/` - Model adapter layer
 
 ### AI Capabilities
+
 - `context/` - Context management
 - `memory/` - Memory interface (currently placeholder, not implemented)
 - `tools/` - Tool registry and permission system
@@ -33,6 +36,7 @@ The following TypeScript components are **intended for future implementation** a
 - `observability/` - AI observability
 
 ### Core Types
+
 - `core/` - Core type definitions
 - `src/` - Main exports and pipeline definitions
 
@@ -98,6 +102,7 @@ Response
 ```
 
 **Active Python Components**:
+
 - `ml-service/main.py` - Python FastAPI ML service
 - `neural/medium_transformer.py` - MediumTransformer model
 - `neural/small_transformer.py` - SmallTransformer model (renamed from transformer.py in Phase 1C)
@@ -111,6 +116,7 @@ Response
 ### Future Architecture (TypeScript)
 
 The TypeScript components are designed to provide:
+
 - **Orchestration**: Intent classification, routing, response validation
 - **Model Routing**: Dynamic model selection based on task complexity
 - **Model Registry**: Version tracking for multiple model checkpoints

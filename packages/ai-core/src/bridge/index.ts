@@ -13,10 +13,7 @@ export type {
   OrchestratorRequest,
   OrchestratorResponse,
 } from './types.js';
-export {
-  BRAIN_SERVICE_CONFIG,
-  ENDPOINTS,
-} from './config.js';
+export { BRAIN_SERVICE_CONFIG, ENDPOINTS } from './config.js';
 export {
   BrainServiceError,
   ServiceUnavailableError,

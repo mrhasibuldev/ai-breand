@@ -20,40 +20,40 @@
 
 ## 2. LOCAL HARDWARE LIMITATIONS — VERIFIED
 
-| Resource | Actual | Training need | Verdict |
-|---|---|---|---|
-| GPU | none (torch 2.14.1+cpu, CUDA=False) | required | BLOCKED |
-| RAM | 8.5GB total / 1.4GB free | 4-8GB | insufficient |
-| Disk C: | 4.8GB free | corpus+ckpts | critical |
-| Disk D: | 0.1GB free | — | unusable |
-| CPU | 4 cores | — | diagnostic only |
+| Resource | Actual                              | Training need | Verdict         |
+| -------- | ----------------------------------- | ------------- | --------------- |
+| GPU      | none (torch 2.14.1+cpu, CUDA=False) | required      | BLOCKED         |
+| RAM      | 8.5GB total / 1.4GB free            | 4-8GB         | insufficient    |
+| Disk C:  | 4.8GB free                          | corpus+ckpts  | critical        |
+| Disk D:  | 0.1GB free                          | —             | unusable        |
+| CPU      | 4 cores                             | —             | diagnostic only |
 
 ## 3. KAGGLE FEASIBILITY — VERIFIED (official docs, recent)
 
-| Item | Value | Label |
-|---|---|---|
-| Free GPU | 2× Tesla T4, 16GB each (P100 retired Sep 2026) | VERIFIED |
-| Weekly quota | ~30 GPU-h (resets Sat UTC, "sometimes higher") | VERIFIED doc / ACCOUNT-DEPENDENT exact |
-| Session | up to 12h | VERIFIED |
-| Idle timeout | ~20 min interactive | VERIFIED |
-| Persistent storage | 20GB `/kaggle/working` | VERIFIED |
-| Internet | toggleable in settings | VERIFIED |
-| Phone verification | required for GPU | VERIFIED |
-| Payment info | NOT required for free tier | VERIFIED |
-| Auto-charge | none on free tier | VERIFIED |
-| Batch jobs via API/CLI | supported | VERIFIED |
+| Item                   | Value                                          | Label                                  |
+| ---------------------- | ---------------------------------------------- | -------------------------------------- |
+| Free GPU               | 2× Tesla T4, 16GB each (P100 retired Sep 2026) | VERIFIED                               |
+| Weekly quota           | ~30 GPU-h (resets Sat UTC, "sometimes higher") | VERIFIED doc / ACCOUNT-DEPENDENT exact |
+| Session                | up to 12h                                      | VERIFIED                               |
+| Idle timeout           | ~20 min interactive                            | VERIFIED                               |
+| Persistent storage     | 20GB `/kaggle/working`                         | VERIFIED                               |
+| Internet               | toggleable in settings                         | VERIFIED                               |
+| Phone verification     | required for GPU                               | VERIFIED                               |
+| Payment info           | NOT required for free tier                     | VERIFIED                               |
+| Auto-charge            | none on free tier                              | VERIFIED                               |
+| Batch jobs via API/CLI | supported                                      | VERIFIED                               |
 
 ## 4. GOOGLE COLAB FREE FEASIBILITY — VERIFIED (official FAQ)
 
-| Item | Value | Label |
-|---|---|---|
-| GPU | T4 typical, sometimes K80; not guaranteed | VERIFIED/ACCOUNT-DEPENDENT |
-| VRAM | 16GB (T4) | VERIFIED |
-| Session | ~12h max, ~90min idle disconnect | VERIFIED |
-| Quota | dynamic, unpublished (~100 compute units/mo reported) | ACCOUNT-DEPENDENT |
-| Storage | ephemeral; Drive mount possible | VERIFIED |
-| Payment | none for free tier | VERIFIED |
-| Background execution | free tier = foreground only | VERIFIED |
+| Item                 | Value                                                 | Label                      |
+| -------------------- | ----------------------------------------------------- | -------------------------- |
+| GPU                  | T4 typical, sometimes K80; not guaranteed             | VERIFIED/ACCOUNT-DEPENDENT |
+| VRAM                 | 16GB (T4)                                             | VERIFIED                   |
+| Session              | ~12h max, ~90min idle disconnect                      | VERIFIED                   |
+| Quota                | dynamic, unpublished (~100 compute units/mo reported) | ACCOUNT-DEPENDENT          |
+| Storage              | ephemeral; Drive mount possible                       | VERIFIED                   |
+| Payment              | none for free tier                                    | VERIFIED                   |
+| Background execution | free tier = foreground only                           | VERIFIED                   |
 
 ## 5. OTHER PLATFORMS — brief
 
@@ -63,16 +63,16 @@
 
 ## 6. CORE-01 HARDWARE COMPATIBILITY — code inspection
 
-| Capability | Status | Evidence |
-|---|---|---|
-| Single GPU (cuda) | WORKS — `device` param accepts "cuda", tensors `.to(device)` | training.py:160-201 |
-| Mixed precision (AMP/FP16/BF16) | **NOT IMPLEMENTED** — pure FP32 loop | training.py train_epoch |
-| Gradient accumulation | **NOT IMPLEMENTED** | — |
-| Multi-GPU (DDP/DataParallel) | **NOT IMPLEMENTED** | — |
-| Gradient clipping | implemented (grad_clip=1.0 config) | training.py:189 |
-| LR warmup scheduler | implemented (LambdaLR) | training.py:150 |
-| Checkpoint save/resume | implemented (model+opt+sched+epoch+step+losses+config+timestamp) | CheckpointManager |
-| RNG state in checkpoint | **NOT saved** (minor — affects exact reproducibility) | TrainingCheckpoint fields |
+| Capability                      | Status                                                           | Evidence                  |
+| ------------------------------- | ---------------------------------------------------------------- | ------------------------- |
+| Single GPU (cuda)               | WORKS — `device` param accepts "cuda", tensors `.to(device)`     | training.py:160-201       |
+| Mixed precision (AMP/FP16/BF16) | **NOT IMPLEMENTED** — pure FP32 loop                             | training.py train_epoch   |
+| Gradient accumulation           | **NOT IMPLEMENTED**                                              | —                         |
+| Multi-GPU (DDP/DataParallel)    | **NOT IMPLEMENTED**                                              | —                         |
+| Gradient clipping               | implemented (grad_clip=1.0 config)                               | training.py:189           |
+| LR warmup scheduler             | implemented (LambdaLR)                                           | training.py:150           |
+| Checkpoint save/resume          | implemented (model+opt+sched+epoch+step+losses+config+timestamp) | CheckpointManager         |
+| RNG state in checkpoint         | **NOT saved** (minor — affects exact reproducibility)            | TrainingCheckpoint fields |
 
 **Implication**: single T4 works out-of-the-box in FP32. 2×T4 needs DDP code (not required — one T4 is enough). AMP would ~2× speed and halve VRAM but requires a small code addition (REQUIRES APPROVAL to modify).
 
@@ -80,14 +80,14 @@
 
 Model: 8,842,560 params, d256, L6, H8, dff1024, vocab8000, seq512.
 
-| Component | FP32 | With AMP (if added) |
-|---|---|---|
-| Weights | 35.4MB | 17.7MB |
-| Gradients | 35.4MB | 17.7MB |
-| AdamW m+v | 70.7MB | 70.7MB (FP32 master) |
-| Static total | ~142MB | ~106MB |
-| Activations @ batch16×seq512 | ~2-4GB (attn scores 16×8×512²×4B≈134MB/layer×6 + FFN intermediates) | ~half |
-| **Total @ batch16** | **~3-4.5GB** | **~2-2.5GB** |
+| Component                    | FP32                                                                | With AMP (if added)  |
+| ---------------------------- | ------------------------------------------------------------------- | -------------------- |
+| Weights                      | 35.4MB                                                              | 17.7MB               |
+| Gradients                    | 35.4MB                                                              | 17.7MB               |
+| AdamW m+v                    | 70.7MB                                                              | 70.7MB (FP32 master) |
+| Static total                 | ~142MB                                                              | ~106MB               |
+| Activations @ batch16×seq512 | ~2-4GB (attn scores 16×8×512²×4B≈134MB/layer×6 + FFN intermediates) | ~half                |
+| **Total @ batch16**          | **~3-4.5GB**                                                        | **~2-2.5GB**         |
 
 - batch 8: ~2GB | batch 16: ~3.5GB | batch 32: ~6GB — all fit 16GB T4 comfortably even FP32.
 - CPU RAM on Kaggle: 29GB — dataset loading fine.
@@ -96,7 +96,7 @@ Model: 8,842,560 params, d256, L6, H8, dff1024, vocab8000, seq512.
 
 - FLOPs/token ≈ 6×8.84M ≈ 53 MFLOPs (fwd+bwd).
 - Stage-2 plan: ~15M tokens × 3 epochs = 45M tokens → ~2,385 TFLOPs total.
-- T4 FP32 realistic ~4-6 TFLOPS effective → **~110-165 GPU-hours**?? — NO, recompute: 2385/5 ≈ 477s... 
+- T4 FP32 realistic ~4-6 TFLOPS effective → **~110-165 GPU-hours**?? — NO, recompute: 2385/5 ≈ 477s...
 
 Corrected: 45e6 tokens × 53e6 FLOPs = 2.39e15 FLOPs = 2,385 TFLOPs. T4 FP32 peak 8.1, effective ~4 → ~600s ≈ **~10-30 min per epoch-equivalent**; total ≈ **~0.5-1.5h** realistic with overhead, call it **1-3h** to be safe. Previous 8-15h estimate was overly conservative.
 
@@ -106,6 +106,7 @@ Corrected: 45e6 tokens × 53e6 FLOPs = 2.39e15 FLOPs = 2,385 TFLOPs. T4 FP32 pea
 ## 9. CHECKPOINT PERSISTENCE STRATEGY — RECOMMENDED
 
 Checkpoint ~140MB (model+AdamW state, FP32). Plan:
+
 - Save every ~30min AND every N steps to `/kaggle/working/ckpt/` (20GB persistent — holds ~100 checkpoints).
 - Keep `latest.pt` + rolling `ckpt_step{N}.pt`; CheckpointManager already supports backup-on-save.
 - After session: download `latest.pt` + manifest to local `models/nexusai_core_01/experiments/exp01/` (~140MB — fits in 4.8GB disk).

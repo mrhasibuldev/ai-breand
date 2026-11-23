@@ -5,20 +5,20 @@ Everything is relative to `packages/ai-core/` unless noted.
 
 ## REQUIRED FILES
 
-| File | Why required |
-|---|---|
-| `core01/__init__.py` | package exports |
-| `core01/transformer.py` | model architecture (NexusAICore01) |
-| `core01/tokenizer_interface.py` | SentencePiece wrapper + vocab validation |
-| `core01/dataset.py` | TextDataset, TokenizedDataset, InstructionDataset (mask_prompt), DatasetLoader, split_dataset |
-| `core01/training.py` | PretrainingEngine, InstructionTuningEngine, CheckpointManager, AMP/accumulation/RNG helpers |
-| `core01/inference.py` | InferenceEngine (post-training eval/generation) |
-| `core01/evaluation.py` | ModelEvaluator (9-test suite) |
-| `core01/README.md` | usage notes (optional but useful) |
-| `models/nexusai_core_01/__init__.py` | namespace package |
-| `models/nexusai_core_01/config/__init__.py` | config exports |
-| `models/nexusai_core_01/config/model_config.py` | NexusAICore01Config (all hyperparams incl. precision/accum/tokenizer_path) |
-| `data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model` | the 8K SentencePiece tokenizer (~387KB) |
+| File                                                           | Why required                                                                                  |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `core01/__init__.py`                                           | package exports                                                                               |
+| `core01/transformer.py`                                        | model architecture (NexusAICore01)                                                            |
+| `core01/tokenizer_interface.py`                                | SentencePiece wrapper + vocab validation                                                      |
+| `core01/dataset.py`                                            | TextDataset, TokenizedDataset, InstructionDataset (mask_prompt), DatasetLoader, split_dataset |
+| `core01/training.py`                                           | PretrainingEngine, InstructionTuningEngine, CheckpointManager, AMP/accumulation/RNG helpers   |
+| `core01/inference.py`                                          | InferenceEngine (post-training eval/generation)                                               |
+| `core01/evaluation.py`                                         | ModelEvaluator (9-test suite)                                                                 |
+| `core01/README.md`                                             | usage notes (optional but useful)                                                             |
+| `models/nexusai_core_01/__init__.py`                           | namespace package                                                                             |
+| `models/nexusai_core_01/config/__init__.py`                    | config exports                                                                                |
+| `models/nexusai_core_01/config/model_config.py`                | NexusAICore01Config (all hyperparams incl. precision/accum/tokenizer_path)                    |
+| `data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model` | the 8K SentencePiece tokenizer (~387KB)                                                       |
 
 ## EXTERNAL DEPENDENCIES (preinstalled on Kaggle)
 

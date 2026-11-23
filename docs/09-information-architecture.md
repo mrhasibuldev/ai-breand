@@ -65,16 +65,16 @@ flowchart TD
 
 ### Primary navigation
 
-| Destination | User question answered | Priority |
-| --- | --- | --- |
-| Home | What should I do today? | Primary |
-| AI Companion | Can NexusAI help me think through this? | Primary |
-| Plans | What are my tasks today/upcoming? | Primary |
-| Goals | What am I working toward? | Secondary |
-| Progress | What have I recorded over time? | Secondary |
-| Reminders | What will prompt me and when? | Secondary |
-| Memory | What does NexusAI remember? | Primary privacy control |
-| Profile & Settings | How do I control my account/data? | Persistent utility |
+| Destination        | User question answered                  | Priority                |
+| ------------------ | --------------------------------------- | ----------------------- |
+| Home               | What should I do today?                 | Primary                 |
+| AI Companion       | Can NexusAI help me think through this? | Primary                 |
+| Plans              | What are my tasks today/upcoming?       | Primary                 |
+| Goals              | What am I working toward?               | Secondary               |
+| Progress           | What have I recorded over time?         | Secondary               |
+| Reminders          | What will prompt me and when?           | Secondary               |
+| Memory             | What does NexusAI remember?             | Primary privacy control |
+| Profile & Settings | How do I control my account/data?       | Persistent utility      |
 
 On desktop, these destinations may appear in a left navigation rail. On mobile web, Home, AI Companion, Plans, and Profile/Settings remain directly reachable; other destinations can be grouped under Wellness or a clearly labeled menu. Memory must not be hidden under a generic “More” menu.
 

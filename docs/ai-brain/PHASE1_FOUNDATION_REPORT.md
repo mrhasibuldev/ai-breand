@@ -22,6 +22,7 @@ Phase 1 successfully completed all database and security foundation hardening ta
 - ✅ Database tests passing
 
 **Critical Security Improvements**:
+
 1. Session validation efficiency improved from O(n) scanning to O(1) direct lookup
 2. Cookie secret hardcode removed - now fails explicitly if missing
 3. Schema default value corrected from 'supabase' to 's3'
@@ -34,12 +35,14 @@ Phase 1 successfully completed all database and security foundation hardening ta
 ## A. BASELINE
 
 ### A.1 Git Status (Before Implementation)
+
 - **Branch**: main
 - **Status**: 1 commit ahead (post-push verification report)
 - **Modified Files**: None
 - **Untracked Files**: 6 AI Core training files (excluded from Phase 1)
 
 ### A.2 Baseline Report Created
+
 `docs/ai-brain/PHASE1_BASELINE.md` - Complete baseline inspection before implementation
 
 ---
@@ -53,6 +56,7 @@ Phase 1 successfully completed all database and security foundation hardening ta
 **Status**: ✅ **NO CHANGES NEEDED**
 
 **Findings**:
+
 - Provider correctly defaults to 'postgresql'
 - DATABASE_URL properly read from environment
 - Connection pool size configurable (default: 20)
@@ -65,12 +69,14 @@ Phase 1 successfully completed all database and security foundation hardening ta
 **Issue Identified**: `nexus.file_metadata.storage_provider` default value outdated
 
 **Original Schema**:
+
 ```sql
 storage_provider text NOT NULL DEFAULT 'supabase',
 CONSTRAINT file_metadata_provider_ck CHECK (storage_provider IN ('supabase', 's3', 'local'))
 ```
 
 **Analysis**:
+
 - Project uses Neon Object Storage via S3-compatible API
 - Implementation correctly identifies provider as 's3' (referring to S3 API protocol)
 - Default value 'supabase' is outdated
@@ -83,6 +89,7 @@ CONSTRAINT file_metadata_provider_ck CHECK (storage_provider IN ('supabase', 's3
    - Updated comment from "Run in Supabase SQL Editor" to "Run in your PostgreSQL client"
 
 2. **Created Migration 020_fix_storage_provider_default.sql**:
+
    ```sql
    ALTER TABLE nexus.file_metadata ALTER COLUMN storage_provider SET DEFAULT 's3';
    UPDATE nexus.file_metadata SET storage_provider = 's3' WHERE storage_provider = 'supabase';
@@ -105,6 +112,7 @@ CONSTRAINT file_metadata_provider_ck CHECK (storage_provider IN ('supabase', 's3
 **Original Issue**: Hardcoded cookie secret fallback
 
 **Original Code** (app.ts line 58):
+
 ```typescript
 secret: options.env?.COOKIE_SECRET || process.env.COOKIE_SECRET || 'nexus-cookie-secret-change-in-production',
 ```
@@ -112,12 +120,13 @@ secret: options.env?.COOKIE_SECRET || process.env.COOKIE_SECRET || 'nexus-cookie
 **Risk**: Development fallback could accidentally be used in production
 
 **Fix Applied** (app.ts lines 56-67):
+
 ```typescript
 const cookieSecret = options.env?.COOKIE_SECRET || process.env.COOKIE_SECRET;
 if (!cookieSecret) {
   throw new Error(
     'COOKIE_SECRET is required for session cookie signing. ' +
-    'Set it in your environment variables.'
+      'Set it in your environment variables.',
   );
 }
 await app.register(cookie, {
@@ -126,6 +135,7 @@ await app.register(cookie, {
 ```
 
 **Cookie Settings** (auth.ts):
+
 - ✅ httpOnly: true (explicit)
 - ✅ secure: process.env.NODE_ENV === 'production' (explicit)
 - ✅ sameSite: 'lax' (explicit)
@@ -141,6 +151,7 @@ await app.register(cookie, {
 **Finding**: CSRF protection already implemented
 
 **Implementation**:
+
 - ✅ Validates Origin header first
 - ✅ Falls back to Referer header
 - ✅ Allows localhost in development mode
@@ -158,6 +169,7 @@ await app.register(cookie, {
 **Original Issue**: Inefficient session validation retrieving up to 100 sessions
 
 **Original Code** (auth.ts lines 44-52):
+
 ```typescript
 const sessionsResult = await db.query(
   `SELECT s.id, s.account_id, s.session_token_hash, a.status
@@ -166,12 +178,17 @@ const sessionsResult = await db.query(
    WHERE s.revoked_at IS NULL
    AND s.expires_at > NOW()
    ORDER BY s.created_at DESC
-   LIMIT 100`
+   LIMIT 100`,
 );
 
 let matchedSession = null;
 for (const session of sessionsResult.rows) {
-  const sessionRow = session as { id: string; account_id: string; session_token_hash: string; status: string };
+  const sessionRow = session as {
+    id: string;
+    account_id: string;
+    session_token_hash: string;
+    status: string;
+  };
   const isValid = await verifySessionToken(sessionToken, sessionRow.session_token_hash);
   if (isValid) {
     matchedSession = sessionRow;
@@ -212,6 +229,7 @@ for (const session of sessionsResult.rows) {
    - Same efficiency improvements as auth middleware
 
 **Performance Improvement**:
+
 - **Before**: O(n) where n = number of active sessions (up to 100)
 - **After**: O(1) direct lookup by session_id for new sessions
 - **Backward Compatibility**: Old sessions without session_id still work via fallback
@@ -229,6 +247,7 @@ for (const session of sessionsResult.rows) {
 **Finding**: Private avatar access policy already correct
 
 **Implementation**:
+
 - ✅ Requires authentication (authMiddleware)
 - ✅ Ownership check: `requestUserId === userId`
 - ✅ Returns 403 for cross-user access
@@ -241,11 +260,13 @@ for (const session of sessionsResult.rows) {
 **Finding**: Ownership isolation already correct across all storage operations
 
 **Avatar Operations** (storage.ts):
+
 - Upload: Uses `request.accountId` from authenticated session ✅
 - Download: Validates `requestUserId === userId` ✅
 - Delete: Validates `requestUserId === userId` ✅
 
 **Dataset Operations** (storage.ts):
+
 - Upload: Uses `request.accountId` from authenticated session ✅
 - Download: Uses `request.accountId` from authenticated session ✅
 - Delete: Uses `request.accountId` from authenticated session ✅
@@ -257,6 +278,7 @@ for (const session of sessionsResult.rows) {
 **Issue**: Avatar loading returns null (placeholder), does not query database
 
 **Original Code** (avatar-service.ts lines 71-81):
+
 ```typescript
 export async function loadAvatar(userId: string): Promise<string | null> {
   try {
@@ -299,10 +321,12 @@ export async function loadAvatar(userId: string): Promise<string | null> {
 ### E.1 Existing Knowledge Tables
 
 **Migrations**:
+
 - 013_knowledge_tables.sql
 - 019_extended_knowledge_source_registry.sql
 
 **Tables**:
+
 - nexus.knowledge_sources
 - nexus.documents
 - nexus.document_chunks
@@ -317,6 +341,7 @@ export async function loadAvatar(userId: string): Promise<string | null> {
 **Migration**: 018_dataset_registry_tables.sql
 
 **Tables**:
+
 - nexus.dataset_registry
 - nexus.dataset_versions
 - nexus.dataset_approval_history
@@ -326,6 +351,7 @@ export async function loadAvatar(userId: string): Promise<string | null> {
 ### E.3 Recommendations for Phase 2
 
 Not part of Phase 1 scope, but documented for future work:
+
 - No explicit dataset versioning workflow
 - No training eligibility tracking
 - No provenance checksums in current schema
@@ -340,6 +366,7 @@ Not part of Phase 1 scope, but documented for future work:
 **Test Script**: Created and executed database authorization test
 
 **Test Results**:
+
 ```
 [Test] Starting Two-User Authorization Tests
 [Test] Created account: ce16671e-764a-4449-b80f-8267badab6d3
@@ -376,6 +403,7 @@ Not part of Phase 1 scope, but documented for future work:
 **Note**: Storage connectivity test was prepared but not executed due to build requirements. The storage package exists and is configured correctly with Neon Object Storage credentials.
 
 **Configuration Verified**:
+
 - AWS_ENDPOINT_URL_S3: configured
 - AWS_ACCESS_KEY_ID: configured
 - AWS_SECRET_ACCESS_KEY: configured
@@ -389,6 +417,7 @@ Not part of Phase 1 scope, but documented for future work:
 ## H. FILES CHANGED
 
 ### Database Schema
+
 1. `packages/database-core/migrations/COMPLETE_SCHEMA.sql`
    - Updated comment: "Run in Supabase SQL Editor" → "Run in your PostgreSQL client"
    - Changed storage_provider default: 'supabase' → 's3'
@@ -398,6 +427,7 @@ Not part of Phase 1 scope, but documented for future work:
    - Migration to update default value and existing rows
 
 ### Authentication
+
 3. `apps/api/src/routes/auth.ts`
    - Register: Added session_id cookie, RETURNING id
    - Login: Added session_id cookie, RETURNING id
@@ -414,6 +444,7 @@ Not part of Phase 1 scope, but documented for future work:
    - Added explicit error if COOKIE_SECRET missing
 
 ### Avatar & Storage
+
 6. `apps/api/src/routes/storage.ts`
    - Avatar upload: Update user_profiles.avatar_storage_path
    - Avatar delete: Clear user_profiles.avatar_storage_path
@@ -424,6 +455,7 @@ Not part of Phase 1 scope, but documented for future work:
    - Fixed TypeScript errors
 
 ### Documentation
+
 8. `docs/ai-brain/PHASE1_BASELINE.md` (NEW)
    - Complete baseline inspection report
 
@@ -435,14 +467,17 @@ Not part of Phase 1 scope, but documented for future work:
 ## I. TESTS EXECUTED
 
 ### TypeScript Build Tests
+
 - ✅ `@nexusai/api` typecheck: PASS
 - ✅ `@nexusai/storage-core` typecheck: PASS
 - ✅ `@nexusai/database-core` typecheck: PASS
 
 ### Database Tests
+
 - ✅ `@nexusai/database-core` test: 6 tests passed
 
 ### Runtime Tests
+
 - ✅ Two-user authorization test: PASS
 - ⚠️ Storage connectivity test: NOT EXECUTED (prepared but not run)
 
@@ -451,6 +486,7 @@ Not part of Phase 1 scope, but documented for future work:
 ## J. REMAINING RISKS
 
 ### Low Risk
+
 1. **Migration 020 Not Applied**: The migration file exists but has not been applied to the production database. This needs to be executed as part of deployment.
    - **Mitigation**: Document migration in deployment procedure
    - **Severity**: Low - backward compatible, existing rows will be updated
@@ -500,6 +536,7 @@ Phase 1 successfully completed all database and security foundation hardening ta
 - Database tests passing
 
 **Remaining Work**:
+
 - Apply migration 020 to production database during deployment
 - Test Neon Object Storage connectivity during deployment
 - Phase 2: Dataset registry expansion (future scope)
@@ -511,6 +548,7 @@ Phase 1 successfully completed all database and security foundation hardening ta
 ## M. NEXT STEPS (PHASE 2)
 
 Phase 2 should focus on:
+
 1. Dataset registry expansion
 2. Dataset versioning workflow
 3. Training eligibility tracking

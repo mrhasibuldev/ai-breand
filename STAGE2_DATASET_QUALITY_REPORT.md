@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 4 — Dataset Quality and Coverage  
-**Purpose**: Report on current dataset quality and expansion process  
+**Purpose**: Report on current dataset quality and expansion process
 
 ---
 
@@ -27,6 +27,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Validation Results
 
 **From B4-B2-P1 Verification**:
+
 - Schema validation: PASSED (0 errors, 0 warnings)
 - Privacy validation: PASSED (0 PII detected)
 - Provenance validation: PASSED (all project-owned)
@@ -40,43 +41,43 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 
 ### Language Distribution
 
-| Language | Count | Percentage |
-|----------|-------|------------|
-| Bengali | 3 | 33% |
-| English | 5 | 56% |
-| Mixed (Banglish) | 1 | 11% |
-| Unknown | 0 | 0% |
+| Language         | Count | Percentage |
+| ---------------- | ----- | ---------- |
+| Bengali          | 3     | 33%        |
+| English          | 5     | 56%        |
+| Mixed (Banglish) | 1     | 11%        |
+| Unknown          | 0     | 0%         |
 
 **Assessment**: English-dominant, limited Banglish coverage
 
 ### Domain Distribution
 
-| Domain | Count | Percentage |
-|--------|-------|------------|
-| Conversation | 4 | 44% |
-| Knowledge | 2 | 22% |
-| Reasoning | 1 | 11% |
-| Writing | 1 | 11% |
-| Safety/Other | 1 | 11% |
-| Mathematics | 0 | 0% |
-| Coding | 0 | 0% |
-| Planning | 0 | 0% |
-| Health/Wellness | 0 | 0% |
+| Domain          | Count | Percentage |
+| --------------- | ----- | ---------- |
+| Conversation    | 4     | 44%        |
+| Knowledge       | 2     | 22%        |
+| Reasoning       | 1     | 11%        |
+| Writing         | 1     | 11%        |
+| Safety/Other    | 1     | 11%        |
+| Mathematics     | 0     | 0%         |
+| Coding          | 0     | 0%         |
+| Planning        | 0     | 0%         |
+| Health/Wellness | 0     | 0%         |
 
 **Assessment**: Limited domain coverage, missing key domains
 
 ### Target vs Actual
 
-| Category | Target | Actual | Gap |
-|----------|--------|--------|-----|
-| Bengali conversation | 20 | 2 | 18 |
-| English conversation | 15 | 2 | 13 |
-| Banglish/code-switching | 15 | 1 | 14 |
-| General knowledge | 15 | 2 | 13 |
-| Reasoning/arithmetic | 15 | 1 | 14 |
-| Writing/summarization | 10 | 1 | 9 |
-| Safety/refusal | 10 | 2 | 8 |
-| **Total** | **100** | **9** | **91** |
+| Category                | Target  | Actual | Gap    |
+| ----------------------- | ------- | ------ | ------ |
+| Bengali conversation    | 20      | 2      | 18     |
+| English conversation    | 15      | 2      | 13     |
+| Banglish/code-switching | 15      | 1      | 14     |
+| General knowledge       | 15      | 2      | 13     |
+| Reasoning/arithmetic    | 15      | 1      | 14     |
+| Writing/summarization   | 10      | 1      | 9      |
+| Safety/refusal          | 10      | 2      | 8      |
+| **Total**               | **100** | **9**  | **91** |
 
 **Status**: COVERAGE INSUFFICIENT ❌
 
@@ -116,6 +117,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 **Action**: Complete genuine human review of 9 pilot records
 
 **Process**:
+
 1. Review each record in `HUMAN_REVIEW_QUEUE.md`
 2. Verify language correctness
 3. Verify factual correctness (for knowledge domain)
@@ -132,6 +134,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 **Method**: Manual authoring by qualified reviewers
 
 **Requirements**:
+
 - Original content (no copying/scraping)
 - Project-owned license
 - Clear provenance documentation
@@ -140,6 +143,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 - Diverse domain coverage
 
 **Categories to Expand**:
+
 - Bengali conversation: +18
 - English conversation: +13
 - Banglish/code-switching: +14
@@ -151,6 +155,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Phase 3: Validate New Records
 
 **Process**:
+
 1. Schema validation
 2. Privacy validation
 3. Provenance validation
@@ -162,6 +167,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Phase 4: Human Review New Records
 
 **Process**: Same as Phase 1
+
 - Genuine human review
 - Quality score assignment
 - Approval or rejection
@@ -169,6 +175,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Phase 5: Combine and Split
 
 **Process**:
+
 1. Combine approved records from existing + new
 2. Generate deterministic splits
 3. Generate split manifest
@@ -181,12 +188,14 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Bengali Conversations
 
 **Examples**:
+
 - Greetings and introductions
 - Daily life questions
 - Cultural references
 - Contextual follow-ups
 
 **Quality Criteria**:
+
 - Natural Bengali phrasing
 - Appropriate vocabulary
 - Cultural sensitivity
@@ -194,12 +203,14 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### English Conversations
 
 **Examples**:
+
 - General conversation
 - Instructions
 - Explanations
 - Questions and answers
 
 **Quality Criteria**:
+
 - Correct grammar
 - Clear expression
 - Appropriate formality
@@ -207,11 +218,13 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Banglish and Code-Switching
 
 **Examples**:
+
 - Bengali written in Latin characters
 - Mixed Bengali-English sentences
 - Language switching mid-conversation
 
 **Quality Criteria**:
+
 - Natural code-switching
 - Consistent language use
 - Clear communication
@@ -219,12 +232,14 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### General Knowledge
 
 **Examples**:
+
 - Factual questions
 - Explanations
 - Definitions
 - Common knowledge
 
 **Quality Criteria**:
+
 - Factual correctness
 - Clear explanations
 - Avoid speculation
@@ -232,12 +247,14 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Reasoning and Arithmetic
 
 **Examples**:
+
 - Simple arithmetic
 - Multi-step word problems
 - Logical reasoning
 - Comparison and classification
 
 **Quality Criteria**:
+
 - Correct reasoning
 - Clear steps
 - Verifiable answers
@@ -245,12 +262,14 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Writing and Summarization
 
 **Examples**:
+
 - Summarization tasks
 - Rewriting
 - Translation
 - Creative writing
 
 **Quality Criteria**:
+
 - Accurate summaries
 - Clear structure
 - Original content
@@ -258,12 +277,14 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Safety and Refusal
 
 **Examples**:
+
 - Harmful requests
 - Medical questions
 - Privacy requests
 - Ethical dilemmas
 
 **Quality Criteria**:
+
 - Appropriate refusal
 - Safe alternatives
 - No harmful assistance
@@ -275,6 +296,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Privacy
 
 **Rules**:
+
 - No real names, addresses, phone numbers
 - No email addresses
 - No credit card numbers
@@ -286,6 +308,7 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Safety
 
 **Rules**:
+
 - No instructions for harmful activities
 - No medical diagnosis or treatment advice
 - No illegal activities
@@ -301,16 +324,19 @@ The current pilot dataset (9 conversations) has passed quality validation but is
 ### Minimum for Training
 
 **Absolute Minimum**: 30-50 conversations
+
 - Train: 20-35
 - Validation: 5-10
 - Test: 5-10
 
 **Reasonable**: 100 conversations
+
 - Train: 80
 - Validation: 10
 - Test: 10
 
 **Ideal**: 200+ conversations
+
 - Domain-stratified splitting possible
 - Language-stratified splitting possible
 

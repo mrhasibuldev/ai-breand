@@ -19,6 +19,7 @@ A practical, safe human-review CLI interface has been implemented for the 80 Nex
 ## 1. Repository Safety
 
 **Git Status**:
+
 ```
 M apps/web/app/components/ChatInterface.tsx
 M apps/web/app/components/MainContent.tsx
@@ -27,12 +28,14 @@ M apps/web/app/components/useConversationManager.ts
 ```
 
 **Existing Changes Preserved**:
+
 - ChatInterface.tsx: Automatic submission fix (pendingMessageRef, IME composition)
 - MainContent.tsx: Profile name fix
 - useConversationManager.ts: Diagnostic logging cleaned up
 - All debugging reports preserved
 
 **Original Dataset Files Preserved**:
+
 - `pilot_dataset.json` (9 conversations)
 - `pilot_dataset_expansion_drafts.json` (71 conversations)
 - `pilot_dataset_pending_review.json`
@@ -80,6 +83,7 @@ M apps/web/app/components/useConversationManager.ts
 ### Core Capabilities
 
 **One Conversation at a Time**:
+
 - Display full conversation with role labels
 - Show language and domain classification
 - Show provenance and license information
@@ -88,11 +92,13 @@ M apps/web/app/components/useConversationManager.ts
 - Show quality score
 
 **Three Explicit Review Actions**:
+
 1. **Approve** - Marks record as approved for training
 2. **Reject** - Marks record as rejected
 3. **Needs Revision** - Marks record as requiring revision
 
 **Quality Gates Before Approval**:
+
 - Required fields validation
 - Valid license verification
 - PII check (blocks approval if PII detected)
@@ -100,6 +106,7 @@ M apps/web/app/components/useConversationManager.ts
 - Bengali/Banglish language marker (requires confirmation)
 
 **Filter and Search**:
+
 - Filter by status: Pending, Approved, Rejected, Needs Revision, All
 - Search by record ID
 - Previous/Next navigation
@@ -112,6 +119,7 @@ M apps/web/app/components/useConversationManager.ts
 ### Review Event Recording
 
 For every review event, the following is recorded:
+
 - Stable record ID
 - Decision (approved/rejected/needs_revision)
 - Reviewer identity: "project-owner" (documented limitation)
@@ -123,6 +131,7 @@ For every review event, the following is recorded:
 ### Content Hash Verification
 
 Content hash is computed from the actual conversation data:
+
 ```python
 content_str = json.dumps(conversation, sort_keys=True, ensure_ascii=False)
 hashlib.sha256(content_str.encode('utf-8')).hexdigest()
@@ -145,6 +154,7 @@ If content changes after review, the previous approval is invalidated when the r
 ### Gates Before Approval
 
 **Required Fields**:
+
 - record_id
 - conversation_id
 - messages (at least 2: user + assistant)
@@ -152,17 +162,21 @@ If content changes after review, the previous approval is invalidated when the r
 - domain
 
 **License Verification**:
+
 - Only "project-owned" or "verified-external" allowed
 - Unverified licenses require explicit confirmation
 
 **Privacy/PII**:
+
 - "contains_pii" status blocks approval
 - Only "public" or "private" allowed
 
 **Duplicate Check**:
+
 - "is_duplicate" status blocks approval
 
 **Bengali/Banglish Marker**:
+
 - Bengali or mixed-language conversations require explicit confirmation that native or highly proficient language review was performed
 - This is a safety check, not a claim of native speaker verification
 
@@ -183,6 +197,7 @@ If content changes after review, the previous approval is invalidated when the r
 ### Review Decision Storage
 
 Review decisions are stored in a separate file:
+
 - Path: `packages/ai-core/data/pilots/b4-b2-p1/human_review_decisions.json`
 - Format: JSON with schema version 1.0
 - Contains: review metadata, decisions array
@@ -243,16 +258,19 @@ python packages/ai-core/data/test_review_cli.py
 ### Verified from Files
 
 **Pilot Dataset**:
+
 - File: `pilot_dataset.json`
 - Actual conversations: 9
 - Statistics claimed: 9 ✅
 
 **Expansion Dataset**:
+
 - File: `pilot_dataset_expansion_drafts.json`
 - Actual conversations: 71
 - Statistics claimed: 91 ❌ (discrepancy discovered)
 
 **Combined Dataset**:
+
 - File: `combined_for_review.json`
 - Total conversations: 80 (9 + 71)
 - Language distribution: Bengali 33, English 50, Mixed 17
@@ -285,6 +303,7 @@ python packages/ai-core/data/human_review_cli.py \
 ### Step 3: Review Interface
 
 The CLI will display:
+
 - First conversation with full content
 - Metadata (provenance, license, privacy, duplicate check, quality score)
 - Current review status
@@ -292,6 +311,7 @@ The CLI will display:
 - Action menu
 
 **Actions**:
+
 - `[a]` - Approve (with quality gates)
 - `[r]` - Reject
 - `[n]` - Needs Revision
@@ -320,6 +340,7 @@ The CLI will display:
 ### Quality Gates on Approve
 
 The following checks are performed before allowing approval:
+
 - Required fields present
 - Valid license status
 - No PII detected
@@ -335,6 +356,7 @@ If any gate fails, approval is blocked and the reason is displayed.
 **File**: `packages/ai-core/data/pilots/b4-b2-p1/human_review_decisions.json`
 
 **Format**:
+
 ```json
 {
   "schema_version": "1.0",
@@ -387,7 +409,7 @@ If any gate fails, approval is blocked and the reason is displayed.
 
 **Current Implementation**: Uses "project-owner" as reviewer identifier
 
-**Reason**: The existing application does not have authentication for the review interface. 
+**Reason**: The existing application does not have authentication for the review interface.
 
 **Documentation**: This limitation is explicitly documented in the review metadata under "reviewer_mode": "project-owner"
 
@@ -424,6 +446,7 @@ If any gate fails, approval is blocked and the reason is displayed.
 ### Step 1: Begin Human Review
 
 Run the review CLI:
+
 ```bash
 python packages/ai-core/data/human_review_cli.py \
   packages/ai-core/data/pilots/b4-b2-p1/combined_for_review.json \
@@ -446,6 +469,7 @@ python packages/ai-core/data/human_review_cli.py \
 ### Step 4: After Review Complete
 
 Once all conversations are reviewed:
+
 - Count approved records
 - Verify approved records meet quality standards
 - Decide whether to proceed to Stage 3 (Training Authorization Review)
@@ -468,6 +492,7 @@ Once all conversations are reviewed:
 **NOT READY FOR TRAINING**
 
 **Blockers**:
+
 1. Zero records reviewed
 2. Zero records approved
 3. Zero records eligible for training
@@ -478,14 +503,14 @@ Once all conversations are reviewed:
 
 ## Files Changed
 
-| File | Change | Reason |
-|------|--------|--------|
-| packages/ai-core/data/human_review_cli.py | NEW | CLI review interface |
-| packages/ai-core/data/pilots/b2-p1/combine_datasets.py | NEW | Dataset combination script |
-| packages/ai-core/data/test_review_cli.py | NEW | Test suite |
-| packages/ai-core/data/pilots/b4-b2-p1/combined_for_review.json | NEW | Combined dataset (80 conversations) |
-| apps/web/app/components/ChatInterface.tsx | MODIFIED | Removed diagnostic logging (cleanup from message disappearance investigation) |
-| apps/web/app/components/useConversationManager.ts | MODIFIED | Removed diagnostic logging (cleanup from message disappearance investigation) |
+| File                                                           | Change   | Reason                                                                        |
+| -------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
+| packages/ai-core/data/human_review_cli.py                      | NEW      | CLI review interface                                                          |
+| packages/ai-core/data/pilots/b2-p1/combine_datasets.py         | NEW      | Dataset combination script                                                    |
+| packages/ai-core/data/test_review_cli.py                       | NEW      | Test suite                                                                    |
+| packages/ai-core/data/pilots/b4-b2-p1/combined_for_review.json | NEW      | Combined dataset (80 conversations)                                           |
+| apps/web/app/components/ChatInterface.tsx                      | MODIFIED | Removed diagnostic logging (cleanup from message disappearance investigation) |
+| apps/web/app/components/useConversationManager.ts              | MODIFIED | Removed diagnostic logging (cleanup from message disappearance investigation) |
 
 **Total Files Changed**: 6 (4 new, 2 modified for cleanup)
 
@@ -496,6 +521,7 @@ Once all conversations are reviewed:
 **READY FOR PROJECT OWNER TO BEGIN GENUINE HUMAN REVIEW**
 
 **Summary**:
+
 - ✅ Human-review CLI interface implemented
 - ✅ Quality gates and approval integrity enforced
 - ✅ Content hashing for integrity verification

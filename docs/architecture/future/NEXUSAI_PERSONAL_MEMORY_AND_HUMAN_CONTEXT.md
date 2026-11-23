@@ -11,30 +11,35 @@
 ### A.1 Memory Hierarchy
 
 **Short-term Memory**:
+
 - Duration: Current session
 - Purpose: Conversation context
 - Storage: In-memory or temporary database
 - Expiration: End of session
 
 **Long-term Memory**:
+
 - Duration: Weeks to months
 - Purpose: Persistent information
 - Storage: Database (PostgreSQL)
 - Expiration: User-defined
 
 **Episodic Memory**:
+
 - Duration: Permanent
 - Purpose: Specific events and interactions
 - Storage: Database with timestamps
 - Expiration: User can delete
 
 **Semantic Memory**:
+
 - Duration: Permanent
 - Purpose: General knowledge and facts
 - Storage: Database
 - Expiration: User can delete
 
 **Preference Memory**:
+
 - Duration: Permanent
 - Purpose: User preferences and settings
 - Storage: Database
@@ -64,12 +69,14 @@
 ### B.2 Ethical Boundaries
 
 **STRICTLY PROHIBITED**:
+
 - Secret surveillance
 - Unauthorized mind-reading
 - Claiming to read private thoughts
 - Determining hidden mental states as facts
 
 **REQUIRED**:
+
 - Clear user consent
 - Transparent data collection
 - User control over tracking
@@ -92,7 +99,7 @@ class PersonalMemoryEngine:
     def store(self, info: Information, metadata: Metadata):
         if not self.permissions.check_storage(info, metadata):
             raise PermissionError("User consent required")
-        
+
         if metadata.temporary:
             self.short_term.store(info)
         elif metadata.important:

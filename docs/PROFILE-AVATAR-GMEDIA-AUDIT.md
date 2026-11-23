@@ -1,4 +1,5 @@
 # NEXUSAI - PROFILE, AVATAR & G-MEDIA AUDIT REPORT
+
 **Date:** 2026-10-15
 **Status:** AUDIT COMPLETE
 
@@ -9,6 +10,7 @@
 **G-Media Status:** ❌ NOT IMPLEMENTED
 
 **Evidence:**
+
 - Searched entire codebase for "G-Media", "gmedia", "g_media" - no matches
 - Searched for "media" in apps/ directory - only CSS references
 - No Media component found
@@ -28,6 +30,7 @@ G-Media is a feature that **does not exist** in the current implementation. It c
 **Location:** `apps/web/app/page.tsx` (lines 59-64)
 
 **Code:**
+
 ```typescript
 const handleProfileSave = (name: string, email: string, photoUrl: string | null) => {
   setProfileName(name);
@@ -76,6 +79,7 @@ Profile is **entirely React state-based** with no persistence. The TODO comment 
 **Location:** `apps/web/app/components/ProfileEdit.tsx` (lines 42-54)
 
 **Code:**
+
 ```typescript
 const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
   const file = e.target.files?.[0];
@@ -84,7 +88,7 @@ const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     // Create a preview URL (in real app, upload to server)
     const reader = new FileReader();
     reader.onloadend = () => {
-      setPhotoUrl(reader.result as string);  // blob: URL
+      setPhotoUrl(reader.result as string); // blob: URL
       setIsUploading(false);
     };
     reader.readAsDataURL(file);
@@ -119,6 +123,7 @@ const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
    - **Solution Required:** Upload to Supabase Storage, store path in database
 
 **Blob URL Issue:**
+
 ```javascript
 // Current (line 49):
 setPhotoUrl(reader.result as string);  // "blob:http://localhost:3000/..."
@@ -137,6 +142,7 @@ Avatar upload is **preview-only** using temporary blob URLs. No Supabase Storage
 **Status:** ❌ DOES NOT EXIST
 
 **Search Results:**
+
 - No G-Media component found
 - No G-Media table in database schema
 - No G-Media repository
@@ -144,15 +150,19 @@ Avatar upload is **preview-only** using temporary blob URLs. No Supabase Storage
 - No G-Media UI component
 
 **Where Media Currently Lives:**
+
 - N/A - Feature not implemented
 
 **Storage Mechanism:**
+
 - N/A - No storage mechanism exists
 
 **Refresh Behavior:**
+
 - N/A - Nothing to refresh
 
 **Size Validation:**
+
 - N/A - No validation exists
 
 **Conclusion:**
@@ -163,14 +173,18 @@ G-Media is a **non-existent feature**. It cannot be "fixed" - it must be **imple
 ## E. ROOT CAUSE SUMMARY
 
 ### Profile
+
 **Root Cause:** Profile is stored only in React component state
+
 - No Supabase integration
 - TODO comment confirms this is known
 - Changes lost on refresh
 - Mobile and desktop both affected by same issue
 
 ### Avatar
+
 **Root Cause:** Avatar uses temporary blob URLs
+
 - FileReader creates blob: URLs
 - blob URLs are session-specific
 - No Supabase Storage upload
@@ -178,7 +192,9 @@ G-Media is a **non-existent feature**. It cannot be "fixed" - it must be **imple
 - Cannot survive refresh
 
 ### G-Media
+
 **Root Cause:** Feature does not exist
+
 - No implementation found
 - Cannot "disappear" because it never existed
 - Must be implemented from scratch
@@ -188,21 +204,27 @@ G-Media is a **non-existent feature**. It cannot be "fixed" - it must be **imple
 ## F. CURRENT ARCHITECTURE
 
 ### Profile
+
 ```
 User Input → React State → TODO (Supabase)
 ```
+
 **Problem:** Stops at React state
 
 ### Avatar
+
 ```
 File Selection → FileReader → Blob URL → React State
 ```
+
 **Problem:** Blob URLs are temporary
 
 ### G-Media
+
 ```
 [NOTHING]
 ```
+
 **Problem:** Feature doesn't exist
 
 ---
@@ -210,18 +232,21 @@ File Selection → FileReader → Blob URL → React State
 ## G. REQUIRED IMPLEMENTATION
 
 ### Profile
+
 1. Connect `handleProfileSave` to Supabase
 2. Implement profile load from Supabase on mount
 3. Update UI after successful save
 4. Handle loading/error states
 
 ### Avatar
+
 1. Implement Supabase Storage upload
 2. Store file path in database
 3. Load avatar from Storage on profile load
 4. Implement replacement (upload new, delete old)
 
 ### G-Media
+
 1. Design G-Media data model
 2. Create database table for G-Media
 3. Create Supabase Storage bucket for media
@@ -235,11 +260,13 @@ File Selection → FileReader → Blob URL → React State
 ## H. DATABASE SCHEMA STATUS
 
 ### Current Schema
+
 - ✅ user_profiles table exists in schema
 - ✅ Has display_name field
 - ❌ No avatar storage path field
 
 ### Required Changes
+
 1. Add `avatar_storage_path` to user_profiles table
 2. Create g_media table (new)
 3. Create RLS policies for g_media
@@ -250,12 +277,14 @@ File Selection → FileReader → Blob URL → React State
 ## I. SUPABASE STORAGE STATUS
 
 ### Current Status
+
 - ❌ No Storage bucket configured
 - ❌ No Storage policies configured
 - ❌ No avatar bucket
 - ❌ No media bucket
 
 ### Required Setup
+
 1. Create `avatars` bucket
 2. Create `g-media` bucket
 3. Configure RLS policies for both
@@ -266,6 +295,7 @@ File Selection → FileReader → Blob URL → React State
 ## J. ACCEPTANCE CRITERIA STATUS
 
 ### Profile
+
 - ❌ Guest → Account/Login/Signup (✅ FIXED)
 - ❌ Authenticated user → Profile (⚠️ PARTIAL - UI exists, no persistence)
 - ❌ Profile editing works on mobile (⚠️ PARTIAL - UI works, no save)
@@ -275,6 +305,7 @@ File Selection → FileReader → Blob URL → React State
 - ❌ Logout/login does not erase profile (❌ FAILS - only React state)
 
 ### Avatar
+
 - ❌ Image uploads successfully (❌ ONLY PREVIEW)
 - ❌ Image stored in Supabase Storage (❌ NOT IMPLEMENTED)
 - ❌ Profile stores Storage reference (❌ NOT IMPLEMENTED)
@@ -283,6 +314,7 @@ File Selection → FileReader → Blob URL → React State
 - ❌ Replacement works safely (❌ NOT IMPLEMENTED)
 
 ### G-Media
+
 - ❌ Media uploads to persistent Storage (❌ NOT IMPLEMENTED)
 - ❌ Metadata saved in Supabase Database (❌ NOT IMPLEMENTED)
 - ❌ Refresh does NOT erase G-Media (❌ N/A - doesn't exist)
@@ -332,11 +364,13 @@ Given the current state:
 3. **All features:** Blocked by missing database schema and Storage configuration
 
 **Immediate Action Required:**
+
 - Apply database schema (COMPLETE_SCHEMA.sql)
 - Apply RLS policies (RLS_POLICIES.sql)
 - Configure Supabase Storage buckets
 
 **After Manual Setup:**
+
 - Implement profile persistence (2-3 hours)
 - Implement avatar upload (2-3 hours)
 - Implement G-Media from scratch (8-12 hours)

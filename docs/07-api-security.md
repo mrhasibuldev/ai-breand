@@ -112,16 +112,16 @@ Use named rate classes from [07-api-design.md](07-api-design.md): `public-low`, 
 
 ## 10. Sensitive data and privacy controls
 
-| Data | API handling |
-| --- | --- |
-| Email/account identity | Normalize and minimize; protect enumeration; never include in logs by default |
-| Wellness context/goals/check-ins | Owner-only projections; encrypt restricted fields; no clinical inference |
-| Reflections/messages/memory values | Ciphertext at rest; decrypt only after authorization; no raw telemetry/logs |
-| Consent history | Append-only projection; return only relevant owner/support scope |
-| Tokens/passwords/proofs | Never persist in NexusAI; hash/session abstraction only |
-| Provider payloads | Do not persist unless a later approved requirement explicitly proves necessity |
-| Export artifacts | Opaque protected references, short-lived access, no public URL |
-| Audit/safety/usage | Metadata-only, append-only where required, bounded access and retention |
+| Data                               | API handling                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| Email/account identity             | Normalize and minimize; protect enumeration; never include in logs by default  |
+| Wellness context/goals/check-ins   | Owner-only projections; encrypt restricted fields; no clinical inference       |
+| Reflections/messages/memory values | Ciphertext at rest; decrypt only after authorization; no raw telemetry/logs    |
+| Consent history                    | Append-only projection; return only relevant owner/support scope               |
+| Tokens/passwords/proofs            | Never persist in NexusAI; hash/session abstraction only                        |
+| Provider payloads                  | Do not persist unless a later approved requirement explicitly proves necessity |
+| Export artifacts                   | Opaque protected references, short-lived access, no public URL                 |
+| Audit/safety/usage                 | Metadata-only, append-only where required, bounded access and retention        |
 
 Apply `Cache-Control: private, no-store` to restricted responses. Data export and deletion must cover primary data, caches, queues, replicas, backups, temporary artifacts, and provider copies according to the still-TBD retention policy.
 
@@ -136,18 +136,18 @@ Apply `Cache-Control: private, no-store` to restricted responses. Data export an
 
 ## 12. Threat-to-control matrix
 
-| Threat | Primary control | Verification |
-| --- | --- | --- |
-| IDOR/cross-account read | Principal-derived ownership scope + composite data checks + 404 masking | Automated negative tests for every user-owned route |
-| Session theft/replay | Secure transport, HttpOnly cookie/bearer policy, rotation/revocation, expiry | Auth/session integration tests and incident playbook |
-| Credential stuffing | Auth strict limits, generic responses, anomaly signals, MFA hook | Load/abuse tests; exact thresholds TBD |
-| CSRF/CORS abuse | CSRF token/origin checks or strict bearer/CORS policy | Browser security tests |
-| Prompt injection/provider exfiltration | Minimal context, policy boundary, provider adapter, redaction | Red-team prompt/context tests |
-| Unwanted memory persistence | Consent gate, candidate confirmation, idempotent revoke/delete | Memory lifecycle tests |
-| Sensitive log leakage | Structured allow-list and redaction | Log snapshot scanning/CI tests |
-| Support overreach | Separate routes, narrow scope, reason/expiry, audit | Role matrix and break-glass tests |
-| Replay/duplicate destructive work | Account-scoped idempotency keys and lifecycle state machine | Retry/concurrency tests |
-| Provider outage/fabrication | Adapter timeout/circuit breaker, stable errors, no fake response | Dependency failure tests |
+| Threat                                 | Primary control                                                              | Verification                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| IDOR/cross-account read                | Principal-derived ownership scope + composite data checks + 404 masking      | Automated negative tests for every user-owned route  |
+| Session theft/replay                   | Secure transport, HttpOnly cookie/bearer policy, rotation/revocation, expiry | Auth/session integration tests and incident playbook |
+| Credential stuffing                    | Auth strict limits, generic responses, anomaly signals, MFA hook             | Load/abuse tests; exact thresholds TBD               |
+| CSRF/CORS abuse                        | CSRF token/origin checks or strict bearer/CORS policy                        | Browser security tests                               |
+| Prompt injection/provider exfiltration | Minimal context, policy boundary, provider adapter, redaction                | Red-team prompt/context tests                        |
+| Unwanted memory persistence            | Consent gate, candidate confirmation, idempotent revoke/delete               | Memory lifecycle tests                               |
+| Sensitive log leakage                  | Structured allow-list and redaction                                          | Log snapshot scanning/CI tests                       |
+| Support overreach                      | Separate routes, narrow scope, reason/expiry, audit                          | Role matrix and break-glass tests                    |
+| Replay/duplicate destructive work      | Account-scoped idempotency keys and lifecycle state machine                  | Retry/concurrency tests                              |
+| Provider outage/fabrication            | Adapter timeout/circuit breaker, stable errors, no fake response             | Dependency failure tests                             |
 
 ## 13. Security decisions still pending
 

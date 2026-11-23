@@ -112,13 +112,13 @@ After generation/tool return:
 
 Memory retrieval and generation have separate permissions:
 
-| Operation | Required controls |
-| --- | --- |
-| Retrieve memory | Authenticated account, current consent, purpose compatibility, status/expiry, sensitivity, relevance, context budget |
-| Generate candidate | Allowed source/category, safety/privacy check, ephemeral bounded storage, no auto-approval |
-| Approve memory | Explicit user action, current consent evidence, schema/purpose validation, audit |
-| Edit/delete/clear/revoke | Ownership, lifecycle/idempotency, immediate retrieval block, audit, asynchronous cleanup |
-| Send provider context | Eligible minimized projection, provider policy evidence, no raw payload persistence |
+| Operation                | Required controls                                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Retrieve memory          | Authenticated account, current consent, purpose compatibility, status/expiry, sensitivity, relevance, context budget |
+| Generate candidate       | Allowed source/category, safety/privacy check, ephemeral bounded storage, no auto-approval                           |
+| Approve memory           | Explicit user action, current consent evidence, schema/purpose validation, audit                                     |
+| Edit/delete/clear/revoke | Ownership, lifecycle/idempotency, immediate retrieval block, audit, asynchronous cleanup                             |
+| Send provider context    | Eligible minimized projection, provider policy evidence, no raw payload persistence                                  |
 
 Revocation invalidates future retrieval immediately. Cleanup of caches, indexes, queues, exports, providers, and backups follows lifecycle evidence; the AI cannot declare deletion complete.
 
@@ -166,15 +166,15 @@ Prohibited default telemetry: raw prompts, full model outputs, memory values, us
 
 ## 12. AI-specific failure behavior
 
-| Failure | Required behavior |
-| --- | --- |
-| Prompt injection detected | Keep content untrusted; deny unsafe capability; continue with safe response or block |
-| Cross-user context suspicion | Discard context/result, alert security, return generic error/fallback |
-| Provider timeout/outage | Bounded retry only under policy; no fabricated success or duplicate side effect |
-| Invalid output schema/claim | Discard; use reviewed fallback and record minimized event |
-| Safety policy unavailable | Fail closed for high-risk calls, memory writes, and tool execution |
-| Tool result invalid/unsafe | Do not commit or announce; preserve source-of-truth state and audit |
-| Provider retention uncertainty | Do not send restricted context until approved |
+| Failure                        | Required behavior                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------ |
+| Prompt injection detected      | Keep content untrusted; deny unsafe capability; continue with safe response or block |
+| Cross-user context suspicion   | Discard context/result, alert security, return generic error/fallback                |
+| Provider timeout/outage        | Bounded retry only under policy; no fabricated success or duplicate side effect      |
+| Invalid output schema/claim    | Discard; use reviewed fallback and record minimized event                            |
+| Safety policy unavailable      | Fail closed for high-risk calls, memory writes, and tool execution                   |
+| Tool result invalid/unsafe     | Do not commit or announce; preserve source-of-truth state and audit                  |
+| Provider retention uncertainty | Do not send restricted context until approved                                        |
 
 ## 13. Security testing requirements
 

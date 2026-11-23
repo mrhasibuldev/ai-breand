@@ -13,6 +13,7 @@ NexusAI is designed to become an independent AI technology platform with its own
 **Current Status**: Phase 1 Foundation Repair - PARTIAL ACCEPTED (Memory Consent runtime verification BLOCKED)
 
 **Target Vision**: A complete AI platform with:
+
 - Independent AI Core (own architecture, tokenizer, datasets, parameters)
 - Knowledge Engine (curated facts, documents, retrieval)
 - Memory Engine (user-specific memory with consent enforcement)
@@ -294,26 +295,31 @@ NexusAI is designed to become an independent AI technology platform with its own
 ## Core Principles
 
 ### 1. Independent AI Core
+
 - **Requirement**: The core AI system must NOT depend on external AI providers (OpenAI, Gemini, Claude, Groq, etc.)
 - **Implementation**: Own neural architecture, tokenizer, datasets, training pipeline, model parameters
 - **Status**: ✅ IMPLEMENTED AND VERIFIED (MediumTransformer, SentencePiece BPE 8K, trained checkpoint)
 
 ### 2. Memory Consent Enforcement
+
 - **Requirement**: Memory access must require explicit user consent, enforce isolation, and fail closed
 - **Implementation**: ConsentRecordRepository, consent check before memory retrieval
 - **Status**: ⚠️ IMPLEMENTED BUT NOT VERIFIED (Code correct, runtime testing BLOCKED by environment constraints)
 
 ### 3. Security First
+
 - **Requirement**: Authentication, authorization, input validation, SQL injection protection, rate limiting
 - **Implementation**: HTTP-only cookies, bcrypt, session management, CSRF protection, security headers
 - **Status**: ✅ IMPLEMENTED AND VERIFIED
 
 ### 4. Modular Architecture
+
 - **Requirement**: Clear separation of concerns, dependency direction, typed interfaces
 - **Implementation**: Monorepo with apps/* and packages/*, domain-driven boundaries
 - **Status**: ✅ IMPLEMENTED AND VERIFIED
 
 ### 5. Evidence-Driven Development
+
 - **Requirement**: All claims must be backed by actual code, tests, or measurements
 - **Implementation**: Phase 1 verification reports, checkpoint inspection, runtime tests
 - **Status**: ✅ IMPLEMENTED AND VERIFIED
@@ -325,27 +331,32 @@ NexusAI is designed to become an independent AI technology platform with its own
 ### Current Stack
 
 **Frontend**:
+
 - Next.js 15
 - React 19
 - TypeScript
 - lucide-react (icons)
 
 **Backend**:
+
 - Fastify 5.12.5
 - TypeScript
 - bcrypt (password hashing)
 
 **Database**:
+
 - Neon PostgreSQL
 - pgvector (vector embeddings, if needed)
 
 **AI/ML**:
+
 - Python 3
 - PyTorch
 - FastAPI
 - SentencePiece (BPE tokenizer)
 
 **Infrastructure**:
+
 - pnpm (package manager)
 - Neon Object Storage (S3-compatible)
 - HTTP-only cookies (session management)
@@ -353,19 +364,23 @@ NexusAI is designed to become an independent AI technology platform with its own
 ### Target Stack (Additions)
 
 **Public API Platform**:
+
 - API key management (cryptographic hashing)
 - Rate limiting (database-backed)
 - Usage tracking (PostgreSQL)
 
 **Developer Platform**:
+
 - Developer dashboard (Next.js)
 - API documentation (OpenAPI/Swagger)
 
 **Model Serving**:
+
 - Model registry (PostgreSQL)
 - Dedicated serving infrastructure
 
 **Background Jobs**:
+
 - Job queue (if justified by workload)
 - Worker nodes (if needed)
 
@@ -518,7 +533,9 @@ This document provides the high-level system overview. Detailed architecture doc
 - `docs/architecture/SECURITY_ARCHITECTURE.md` - Security architecture
 
 For the current state versus target state comparison, see:
+
 - `docs/implementation/ARCHITECTURE_GAP_ANALYSIS.md`
 
 For the phased implementation plan, see:
+
 - `docs/implementation/IMPLEMENTATION_ROADMAP.md`

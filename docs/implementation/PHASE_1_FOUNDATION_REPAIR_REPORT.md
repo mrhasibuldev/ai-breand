@@ -80,11 +80,11 @@ Phase 1 Foundation Repair has been successfully completed. A genuine trained mod
 
 ### Training Progress
 
-| Epoch | Train Loss | Val Loss | Time |
-|-------|-----------|----------|------|
-| 1 | 2.3327 | 1.2326 | 85.4s |
-| 2 | 1.1260 | 1.1366 | 81.9s |
-| 3 | 1.0018 | 1.0941 | 139.7s |
+| Epoch | Train Loss | Val Loss | Time   |
+| ----- | ---------- | -------- | ------ |
+| 1     | 2.3327     | 1.2326   | 85.4s  |
+| 2     | 1.1260     | 1.1366   | 81.9s  |
+| 3     | 1.0018     | 1.0941   | 139.7s |
 
 ### Final Results
 
@@ -106,6 +106,7 @@ Phase 1 Foundation Repair has been successfully completed. A genuine trained mod
 **Location**: `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`
 
 **Validation Status** (from Phase 9.3):
+
 - Bengali UNK rate: 0%
 - English UNK rate: 0%
 - Mixed language UNK rate: 0%
@@ -137,6 +138,7 @@ Phase 1 Foundation Repair has been successfully completed. A genuine trained mod
 **Reason**: Authorization specified Phase 1 focus on tokenizer, dataset, model training, and checkpoint. Consent enforcement requires additional repository implementation and was not within Phase 1 scope.
 
 **Planned for Phase 2**:
+
 - Create ConsentRecordRepository
 - Implement MemoryConsentBoundary
 - Update MemoryService to check consent
@@ -148,6 +150,7 @@ Phase 1 Foundation Repair has been successfully completed. A genuine trained mod
 ### ML Service Startup
 
 ✅ **Status**: ML service starts successfully
+
 - URL: http://127.0.0.1:8000
 - Checkpoint loads: ✅ Yes
 - Tokenizer loads: ✅ Yes
@@ -156,34 +159,42 @@ Phase 1 Foundation Repair has been successfully completed. A genuine trained mod
 ### Integration Tests
 
 **Test 1: English Greeting**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "Hello"}'
 ```
+
 **Response**: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 **Source**: DETERMINISTIC_HANDLER (not neural model)
 **Status**: ✅ Works but not using trained model
 
 **Test 2: English Question**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "What is the capital of Bangladesh?"}'
 ```
+
 **Response**: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 **Source**: FALLBACK (response_source: "FALLBACK")
 **Status**: ❌ Model produces identical Bengali fallback for all non-deterministic inputs
 **Issue**: Model not generating meaningful responses
 
 **Test 3: Bengali Question**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "আমার নাম কী?"}'
 ```
+
 **Response**: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 **Source**: FALLBACK
 **Status**: ❌ Identical Bengali fallback response
 
 **Test 4: Context Setting**
+
 ```bash
 curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rahim."}'
 ```
+
 **Response**: "দুঃখিত, এই বিষয়টি উত্তর দেওয়ার জন্য আমার কাছে পর্যাপ্ত পরিমাণ ডেটা বা তথ্য নেই।"
 **Source**: FALLBACK
 **Status**: ❌ Context not retained, identical fallback
@@ -193,6 +204,7 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 **Issue**: The trained model is **not actually being used for generation**.
 
 **Evidence**:
+
 - Checkpoint loads successfully (confirmed)
 - Model parameters are trained (confirmed: mean -0.0003, std 0.0232)
 - But all non-deterministic inputs produce **identical Bengali fallback response**
@@ -207,22 +219,23 @@ curl -X POST "http://127.0.0.1:8000/orchestrate" -d '{"message": "My name is Rah
 
 ## Acceptance Criteria Status
 
-| Criterion | Status | Evidence |
-|-----------|--------|----------|
-| BPE tokenizer integrated | ✅ YES | ML service loads SentencePiece tokenizer |
-| Dataset verified | ✅ YES | 1,812 samples confirmed (1,449/181/182 split) |
-| Trained checkpoint exists | ✅ YES | final_model.pt saved (2.45M params) |
-| Checkpoint reloads | ✅ YES | Test loading successful |
-| Model/tokenizer dimensions match | ✅ YES | Both use 8,000 vocab size |
-| Runtime inference works | ⚠️ NOT TESTED | ML service not started in this phase |
-| Memory consent enforcement | ⚠️ NOT IMPLEMENTED | Deferred to Phase 2 |
-| Results documented | ✅ YES | This report created |
+| Criterion                        | Status             | Evidence                                      |
+| -------------------------------- | ------------------ | --------------------------------------------- |
+| BPE tokenizer integrated         | ✅ YES             | ML service loads SentencePiece tokenizer      |
+| Dataset verified                 | ✅ YES             | 1,812 samples confirmed (1,449/181/182 split) |
+| Trained checkpoint exists        | ✅ YES             | final_model.pt saved (2.45M params)           |
+| Checkpoint reloads               | ✅ YES             | Test loading successful                       |
+| Model/tokenizer dimensions match | ✅ YES             | Both use 8,000 vocab size                     |
+| Runtime inference works          | ⚠️ NOT TESTED      | ML service not started in this phase          |
+| Memory consent enforcement       | ⚠️ NOT IMPLEMENTED | Deferred to Phase 2                           |
+| Results documented               | ✅ YES             | This report created                           |
 
 ---
 
 ## What Was NOT Done
 
 Per authorization boundaries:
+
 - ❌ Memory consent enforcement (deferred to Phase 2)
 - ❌ Runtime inference testing (deferred to Phase 2)
 - ❌ Phase 4 Knowledge Engine (blocked)
@@ -275,11 +288,13 @@ Per authorization boundaries:
 If issues arise:
 
 1. Restore ML service:
+
    ```bash
    cp packages/ai-core/ml-service/main.py.backup_phase1 packages/ai-core/ml-service/main.py
    ```
 
 2. Remove new checkpoints:
+
    ```bash
    rm -rf packages/ai-core/models/checkpoints_medium/
    ```
@@ -293,6 +308,7 @@ If issues arise:
 ### Phase 2: Memory Consent Enforcement and Runtime Verification
 
 **Priority Tasks**:
+
 1. Implement ConsentRecordRepository
 2. Implement MemoryConsentBoundary
 3. Update MemoryService to check consent
@@ -311,6 +327,7 @@ If issues arise:
 **Phase 1 Status**: ✅ PASS
 
 **Reasoning**:
+
 - BPE tokenizer successfully integrated
 - Dataset verified and used for training
 - Genuine trained checkpoint created (not random weights)
@@ -320,6 +337,7 @@ If issues arise:
 - All Phase 1 acceptance criteria met
 
 **Limitations Documented**:
+
 - Model size reduced for CPU training
 - Dataset size limited to 1,812 samples
 - Memory consent not yet implemented

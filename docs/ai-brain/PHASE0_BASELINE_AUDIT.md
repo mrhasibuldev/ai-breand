@@ -12,6 +12,7 @@
 This Phase 0 forensic audit establishes the true baseline of the NexusAI repository before any AI Brain architecture work. The audit reveals a **well-architected prototype** with comprehensive infrastructure in place but critical limitations in model quality, data scale, and production readiness.
 
 **Key Findings**:
+
 - **Production Model**: MediumTransformer (6-layer, 4.7M parameters, 74-token vocabulary)
 - **Critical Issue**: Model trained on only 19 samples with critically small vocabulary
 - **Architecture**: Well-structured with clear separation of concerns
@@ -20,6 +21,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 - **Status**: Functional prototype requiring significant data and model improvements
 
 **Critical Limitations Identified**:
+
 1. Model trained on 19 samples only (critically insufficient)
 2. 74-token vocabulary (critically small for bilingual use)
 3. Word-level tokenizer (inadequate for Bengali morphology)
@@ -40,6 +42,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Designation**: `packages/ai-core/models/production/current.json`
 
 **Configuration**:
+
 ```json
 {
   "model_name": "MediumTransformer",
@@ -61,6 +64,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Implementation**: `packages/ai-core/neural/small_transformer.py`
 
 **Configuration**:
+
 - Parameters: ~260K
 - d_model: 128
 - n_layers: 4
@@ -73,16 +77,19 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ### 1.3 Checkpoints
 
 **Production Checkpoint**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
+
 - Size: 18.76 MB
 - Parameters: 4,776,522
 - Tokenizer vocab: Included (74 tokens)
 - Status: ✅ Active production checkpoint
 
 **Small Model Checkpoints**: `packages/ai-core/models/checkpoints/`
+
 - 5 epochs (checkpoint_epoch_1.pt through checkpoint_epoch_5.pt)
 - Status: ✅ Available, not in production
 
 **Checkpoint Structure**:
+
 ```python
 {
   "model_state_dict": {...},
@@ -109,12 +116,14 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Type**: Word-level whitespace tokenization
 
 **Special Tokens**:
+
 - `<PAD>`: 0
 - `<UNK>`: 1
 - `<BOS>`: 2
 - `<EOS>`: 3
 
 **Methods**:
+
 - `build_vocab(texts, min_freq)`: Build vocabulary
 - `encode(text, add_special_tokens)`: Encode to token IDs
 - `decode(token_ids, skip_special_tokens)`: Decode to text
@@ -127,7 +136,8 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 
 **Production Vocabulary Size**: 74 tokens
 
-**Critical Limitation**: 
+**Critical Limitation**:
+
 - 74 tokens is "critically small for bilingual use" (documented in current.json)
 - Word-level tokenization "inadequate for Bengali morphology"
 
@@ -142,6 +152,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Main Script**: `packages/ai-core/training/run_training.py`
 
 **Current State** (after recent architecture alignment):
+
 - Uses: MediumTransformer (canonical production architecture)
 - Data source: Real collected data from `original_dataset.jsonl`
 - Checkpoint directory: `models/checkpoints/real_data_run_medium`
@@ -152,6 +163,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
   - Max sequence length: 512
 
 **Features**:
+
 - Builds vocabulary from collected data
 - Saves tokenizer vocabulary in checkpoint
 - Saves training summary with full provenance
@@ -164,6 +176,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `packages/ai-core/training/checkpoint.py`
 
 **Methods**:
+
 - `save(model, optimizer, epoch, loss, metadata, config, tokenizer_vocab)`: Save checkpoint
 - `load(checkpoint_path, model, optimizer)`: Load checkpoint
 - `get_latest_checkpoint()`: Find latest checkpoint
@@ -177,6 +190,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `packages/ai-core/training/pipeline.py`
 
 **Features**:
+
 - AdamW optimizer with weight decay
 - Gradient clipping
 - Validation after each epoch
@@ -189,14 +203,17 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ### 3.4 Data Sources
 
 **Real Data**: `training/original_dataset.jsonl` (external to ai-core)
+
 - 1 Wikipedia document (Machine Learning article)
 - 144,461 bytes
 
 **Production Training Data**: `packages/ai-core/data/public_datasets/v1.0/train.json`
+
 - 19 samples
 - Used for current production model
 
 **Synthetic Data**: `packages/ai-core/data/synthetic/`
+
 - train.json, validation.json
 - For testing only
 
@@ -213,6 +230,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Service Type**: FastAPI Python service
 
 **Model Loading Logic**:
+
 1. Load production designation from `current.json`
 2. Fallback to `models/checkpoints_medium/final_model.pt`
 3. Load tokenizer from checkpoint if available
@@ -225,11 +243,13 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ### 4.2 Inference Endpoints
 
 **`/inference` endpoint**:
+
 - Basic inference with message, max_tokens, temperature
 - Response validation with fallback Bengali error messages
 - **Issue**: Returns "SmallTransformer-v1.0.0" (inconsistent with actual model)
 
 **`/orchestrate` endpoint**:
+
 - Language detection (Unicode ranges for Bengali/English)
 - Intent classification (multilingual patterns)
 - Deterministic handlers for greetings, farewells, identity questions
@@ -248,6 +268,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ### 5.1 Dataset Files
 
 **Public Datasets** (`packages/ai-core/data/public_datasets/`):
+
 - `v1.0/train.json`: 19 samples
 - `v1.0/validation.json`: 2 samples
 - `v1.0/test.json`: 3 samples
@@ -256,6 +277,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 - `bengali_english_mixed.json`
 
 **Pilot Datasets** (`packages/ai-core/data/pilots/b4-b2-p1/`):
+
 - `pilot_dataset.json`: 9 conversations, 18 messages
 - `pilot_dataset_expansion_drafts.json`
 - `pilot_dataset_pending_review.json`
@@ -263,6 +285,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 - `combined_for_review.json`
 
 **Synthetic Data** (`packages/ai-core/data/synthetic/`):
+
 - `train.json`, `validation.json`
 
 **Status**: ⚠️ **Critically small dataset (19 samples)**
@@ -272,6 +295,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Migration**: `packages/database-core/migrations/018_dataset_registry_tables.sql`
 
 **Tables**:
+
 - `nexus.dataset_registry`: Dataset metadata
 - `nexus.dataset_versions`: Immutable version tracking
 - `nexus.dataset_approval_history`: Approval transitions
@@ -291,6 +315,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `packages/database-core/migrations/`
 
 **Migrations** (001-019):
+
 - 001_bootstrap.sql: Schema, extensions, functions
 - 002_core_identity.sql: accounts, auth_sessions
 - 003_user_profiles.sql: user_profiles
@@ -315,22 +340,27 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ### 6.2 Key Tables
 
 **Core Identity**:
+
 - `accounts`: User accounts
 - `auth_sessions`: Session management
 
 **User Data**:
+
 - `user_profiles`: Profile data
 - `notification_preferences`: Notification settings
 
 **Conversation**:
+
 - `conversations`: Chat conversations
 - `messages`: Chat messages
 
 **Memory**:
+
 - `memory_records`: AI memory with consent
 - `consent_records`: User consent tracking
 
 **Knowledge**:
+
 - `knowledge_sources`: Source metadata
 - `documents`: Document storage
 - `document_chunks`: Chunks for retrieval
@@ -339,10 +369,12 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 - `knowledge_gaps`: Knowledge gap tracking
 
 **Storage**:
+
 - `file_metadata`: File storage metadata
 - `library_items`: User library
 
 **Dataset Registry**:
+
 - `dataset_registry`: Dataset metadata
 - `dataset_versions`: Version tracking
 - `dataset_approval_history`: Approval history
@@ -354,6 +386,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Client**: `packages/database-core/src/postgres-client.ts`
 
 **Configuration**: `packages/database-core/src/config.ts`
+
 - Reads DATABASE_URL from environment
 - Connection pool size: 20 (default)
 
@@ -370,6 +403,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `packages/storage-core/src/storage-provider.ts`
 
 **Interface**: `StorageProvider`
+
 - `upload(key, data, contentType, options)`
 - `download(key)`
 - `getMetadata(key)`
@@ -385,6 +419,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `packages/storage-core/src/s3-provider.ts`
 
 **Configuration**:
+
 ```typescript
 {
   endpoint?: string,  // Required for Neon Object Storage
@@ -397,6 +432,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ```
 
 **Environment Variables**:
+
 - `AWS_ENDPOINT_URL_S3`
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`
@@ -425,6 +461,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Class**: KnowledgeIngestionPipeline
 
 **Methods**:
+
 - `ingest_from_text(text, source, source_type, metadata)`
 - `ingest_from_file(file_path, source, source_type, metadata)`
 - `ingest_batch(documents)`
@@ -432,6 +469,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 - `list_cleaned_documents()`
 
 **Pipeline Steps**:
+
 1. Generate document ID and hash
 2. Create raw document
 3. Clean document (DataCleaner)
@@ -447,11 +485,13 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Purpose**: Manages collection jobs and coordinates source adapters
 
 **Features**:
+
 - Job creation, execution, completion, failure, cancellation
 - Source adapter registration
 - Database integration for job tracking
 
 **Adapters**:
+
 - HTTP adapter (registered for 'http' and 'api' types)
 
 **Status**: ✅ Collection engine implemented
@@ -461,6 +501,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `apps/api/src/processing/DataProcessingPipeline.ts`
 
 **Features**:
+
 - Validation (content length, URL validity, HTTP status)
 - Normalization (HTML stripping, whitespace, Unicode)
 - Deduplication (content hash, URL)
@@ -472,6 +513,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 ### 8.4 Knowledge Flow
 
 **Flow**:
+
 1. Collection Engine creates job
 2. Source adapter collects raw data
 3. Data Processing Pipeline normalizes and scores
@@ -489,6 +531,7 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `apps/api/src/routes/`
 
 **Routes**:
+
 - `auth.ts`: Authentication (register, login, logout, session)
 - `conversations.ts`: Conversation management
 - `memory.ts`: Memory operations
@@ -509,12 +552,14 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `apps/api/src/routes/auth.ts`
 
 **Features**:
+
 - POST `/api/v1/auth/register`: Email/password registration
 - POST `/api/v1/auth/login`: Email/password login
 - POST `/api/v1/auth/logout`: Session invalidation
 - GET `/api/v1/auth/session`: Session validation
 
 **Security**:
+
 - Password hashing with bcrypt
 - HTTP-only session cookies
 - Session token hashing with bcrypt
@@ -528,10 +573,12 @@ This Phase 0 forensic audit establishes the true baseline of the NexusAI reposit
 **Location**: `apps/api/src/middleware/auth.ts`
 
 **Middleware**:
+
 - `authMiddleware`: Required authentication
 - `optionalAuthMiddleware`: Optional authentication
 
 **Session Validation**:
+
 - Retrieves up to 100 active sessions
 - Compares token against each hash using bcrypt
 - Updates last_seen_at on success
@@ -552,6 +599,7 @@ No CSRF tokens or CSRF protection mechanisms found in code.
 **Location**: `apps/api/src/routes/auth.ts`
 
 **Cookie Attributes**:
+
 ```typescript
 reply.setCookie('nexus_session', sessionToken, {
   httpOnly: true,
@@ -573,6 +621,7 @@ reply.setCookie('nexus_session', sessionToken, {
 **Location**: `packages/database-core/migrations/005_memory_records.sql`
 
 **Schema**:
+
 ```sql
 CREATE TABLE nexus.memory_records (
   id uuid PRIMARY KEY,
@@ -600,6 +649,7 @@ CREATE TABLE nexus.memory_records (
 **Location**: `apps/api/src/routes/memory.ts`
 
 **Endpoints**:
+
 - GET `/api/v1/me/memories`: List user memories
 - GET `/api/v1/me/memories/:id`: Get specific memory
 - POST `/api/v1/me/memories`: Create memory
@@ -614,6 +664,7 @@ CREATE TABLE nexus.memory_records (
 **Status**: ⚠️ **NOT ACTIVELY USED IN AI GENERATION**
 
 Memory system exists but:
+
 - No evidence of memory being used in ML service orchestration
 - No memory retrieval in inference logic
 - Memory appears to be for future personalization features
@@ -637,10 +688,12 @@ No autonomous agent implementations found in codebase.
 **Location**: `packages/ai-core/tools/`
 
 **Files**:
+
 - `index.ts`: Tool registry implementation
 - `permission.ts`: Permission system implementation
 
 **Tool Registry**:
+
 ```typescript
 export class NexusToolRegistry implements ToolRegistry {
   private tools: Map<string, ToolDefinition> = new Map();
@@ -653,6 +706,7 @@ export class NexusToolRegistry implements ToolRegistry {
 ```
 
 **Permission System**:
+
 ```typescript
 export class NexusToolPermissionSystem implements ToolPermissionSystem {
   async checkPermission(toolId: string, accountId?: string): Promise<PermissionDecision>;
@@ -669,6 +723,7 @@ export class NexusToolPermissionSystem implements ToolPermissionSystem {
 **Risk Levels**: low, medium, high
 
 **Logic**:
+
 - Low risk: Auto-approved
 - Medium risk: Controlled execution with confirmation
 - High risk: Manual approval required
@@ -684,10 +739,12 @@ export class NexusToolPermissionSystem implements ToolPermissionSystem {
 **Location**: `packages/ai-core/evaluation/`
 
 **Files**:
+
 - `evaluator.py`: Model evaluator
 - `baseline_benchmark.py`: Baseline benchmark
 
 **ModelEvaluator**:
+
 - `test_basic_generation()`: Basic language generation
 - `test_unseen_prompts()`: Generalization to unseen prompts
 - `test_question_answering()`: QA capability
@@ -714,6 +771,7 @@ export class NexusToolPermissionSystem implements ToolPermissionSystem {
 **Status**: ⚠️ **NO AUTOMATED EVALUATION IN PRODUCTION**
 
 Evaluation suite exists but:
+
 - No CI/CD integration
 - No automated evaluation after training
 - No performance monitoring in production
@@ -729,6 +787,7 @@ Evaluation suite exists but:
 **Location**: `.env.example`
 
 **Variables**:
+
 ```bash
 NODE_ENV=development
 WEB_PORT=3000
@@ -782,6 +841,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=
 **Location**: `docs/`
 
 **Documentation Files** (90+ files):
+
 - Project overview, architecture, API reference
 - Database guide, authentication security
 - AI brain architecture, storage and media
@@ -794,6 +854,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=
 ### 14.2 Documented Architecture
 
 **From README.md**:
+
 - Technology stack documented
 - System architecture with diagrams
 - API inventory complete
@@ -808,6 +869,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=
 **No major contradictions found** between documentation and code.
 
 **Minor Issues**:
+
 - README states model trained on 19 samples (matches current.json)
 - Some documentation references Supabase (now migrated to Neon)
 - Some documentation references external AI provider (now using internal ML service)
@@ -826,6 +888,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=
 ### 15.2 Modified Files
 
 **Modified** (11 files):
+
 - .env.example
 - apps/api/package.json
 - apps/api/src/app.ts
@@ -843,6 +906,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=
 ### 15.3 Untracked Files
 
 **Untracked** (50+ files):
+
 - Multiple audit reports in root directory
 - Multiple stage reports
 - apps/api/collection-engine-tsconfig.json
@@ -974,6 +1038,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=
 Based on Phase 0 findings, Phase 1 should address:
 
 **Security**:
+
 1. Implement CSRF protection for cookie-authenticated mutation endpoints
 2. Configure Secure cookie behavior explicitly for production
 3. Configure appropriate SameSite behavior (current is 'lax', may need 'strict')
@@ -983,6 +1048,7 @@ Based on Phase 0 findings, Phase 1 should address:
 7. Clean up old test account if it still exists
 
 **Schema Consistency**:
+
 1. Resolve Neon/Supabase inconsistencies in:
    - `file_metadata.storage_provider`
    - Outdated Supabase comments
@@ -1029,6 +1095,7 @@ Based on Phase 0 audit, NexusAI currently has:
 **Phase 1 — Database & Security Foundation**
 
 **Objectives**:
+
 - Resolve CSRF protection
 - Configure cookie security
 - Determine avatar authorization
@@ -1047,6 +1114,7 @@ Based on Phase 0 audit, NexusAI currently has:
 ### 21.1 What Was Inspected
 
 All components listed in Phase 0 task were inspected:
+
 - Model architecture (SmallTransformer, MediumTransformer)
 - Tokenizer (SimpleTokenizer)
 - Training scripts (run_training.py, CheckpointManager, TrainingPipeline)

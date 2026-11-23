@@ -12,6 +12,7 @@
 **Critical Finding**: NexusAI has a functional internal AI Brain with actual model checkpoints, training infrastructure, and chat integration, but the Brain is severely limited by critically small training data (19 samples) and vocabulary (74 tokens). The system is architecturally sound but not data-ready for meaningful multilingual conversation or reasoning.
 
 **Key Findings**:
+
 - ✅ Production model: MediumTransformer (4.7M parameters, 6 layers) with real checkpoint
 - ✅ ML service operational with production checkpoint loading
 - ✅ Chat application correctly connected to internal ML service
@@ -29,12 +30,14 @@
 ## A. GIT SAFETY VERIFICATION
 
 ### A.1 Current State
+
 - **Branch**: main
 - **Status**: 1 commit ahead of origin (post-push verification)
 - **Modified Files**: 6 (Phase 1 security changes, NOT AI training changes)
 - **Untracked Files**: 10 (AI Core training scripts, data files, documentation)
 
 ### A.2 AI Brain Untracked Files
+
 - `packages/ai-core/data/pilots/b4-b2-p1/combined_for_review.json`
 - `packages/ai-core/ml-service/knowledge/` (directory)
 - `packages/ai-core/training/run_training.py`
@@ -55,19 +58,23 @@
 ### B.1 Configured Data Sources
 
 **Collection Engine Infrastructure**:
+
 - **Location**: `apps/api/src/collection-engine/`
 - **Adapters Registered**: 'http', 'api' (both use HttpSourceAdapter)
 - **Source Configuration**: Stored in `nexus.knowledge_sources` table
 - **Collection Method**: HTTP-based with SSRF protection
 
 **Configured Sources in Database**:
+
 - ⚠️ **NO ACTIVE SOURCES CONFIGURED** in `nexus.knowledge_sources` table (verified via previous reports)
 - Collection engine exists but no active knowledge sources registered
 
 ### B.2 Existing Datasets
 
 #### 1. Production Training Dataset
+
 **Location**: `packages/ai-core/data/public_datasets/v1.0/`
+
 - **train.json**: 19 samples
 - **validation.json**: 2 samples
 - **test.json**: 3 samples
@@ -78,6 +85,7 @@
 - **Status**: ✅ Used for production model training
 
 **Sample Content** (train.json):
+
 ```
 "ঢাকা কী?",
 "আমার নাম NexusAI।",
@@ -87,7 +95,9 @@
 ```
 
 #### 2. Pilot Dataset
+
 **Location**: `packages/ai-core/data/pilots/b4-b2-p1/pilot_dataset.json`
+
 - **Conversations**: 9
 - **Messages**: 18
 - **Languages**: Bengali (3), English (5), Mixed (1)
@@ -97,6 +107,7 @@
 - **Notes**: All conversations marked as "PILOT DATA - NOT FOR PRODUCTION TRAINING"
 
 **Sample Content**:
+
 - Bengali greeting, capability inquiry
 - English greeting, capability inquiry
 - Math reasoning (5 apples cost $10, 3 apples cost $6)
@@ -107,7 +118,9 @@
 - Uncertainty handling (Mars population)
 
 #### 3. Collected Wikipedia Data
+
 **Location**: `training/original_dataset.jsonl`
+
 - **Document Count**: 1
 - **Source**: Wikipedia (Machine Learning article)
 - **Size**: 144,461 bytes
@@ -117,6 +130,7 @@
 - **License**: Wikipedia (CC BY-SA 3.0)
 
 **Provenance**:
+
 ```json
 {
   "source": "collected_wikipedia",
@@ -129,12 +143,15 @@
 ```
 
 #### 4. Synthetic Data
+
 **Location**: `packages/ai-core/data/synthetic/`
+
 - **train.json**: Synthetic samples
 - **validation.json**: Synthetic samples
 - **Status**: ⚠️ FOR TESTING ONLY, NOT FOR PRODUCTION
 
 #### 5. Additional Dataset Files
+
 - `conversational_data.json`
 - `merged_train.json`
 - `train_final.json`
@@ -149,6 +166,7 @@
 ### B.3 Knowledge Sources
 
 **Knowledge Pipeline**:
+
 - **Location**: `packages/ai-core/knowledge/`
 - **Pipeline**: `pipeline/ingestion_pipeline.py`
 - **Cleaned Data**: 10 JSON files (clean_20261017_*.json)
@@ -157,6 +175,7 @@
 - **Status**: ⚠️ IMPLEMENTED BUT NOT CONNECTED TO TRAINING
 
 **Knowledge in Database**:
+
 - `nexus.knowledge_sources` table exists
 - `nexus.documents` table exists
 - `nexus.document_chunks` table exists
@@ -165,6 +184,7 @@
 ### B.4 Missing Data Sources
 
 **NOT FOUND**:
+
 - ❌ No large-scale Wikipedia dump
 - ❌ No Common Crawl data
 - ❌ No OpenWebText
@@ -184,6 +204,7 @@
 ### C.1 Pipeline Architecture
 
 **Intended Flow**:
+
 ```
 Source → Collection → Ingestion → Validation → Cleaning → Deduplication → Processing → Storage → Dataset Generation
 ```
@@ -191,7 +212,9 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### C.2 Implemented Components
 
 #### 1. Collection Engine
+
 **Location**: `apps/api/src/collection-engine/CollectionEngine.ts`
+
 - ✅ Manages collection jobs
 - ✅ Coordinates source adapters
 - ✅ Database integration for job tracking
@@ -200,14 +223,18 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 - ✅ Status: **IMPLEMENTED**
 
 #### 2. Knowledge Ingestion Pipeline
+
 **Location**: `packages/ai-core/knowledge/pipeline/ingestion_pipeline.py`
+
 - ✅ Document cleaning
 - ✅ Document chunking
 - ✅ Data processing
 - ✅ Status: **IMPLEMENTED**
 
 #### 3. Data Processing Pipeline
+
 **Location**: `apps/api/src/processing/DataProcessingPipeline.ts`
+
 - ✅ Validation (content length, URL validity, HTTP status)
 - ✅ Normalization (HTML stripping, whitespace, Unicode)
 - ✅ Deduplication (content hash, URL)
@@ -215,7 +242,9 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 - ✅ Status: **IMPLEMENTED**
 
 #### 4. Dataset Registry
+
 **Location**: `apps/api/src/routes/dataset-registry.ts`
+
 - ✅ Dataset registration API
 - ✅ Dataset aggregation service
 - ✅ Training data generation service
@@ -224,6 +253,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### C.3 Disconnected Components
 
 **Pipeline Gaps**:
+
 1. ❌ No active knowledge sources registered in database
 2. ❌ Collection engine operational but no configured sources
 3. ❌ Knowledge ingestion pipeline exists but not connected to training
@@ -240,6 +270,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### D.1 Production Dataset Analysis
 
 **Dataset**: `packages/ai-core/data/public_datasets/v1.0/train.json`
+
 - **Total Records**: 19
 - **Languages**: Bengali, English, Mixed
 - **Sample Types**: Simple Q&A, greetings, facts
@@ -247,6 +278,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 - **Training Eligibility**: ❌ **NOT READY** (too small)
 
 **Quality Assessment**:
+
 - ✅ No empty records
 - ✅ No malformed records
 - ✅ No duplicates
@@ -259,6 +291,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### D.2 Pilot Dataset Analysis
 
 **Dataset**: `packages/ai-core/data/pilots/b4-b2-p1/pilot_dataset.json`
+
 - **Total Conversations**: 9
 - **Total Messages**: 18
 - **Languages**: Bengali (3), English (5), Mixed (1)
@@ -266,6 +299,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 - **Status**: ❌ **NOT FOR PRODUCTION TRAINING**
 
 **Quality Assessment**:
+
 - ✅ Includes reasoning example (math)
 - ✅ Includes safety refusal example
 - ✅ Includes uncertainty handling
@@ -276,12 +310,14 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### D.3 Collected Wikipedia Data Analysis
 
 **Dataset**: `training/original_dataset.jsonl`
+
 - **Document Count**: 1
 - **Content**: Wikipedia Machine Learning article
 - **Size**: 144,461 bytes
 - **Status**: ❌ **NOT USED FOR TRAINING**
 
 **Quality Assessment**:
+
 - ✅ High-quality source (Wikipedia)
 - ✅ Educational content
 - ✅ Appropriate license (CC BY-SA 3.0)
@@ -292,18 +328,23 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### D.4 Data Category Separation
 
 **Pretraining Data**:
+
 - ❌ None at scale (only 1 Wikipedia document)
 
 **Instruction-Following Data**:
+
 - ❌ None (production dataset has simple Q&A but not instruction format)
 
 **Reasoning/Problem-Solving**:
+
 - ⚠️ 1 example in pilot dataset (math reasoning)
 
 **Evaluation Datasets**:
+
 - ❌ None
 
 **Retrieval Knowledge**:
+
 - ⚠️ 10 cleaned documents, but not connected to inference
 
 **Status**: ❌ **ALL CATEGORIES CRITICALLY INADEQUATE**
@@ -311,16 +352,19 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### D.5 Licensing and Provenance
 
 **Production Dataset**:
+
 - License: Internal (proprietary)
 - Provenance: Manual authoring
 - Status: ✅ Safe for internal use
 
 **Wikipedia Data**:
+
 - License: CC BY-SA 3.0
 - Provenance: Collected via API
 - Status: ✅ Safe for use with attribution
 
 **Pilot Dataset**:
+
 - License: proprietary-project-owned
 - Provenance: Manual authoring
 - Status: ✅ Safe for internal use
@@ -336,6 +380,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 **Model**: MediumTransformer
 **Location**: `packages/ai-core/neural/medium_transformer.py`
 **Configuration**:
+
 - d_model: 256
 - n_layers: 6
 - n_heads: 8
@@ -349,6 +394,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### E.2 Production Checkpoint
 
 **Location**: `packages/ai-core/models/checkpoints_medium/final_model.pt`
+
 - **Size**: 19.67 MB
 - **Epochs**: 5
 - **Training Loss**: 0.1933 (final)
@@ -357,6 +403,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 - **Dataset**: `data/public_datasets/v1.0_cleaned/train_cleaned.json`
 
 **Checkpoint Structure**:
+
 ```python
 {
   "model_state_dict": {...},
@@ -370,12 +417,14 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### E.3 Experimental Checkpoints
 
 **SmallTransformer Checkpoints** (`packages/ai-core/models/checkpoints/`):
+
 - checkpoint_epoch_1.pt through checkpoint_epoch_5.pt
 - Size: ~2.2 MB each
 - Parameters: ~260K
 - Status: ⚠️ NOT PRODUCTION-COMPATIBLE
 
 **MediumTransformer Checkpoints** (`packages/ai-core/models/checkpoints_medium/`):
+
 - checkpoint_epoch_1.pt through checkpoint_epoch_5.pt
 - Size: ~58 MB each
 - final_model.pt: 19.67 MB
@@ -390,6 +439,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 **Vocabulary Size**: 74 (production)
 
 **Critical Limitation**:
+
 - 74 tokens is "critically small for bilingual use"
 - Word-level tokenization "inadequate for Bengali morphology"
 - Cannot handle subword units or morphological variants
@@ -399,6 +449,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### E.5 Training Configuration
 
 **Production Training** (from current.json):
+
 - Epochs: 5
 - Batch size: Not specified
 - Learning rate: Not specified
@@ -412,6 +463,7 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### E.6 Training Scripts
 
 **Location**: `packages/ai-core/training/`
+
 - `run_training.py`: Main training script (untracked, from recent work)
 - `checkpoint.py`: Checkpoint management
 - `pipeline.py`: Training pipeline
@@ -423,12 +475,14 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 ### E.7 Training History
 
 **Production Model**:
+
 - Trained on 19 samples
 - 5 epochs
 - Final loss suggests model memorized training data
 - Status: ⚠️ **OVERFIT ON MINIMAL DATA**
 
 **Real Data Run** (from previous session):
+
 - Used SmallTransformer (not production)
 - 1 Wikipedia document
 - 2 epochs
@@ -445,13 +499,16 @@ Source → Collection → Ingestion → Validation → Cleaning → Deduplicatio
 **Frontend Chat → API → AI Orchestration → ML Service → Model Checkpoint → Tokenizer → Inference → Response → Frontend**
 
 ### F.2 API Route
+
 **Location**: `apps/api/src/routes/ai.ts`
+
 - **Endpoint**: POST `/api/v1/ai/chat`
 - **ML Service URL**: `http://127.0.0.1:8000`
 - **Timeout**: 10 seconds
 - **Authentication**: Optional (guest mode supported)
 
 **Implementation**:
+
 ```typescript
 const response = await fetch(`${aiServiceUrl}/orchestrate`, {
   method: 'POST',
@@ -460,7 +517,7 @@ const response = await fetch(`${aiServiceUrl}/orchestrate`, {
     message,
     conversation_id: conversationId,
     context: context || [],
-    user_id: accountId
+    user_id: accountId,
   }),
 });
 ```
@@ -468,7 +525,9 @@ const response = await fetch(`${aiServiceUrl}/orchestrate`, {
 **Status**: ✅ **VERIFIED** - API correctly calls ML service
 
 ### F.3 ML Service
+
 **Location**: `packages/ai-core/ml-service/main.py`
+
 - **Endpoint**: POST `/orchestrate`
 - **Model Loading**: Loads from `models/production/current.json`
 - **Checkpoint Path**: `models/checkpoints_medium/final_model.pt`
@@ -476,6 +535,7 @@ const response = await fetch(`${aiServiceUrl}/orchestrate`, {
 - **Fallback**: SmallTransformer if Medium fails
 
 **Model Loading Logic**:
+
 ```python
 # Load production designation
 production_config_path = "models/production/current.json"
@@ -498,7 +558,9 @@ model.load_state_dict(checkpoint["model_state_dict"])
 **Status**: ✅ **VERIFIED** - ML service loads production MediumTransformer
 
 ### F.4 Tokenizer Integration
+
 **Tokenizer Loading**:
+
 ```python
 # Load tokenizer from checkpoint
 if "tokenizer_vocab" in checkpoint:
@@ -510,7 +572,9 @@ if "tokenizer_vocab" in checkpoint:
 **Status**: ✅ **VERIFIED** - Tokenizer loaded from checkpoint
 
 ### F.5 Inference Flow
+
 **Orchestration**:
+
 1. Language detection (Unicode ranges for Bengali/English)
 2. Intent classification (multilingual patterns)
 3. Deterministic handlers for greetings, farewells, identity questions
@@ -524,25 +588,31 @@ if "tokenizer_vocab" in checkpoint:
 ### F.6 Memory and Retrieval Integration
 
 **Memory System**:
+
 - `nexus.memory_records` table exists
 - Memory API routes exist
 - **Status**: ⚠️ **NOT CONNECTED TO INFERENCE**
 
 **Retrieval**:
+
 - RAG system implemented but not loaded
 - Simple retrieval system implemented but not loaded
 - Knowledge documents exist but not used
 - **Status**: ⚠️ **NOT CONNECTED TO INFERENCE**
 
 ### F.7 External AI Provider Usage
+
 **Investigation**:
+
 - ✅ No external AI provider used in core inference
 - ✅ ML service uses internal PyTorch model
 - ⚠️ Response template contains fallback Bengali error messages for system failures
 - **Status**: ✅ **INTERNAL AI BRAIN USED** (no external AI provider as core intelligence)
 
 ### F.8 Conversation Context
+
 **Implementation**:
+
 - Conversation history passed to ML service
 - In-memory conversation context storage
 - **Status**: ✅ **VERIFIED** - Context passed but not used for context-aware generation
@@ -552,6 +622,7 @@ if "tokenizer_vocab" in checkpoint:
 **Status**: ✅ **VERIFIED** - Chat application IS connected to internal AI Brain
 
 **Flow**:
+
 1. ✅ Frontend calls API `/api/v1/i/chat`
 2. ✅ API calls ML service `/orchestrate`
 3. ✅ ML Service loads production MediumTransformer checkpoint
@@ -560,6 +631,7 @@ if "tokenizer_vocab" in checkpoint:
 6. ✅ Response returns to frontend
 
 **Limitations**:
+
 - ❌ Memory not connected to inference
 - ❌ Retrieval not connected to inference
 - ❌ Model severely limited by 74-token vocabulary
@@ -575,6 +647,7 @@ if "tokenizer_vocab" in checkpoint:
 ### G.1 Data Collection Expansion (HIGH PRIORITY)
 
 **Required**:
+
 1. **Scale to millions of tokens** for meaningful pretraining
 2. **Collect authoritative sources**:
    - Wikipedia (full dump or substantial subset)
@@ -596,6 +669,7 @@ if "tokenizer_vocab" in checkpoint:
    - Task-oriented examples
 
 **Recommended Sources**:
+
 - Wikipedia (CC BY-SA 3.0)
 - Common Crawl (filtered)
 - OpenWebText (filtered)
@@ -605,6 +679,7 @@ if "tokenizer_vocab" in checkpoint:
 ### G.2 Tokenizer and Vocabulary Improvements (HIGH PRIORITY)
 
 **Required**:
+
 1. **Replace word-level tokenizer with subword tokenizer**:
    - SentencePiece or BPE
    - Handle Bengali morphology
@@ -627,6 +702,7 @@ if "tokenizer_vocab" in checkpoint:
 ### G.4 Pretraining Strategy
 
 **Required**:
+
 1. **Curated pretraining dataset** (millions of tokens)
 2. **Masked language modeling** objective
 3. **Bilingual pretraining** (Bengali + English)
@@ -639,6 +715,7 @@ if "tokenizer_vocab" in checkpoint:
 ### G.5 Instruction Tuning
 
 **Required**:
+
 1. **Instruction-following dataset** (after pretraining)
 2. **Chat format** (user/assistant roles)
 3. **Multi-turn conversations**
@@ -649,6 +726,7 @@ if "tokenizer_vocab" in checkpoint:
 
 **Current**: Conversation history passed but not used
 **Required**:
+
 1. Implement context window management
 2. Implement conversation history summarization
 3. Implement context-aware generation
@@ -657,6 +735,7 @@ if "tokenizer_vocab" in checkpoint:
 
 **Current**: Memory system exists but not connected
 **Required**:
+
 1. Connect memory records to inference
 2. Implement memory retrieval during generation
 3. Implement memory-based personalization
@@ -665,6 +744,7 @@ if "tokenizer_vocab" in checkpoint:
 
 **Current**: Knowledge documents exist but not used
 **Required**:
+
 1. Connect knowledge retrieval to inference
 2. Implement RAG system
 3. Implement retrieval-augmented generation
@@ -673,6 +753,7 @@ if "tokenizer_vocab" in checkpoint:
 ### G.9 Evaluation and Benchmarking
 
 **Required**:
+
 1. Implement perplexity tracking
 2. Implement language evaluation (BLEU, ROUGE)
 3. Implement reasoning evaluation
@@ -682,12 +763,14 @@ if "tokenizer_vocab" in checkpoint:
 ### G.10 What Requires Model Training vs. Other Improvements
 
 **Requires Model Training**:
+
 - Natural language understanding
 - Conversational ability
 - Reasoning and problem-solving
 - Generation quality
 
 **Can Improve Without Training**:
+
 - Context handling (architectural)
 - Memory integration (architectural)
 - Knowledge retrieval (architectural)
@@ -699,26 +782,31 @@ if "tokenizer_vocab" in checkpoint:
 ## H. PART 7 — PHASE 1 REMAINING PREREQUISITES
 
 ### H.1 Migration 020
+
 **Status**: ⚠️ **NOT APPLIED** to production database
 **Blocks**: Production deployment
 **Does NOT Block**: Local AI development and testing
 
 ### H.2 Neon Object Storage Runtime Connectivity
+
 **Status**: ⚠️ **NOT TESTED** in production environment
 **Blocks**: Production deployment
 **Does NOT Block**: Local AI development and testing
 
 ### H.3 Real Two-User API Authorization
+
 **Status**: ⚠️ **NOT TESTED** via API
 **Blocks**: Production deployment verification
 **Does NOT Block**: Local AI development and testing
 
 ### H.4 Production Session Validation
+
 **Status**: ⚠️ **NOT TESTED** with real production sessions
 **Blocks**: Production deployment verification
 **Does NOT Block**: Local AI development and testing
 
 ### H.5 CSRF Runtime Testing
+
 **Status**: ⚠️ **NOT TESTED** with production requests
 **Blocks**: Production deployment verification
 **Does NOT Block**: Local AI development and testing
@@ -756,19 +844,20 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 
 ### I.4 Dataset Inventory
 
-| Dataset | Size | Language | License | Status |
-|---------|------|----------|--------|--------|
-| Production v1.0 | 19 samples | Bengali/English/Mixed | Internal | ❌ Insufficient |
-| Pilot b4-b2-p1 | 9 conversations | Bengali/English/Mixed | Proprietary | ❌ Pilot only |
-| Wikipedia (collected) | 1 document | English | CC BY-SA 3.0 | ❌ Not used |
-| Synthetic | Test samples | Various | Internal | ❌ Test only |
-| Knowledge documents | 10 documents | Various | Varies | ❌ Not used |
+| Dataset               | Size            | Language              | License      | Status          |
+| --------------------- | --------------- | --------------------- | ------------ | --------------- |
+| Production v1.0       | 19 samples      | Bengali/English/Mixed | Internal     | ❌ Insufficient |
+| Pilot b4-b2-p1        | 9 conversations | Bengali/English/Mixed | Proprietary  | ❌ Pilot only   |
+| Wikipedia (collected) | 1 document      | English               | CC BY-SA 3.0 | ❌ Not used     |
+| Synthetic             | Test samples    | Various               | Internal     | ❌ Test only    |
+| Knowledge documents   | 10 documents    | Various               | Varies       | ❌ Not used     |
 
 **Status**: ❌ **NO PRODUCTION-READY DATASETS**
 
 ### I.5 Data Quality Assessment
 
 **Quality Issues**:
+
 - ❌ All datasets are critically small
 - ❌ No instruction-following format
 - ❌ No reasoning datasets
@@ -801,12 +890,14 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 ### I.8 Existing Training History
 
 **Production Model**:
+
 - Trained on 19 samples
 - 5 epochs
 - Dataset: `data/public_datasets/v1.0_cleaned/train_cleaned.json`
 - Status: ⚠️ OVERFIT ON MINIMAL DATA
 
 **Real Data Run**:
+
 - Used SmallTransformer (not production)
 - 1 Wikipedia document
 - 2 epochs
@@ -817,12 +908,14 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 ### I.9 Brain-to-Chat Integration Findings
 
 **Integration Status**: ✅ **VERIFIED**
+
 - Frontend → API → ML Service → Model → Response flow works
 - Production MediumTransformer loaded correctly
 - Tokenizer loaded from checkpoint
 - Internal AI Brain used (no external AI provider)
 
 **Integration Gaps**:
+
 - Memory not connected to inference
 - Retrieval not connected to inference
 - Context history passed but not used
@@ -855,18 +948,21 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 ### I.12 Risks and Limitations
 
 **High Risk**:
+
 - 74-token vocabulary makes bilingual conversation impossible
 - 19 training samples means model has no generalization
 - No retrieval means no factual accuracy
 - No memory means no personalization
 
 **Medium Risk**:
+
 - Word-level tokenizer inadequate for Bengali
 - No instruction-following format
 - No reasoning capabilities
 - Poor generation quality due to data limitations
 
 **Low Risk**:
+
 - Model architecture is sound for current scale
 - Infrastructure is operational
 - Integration is functional
@@ -876,6 +972,7 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 ### I.13 Recommended Next Development Phases
 
 **Phase A (IMMEDIATE - DATA FOUNDATION)**:
+
 1. Scale dataset to millions of tokens
 2. Replace tokenizer with subword tokenizer
 3. Expand vocabulary to 30K-50K tokens
@@ -883,18 +980,21 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 5. Implement data quality pipeline
 
 **Phase B (TRAINING)**:
+
 1. Pretrain on curated dataset
 2. Implement instruction-tuning
 3. Evaluate on benchmarks
 4. Save production checkpoints
 
 **Phase C (INTEGRATION)**:
+
 1. Connect memory to inference
 2. Connect retrieval to inference
 3. Implement context-aware generation
 4. Implement safety boundaries
 
 **Phase D (EVALUATION)**:
+
 1. Implement perplexity tracking
 2. Implement language evaluation
 3. Implement reasoning evaluation
@@ -913,6 +1013,7 @@ NexusAI has a **functional internal AI Brain** with real model checkpoints, trai
 **Status**: **AI BRAIN ARCHITECTURALLY COMPLETE, DATA-INADEQUATE**
 
 **Summary**:
+
 - ✅ Internal AI Brain exists with real model checkpoints
 - ✅ Chat application is connected to internal AI Brain
 - ✅ Training infrastructure is operational

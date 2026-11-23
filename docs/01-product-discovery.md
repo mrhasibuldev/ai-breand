@@ -83,13 +83,13 @@ NexusAI হলো এমন একটি personal AI health and wellness compani
 
 ## 5. Product hypotheses
 
-| Hypothesis | MVP signal | Validation approach |
-| --- | --- | --- |
-| Small, explicit goals improve activation | User activates at least one goal after onboarding | Usability test + beta funnel |
-| Gentle reminders improve routine consistency | Week-1 check-in/completion rate improves without high opt-out | Controlled reminder experiment after baseline |
-| Progress views create perceived value | Users return to progress view and report usefulness | Interviews + event metrics |
-| Consent-based minimal memory increases trust | Users inspect/approve memory and report clarity | Memory-control usability test |
-| Wellness-only boundaries reduce unsafe interpretation | Low diagnosis/overconfidence rate in safety evaluation | Red-team prompts + sampled review |
+| Hypothesis                                            | MVP signal                                                    | Validation approach                           |
+| ----------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| Small, explicit goals improve activation              | User activates at least one goal after onboarding             | Usability test + beta funnel                  |
+| Gentle reminders improve routine consistency          | Week-1 check-in/completion rate improves without high opt-out | Controlled reminder experiment after baseline |
+| Progress views create perceived value                 | Users return to progress view and report usefulness           | Interviews + event metrics                    |
+| Consent-based minimal memory increases trust          | Users inspect/approve memory and report clarity               | Memory-control usability test                 |
+| Wellness-only boundaries reduce unsafe interpretation | Low diagnosis/overconfidence rate in safety evaluation        | Red-team prompts + sampled review             |
 
 Targets are **TBD / Pending Decision** until baseline traffic and beta cohort are known.
 
@@ -237,23 +237,23 @@ Professional recommendation (not a confirmed requirement): begin with a controll
 
 ## 13. Discovery decisions ledger
 
-| Decision | Current state | Evidence/source | Next gate |
-| --- | --- | --- | --- |
-| Product direction | **Confirmed canonical:** Health & Wellness Companion | Current project brief + `00-project-overview.md` | PRD/architecture consistency |
-| Platform | **Confirmed:** Web-first | Current project brief | UI/UX + deployment planning |
-| MVP memory | **Confirmed:** Minimal Memory, consent-based | Current project brief | Memory architecture/privacy |
-| AI implementation | **Recommendation:** provider/model abstraction; proprietary model future | Current project brief | Tech stack/provider review |
-| Clinical scope | **Confirmed boundary:** non-diagnostic wellness only | Current project brief + PRD | Safety review |
-| Launch geography | **TBD / Pending Decision** | Not provided | Legal/privacy gate |
-| Minimum age | **TBD / Pending Decision** | Not provided | Legal/privacy gate |
-| Privacy jurisdiction | **TBD / Pending Decision** | Not provided | Legal/privacy gate |
-| Provider retention/training | **TBD / Pending Decision** | Not provided | AI/provider review |
-| Auth/MFA | **TBD / Pending Decision** | Not provided | Authentication design |
-| Admin/support roles | **TBD / Pending Decision** | Not provided | Security design |
-| Safety owner | **TBD / Pending Decision** | Not provided | Safety governance |
-| RTO/RPO | **TBD / Pending Decision** | Not provided | Deployment/recovery design |
-| Beta scale | **TBD / Pending Decision** | Not provided | Capacity/cost planning |
-| Cost budget | **TBD / Pending Decision** | Not provided | Tech stack/operations |
+| Decision                    | Current state                                                            | Evidence/source                                  | Next gate                    |
+| --------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------ | ---------------------------- |
+| Product direction           | **Confirmed canonical:** Health & Wellness Companion                     | Current project brief + `00-project-overview.md` | PRD/architecture consistency |
+| Platform                    | **Confirmed:** Web-first                                                 | Current project brief                            | UI/UX + deployment planning  |
+| MVP memory                  | **Confirmed:** Minimal Memory, consent-based                             | Current project brief                            | Memory architecture/privacy  |
+| AI implementation           | **Recommendation:** provider/model abstraction; proprietary model future | Current project brief                            | Tech stack/provider review   |
+| Clinical scope              | **Confirmed boundary:** non-diagnostic wellness only                     | Current project brief + PRD                      | Safety review                |
+| Launch geography            | **TBD / Pending Decision**                                               | Not provided                                     | Legal/privacy gate           |
+| Minimum age                 | **TBD / Pending Decision**                                               | Not provided                                     | Legal/privacy gate           |
+| Privacy jurisdiction        | **TBD / Pending Decision**                                               | Not provided                                     | Legal/privacy gate           |
+| Provider retention/training | **TBD / Pending Decision**                                               | Not provided                                     | AI/provider review           |
+| Auth/MFA                    | **TBD / Pending Decision**                                               | Not provided                                     | Authentication design        |
+| Admin/support roles         | **TBD / Pending Decision**                                               | Not provided                                     | Security design              |
+| Safety owner                | **TBD / Pending Decision**                                               | Not provided                                     | Safety governance            |
+| RTO/RPO                     | **TBD / Pending Decision**                                               | Not provided                                     | Deployment/recovery design   |
+| Beta scale                  | **TBD / Pending Decision**                                               | Not provided                                     | Capacity/cost planning       |
+| Cost budget                 | **TBD / Pending Decision**                                               | Not provided                                     | Tech stack/operations        |
 
 ## 14. Source-of-truth and phase gate
 

@@ -26,6 +26,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Latest Commit**: `44d3126 docs: add post-push backup verification report`
 
 **Uncommitted Changes**:
+
 - `apps/api/src/app.ts` (modified)
 - `apps/api/src/middleware/auth.ts` (modified)
 - `apps/api/src/routes/auth.ts` (modified)
@@ -66,6 +67,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Lines**: 1-564
 
 **Responsibilities**:
+
 - Message input and display
 - Typing indicator
 - Guest mode (in-memory conversations)
@@ -74,6 +76,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 - Error handling with Bengali error messages
 
 **Key Functions**:
+
 - `handleSubmit()` (line 122): Main message submission handler
 - `handleGuestMessage()` (line 180): Guest mode message handling
 - `handleSendMessage()` (line 330): Authenticated mode message handling
@@ -81,6 +84,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Backend Endpoint Called**: `http://localhost:4000/api/v1/ai/chat` (line 227, 368)
 
 **Request Format**:
+
 ```json
 {
   "message": "user message",
@@ -90,6 +94,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 ```
 
 **Response Format**:
+
 ```json
 {
   "response": "AI response",
@@ -108,6 +113,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Lines**: 1-109
 
 **Responsibilities**:
+
 - Receive chat requests from frontend
 - Forward to Python ML service
 - Handle errors with appropriate HTTP status codes
@@ -120,6 +126,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Timeout**: 10 seconds (line 44)
 
 **Request Format to Python**:
+
 ```json
 {
   "message": "user message",
@@ -130,6 +137,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 ```
 
 **Response Format from Python**:
+
 ```json
 {
   "response": "AI response",
@@ -150,6 +158,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Lines**: 1-900+
 
 **Responsibilities**:
+
 - Load production model and tokenizer
 - Run inference
 - Orchestrate message processing with language detection and intent classification
@@ -175,6 +184,7 @@ The existing Chat Section **IS CONNECTED** to the AI Brain, but with a **hybrid 
 **Validation Loss**: 0.1579 (final)
 
 **Known Limitations** (from current.json):
+
 - 74-token vocabulary is critically small for bilingual use
 - Word-level tokenization inadequate for Bengali morphology
 - Trained on only 19 samples
@@ -244,6 +254,7 @@ Display to User
 **✅ VERIFIED**: Chat Interface calls Backend API
 
 **Evidence**:
+
 - File: `apps/web/app/components/ChatInterface.tsx`
 - Line 227 (guest mode): `fetch('http://localhost:4000/api/v1/ai/chat', ...)`
 - Line 368 (authenticated mode): `fetch('http://localhost:4000/api/v1/ai/chat', ...)`
@@ -257,6 +268,7 @@ Display to User
 **✅ VERIFIED**: Backend API calls Python ML Service
 
 **Evidence**:
+
 - File: `apps/api/src/routes/ai.ts`
 - Line 46: `fetch(${aiServiceUrl}/orchestrate, ...)`
 - AI Service URL: `process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000'`
@@ -271,6 +283,7 @@ Display to User
 **✅ VERIFIED**: Python ML Service loads and uses production model
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Line 241-367: `load_model_if_needed()` function
 - Line 252: Loads production designation from `models/production/current.json`
@@ -292,6 +305,7 @@ Display to User
 **✅ VERIFIED**: Model loads from checkpoint
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 241-367: Model loading logic
 - Checkpoint file: `models/checkpoints_medium/final_model.pt`
@@ -304,6 +318,7 @@ Display to User
 **✅ VERIFIED**: Checkpoint and architecture are compatible
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Line 276-281: Checks for `tokenizer_vocab` in checkpoint
 - Line 286: Uses checkpoint vocab size or falls back to 2000
@@ -315,6 +330,7 @@ Display to User
 **✅ VERIFIED**: Model is used for generation
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Line 764-772: `generator.generate()` called for unknown intents
 - Line 723-732: `generator.generate()` called with RAG augmentation
@@ -339,6 +355,7 @@ Display to User
 **✅ VERIFIED**: Tokenizer loaded from checkpoint
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Line 287: `tokenizer = SimpleTokenizer(vocab_size=vocab_size)`
 - Line 290-294: Loads tokenizer vocab from checkpoint
@@ -349,6 +366,7 @@ Display to User
 **✅ VERIFIED**: Tokenizer compatible with checkpoint
 
 **Evidence**:
+
 - Line 286: Uses checkpoint vocab size
 - Line 290-294: Loads exact tokenizer from checkpoint
 - Line 304: Passes `tokenizer.get_vocab_size()` to model
@@ -364,6 +382,7 @@ Display to User
 **✅ DETECTED**: Extensive deterministic handlers for common intents
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 617-688: Deterministic responses for:
   - GREETING (English, Bengali, Mixed)
@@ -375,6 +394,7 @@ Display to User
   - CASUAL_CHECKIN (Bengali)
 
 **Examples**:
+
 - Line 622-627: Bengali greetings (random.choice from 4 options)
 - Line 656: English greeting (fixed)
 - Line 639: Bengali identity response
@@ -387,6 +407,7 @@ Display to User
 **✅ DETECTED**: Fallback when neural output is poor quality
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 779-794: Neural output validation
 - Line 780: Fallback if response is empty
@@ -404,6 +425,7 @@ Display to User
 **✅ DETECTED**: Simple retrieval system and RAG system
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 96-110: Simple retrieval system loading
 - Lines 69-83: Knowledge ingestion pipeline
@@ -419,6 +441,7 @@ Display to User
 **❌ NOT DETECTED**: No external AI providers (OpenAI, Gemini, Groq, etc.)
 
 **Evidence**:
+
 - No imports of external AI provider SDKs
 - No API keys for external services
 - No external API calls in ML service
@@ -456,6 +479,7 @@ Display to User
 **✅ IMPLEMENTED**: Guest mode with in-memory conversations
 
 **Evidence**:
+
 - File: `apps/web/app/components/ChatInterface.tsx`
 - Lines 35-37: Guest conversation state
 - Line 148-152: Guest mode handling in handleSubmit
@@ -473,6 +497,7 @@ Display to User
 **✅ IMPLEMENTED**: Authenticated mode with persistent conversations
 
 **Evidence**:
+
 - File: `apps/web/app/components/ChatInterface.tsx`
 - Line 40: `const { isAuthenticated } = useAuth()`
 - Line 41-48: `useConversationManager()` hook
@@ -491,6 +516,7 @@ Display to User
 **✅ VERIFIED**: User-specific context isolation
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 537-548: Conversation context storage per conversation ID
 - Line 538: `if conversation_id not in conversation_contexts`
@@ -499,6 +525,7 @@ Display to User
 - Line 56: `user_id: accountId` passed to Python service (but not used in isolation)
 
 **Backend Authentication**:
+
 - File: `apps/api/src/routes/ai.ts`
 - Line 30: `const accountId = request.accountId`
 - Line 29: `optionalAuthMiddleware` allows guest but still enforces auth for registered users
@@ -520,15 +547,18 @@ Display to User
 **✅ VERIFIED**: Conversation history sent to ML service
 
 **Evidence**:
+
 - File: `apps/web/app/components/ChatInterface.tsx`
 - Lines 350-355: Conversation history extracted from active conversation
 - Line 376: `context: conversationHistory` sent to backend
 
 **Evidence**:
+
 - File: `apps/api/src/routes/ai.ts`
 - Line 55: `context: context || []` sent to Python service
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Line 506: `conversation_history = body_data.get('conversation_history', [])`
 - Line 537-548: Stored in `conversation_contexts` dict
@@ -544,12 +574,14 @@ Display to User
 **Problem**: Production model generates poor quality responses due to severe limitations
 
 **Root Causes**:
+
 - Vocabulary size: 74 tokens (critically small for bilingual use)
 - Training samples: 19 (extremely small)
 - Tokenization: Word-level whitespace splitting (inadequate for Bengali morphology)
 - Architecture: 4.7M parameters (limited capacity)
 
 **Evidence**:
+
 - File: `packages/ai-core/models/production/current.json`
 - Lines 50-54: Known limitations documented
 
@@ -560,11 +592,13 @@ Display to User
 **Problem**: Many queries are handled by deterministic responses instead of neural model
 
 **Root Causes**:
+
 - Intent classification matches too many patterns
 - Neural model quality is poor, so deterministic handlers are preferred
 - Rule-based intent classification is too broad
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 617-688: Extensive deterministic handlers
 - Lines 550-609: Broad intent classification patterns
@@ -576,11 +610,13 @@ Display to User
 **Problem**: Neural output frequently rejected due to quality issues
 
 **Root Causes**:
+
 - Lines 779-794: Strict validation rules
 - Model quality too poor to pass validation
 - Validation rejects: empty, equals message, too short, contains message
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 779-794: Neural output validation
 
@@ -591,11 +627,13 @@ Display to User
 **Problem**: System relies on retrieval systems for knowledge-based queries
 
 **Root Causes**:
+
 - Neural model cannot generate accurate responses
 - Simple retrieval and RAG systems used as crutches
 - Retrieval systems may not be loaded or may have limited data
 
 **Evidence**:
+
 - File: `packages/ai-core/ml-service/main.py`
 - Lines 702-716: Simple retrieval attempt
 - Lines 721-734: RAG augmentation attempt
@@ -607,18 +645,18 @@ Display to User
 
 ## M. CONNECTION MATRIX
 
-| Component | Exists | Connected | Runtime Verified | Problem |
-|-----------|--------|-----------|------------------|---------|
-| Chat Interface | ✅ YES | ✅ YES | ✅ YES (code-level) | None |
-| Chat Service | ✅ YES | ✅ YES | ✅ YES (code-level) | None |
-| Backend Chat API | ✅ YES | ✅ YES | ✅ YES (code-level) | None |
-| Brain Gateway | ✅ YES | ✅ YES | ✅ YES (code-level) | None |
-| Python ML Service | ✅ YES | ✅ YES | ✅ YES (code-level) | None |
-| Tokenizer | ✅ YES | ✅ YES | ✅ YES (code-level) | 74-token vocab too small |
-| Production Model | ✅ YES | ✅ YES | ✅ YES (code-level) | Poor quality (19 samples) |
-| Model Checkpoint | ✅ YES | ✅ YES | ✅ YES (code-level) | Compatible but limited |
-| Conversation History | ✅ YES | ✅ YES | ❌ NO (read-only) | None |
-| User Memory | ✅ YES | ✅ YES | ❌ NO (read-only) | In-memory only (no persistence to ML service) |
+| Component            | Exists | Connected | Runtime Verified    | Problem                                       |
+| -------------------- | ------ | --------- | ------------------- | --------------------------------------------- |
+| Chat Interface       | ✅ YES | ✅ YES    | ✅ YES (code-level) | None                                          |
+| Chat Service         | ✅ YES | ✅ YES    | ✅ YES (code-level) | None                                          |
+| Backend Chat API     | ✅ YES | ✅ YES    | ✅ YES (code-level) | None                                          |
+| Brain Gateway        | ✅ YES | ✅ YES    | ✅ YES (code-level) | None                                          |
+| Python ML Service    | ✅ YES | ✅ YES    | ✅ YES (code-level) | None                                          |
+| Tokenizer            | ✅ YES | ✅ YES    | ✅ YES (code-level) | 74-token vocab too small                      |
+| Production Model     | ✅ YES | ✅ YES    | ✅ YES (code-level) | Poor quality (19 samples)                     |
+| Model Checkpoint     | ✅ YES | ✅ YES    | ✅ YES (code-level) | Compatible but limited                        |
+| Conversation History | ✅ YES | ✅ YES    | ❌ NO (read-only)   | None                                          |
+| User Memory          | ✅ YES | ✅ YES    | ❌ NO (read-only)   | In-memory only (no persistence to ML service) |
 
 ---
 
@@ -708,6 +746,7 @@ Hybrid Routing:
 ### P.1 Model Improvement (Future Phase)
 
 **Files to Modify**:
+
 1. `packages/ai-core/models/production/current.json` - Update with new model
 2. `packages/ai-core/ml-service/main.py` - No changes needed (auto-loads from current.json)
 3. `packages/ai-core/tokenizer/tokenizer.py` - May need upgrade to SentencePiece
@@ -716,6 +755,7 @@ Hybrid Routing:
 ### P.2 Routing Logic Improvements (Future Phase)
 
 **Files to Modify**:
+
 1. `packages/ai-core/ml-service/main.py` - Lines 550-609 (intent classification)
 2. `packages/ai-core/ml-service/main.py` - Lines 617-688 (deterministic handlers)
 3. `packages/ai-core/ml-service/main.py` - Lines 779-794 (validation rules)
@@ -723,6 +763,7 @@ Hybrid Routing:
 ### P.3 No Changes Needed (Integration is Working)
 
 **Files**:
+
 1. `apps/web/app/components/ChatInterface.tsx` - No changes needed
 2. `apps/api/src/routes/ai.ts` - No changes needed
 3. `packages/ai-core/ml-service/main.py` - Integration is functional

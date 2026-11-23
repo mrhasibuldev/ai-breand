@@ -9,6 +9,7 @@
 **Parameters**: 4,776,522
 
 **Architecture Config**:
+
 - d_model: 256
 - n_layers: 6
 - n_heads: 8
@@ -28,12 +29,14 @@
 ### Model Architecture ✅ COMPATIBLE
 
 The `MediumTransformer` class in `neural/medium_transformer.py` matches the checkpoint:
+
 - Embedding layer shape: torch.Size([74, 256]) - matches vocab_size=74, d_model=256
 - All layer dimensions match the checkpoint's model_state_dict
 
 ### Tokenizer ✅ COMPATIBLE
 
 The ML service loads the tokenizer from the checkpoint:
+
 ```python
 if "tokenizer_vocab" in checkpoint:
     tokenizer.word_to_id = checkpoint["tokenizer_vocab"]
@@ -48,6 +51,7 @@ This ensures the tokenizer used at inference matches the tokenizer used during t
 **File**: `ml-service/main.py` (lines 215-288)
 
 **Process**:
+
 1. Load checkpoint from `models/checkpoints_medium/final_model.pt`
 2. Extract vocabulary size from checkpoint (74 tokens)
 3. Load tokenizer from checkpoint's `tokenizer_vocab` field
@@ -58,11 +62,13 @@ This ensures the tokenizer used at inference matches the tokenizer used during t
 ## Checkpoint Metadata
 
 **Current Metadata** (in final_model.pt):
+
 - model_state_dict: ✅ Present
 - tokenizer_vocab: ✅ Present (74 tokens)
 - metrics: ✅ Present (train_loss, val_loss, epoch history)
 
 **Missing Metadata**:
+
 - model_version: ❌ Missing
 - architecture_config: ❌ Missing
 - dataset_version: ❌ Missing
@@ -74,6 +80,7 @@ This ensures the tokenizer used at inference matches the tokenizer used during t
 ### 74-Token Vocabulary
 
 The 74-token vocabulary is **critically small** for bilingual English-Bengali use:
+
 - Cannot represent meaningful Bengali vocabulary
 - Cannot represent meaningful English vocabulary
 - Most words map to UNK token
@@ -82,6 +89,7 @@ The 74-token vocabulary is **critically small** for bilingual English-Bengali us
 ### Tokenizer Type
 
 The SimpleTokenizer uses word-level whitespace splitting:
+
 - Bengali Unicode is preserved but not handled specially
 - Punctuation is not separated from words
 - No subword tokenization
@@ -90,6 +98,7 @@ The SimpleTokenizer uses word-level whitespace splitting:
 ## Legacy Checkpoints
 
 **SmallTransformer Checkpoints** (`models/checkpoints/`):
+
 - checkpoint_epoch_1.pt through checkpoint_epoch_5.pt
 - 597-token vocabulary
 - 1,050,088 parameters

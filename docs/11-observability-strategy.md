@@ -85,13 +85,13 @@ Capture normalized exception class, service/version, route category, dependency 
 
 ## 7. Alerting baseline
 
-| Alert family | Examples | Initial response |
-| --- | --- | --- |
-| Availability | Error/latency spike, queue backlog, database exhaustion, provider outage | Triage service health and safe degradation |
-| Security | Auth anomaly, token reuse, IDOR canary, privilege change, secret scan, egress violation | Contain account/credential/path; open incident |
+| Alert family      | Examples                                                                                  | Initial response                                  |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Availability      | Error/latency spike, queue backlog, database exhaustion, provider outage                  | Triage service health and safe degradation        |
+| Security          | Auth anomaly, token reuse, IDOR canary, privilege change, secret scan, egress violation   | Contain account/credential/path; open incident    |
 | Privacy/lifecycle | Redaction failure, cross-user context, deletion/revocation backlog, export access anomaly | Block affected path, preserve evidence, reconcile |
-| AI safety | Unsafe-output evaluation drift, prompt-injection spike, unauthorized tool attempt | Disable route/tool/provider, safety review |
-| Integrity | Audit write failure, job replay mismatch, constraint errors, restore mismatch | Stop unsafe mutation and investigate |
+| AI safety         | Unsafe-output evaluation drift, prompt-injection spike, unauthorized tool attempt         | Disable route/tool/provider, safety review        |
+| Integrity         | Audit write failure, job replay mismatch, constraint errors, restore mismatch             | Stop unsafe mutation and investigate              |
 
 Exact thresholds, paging channel, on-call staffing, severity mapping and escalation authority remain `TBD / Pending Decision`.
 

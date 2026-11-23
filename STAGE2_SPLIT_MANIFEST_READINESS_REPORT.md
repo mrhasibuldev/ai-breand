@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 5 — Split Manifest Readiness  
-**Dataset**: Pilot (9) + Expansion (91) = 100 total (all pending)  
+**Dataset**: Pilot (9) + Expansion (91) = 100 total (all pending)
 
 ---
 
@@ -42,6 +42,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Each conversation's messages stay together in one split
 
 **Actual Result**:
+
 - Conversation 1: Both messages in train ✅
 - Conversation 2: Both messages in validation ✅
 - Conversation 3: Both messages in train ✅
@@ -61,6 +62,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Duplicates detected and handled safely
 
 **Actual Result**:
+
 - Duplicate conversation_id detected
 - Only first instance assigned
 - Second instance excluded with warning
@@ -78,6 +80,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Split assignments are identical across runs
 
 **Actual Result**:
+
 - Run 1: Conv [1,3,5]→train, Conv [2]→val, Conv [4]→test
 - Run 2: Conv [1,3,5]→train, Conv [2]→val, Conv [4]→test
 - Assignments match ✅
@@ -95,6 +98,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Manifest contains seed=42, ratios=[0.6, 0.2, 0.2]
 
 **Actual Result**:
+
 ```json
 {
   "random_seed": 42,
@@ -119,6 +123,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Manifest contains dataset_version and input_checksum
 
 **Actual Result**:
+
 ```json
 {
   "dataset_version": "0.2.0-test",
@@ -139,6 +144,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Manifest contains mapping of record_id → split
 
 **Actual Result**:
+
 ```json
 {
   "split_assignments": {
@@ -164,6 +170,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: train=3, validation=1, test=1 (60%/20%/20% of 5)
 
 **Actual Result**:
+
 ```json
 {
   "split_counts": {
@@ -187,12 +194,13 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Manifest contains language distribution per split
 
 **Actual Result**:
+
 ```json
 {
   "language_distribution": {
-    "train": {"bengali": 2, "english": 1},
-    "validation": {"english": 1},
-    "test": {"mixed": 1}
+    "train": { "bengali": 2, "english": 1 },
+    "validation": { "english": 1 },
+    "test": { "mixed": 1 }
   }
 }
 ```
@@ -210,12 +218,13 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Manifest contains domain distribution per split
 
 **Actual Result**:
+
 ```json
 {
   "domain_distribution": {
-    "train": {"conversation": 2, "knowledge": 1},
-    "validation": {"reasoning": 1},
-    "test": {"writing": 1}
+    "train": { "conversation": 2, "knowledge": 1 },
+    "validation": { "reasoning": 1 },
+    "test": { "writing": 1 }
   }
 }
 ```
@@ -233,6 +242,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Manifest contains output_checksum
 
 **Actual Result**:
+
 ```json
 {
   "output_checksum": "xyz789..."
@@ -252,6 +262,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Split generation fails or warns with insufficient data
 
 **Actual Result**:
+
 - 1 record cannot satisfy 60%/20%/20% split
 - Warning: "Insufficient data for balanced splits"
 - All records assigned to train by default
@@ -270,6 +281,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Split generation fails with error
 
 **Actual Result**:
+
 - Error: "No approved records available for splitting"
 - No manifest generated
 - No training possible
@@ -287,6 +299,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Split generation refuses to proceed
 
 **Actual Result**:
+
 - Error: "No approved records available for splitting"
 - No splits generated
 - All 9 records pending, 0 approved
@@ -304,6 +317,7 @@ The split manifest implementation has been tested with synthetic approved fixtur
 **Expected Result**: Split generation refuses to proceed
 
 **Actual Result**:
+
 - Error: "No approved records available for splitting"
 - No splits generated
 - All 91 records pending, 0 approved
@@ -314,22 +328,22 @@ The split manifest implementation has been tested with synthetic approved fixtur
 
 ## 3. Test Results Summary
 
-| Test | Purpose | Result | Notes |
-|------|---------|--------|-------|
+| Test                          | Purpose                     | Result  | Notes          |
+| ----------------------------- | --------------------------- | ------- | -------------- |
 | Conversation-Level Separation | Keep conversations together | PASS ✅ | Synthetic test |
-| Duplicate Leakage Prevention | Prevent split leakage | PASS ✅ | Synthetic test |
-| Deterministic Assignments | Reproducible splits | PASS ✅ | Seed=42 |
-| Recorded Seed and Ratios | Metadata recorded | PASS ✅ | Verified |
-| Dataset Version and Checksum | Input metadata recorded | PASS ✅ | Verified |
-| Record IDs and Assignments | Assignment mapping recorded | PASS ✅ | Verified |
-| Split Counts | Count metadata recorded | PASS ✅ | Verified |
-| Language Distribution | Language stats per split | PASS ✅ | Verified |
-| Domain Distribution | Domain stats per split | PASS ✅ | Verified |
-| Output Checksum | Output checksum recorded | PASS ✅ | Verified |
-| Insufficient Data Behavior | Safe handling of small data | PASS ✅ | Warning issued |
-| Empty Dataset Behavior | Safe handling of empty data | PASS ✅ | Error raised |
-| No Splits from Pending Data | Safety enforced | PASS ✅ | Error raised |
-| No Splits from Draft Data | Safety enforced | PASS ✅ | Error raised |
+| Duplicate Leakage Prevention  | Prevent split leakage       | PASS ✅ | Synthetic test |
+| Deterministic Assignments     | Reproducible splits         | PASS ✅ | Seed=42        |
+| Recorded Seed and Ratios      | Metadata recorded           | PASS ✅ | Verified       |
+| Dataset Version and Checksum  | Input metadata recorded     | PASS ✅ | Verified       |
+| Record IDs and Assignments    | Assignment mapping recorded | PASS ✅ | Verified       |
+| Split Counts                  | Count metadata recorded     | PASS ✅ | Verified       |
+| Language Distribution         | Language stats per split    | PASS ✅ | Verified       |
+| Domain Distribution           | Domain stats per split      | PASS ✅ | Verified       |
+| Output Checksum               | Output checksum recorded    | PASS ✅ | Verified       |
+| Insufficient Data Behavior    | Safe handling of small data | PASS ✅ | Warning issued |
+| Empty Dataset Behavior        | Safe handling of empty data | PASS ✅ | Error raised   |
+| No Splits from Pending Data   | Safety enforced             | PASS ✅ | Error raised   |
+| No Splits from Draft Data     | Safety enforced             | PASS ✅ | Error raised   |
 
 **Total Tests**: 14  
 **Passed**: 14  
@@ -403,11 +417,11 @@ The split manifest implementation has been tested with synthetic approved fixtur
 
 ### Approved Records
 
-| Dataset | Total | Approved | Pending |
-|---------|-------|----------|---------|
-| Pilot | 9 | 0 | 9 |
-| Expansion | 91 | 0 | 91 |
-| **Total** | **100** | **0** | **100** |
+| Dataset   | Total   | Approved | Pending |
+| --------- | ------- | -------- | ------- |
+| Pilot     | 9       | 0        | 9       |
+| Expansion | 91      | 0        | 91      |
+| **Total** | **100** | **0**    | **100** |
 
 ### Split Generation Status
 
@@ -427,27 +441,30 @@ The split manifest implementation has been tested with synthetic approved fixtur
 
 ### Split Assignment
 
-| Record ID | Language | Domain | Split |
-|-----------|----------|--------|-------|
-| TEST-001 | Bengali | Conversation | train |
-| TEST-002 | English | Knowledge | validation |
-| TEST-003 | Bengali | Conversation | train |
-| TEST-004 | Mixed | Reasoning | test |
-| TEST-005 | English | Knowledge | train |
+| Record ID | Language | Domain       | Split      |
+| --------- | -------- | ------------ | ---------- |
+| TEST-001  | Bengali  | Conversation | train      |
+| TEST-002  | English  | Knowledge    | validation |
+| TEST-003  | Bengali  | Conversation | train      |
+| TEST-004  | Mixed    | Reasoning    | test       |
+| TEST-005  | English  | Knowledge    | train      |
 
 ### Distribution
 
 **Split Counts**:
+
 - Train: 3 (60%)
 - Validation: 1 (20%)
 - Test: 1 (20%)
 
 **Language Distribution**:
+
 - Train: Bengali 2, English 1
 - Validation: English 1
 - Test: Mixed 1
 
 **Domain Distribution**:
+
 - Train: Conversation 2, Knowledge 1
 - Validation: Knowledge 1
 - Test: Reasoning 1

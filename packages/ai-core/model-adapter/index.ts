@@ -5,13 +5,7 @@
  * All model adapters must implement this interface
  */
 
-import {
-  ModelAdapter,
-  ModelLoadConfig,
-  AIRequest,
-  AIResponse,
-  ModelMetadata,
-} from '../core/types';
+import { ModelAdapter, ModelLoadConfig, AIRequest, AIResponse, ModelMetadata } from '../core/types';
 
 /**
  * Base Model Adapter (Abstract)

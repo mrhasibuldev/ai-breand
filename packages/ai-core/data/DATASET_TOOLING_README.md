@@ -279,6 +279,7 @@ python test_dataset.py
 ### Test Results
 
 All 16 tests passing:
+
 - Schema: valid record, dataset creation/serialization
 - Validator: valid record, empty messages, unverified license, PII detection, duplicates
 - Processor: add record, reject invalid, approve/reject, split generation, export approved, dry run, overwrite protection, block unverified, quality report
@@ -290,6 +291,7 @@ All 16 tests passing:
 ### Blocking Existing Datasets
 
 All existing datasets remain BLOCKED due to unverified licensing:
+
 - `train_v2.json` (502 conversations)
 - `conversational_data.json` (28 records)
 - `train_cleaned.json` (19 strings)
@@ -298,6 +300,7 @@ All existing datasets remain BLOCKED due to unverified licensing:
 ### Conversion Path
 
 Existing datasets can be converted to schema v2.0 format if:
+
 1. License is verified as permissive (CC-BY, Apache-2.0, MIT)
 2. License permits commercial use
 3. License permits redistribution or project-internal use

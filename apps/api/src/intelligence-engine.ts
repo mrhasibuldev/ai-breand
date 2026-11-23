@@ -55,7 +55,7 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
 
     // Build conversation context (Phase 2)
     let conversationContext: ConversationContext;
-    
+
     if (accountId === 'guest') {
       // For guest mode, use in-memory context from request
       const historyMessages = this.extractHistoryFromContext(request.context);
@@ -114,7 +114,7 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
         signal: controller.signal,
         body: requestBody,
       });
-      
+
       clearTimeout(timeoutId);
 
       if (!response.ok) {
@@ -122,16 +122,22 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
       }
 
       const data = await response.json();
-      const mlTrace = Array.isArray(data?.diagnostics) && data.diagnostics.length > 0
-        ? data.diagnostics[0]
-        : undefined;
+      const mlTrace =
+        Array.isArray(data?.diagnostics) && data.diagnostics.length > 0
+          ? data.diagnostics[0]
+          : undefined;
 
       // Neural-only contract: an empty response or explicit error source
       // must surface as an error — never as a fake conversational answer.
       const src = data.response_source || '';
-      const neuralFailSources = ['MODEL_GENERATION_FAILED','MODEL_UNAVAILABLE',
-        'MODEL_LOAD_FAILED','INVALID_MODEL_OUTPUT','GENERATION_TIMEOUT',
-        'SAFETY_BLOCKED'];
+      const neuralFailSources = [
+        'MODEL_GENERATION_FAILED',
+        'MODEL_UNAVAILABLE',
+        'MODEL_LOAD_FAILED',
+        'INVALID_MODEL_OUTPUT',
+        'GENERATION_TIMEOUT',
+        'SAFETY_BLOCKED',
+      ];
       if (!data.response || neuralFailSources.includes(src)) {
         const code = data.rejection_reason || src || 'MODEL_GENERATION_FAILED';
         throw new Error(`NEURAL_${code}`);
@@ -183,10 +189,12 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
     return crypto.randomUUID();
   }
 
-  private extractHistoryFromContext(context: readonly unknown[]): Array<{ role: 'user' | 'assistant'; content: string }> {
+  private extractHistoryFromContext(
+    context: readonly unknown[],
+  ): Array<{ role: 'user' | 'assistant'; content: string }> {
     // Extract history from context for guest mode
     const history: Array<{ role: 'user' | 'assistant'; content: string }> = [];
-    
+
     for (const item of context) {
       if (typeof item === 'object' && item !== null && 'history' in item) {
         const historyData = (item as any).history;
@@ -202,7 +210,7 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
         }
       }
     }
-    
+
     return history;
   }
 

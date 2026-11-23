@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-Phase 0 established a preservation baseline for the NexusAI repository before any implementation work. The repository has a well-structured monorepo architecture with TypeScript packages, comprehensive database schema, and extensive experimental AI research artifacts. 
+Phase 0 established a preservation baseline for the NexusAI repository before any implementation work. The repository has a well-structured monorepo architecture with TypeScript packages, comprehensive database schema, and extensive experimental AI research artifacts.
 
 **Key Finding**: The repository contains significant existing AI infrastructure (contracts, types, orchestrator, model registry, memory service, safety policies) but many components are not fully integrated into the runtime inference pipeline. The Chat UI currently calls the Python ML service directly via a proxy, bypassing the TypeScript IntelligenceEngine contracts.
 
@@ -22,16 +22,19 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 1.1 Monorepo Structure
 
 **Root Configuration**:
+
 - Package manager: pnpm 11.19.0
 - Node version: >=22 <25
 - Workspace: apps/* and packages/*
 
 **Applications** (3):
+
 - `apps/web` - Next.js 15.5.24 frontend
 - `apps/api` - Fastify 5.12.5 backend API
 - `apps/worker` - Background worker service
 
 **Packages** (14):
+
 - `ai-core` - AI Brain types, contracts, orchestrator, model registry
 - `app-core` - Domain models and application logic
 - `auth-core` - Authentication utilities
@@ -56,6 +59,7 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 2.1 Frontend (apps/web)
 
 **Components**:
+
 - ChatInterface.tsx - Main chat UI component
 - AuthContext.tsx - Authentication state management
 - useConversationManager.ts - Conversation persistence
@@ -63,11 +67,13 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 - AuthModal.tsx - Authentication modal
 
 **State Management**:
+
 - React Context API for authentication
 - Local state for conversations
 - localStorage for guest mode (in-memory only)
 
 **API Integration**:
+
 - POST /api/v1/ai/chat for AI requests
 - Optional authentication (guest mode supported)
 - 10-second timeout with AbortController
@@ -80,6 +86,7 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 **Entry Point**: src/server.ts → buildApp() in src/app.ts
 
 **Registered Routes** (with DATABASE_URL):
+
 - auth.ts - Authentication endpoints
 - profile.ts - Profile management
 - conversations.ts - Conversation CRUD
@@ -94,10 +101,12 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 - training.ts - Training job management
 
 **Fallback Routes** (without DATABASE_URL):
+
 - DevAuthService for auth (in-memory sessions)
 - Profile and conversation endpoints (in-memory store)
 
 **Security**:
+
 - HTTP-only nexus_session cookie
 - CSRF protection via origin/referer headers
 - Rate limiting for auth endpoints
@@ -113,11 +122,13 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 **Connection**: DATABASE_URL environment variable (configured)
 
 **Package**: packages/database-core
+
 - Custom PostgreSQL client
 - Migration runner
 - Connection pooling (20 connections)
 
 **Migrations**: 20 SQL files (001_bootstrap.sql through 020_fix_storage_provider_default.sql)
+
 - Bootstrap functions and triggers
 - Core identity tables (accounts, auth_sessions)
 - User profiles and wellness profiles
@@ -139,12 +150,14 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 **Entry Point**: main.py
 
 **Current Model**:
+
 - Model: MediumTransformer (6-layer, 4.78M parameters)
 - Tokenizer: SimpleTokenizer (word-level, 74 vocab)
 - Checkpoint: models/checkpoints_medium/final_model.pt (18.76 MB)
 - Designation: models/production/current.json
 
 **Processing Pipeline**:
+
 1. Language detection (Bengali/English/Mixed/Unknown)
 2. Intent classification (keyword-based)
 3. Route to deterministic handler or neural model
@@ -152,6 +165,7 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 5. Fallback to Bengali error message
 
 **Response Sources**:
+
 - DETERMINISTIC_HANDLER (hardcoded responses)
 - NEURAL_MODEL (Transformer generation)
 - SIMPLE_RETRIEVAL (direct knowledge retrieval)
@@ -167,6 +181,7 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 3.1 AI Brain Integration Gaps
 
 **Contracts Exist but Not Connected**:
+
 - IntelligenceEngine (defined in ai-core/src/index.ts)
 - ContextBuilder (contract defined)
 - IntentClassifier (contract defined)
@@ -177,6 +192,7 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 - ActionDispatcher (contract defined)
 
 **Runtime Pipeline**:
+
 - Chat UI → Backend API → Python ML Service (bypasses TypeScript contracts)
 - TypeScript IntelligenceEngine is not used in runtime
 - Memory retrieval not integrated with AI inference
@@ -188,12 +204,14 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 3.2 Memory Integration Gaps
 
 **Existing Implementation**:
+
 - ConsentRequiredMemoryService (memory-core/src/index.ts)
 - MemoryRepository interface
 - MemoryConsentBoundary interface
 - Database schema (nexus.memory_records, nexus.consent_records)
 
 **Missing Integration**:
+
 - Memory retrieval not called during AI inference
 - No memory-to-context injection
 - Consent not enforced during runtime
@@ -202,11 +220,13 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 3.3 Knowledge and RAG Gaps
 
 **Existing Implementation**:
+
 - Simple retrieval system (packages/ai-core/knowledge/store/simple_retrieval.py)
 - RAG system (packages/ai-core/knowledge/)
 - Database tables for knowledge sources
 
 **Missing Integration**:
+
 - Knowledge retrieval not consistently used
 - No systematic context injection
 - Retrieval exists but not integrated with inference pipeline
@@ -214,11 +234,13 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 3.4 Safety Output Validation Gaps
 
 **Existing Implementation**:
+
 - Wellness input validation (safety-core/src/index.ts)
 - evaluateWellnessFreeText() function
 - Prohibited patterns for diagnosis, prescription, medication
 
 **Missing Integration**:
+
 - Output validation not applied to AI responses
 - No wellness boundary enforcement in AI service
 - Safety policies exist but are not applied to model outputs
@@ -230,6 +252,7 @@ Phase 0 established a preservation baseline for the NexusAI repository before an
 ### 4.1 Current Request Flow
 
 **Actual Flow**:
+
 ```
 User → ChatInterface.tsx
 → POST /api/v1/ai/chat (Fastify)
@@ -240,6 +263,7 @@ User → ChatInterface.tsx
 ```
 
 **Intended Flow** (from contracts):
+
 ```
 User → ChatInterface.tsx
 → POST /api/v1/ai/chat (Fastify)
@@ -258,6 +282,7 @@ User → ChatInterface.tsx
 ### 4.2 Disconnected Components
 
 **TypeScript Contracts Not Used in Runtime**:
+
 - IntelligenceEngine
 - ContextBuilder
 - IntentClassifier
@@ -268,6 +293,7 @@ User → ChatInterface.tsx
 - ActionDispatcher
 
 **Components Present but Not Integrated**:
+
 - Memory system (memory-core)
 - Knowledge retrieval (ai-core/knowledge)
 - Safety output validation (safety-core)
@@ -285,6 +311,7 @@ User → ChatInterface.tsx
 **Status**: Ahead of origin/main by 1 commit
 
 **Modified Files** (MUST PRESERVE):
+
 - apps/api/src/app.ts
 - apps/api/src/middleware/auth.ts
 - apps/api/src/routes/auth.ts
@@ -293,6 +320,7 @@ User → ChatInterface.tsx
 - packages/database-core/migrations/COMPLETE_SCHEMA.sql
 
 **Untracked Files** (MUST PRESERVE):
+
 - docs/NEXUSAI_FULL_FORENSIC_INTELLIGENCE_AUDIT.md (new from Phase 0 audit)
 - docs/ai-brain/ (43 documentation files from previous phases)
 - packages/ai-core/data/.venv/ (Python virtual environment)
@@ -308,6 +336,7 @@ User → ChatInterface.tsx
 ### 5.2 Preservation Rules
 
 **Do NOT**:
+
 - Delete or reset modified files
 - Delete experimental artifacts
 - Delete untracked documentation
@@ -317,6 +346,7 @@ User → ChatInterface.tsx
 - Commit or push to GitHub
 
 **DO**:
+
 - Preserve all modified files
 - Preserve all untracked experimental artifacts
 - Create new implementation files without overwriting existing work
@@ -329,26 +359,31 @@ User → ChatInterface.tsx
 ### 6.1 AI Brain Architecture
 
 **packages/ai-core/src/index.ts**:
+
 - Defines IntelligenceEngine, ContextBuilder, IntentClassifier, Planner, ModelGateway, OutputValidator, MemoryCandidateBuilder, ActionDispatcher
 - Exports runIntelligencePipeline function
 - Exports NEW AI Brain Architecture components (modelRegistry, cpuRuntime, modelRouter, aiOrchestrator, contextManager, memory, toolRegistry, etc.)
 
 **packages/ai-core/core/types.ts**:
+
 - Comprehensive type definitions for AI Brain
 - ModelMetadata, AIRequest, AIResponse, Intent, Plan, etc.
 - ModelAdapter, InferenceRuntime, ModelRouter, AIOrchestrator, ContextManager, MemoryInterface, ToolRegistry, etc.
 
 **packages/ai-core/orchestrator/**:
+
 - brain-orchestrator.ts - Brain orchestrator for chat interface
 - intent-classifier.ts - Intent classification
 - response-validator.ts - Response validation
 - index.ts - Main orchestrator implementation
 
 **packages/ai-core/model-registry/index.ts**:
+
 - ModelRegistry class implementing ModelVersioning
 - Register, getLatestVersion, getVersion, listVersions, rollback
 
 **packages/ai-core/ml-service/main.py**:
+
 - Python FastAPI ML service
 - Model loading and inference
 - Language detection and intent classification
@@ -357,6 +392,7 @@ User → ChatInterface.tsx
 ### 6.2 Memory System
 
 **packages/memory-core/src/index.ts**:
+
 - ConsentRequiredMemoryService implementation
 - MemoryRepository interface
 - MemoryConsentBoundary interface
@@ -366,6 +402,7 @@ User → ChatInterface.tsx
 ### 6.3 Safety System
 
 **packages/safety-core/src/index.ts**:
+
 - evaluateWellnessFreeText() function
 - Prohibited patterns for diagnosis, prescription, medication
 - enforceSafetyDecision() function
@@ -374,12 +411,14 @@ User → ChatInterface.tsx
 ### 6.4 Database Layer
 
 **packages/database-core/**:
+
 - Custom PostgreSQL client
 - Migration runner
 - Connection pooling configuration
 - 20 SQL migration files
 
 **packages/repositories/**:
+
 - ConversationRepository
 - MessageRepository
 - ProfileRepository
@@ -388,6 +427,7 @@ User → ChatInterface.tsx
 ### 6.5 Backend API
 
 **apps/api/src/app.ts**:
+
 - Fastify app builder
 - Route registration (conditional on DATABASE_URL)
 - Auth middleware and session management
@@ -395,11 +435,13 @@ User → ChatInterface.tsx
 - Rate limiting and idempotency
 
 **apps/api/src/routes/ai.ts**:
+
 - POST /api/v1/ai/chat - AI chat proxy
 - GET /api/v1/ai/health - Health check
 - Proxies to Python ML service
 
 **apps/api/src/routes/conversations.ts**:
+
 - Conversation CRUD operations
 - Message persistence
 - Authentication required
@@ -407,12 +449,14 @@ User → ChatInterface.tsx
 ### 6.6 Frontend
 
 **apps/web/app/components/ChatInterface.tsx**:
+
 - Main chat UI component
 - Message submission and display
 - Guest mode and authenticated mode
 - Error handling and timeout management
 
 **apps/web/app/components/useConversationManager.ts**:
+
 - Conversation state management
 - Backend API integration
 - Message persistence
@@ -424,6 +468,7 @@ User → ChatInterface.tsx
 ### 7.1 Available Scripts
 
 From root package.json:
+
 - `pnpm dev` - Start all services in parallel
 - `pnpm build` - Build all packages
 - `pnpm typecheck` - TypeScript type checking
@@ -439,6 +484,7 @@ From root package.json:
 ### 7.2 Test Coverage Status
 
 **Not yet verified**:
+
 - Unit test coverage
 - Integration test coverage
 - E2E test coverage
@@ -478,10 +524,12 @@ From root package.json:
 Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 
 ### Phase 0 (Current) ✅
+
 - Safe baseline and repository verification
 - **Status**: COMPLETE
 
 ### Phase 1: Core Intelligence Engine Integration
+
 - Implement runtime IntelligenceEngine using existing contracts
 - Connect Chat UI → Backend API → IntelligenceEngine (not direct to Python)
 - Integrate ContextBuilder, IntentClassifier, Planner (implement missing runtime logic)
@@ -493,6 +541,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Medium (refactoring existing request flow)
 
 ### Phase 2: Context and Conversation Engine
+
 - Implement ContextBuilder to load conversation history
 - Build context from relevant messages
 - Respect token and context limits
@@ -501,6 +550,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Low (uses existing conversation repository)
 
 ### Phase 3: Persistent Memory Engine
+
 - Connect MemoryService to IntelligenceEngine
 - Implement memory retrieval during inference
 - Implement consent enforcement at runtime
@@ -509,6 +559,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Medium (requires memory integration logic)
 
 ### Phase 4: Knowledge Engine and RAG
+
 - Connect knowledge retrieval to IntelligenceEngine
 - Implement RAG context injection
 - Add source attribution
@@ -516,6 +567,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Medium (requires knowledge integration logic)
 
 ### Phase 5: Wellness Safety and Output Validation
+
 - Integrate safety-core with IntelligenceEngine
 - Apply output validation to AI responses
 - Implement wellness boundary enforcement
@@ -523,6 +575,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Low (safety implementation exists, just needs integration)
 
 ### Phase 6: Model Gateway and Real Inference
+
 - Implement provider-neutral ModelGateway
 - Support model registration and selection
 - Integrate with Python ML service as one provider
@@ -531,6 +584,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Medium (requires model abstraction layer)
 
 ### Phase 7: Reasoning and Planning Engine
+
 - Implement Planner using existing contract
 - Implement structured reasoning for complex requests
 - Implement step-by-step plan generation
@@ -538,6 +592,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: High (requires new reasoning logic)
 
 ### Phase 8: Controlled Decision-Making and Tool Execution
+
 - Implement ActionDispatcher with allowlisted tools
 - Implement permission checks
 - Implement user confirmation for sensitive actions
@@ -545,6 +600,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: High (requires security-sensitive implementation)
 
 ### Phase 9: Real Chat UI to AI Brain Integration
+
 - Verify Chat UI uses IntelligenceEngine
 - Test end-to-end request flow
 - Fix loading states, error handling, duplicate submission prevention
@@ -552,6 +608,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Medium (integration testing required)
 
 ### Phase 10: Approved NexusAI UI Completion
+
 - Match founder's visual reference
 - Verify responsive behavior
 - Verify desktop, tablet, mobile
@@ -559,6 +616,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - Risk**: Low (UI work, no backend changes)
 
 ### Phase 11: Database, Authentication and User Data Integrity
+
 - Verify Neon reliability
 - Verify user isolation
 - Verify authentication flows
@@ -566,6 +624,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Low (verification only)
 
 ### Phase 12: Performance and Scalability
+
 - Optimize database queries
 - Add caching where appropriate
 - Improve AI inference latency
@@ -573,6 +632,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Medium (performance optimization)
 
 ### Phase 13: Testing and Quality Assurance
+
 - Run unit tests
 - Run integration tests
 - Run E2E tests
@@ -582,6 +642,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - **Risk**: Low (testing only)
 
 ### Phase 14: Final Engineering Review
+
 - Produce comprehensive implementation report
 - Document all changes
 - Classify capabilities honestly
@@ -593,6 +654,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 ## 10. Acceptance Criteria for Phase 0
 
 **Required Output**:
+
 - ✅ Verified architecture documented
 - ✅ Existing working functionality documented
 - ✅ Missing functionality documented
@@ -604,6 +666,7 @@ Based on the MASTER IMPLEMENTATION PROMPT and the baseline verification:
 - ✅ Proposed implementation sequence documented
 
 **Git Safety**:
+
 - ✅ No files modified during baseline inspection
 - ✅ No destructive Git commands executed
 - ✅ Modified files identified for preservation

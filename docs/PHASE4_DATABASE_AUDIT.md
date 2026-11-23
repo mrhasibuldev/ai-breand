@@ -3,6 +3,7 @@
 ## STEP 1 — EXISTING SUPABASE ARCHITECTURE AUDIT
 
 ### 1.1 Database Configuration
+
 - **Provider**: Supabase (PostgreSQL)
 - **Schema**: `nexus` (custom schema, not public)
 - **Configuration**: Environment variable `DATABASE_URL`
@@ -10,6 +11,7 @@
 - **Access Pattern**: Through `database-core` package with PostgreSQL client
 
 ### 1.2 Existing Migrations (12 migrations applied)
+
 1. `001_bootstrap.sql` - Schema, extensions, functions
 2. `002_core_identity.sql` - Accounts, auth_sessions
 3. `003_user_profiles.sql` - User profiles
@@ -24,6 +26,7 @@
 12. `COMPLETE_SCHEMA.sql` - Complete schema
 
 ### 1.3 Existing Tables (in `nexus` schema)
+
 - `accounts` - User accounts
 - `auth_sessions` - Authentication sessions
 - `user_profiles` - User profile data
@@ -38,25 +41,30 @@
 - `g_media` - Media storage
 
 ### 1.4 Existing Extensions
+
 - `pgcrypto` - Cryptographic functions (ENABLED)
 
 ### 1.5 pgvector Status
+
 - **NOT YET CHECKED** - Need to verify if pgvector extension is available in Supabase
 - **Action Required**: Check pgvector availability before creating embeddings table
 
 ### 1.6 Existing Security (RLS)
+
 - Row Level Security (RLS) policies exist
 - Separate user data from global data
 - Memory records linked to accounts
 - Consent tracking for data collection
 
 ### 1.7 Database Access Pattern
+
 - TypeScript/Node.js through `database-core` package
 - Migration runner in `database-core/migrations/`
 - PostgreSQL client for direct queries
 - No direct SQL in application code
 
 ### 1.8 Knowledge-Related Tables (NONE)
+
 - **NO knowledge tables exist yet**
 - Knowledge is currently stored as files only
 - Need to create: documents, chunks, embeddings, knowledge_sources
@@ -68,6 +76,7 @@
 ### 2.1 Tables to Create
 
 #### Table: `knowledge_sources`
+
 Tracks where knowledge comes from (websites, books, datasets, etc.)
 
 ```sql
@@ -91,6 +100,7 @@ CREATE INDEX knowledge_sources_status_idx ON nexus.knowledge_sources(status);
 ```
 
 #### Table: `documents`
+
 Stores full documents with deduplication by content hash
 
 ```sql
@@ -131,6 +141,7 @@ CREATE INDEX documents_created_at_idx ON nexus.documents(created_at DESC);
 ```
 
 #### Table: `document_chunks`
+
 Stores document chunks for retrieval
 
 ```sql
@@ -160,6 +171,7 @@ CREATE INDEX document_chunks_chunk_index_idx ON nexus.document_chunks(document_i
 ```
 
 #### Table: `document_metadata`
+
 Extended metadata for documents (kept separate for flexibility)
 
 ```sql
@@ -171,6 +183,7 @@ CREATE TABLE nexus.document_metadata (
 ```
 
 #### Table: `embeddings` (CONDITIONAL - depends on pgvector)
+
 Stores vector embeddings for semantic search
 
 ```sql
@@ -189,6 +202,7 @@ CREATE INDEX embeddings_vector_idx ON nexus.embeddings USING ivfflat (embedding 
 ```
 
 #### Table: `ingestion_runs`
+
 Tracks knowledge ingestion runs
 
 ```sql
@@ -215,6 +229,7 @@ CREATE INDEX ingestion_runs_started_at_idx ON nexus.ingestion_runs(started_at DE
 ```
 
 #### Table: `knowledge_gaps`
+
 Tracks queries that couldn't be answered
 
 ```sql
@@ -262,16 +277,19 @@ FOR EACH ROW EXECUTE FUNCTION nexus.set_updated_at();
 ## STEP 3 — DEDUPLICATION STRATEGY
 
 ### 3.1 Document Deduplication
+
 - Use `content_hash` (SHA-256) as unique constraint
 - If document with same hash exists: skip insertion
 - Report as "skipped duplicate"
 
 ### 3.2 Chunk Deduplication
+
 - Use `(document_id, content_hash)` as unique constraint
 - If chunk with same hash exists for same document: skip
 - Report as "skipped duplicate"
 
 ### 3.3 Ingestion Report
+
 ```typescript
 {
   documents_inserted: number,
@@ -288,9 +306,11 @@ FOR EACH ROW EXECUTE FUNCTION nexus.set_updated_at();
 ## STEP 4 — MIGRATION STRATEGY
 
 ### 4.1 Migration File
+
 Create `013_knowledge_tables.sql` in `database-core/migrations/`
 
 ### 4.2 Import Process
+
 1. Read cleaned documents from `knowledge/cleaned/*.json`
 2. Read chunks from `knowledge/cleaned/chunks.jsonl`
 3. Insert into Supabase via database-core client
@@ -302,12 +322,15 @@ Create `013_knowledge_tables.sql` in `database-core/migrations/`
 ## STEP 5 — VECTOR SUPPORT
 
 ### 5.1 pgvector Check
+
 - Need to verify if pgvector extension is available in Supabase
 - If available: create embeddings table with pgvector
 - If not available: create placeholder table without vectors, prepare for future migration
 
 ### 5.2 Embedding Interface
+
 Create modular interface:
+
 ```typescript
 interface EmbeddingService {
   generateEmbedding(text: string): Promise<number[]>;
@@ -321,6 +344,7 @@ interface EmbeddingService {
 ## STEP 6 — REPOSITORY LAYER
 
 Create TypeScript repository in `packages/database-core/src/`:
+
 - `knowledge-repository.ts` - Document and chunk operations
 - `embedding-repository.ts` - Embedding operations (if pgvector available)
 - `ingestion-repository.ts` - Ingestion run tracking
@@ -330,14 +354,17 @@ Create TypeScript repository in `packages/database-core/src/`:
 ## STEP 7 — RETRIEVAL PREPARATION
 
 ### 7.1 Keyword Search
+
 - Use PostgreSQL full-text search on `documents.content` and `document_chunks.content`
 - Create GIN indexes for FTS
 
 ### 7.2 Metadata Filtering
+
 - Filter by `trust_level`, `language`, `information_lifetime`
 - Add composite indexes
 
 ### 7.3 Ranking
+
 - Trust level priority: TIER_1 > TIER_2 > TIER_3 > TIER_4
 - Freshness score for TIME_SENSITIVE data
 
@@ -346,11 +373,13 @@ Create TypeScript repository in `packages/database-core/src/`:
 ## STEP 8 — SECURITY
 
 ### 8.1 RLS Policies
+
 - Knowledge tables should be publicly readable (global knowledge)
 - User-specific memory tables remain private
 - No mixing of public knowledge with private user data
 
 ### 8.2 Separation
+
 - `documents`, `document_chunks` - Public knowledge (READ for all)
 - `memory_records` - Private user data (authenticated users only)
 
@@ -359,6 +388,7 @@ Create TypeScript repository in `packages/database-core/src/`:
 ## NEXT STEPS
 
 Now I will:
+
 1. Create migration file `013_knowledge_tables.sql`
 2. Check pgvector availability
 3. Create repository layer

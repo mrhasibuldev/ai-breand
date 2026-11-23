@@ -1,9 +1,6 @@
 {
   "cleaning_timestamp": "2026-11-03T23:58:39.159441",
-  "datasets_processed": [
-    "bengali_chat_conv",
-    "bengali_sft_v1"
-  ],
+  "datasets_processed": ["bengali_chat_conv", "bengali_sft_v1"],
   "cleaning_results": {
     "bengali_chat_conv": {
       "raw_records": 1074,

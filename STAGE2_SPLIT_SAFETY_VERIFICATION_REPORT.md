@@ -1,7 +1,7 @@
 # STAGE2_SPLIT_SAFETY_VERIFICATION_REPORT
 
 **Date**: 2026-10-29  
-**Purpose**: Report on split generation safety and integrity  
+**Purpose**: Report on split generation safety and integrity
 
 ---
 
@@ -43,6 +43,7 @@ The split generation implementation correctly performs conversation-level splitt
 ### Test Dataset
 
 Created test dataset with 5 approved records:
+
 - TEST-SPLIT-000 through TEST-SPLIT-004
 - Each in separate conversation
 - All with review_status: APPROVED
@@ -120,6 +121,7 @@ Created test dataset with 5 approved records:
 ### Implementation
 
 Lines 78-83 validate ratios sum to 1.0:
+
 ```python
 if abs(train_ratio + val_ratio + test_ratio - 1.0) > 0.001:
     result.add_error("split_ratios", "Split ratios must sum to 1.0")
@@ -137,6 +139,7 @@ if abs(train_ratio + val_ratio + test_ratio - 1.0) > 0.001:
 The split generation does NOT create a separate manifest file. Split information is stored in the dataset's `split` field for each conversation.
 
 **Missing Information**:
+
 - Seed not persisted in export
 - Ratios not persisted in export
 - Split distribution not documented in manifest
@@ -175,11 +178,13 @@ The split generation does NOT create a separate manifest file. Split information
 ### Limitations
 
 With 5 conversations:
+
 - Train: 3 (60%)
 - Validation: 1 (20%)
 - Test: 1 (20%)
 
 **Issues**:
+
 - Validation set too small for meaningful validation
 - Test set too small for reliable evaluation
 - Insufficient for domain-stratified splitting

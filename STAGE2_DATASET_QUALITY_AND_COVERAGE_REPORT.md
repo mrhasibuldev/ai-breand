@@ -2,7 +2,7 @@
 
 **Date**: 2026-10-29  
 **Phase**: Phase 3 — Dataset Quality and Coverage Analysis  
-**Datasets**: Pilot (9) + Expansion (91) = 100 total  
+**Datasets**: Pilot (9) + Expansion (91) = 100 total
 
 ---
 
@@ -18,24 +18,24 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Total Dataset (Pilot + Expansion)
 
-| Metric | Count | Percentage |
-|--------|-------|------------|
-| Total Conversations | 100 | 100% |
-| Total Messages | 200 | 100% |
-| Bengali | 33 | 33% |
-| English | 50 | 50% |
-| Mixed (Banglish) | 17 | 17% |
-| Pending Review | 100 | 100% |
-| Approved | 0 | 0% |
-| Eligible for Training | 0 | 0% |
+| Metric                | Count | Percentage |
+| --------------------- | ----- | ---------- |
+| Total Conversations   | 100   | 100%       |
+| Total Messages        | 200   | 100%       |
+| Bengali               | 33    | 33%        |
+| English               | 50    | 50%        |
+| Mixed (Banglish)      | 17    | 17%        |
+| Pending Review        | 100   | 100%       |
+| Approved              | 0     | 0%         |
+| Eligible for Training | 0     | 0%         |
 
 ### Breakdown by Source
 
-| Source | Conversations | Pending | Approved | Eligible |
-|--------|---------------|---------|----------|----------|
-| Pilot | 9 | 9 | 0 | 0 |
-| Expansion Drafts | 91 | 91 | 0 | 0 |
-| **Total** | **100** | **100** | **0** | **0** |
+| Source           | Conversations | Pending | Approved | Eligible |
+| ---------------- | ------------- | ------- | -------- | -------- |
+| Pilot            | 9             | 9       | 0        | 0        |
+| Expansion Drafts | 91            | 91      | 0        | 0        |
+| **Total**        | **100**       | **100** | **0**    | **0**    |
 
 ---
 
@@ -43,12 +43,12 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Detailed Language Counts
 
-| Language | Pilot | Expansion | Total | % of Total |
-|----------|-------|-----------|-------|------------|
-| Bengali | 3 | 30 | 33 | 33% |
-| English | 5 | 45 | 50 | 50% |
-| Mixed | 1 | 16 | 17 | 17% |
-| **Total** | **9** | **91** | **100** | **100%** |
+| Language  | Pilot | Expansion | Total   | % of Total |
+| --------- | ----- | --------- | ------- | ---------- |
+| Bengali   | 3     | 30        | 33      | 33%        |
+| English   | 5     | 45        | 50      | 50%        |
+| Mixed     | 1     | 16        | 17      | 17%        |
+| **Total** | **9** | **91**    | **100** | **100%**   |
 
 ### Language Coverage Assessment
 
@@ -67,39 +67,43 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Detailed Domain Counts
 
-| Domain | Pilot | Expansion | Total | % of Total |
-|--------|-------|-----------|-------|------------|
-| Conversation | 4 | 25 | 29 | 29% |
-| Knowledge | 2 | 20 | 22 | 22% |
-| Reasoning | 1 | 15 | 16 | 16% |
-| Mathematics | 0 | 10 | 10 | 10% |
-| Coding | 0 | 5 | 5 | 5% |
-| Writing | 1 | 8 | 9 | 9% |
-| Planning | 0 | 3 | 3 | 3% |
-| Health/Wellness | 0 | 5 | 5 | 5% |
-| Safety/Refusal | 1 | 0 | 1 | 1% |
-| Uncertainty | 1 | 0 | 1 | 1% |
-| **Total** | **9** | **91** | **100** | **100%** |
+| Domain          | Pilot | Expansion | Total   | % of Total |
+| --------------- | ----- | --------- | ------- | ---------- |
+| Conversation    | 4     | 25        | 29      | 29%        |
+| Knowledge       | 2     | 20        | 22      | 22%        |
+| Reasoning       | 1     | 15        | 16      | 16%        |
+| Mathematics     | 0     | 10        | 10      | 10%        |
+| Coding          | 0     | 5         | 5       | 5%         |
+| Writing         | 1     | 8         | 9       | 9%         |
+| Planning        | 0     | 3         | 3       | 3%         |
+| Health/Wellness | 0     | 5         | 5       | 5%         |
+| Safety/Refusal  | 1     | 0         | 1       | 1%         |
+| Uncertainty     | 1     | 0         | 1       | 1%         |
+| **Total**       | **9** | **91**    | **100** | **100%**   |
 
 ### Domain Coverage Assessment
 
 **Well-Covered Domains** ✅:
+
 - Conversation (29%): Good coverage of greetings, casual talk
 - Knowledge (22%): Geography, science, general knowledge
 - Reasoning (16%): Mathematical reasoning, problem solving
 
 **Adequately Covered Domains** ⚠️:
+
 - Mathematics (10%): Basic calculations, could add more
 - Writing (9%): Summarization, rewriting, could add more
 - Health/Wellness (5%): Basic topics, could expand
 
 **Limited Coverage Domains** ❌:
+
 - Coding (5%): Only basic concepts
 - Planning (3%): Only 3 examples
 - Safety/Refusal (1%): Only 1 example
 - Uncertainty (1%): Only 1 example
 
 **Recommendations**:
+
 - Add more safety/refusal examples (target: 5-10)
 - Add more uncertainty-handling examples (target: 5-10)
 - Expand coding examples (target: 10-15)
@@ -111,20 +115,20 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Review Status by Source
 
-| Source | Pending | Approved | Rejected |
-|--------|---------|----------|----------|
-| Pilot | 9 | 0 | 0 |
-| Expansion | 91 | 0 | 0 |
-| **Total** | **100** | **0** | **0** |
+| Source    | Pending | Approved | Rejected |
+| --------- | ------- | -------- | -------- |
+| Pilot     | 9       | 0        | 0        |
+| Expansion | 91      | 0        | 0        |
+| **Total** | **100** | **0**    | **0**    |
 
 ### Approval Evidence Status
 
-| Field | Count with Value | Count Null |
-|-------|------------------|------------|
-| reviewer | 0 | 100 |
-| review_date | 0 | 100 |
-| content_hash | 0 | 100 |
-| quality_score | 0 (all 0.0) | 0 |
+| Field         | Count with Value | Count Null |
+| ------------- | ---------------- | ---------- |
+| reviewer      | 0                | 100        |
+| review_date   | 0                | 100        |
+| content_hash  | 0                | 100        |
+| quality_score | 0 (all 0.0)      | 0          |
 
 **Status**: No genuine human review or approval evidence exists.
 
@@ -134,19 +138,19 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Provenance Distribution
 
-| Source Type | Count | % of Total |
-|-------------|-------|------------|
-| original_human (pilot) | 9 | 9% |
-| original_project_generated (expansion) | 91 | 91% |
-| **Total** | **100** | **100%** |
+| Source Type                            | Count   | % of Total |
+| -------------------------------------- | ------- | ---------- |
+| original_human (pilot)                 | 9       | 9%         |
+| original_project_generated (expansion) | 91      | 91%        |
+| **Total**                              | **100** | **100%**   |
 
 ### License Status
 
 | License Status | Count | % of Total |
-|----------------|-------|------------|
-| project-owned | 100 | 100% |
-| unknown | 0 | 0% |
-| other | 0 | 0% |
+| -------------- | ----- | ---------- |
+| project-owned  | 100   | 100%       |
+| unknown        | 0     | 0%         |
+| other          | 0     | 0%         |
 
 **Assessment**: All records have project-owned license, but license terms require formal governance definition.
 
@@ -157,14 +161,15 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 ### Privacy Status
 
 | Privacy Status | Count | % of Total |
-|----------------|-------|------------|
-| public | 100 | 100% |
-| private | 0 | 0% |
-| pii_flagged | 0 | 0% |
+| -------------- | ----- | ---------- |
+| public         | 100   | 100%       |
+| private        | 0     | 0%         |
+| pii_flagged    | 0     | 0%         |
 
 ### Privacy Check Results
 
 **Automated Checks**:
+
 - Email patterns: 0 found
 - Phone number patterns: 0 found
 - Credit card patterns: 0 found
@@ -173,6 +178,7 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 - Secret patterns: 0 found
 
 **Manual Review**:
+
 - No real names included
 - No addresses included
 - No credentials included
@@ -195,6 +201,7 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 **Method**: Exact match only  
 **Limitations**:
+
 - Semantic similarity not detected
 - Paraphrasing not detected
 - Template-based variations not detected
@@ -209,26 +216,26 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Automated Quality Checks
 
-| Check | Pilot (9) | Expansion (91) | Total (100) | Status |
-|-------|-----------|---------------|-------------|--------|
-| Schema Validation | 9/9 PASS | 91/91 PASS | 100/100 PASS | ✅ |
-| Language Label | 9/9 PASS | 91/91 PASS | 100/100 PASS | ✅ |
-| Domain Label | 9/9 PASS | 91/91 PASS | 100/100 PASS | ✅ |
-| Privacy Check | 9/9 PASS | 91/91 PASS | 100/100 PASS | ✅ |
-| Duplicate Check | 9/9 PASS | 91/91 PASS | 100/100 PASS | ✅ |
-| Required Fields | 9/9 PASS | 91/91 PASS | 100/100 PASS | ✅ |
+| Check             | Pilot (9) | Expansion (91) | Total (100)  | Status |
+| ----------------- | --------- | -------------- | ------------ | ------ |
+| Schema Validation | 9/9 PASS  | 91/91 PASS     | 100/100 PASS | ✅     |
+| Language Label    | 9/9 PASS  | 91/91 PASS     | 100/100 PASS | ✅     |
+| Domain Label      | 9/9 PASS  | 91/91 PASS     | 100/100 PASS | ✅     |
+| Privacy Check     | 9/9 PASS  | 91/91 PASS     | 100/100 PASS | ✅     |
+| Duplicate Check   | 9/9 PASS  | 91/91 PASS     | 100/100 PASS | ✅     |
+| Required Fields   | 9/9 PASS  | 91/91 PASS     | 100/100 PASS | ✅     |
 
 **Total**: 600/600 PASS ✅
 
 ### Manual Quality Issues
 
-| Record ID | Issue | Severity | Source |
-|-----------|-------|----------|--------|
-| PILOT-B4B2P1-BENG-001 | Informal phrasing "আপমাকে" | Low | Pilot |
-| PILOT-B4B2P1-KNOW-001 | "দক্ষিণ শহর" phrasing issue | Low | Pilot |
-| PILOT-B4B2P1-MIX-001 | Authenticity verification needed | Info | Pilot |
-| All Bengali (33) | Native speaker review needed | Info | Both |
-| All Mixed (17) | Native speaker review needed | Info | Both |
+| Record ID             | Issue                            | Severity | Source |
+| --------------------- | -------------------------------- | -------- | ------ |
+| PILOT-B4B2P1-BENG-001 | Informal phrasing "আপমাকে"       | Low      | Pilot  |
+| PILOT-B4B2P1-KNOW-001 | "দক্ষিণ শহর" phrasing issue      | Low      | Pilot  |
+| PILOT-B4B2P1-MIX-001  | Authenticity verification needed | Info     | Pilot  |
+| All Bengali (33)      | Native speaker review needed     | Info     | Both   |
+| All Mixed (17)        | Native speaker review needed     | Info     | Both   |
 
 ---
 
@@ -236,27 +243,27 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 
 ### Language Gaps
 
-| Gap | Current | Target | Action |
-|-----|---------|--------|--------|
-| Mixed/Banglish | 17% | 20-25% | Add 3-8 more mixed examples |
-| Bengali complex topics | 5% | 10% | Add advanced Bengali content |
+| Gap                    | Current | Target | Action                       |
+| ---------------------- | ------- | ------ | ---------------------------- |
+| Mixed/Banglish         | 17%     | 20-25% | Add 3-8 more mixed examples  |
+| Bengali complex topics | 5%      | 10%    | Add advanced Bengali content |
 
 ### Domain Gaps
 
-| Gap | Current | Target | Action |
-|-----|---------|--------|--------|
-| Safety/Refusal | 1% | 5-10% | Add 4-9 safety examples |
-| Uncertainty | 1% | 5-10% | Add 4-9 uncertainty examples |
-| Coding | 5% | 10-15% | Add 5-10 coding examples |
-| Planning | 3% | 5-10% | Add 2-7 planning examples |
+| Gap            | Current | Target | Action                       |
+| -------------- | ------- | ------ | ---------------------------- |
+| Safety/Refusal | 1%      | 5-10%  | Add 4-9 safety examples      |
+| Uncertainty    | 1%      | 5-10%  | Add 4-9 uncertainty examples |
+| Coding         | 5%      | 10-15% | Add 5-10 coding examples     |
+| Planning       | 3%      | 5-10%  | Add 2-7 planning examples    |
 
 ### Quality Gaps
 
-| Gap | Current | Target | Action |
-|-----|---------|--------|--------|
-| Native Bengali review | 0/33 | 33/33 | Require native speaker review |
-| Native Banglish review | 0/17 | 17/17 | Require native speaker review |
-| Human review | 0/100 | 100/100 | Require human review |
+| Gap                    | Current | Target  | Action                        |
+| ---------------------- | ------- | ------- | ----------------------------- |
+| Native Bengali review  | 0/33    | 33/33   | Require native speaker review |
+| Native Banglish review | 0/17    | 17/17   | Require native speaker review |
+| Human review           | 0/100   | 100/100 | Require human review          |
 
 ---
 
@@ -265,6 +272,7 @@ All 100 conversations (9 pilot + 91 expansion) have been analyzed for quality, c
 ### Eligibility Criteria
 
 A record is eligible for training if:
+
 1. ✅ Schema validation passes
 2. ✅ Privacy check passes
 3. ✅ No duplicates
@@ -278,17 +286,17 @@ A record is eligible for training if:
 
 ### Eligibility Status
 
-| Criterion | Pilot (9) | Expansion (91) | Total (100) |
-|-----------|-----------|---------------|-------------|
-| Schema Valid | 9 | 91 | 100 |
-| Privacy Clean | 9 | 91 | 100 |
-| No Duplicates | 9 | 91 | 100 |
-| Required Fields | 9 | 91 | 100 |
-| Approved Status | 0 | 0 | 0 |
-| Reviewer Present | 0 | 0 | 0 |
-| Review Date Present | 0 | 0 | 0 |
-| Content Hash Present | 0 | 0 | 0 |
-| **ELIGIBLE** | **0** | **0** | **0** |
+| Criterion            | Pilot (9) | Expansion (91) | Total (100) |
+| -------------------- | --------- | -------------- | ----------- |
+| Schema Valid         | 9         | 91             | 100         |
+| Privacy Clean        | 9         | 91             | 100         |
+| No Duplicates        | 9         | 91             | 100         |
+| Required Fields      | 9         | 91             | 100         |
+| Approved Status      | 0         | 0              | 0           |
+| Reviewer Present     | 0         | 0              | 0           |
+| Review Date Present  | 0         | 0              | 0           |
+| Content Hash Present | 0         | 0              | 0           |
+| **ELIGIBLE**         | **0**     | **0**          | **0**       |
 
 **Eligibility Rate**: 0%
 
@@ -298,12 +306,12 @@ A record is eligible for training if:
 
 ### Clear Distinction
 
-| Category | Count | Description |
-|----------|-------|-------------|
-| Draft (Generated) | 91 | AI-generated drafts, labeled as "draft" |
-| Human-Reviewed | 0 | Records reviewed by human reviewer |
-| Approved | 0 | Records with approval evidence |
-| Eligible for Training | 0 | Records that can enter training |
+| Category              | Count | Description                             |
+| --------------------- | ----- | --------------------------------------- |
+| Draft (Generated)     | 91    | AI-generated drafts, labeled as "draft" |
+| Human-Reviewed        | 0     | Records reviewed by human reviewer      |
+| Approved              | 0     | Records with approval evidence          |
+| Eligible for Training | 0     | Records that can enter training         |
 
 **Critical Point**: None of the 100 records are human-reviewed, approved, or eligible.
 

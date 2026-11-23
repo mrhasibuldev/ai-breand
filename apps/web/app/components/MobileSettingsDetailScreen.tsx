@@ -45,9 +45,7 @@ export default function MobileSettingsDetailScreen({
       </div>
 
       {/* Content */}
-      <div className="mobile-settings-detail-content">
-        {children}
-      </div>
+      <div className="mobile-settings-detail-content">{children}</div>
     </div>
   );
 }

@@ -164,6 +164,7 @@ class TaskPlanner:
 ### D.2 Example Tools
 
 **Basic Tools**:
+
 - `search_web`: Search the web for information
 - `read_file`: Read a file from local storage
 - `write_file`: Write a file to local storage
@@ -171,6 +172,7 @@ class TaskPlanner:
 - `create_calendar_event`: Create a calendar event
 
 **Advanced Tools** (Future):
+
 - `research_topic`: Deep research on a topic
 - `analyze_document`: Analyze a document
 - `optimize_schedule`: Optimize a schedule
@@ -215,21 +217,25 @@ class ToolRegistry:
 ### E.2 Permission Scopes
 
 **Level 1: Safe** (No approval required)
+
 - Read information
 - Search public data
 - Generate text
 
 **Level 2: Moderate** (One-time approval required)
+
 - Write to local storage
 - Create calendar events
 - Send reminders
 
 **Level 3: Sensitive** (Explicit approval required)
+
 - Send emails
 - Modify files
 - Execute external commands
 
 **Level 4: Critical** (Multiple approvals required)
+
 - Delete data
 - Modify system settings
 - Execute external system commands
@@ -487,6 +493,7 @@ class AuditLogger:
 **Purpose**: Gather and synthesize information on topics
 
 **Capabilities**:
+
 - Web search
 - Document retrieval
 - Information synthesis
@@ -501,6 +508,7 @@ class AuditLogger:
 **Purpose**: Help users learn new skills
 
 **Capabilities**:
+
 - Personalized learning paths
 - Progress tracking
 - Concept explanation
@@ -515,6 +523,7 @@ class AuditLogger:
 **Purpose**: Optimize user productivity
 
 **Capabilities**:
+
 - Task prioritization
 - Time management
 - Workflow optimization
@@ -529,6 +538,7 @@ class AuditLogger:
 **Purpose**: Help with long-term planning
 
 **Capabilities**:
+
 - Goal decomposition
 - Timeline estimation
 - Resource planning
@@ -543,6 +553,7 @@ class AuditLogger:
 **Purpose**: Organize and retrieve personal knowledge
 
 **Capabilities**:
+
 - Document organization
 - Knowledge extraction
 - Semantic search
@@ -557,6 +568,7 @@ class AuditLogger:
 **Purpose**: Help with coding tasks
 
 **Capabilities**:
+
 - Code generation
 - Debugging assistance
 - Code review
@@ -571,6 +583,7 @@ class AuditLogger:
 **Purpose**: Support health and wellness
 
 **Capabilities**:
+
 - Health tracking
 - Reminder system
 - Wellness suggestions
@@ -607,6 +620,7 @@ class AuditLogger:
 **Summary**: This architecture provides a safe, controlled autonomous agent system with clear permissions, audit logging, and human oversight.
 
 **Key Principles**:
+
 - User control over all actions
 - Explicit permission boundaries
 - Audit logging for transparency

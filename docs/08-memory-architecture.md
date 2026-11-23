@@ -27,14 +27,14 @@ Principles:
 
 The taxonomy matches the approved `memory_records.category` constraint:
 
-| Category | Example | MVP treatment |
-| --- | --- | --- |
-| `name` | Preferred display name | May be proposed for explicit approval |
-| `age_band` | A user-approved age band, if the product collects one | Exact age handling and age assurance remain TBD |
-| `wellness_goal` | “Improve sleep routine” | May reference an active goal; goal table remains source of truth |
-| `preference` | Preferred coaching tone or planning style | Must be bounded and user-visible |
-| `daily_habit` | “Usually walks after dinner” | Non-clinical habit only; no passive sensing implied |
-| `plan_preference` | Prefers short plans or morning tasks | Used only for the stated planning purpose |
+| Category          | Example                                               | MVP treatment                                                    |
+| ----------------- | ----------------------------------------------------- | ---------------------------------------------------------------- |
+| `name`            | Preferred display name                                | May be proposed for explicit approval                            |
+| `age_band`        | A user-approved age band, if the product collects one | Exact age handling and age assurance remain TBD                  |
+| `wellness_goal`   | “Improve sleep routine”                               | May reference an active goal; goal table remains source of truth |
+| `preference`      | Preferred coaching tone or planning style             | Must be bounded and user-visible                                 |
+| `daily_habit`     | “Usually walks after dinner”                          | Non-clinical habit only; no passive sensing implied              |
+| `plan_preference` | Prefers short plans or morning tasks                  | Used only for the stated planning purpose                        |
 
 Future categories such as interaction preference, progress context, or broader life context require a separate product/privacy/safety review and a schema/policy update.
 
@@ -50,13 +50,13 @@ Future categories such as interaction preference, progress context, or broader l
 
 ## 3. Memory classes and lifetimes
 
-| Class | Description | Default lifetime |
-| --- | --- | --- |
-| Candidate | A bounded suggestion generated from an allowed interaction | Ephemeral until user decision or short operational expiry |
-| Approved memory | User-approved, purpose-bound `memory_records` item | Until user edit/revoke/delete, purpose expiry, or account deletion |
-| Derived context | A temporary summary/ranking made for one request | Request-scoped or protected bounded cache, subject to policy |
-| Source reference | Optional link to `messages.id` | Reference only; source content is never copied into the memory value |
-| Provider context | A minimized per-request projection | Exists only for the request unless a later approved policy says otherwise |
+| Class            | Description                                                | Default lifetime                                                          |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Candidate        | A bounded suggestion generated from an allowed interaction | Ephemeral until user decision or short operational expiry                 |
+| Approved memory  | User-approved, purpose-bound `memory_records` item         | Until user edit/revoke/delete, purpose expiry, or account deletion        |
+| Derived context  | A temporary summary/ranking made for one request           | Request-scoped or protected bounded cache, subject to policy              |
+| Source reference | Optional link to `messages.id`                             | Reference only; source content is never copied into the memory value      |
+| Provider context | A minimized per-request projection                         | Exists only for the request unless a later approved policy says otherwise |
 
 Derived context and provider context are not new durable memory categories. If they are cached, the cache must carry consent/purpose/version metadata and support revocation invalidation.
 
@@ -113,16 +113,16 @@ The exact names of consent types and retention windows are controlled by the app
 
 This architecture uses the approved Phase 05/06 model without adding tables:
 
-| Memory concern | Approved record |
-| --- | --- |
-| Durable value | `memory_records.value` as encrypted, bounded JSON |
-| Category/purpose/status | `memory_records.category`, `purpose`, `status` |
-| Consent evidence | `memory_records.consent_record_id` → granted `consent_records` |
-| Optional origin | `memory_records.source_message_id` → same-account `messages.id` |
-| Confidence/relevance support | Application metadata or bounded policy projection; no unapproved schema field is assumed |
-| Expiry/revocation/deletion | `expires_at`, `revoked_at`, `deleted_at`, and lifecycle status |
-| User-visible changes | API responses plus append-only `audit_events` |
-| Global clear/account deletion | `data_lifecycle_requests` with `memory_clear` or `account_delete` |
+| Memory concern                | Approved record                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| Durable value                 | `memory_records.value` as encrypted, bounded JSON                                        |
+| Category/purpose/status       | `memory_records.category`, `purpose`, `status`                                           |
+| Consent evidence              | `memory_records.consent_record_id` → granted `consent_records`                           |
+| Optional origin               | `memory_records.source_message_id` → same-account `messages.id`                          |
+| Confidence/relevance support  | Application metadata or bounded policy projection; no unapproved schema field is assumed |
+| Expiry/revocation/deletion    | `expires_at`, `revoked_at`, `deleted_at`, and lifecycle status                           |
+| User-visible changes          | API responses plus append-only `audit_events`                                            |
+| Global clear/account deletion | `data_lifecycle_requests` with `memory_clear` or `account_delete`                        |
 
 The database is the source of truth for approved memory state. Search indexes, embeddings, caches, queues, exports, and provider context are derived copies and must never be treated as authoritative.
 

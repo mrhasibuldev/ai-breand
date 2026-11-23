@@ -5,12 +5,7 @@
  * Manages model metadata, versions, and availability
  */
 
-import {
-  ModelMetadata,
-  ModelStatus,
-  ModelVersioning,
-  HardwareRequirement,
-} from '../core/types';
+import { ModelMetadata, ModelStatus, ModelVersioning, HardwareRequirement } from '../core/types';
 
 /**
  * Model Registry Implementation

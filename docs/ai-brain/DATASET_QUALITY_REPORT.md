@@ -11,6 +11,7 @@
 Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified. All articles are high-quality, properly licensed, and suitable for tokenizer training. Dataset is not suitable for full model training due to small size, but is sufficient for tokenizer evaluation and vocabulary size testing.
 
 **Quality Status**: ✅ HIGH QUALITY
+
 - ✅ No empty documents
 - ✅ No duplicate documents
 - ✅ Valid UTF-8 encoding
@@ -20,6 +21,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 - ✅ Provenance preserved
 
 **Suitability**:
+
 - ✅ Tokenizer training
 - ✅ Vocabulary size evaluation
 - ❌ Full model pretraining (too small)
@@ -32,35 +34,35 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 ### A.1 Dataset Statistics
 
-| Metric | Value |
-|--------|-------|
-| Total Articles | 19 |
-| English Articles | 14 |
-| Bengali Articles | 5 |
-| Total Words | 1,380 |
-| Total Characters | 9,457 |
-| Average Words per Article | 72.6 |
-| Average Characters per Article | 497.2 |
-| Dataset Size | ~9.5 KB (JSON) |
+| Metric                         | Value          |
+| ------------------------------ | -------------- |
+| Total Articles                 | 19             |
+| English Articles               | 14             |
+| Bengali Articles               | 5              |
+| Total Words                    | 1,380          |
+| Total Characters               | 9,457          |
+| Average Words per Article      | 72.6           |
+| Average Characters per Article | 497.2          |
+| Dataset Size                   | ~9.5 KB (JSON) |
 
 ### A.2 Language Distribution
 
 | Language | Articles | Words | Characters | Percentage |
-|----------|----------|-------|------------|------------|
-| English | 14 | 941 | 6,435 | 68.3% |
-| Bengali | 5 | 439 | 3,022 | 31.7% |
-| Mixed | 0 | 0 | 0 | 0% |
+| -------- | -------- | ----- | ---------- | ---------- |
+| English  | 14       | 941   | 6,435      | 68.3%      |
+| Bengali  | 5        | 439   | 3,022      | 31.7%      |
+| Mixed    | 0        | 0     | 0          | 0%         |
 
 ### A.3 Category Distribution
 
-| Category | Count | Percentage |
-|----------|-------|------------|
-| General Knowledge / Pretraining | 19 | 100% |
-| Instruction-Following | 0 | 0% |
-| Reasoning/Problem-Solving | 0 | 0% |
-| Question-Answer | 0 | 0% |
-| Evaluation | 0 | 0% |
-| Retrieval Knowledge | 0 | 0% |
+| Category                        | Count | Percentage |
+| ------------------------------- | ----- | ---------- |
+| General Knowledge / Pretraining | 19    | 100%       |
+| Instruction-Following           | 0     | 0%         |
+| Reasoning/Problem-Solving       | 0     | 0%         |
+| Question-Answer                 | 0     | 0%         |
+| Evaluation                      | 0     | 0%         |
+| Retrieval Knowledge             | 0     | 0%         |
 
 ---
 
@@ -70,6 +72,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: All articles have non-empty text content
 **Result**: ✅ PASSED
+
 - No empty documents found
 - All 19 articles have text content > 0 characters
 
@@ -77,6 +80,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: SHA-256 checksums for duplicate detection
 **Result**: ✅ PASSED
+
 - No duplicate documents found
 - All 19 articles have unique checksums
 
@@ -84,6 +88,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Valid JSON structure and required fields
 **Result**: ✅ PASSED
+
 - All JSON files parse correctly
 - All required fields present (title, text, url, lang, source, license, etc.)
 
@@ -91,6 +96,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: UTF-8 encoding validation
 **Result**: ✅ PASSED
+
 - All files are valid UTF-8
 - Bengali Unicode characters properly encoded
 - English characters properly encoded
@@ -99,6 +105,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Language label accuracy
 **Result**: ✅ PASSED
+
 - English articles correctly labeled "en"
 - Bengali articles correctly labeled "bn"
 - No mislabeled articles
@@ -107,6 +114,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Source attribution accuracy
 **Result**: ✅ PASSED
+
 - All articles from Wikipedia API
 - Source URLs validated
 - License correctly documented as CC BY-SA 3.0
@@ -115,6 +123,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Topic categorization
 **Result**: ✅ VERIFIED
+
 - English: AI/ML (6), Science/Math (4), Geography (2), Technology (2)
 - Bengali: Geography (2), Science (2), Technology (1)
 - Topics aligned with intended collection goals
@@ -123,6 +132,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Duplicate content within articles
 **Result**: ✅ PASSED
+
 - No excessive repetition detected
 - Each article is unique content from Wikipedia
 
@@ -130,6 +140,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Q&A format validation
 **Result**: N/A (not applicable)
+
 - Dataset is general knowledge, not Q&A format
 - No Q&A pairs to validate
 
@@ -137,6 +148,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: Metadata completeness
 **Result**: ✅ PASSED
+
 - All articles have complete metadata
 - Title, URL, language, source, license, timestamp all present
 - Checksum calculated and recorded
@@ -145,6 +157,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 **Check**: License compatibility
 **Result**: ✅ PASSED
+
 - CC BY-SA 3.0 license allows model training
 - Attribution requirements documented
 - No restrictive licenses detected
@@ -160,12 +173,14 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 **Topics**: AI, ML, Science, Math, Technology, Bangladesh, Dhaka
 
 **Quality Assessment**: ✅ HIGH
+
 - Wikipedia articles are vetted, high-quality content
 - Technical content accurate and well-structured
 - Suitable for tokenizer training
 - Not suitable for instruction-following or reasoning (ordinary encyclopedia text)
 
 **Sample Content** (from "Artificial Intelligence"):
+
 - Technical terms present
 - Structured explanations
 - No conversational format
@@ -178,12 +193,14 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 **Topics**: Bangladesh, Dhaka, Science, Technology, Computer Science
 
 **Quality Assessment**: ✅ HIGH
+
 - Wikipedia articles are vetted, high-quality content
 - Bengali language is formal and correct
 - Suitable for tokenizer training
 - Not suitable for instruction-following or reasoning (ordinary encyclopedia text)
 
 **Sample Content** (from "বাংলাদেশ"):
+
 - Proper Bengali grammar
 - Technical terms where appropriate
 - Structured explanations
@@ -208,18 +225,19 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 ### D.2 Rejection Reasons
 
-| Article Title | Language | Reason |
-|---------------|----------|--------|
-| কৃত্রিমিকি | Bengali | Not found on Bengali Wikipedia (title mismatch) |
-| বিজ্ঞান প্রযুক্তি | Bengali | Not found on Bengali Wikipedia (title mismatch) |
-| প্রযুক্তি বিজ্ঞান | Bengali | Not found on Bengali Wikipedia (title mismatch) |
-| তথ্যশাস্ত্র | Bengali | Not found on Bengali Wikipedia (title mismatch) |
-| প্রযুক্তি বিজ্ঞান | Bengali | Not found on Bengali Wikipedia (title mismatch) |
-| নিউরোবায়টিক নেটওয়র্ক | Bengali | Not found on Bengali Wikipedia (title mismatch) |
+| Article Title          | Language | Reason                                          |
+| ---------------------- | -------- | ----------------------------------------------- |
+| কৃত্রিমিকি             | Bengali  | Not found on Bengali Wikipedia (title mismatch) |
+| বিজ্ঞান প্রযুক্তি      | Bengali  | Not found on Bengali Wikipedia (title mismatch) |
+| প্রযুক্তি বিজ্ঞান      | Bengali  | Not found on Bengali Wikipedia (title mismatch) |
+| তথ্যশাস্ত্র            | Bengali  | Not found on Bengali Wikipedia (title mismatch) |
+| প্রযুক্তি বিজ্ঞান      | Bengali  | Not found on Bengali Wikipedia (title mismatch) |
+| নিউরোবায়টিক নেটওয়র্ক | Bengali  | Not found on Bengali Wikipedia (title mismatch) |
 
 ### D.3 Rejection Analysis
 
 **Root Cause**: Bengali article titles did not match actual Bengali Wikipedia article titles
+
 - Bengali Wikipedia may use different terminology
 - Some technical terms may not have dedicated Bengali articles
 - Some composite terms may not exist as separate articles
@@ -233,6 +251,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### E.1 Tokenizer Training
 
 **Status**: ✅ ELIGIBLE
+
 - Dataset size: 1,380 words (sufficient for tokenizer testing)
 - Language coverage: English and Bengali
 - Quality: High
@@ -244,6 +263,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### E.2 Model Pretraining
 
 **Status**: ❌ NOT ELIGIBLE
+
 - Dataset size: 1,380 words (critically insufficient)
 - Target size: 1-5 million words for meaningful pretraining
 - Current size: ~0.1% of target
@@ -253,6 +273,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### E.3 Instruction-Following Training
 
 **Status**: ❌ NOT ELIGIBLE
+
 - Category: General knowledge (not instruction-following)
 - Format: Encyclopedia text (not instruction format)
 - No question-answer pairs
@@ -263,6 +284,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### E.4 Reasoning Training
 
 **Status**: ❌ NOT ELIGIBLE
+
 - Category: General knowledge (not reasoning)
 - Format: Encyclopedia text (not reasoning format)
 - No step-by-step solutions
@@ -277,6 +299,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### F.1 Train/Validation/Test Split
 
 **Status**: NOT APPLICABLE
+
 - Dataset too small for meaningful splits
 - All data currently in single "collected" state
 - Splits would be created when preparing for training
@@ -284,6 +307,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### F.2 Duplicate Prevention
 
 **Status**: ✅ VERIFIED
+
 - SHA-256 checksums used for duplicate detection
 - No duplicates found in collected data
 - Future collections would use checksum to prevent duplicates
@@ -291,6 +315,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ### F.3 Checksum Verification
 
 **Status**: ✅ IMPLEMENTED
+
 - Each article has SHA-256 checksum
 - Checksum stored in article metadata
 - Can be used for integrity verification
@@ -301,23 +326,24 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 
 ### G.1 Provenance Fields
 
-| Field | Status | Completeness |
-|-------|--------|-------------|
-| Source Name | ✅ Complete | 100% |
-| Source URL | ✅ Complete | 100% |
-| License | ✅ Complete | 100% |
-| Collection Timestamp | ✅ Complete | 100% |
-| Language | ✅ Complete | 100% |
-| Category | ✅ Complete | 100% |
-| Checksum | ✅ Complete | 100% |
-| Word Count | ✅ Complete | 100% |
-| Character Count | ✅ Complete | 100% |
+| Field                | Status      | Completeness |
+| -------------------- | ----------- | ------------ |
+| Source Name          | ✅ Complete | 100%         |
+| Source URL           | ✅ Complete | 100%         |
+| License              | ✅ Complete | 100%         |
+| Collection Timestamp | ✅ Complete | 100%         |
+| Language             | ✅ Complete | 100%         |
+| Category             | ✅ Complete | 100%         |
+| Checksum             | ✅ Complete | 100%         |
+| Word Count           | ✅ Complete | 100%         |
+| Character Count      | ✅ Complete | 100%         |
 
 ### G.2 Attribution Requirements
 
 **License**: CC BY-SA 3.0
 **Attribution Required**: Yes
 **Implementation**:
+
 - Source URL documented for each article
 - License documented for each article
 - Attribution required in any derivative work or model output
@@ -353,6 +379,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 ## I. PRODUCTION SAFETY
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer - UNCHANGED
 - ✅ Production model - UNCHANGED
 - ✅ Production checkpoint - UNCHANGED
@@ -360,6 +387,7 @@ Collected Wikipedia dataset (19 articles, 1,380 words) has been quality-verified
 - ✅ Frontend - UNCHANGED
 
 **Experimental Artifacts**:
+
 - Collected Wikipedia data (isolated in data/collected/)
 - Not registered in production database
 - Not used in training
@@ -390,6 +418,7 @@ None
 **Immediate**: Use collected Wikipedia data to train BPE tokenizer with vocabulary sizes 10K, 20K, 30K, 50K for evaluation.
 
 **After Tokenizer Evaluation**:
+
 1. Select optimal vocabulary size based on metrics
 2. Collect more Bengali content for balance
 3. Collect instruction-following datasets

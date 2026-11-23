@@ -27,50 +27,50 @@ If documents conflict, the conflict is recorded here and resolved by an explicit
 
 ## 2. Security and privacy decision log
 
-| ID | Decision | Rationale / consequence | Status |
-| --- | --- | --- | --- |
-| SEC-01 | Deny-by-default, zero-trust boundaries | Every request, worker job, provider call and operator action is authenticated, authorized, scoped and auditable | Accepted architecture |
-| SEC-02 | User ownership is enforced at the service/data boundary | Prevents IDOR and cross-user access; `/me` is the normal user scope | Accepted architecture |
-| SEC-03 | Support/admin receive metadata projections only by default | Limits insider exposure; chat, memory and health details require an approved, audited exception | Accepted architecture; exact matrix TBD |
-| SEC-04 | MFA/step-up is required for privileged and destructive actions | Reduces account takeover and deletion/export abuse | Control required; provider/baseline TBD |
-| SEC-05 | Minimal Memory is off by default and consent-gated | Memory is optional, reviewable, revocable and deletable; no silent auto-save | Accepted product/AI contract |
-| SEC-06 | Revocation fails closed immediately; cleanup is asynchronous | Prevents continued use while queues, indexes, caches, providers and backups converge | Accepted lifecycle rule; propagation SLA TBD |
-| SEC-07 | Model output is untrusted | Models cannot grant access, consent, tool permission, safety override or source-of-truth status | Accepted AI security rule |
-| SEC-08 | Tools use explicit allowlists and confirmation | Prevents prompt-injected or hallucinated actions; every execution is validated and audited | Accepted AI contract; tool inventory TBD |
-| SEC-09 | Provider-neutral adapter and minimal payloads | Enables provider replacement and avoids retaining raw provider payloads | Accepted architecture; provider/region TBD |
-| SEC-10 | Encryption in transit and at rest with managed key controls | Reduces disclosure impact; keys/secrets are not stored in application data or logs | Control required; KMS/rotation details TBD |
-| SEC-11 | Append-only, redacted audit trail | Supports accountability without putting health/chat content into ordinary logs | Accepted architecture; retention TBD |
-| SEC-12 | Deletion, export and backup lifecycle are first-class controls | Account deletion must cover active, derived, queued, provider and backup copies with evidence | Accepted lifecycle rule; legal hold/windows TBD |
-| SEC-13 | Safety modes are deterministic policy states around model calls | Wellness MVP must redirect/escalate unsafe or clinical requests and never present diagnosis/treatment as fact | Accepted AI/UI contract; owner/thresholds TBD |
-| SEC-14 | Synthetic-only security test data | Prevents test environments from becoming an unapproved health-data store | Accepted testing rule |
+| ID     | Decision                                                        | Rationale / consequence                                                                                         | Status                                          |
+| ------ | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| SEC-01 | Deny-by-default, zero-trust boundaries                          | Every request, worker job, provider call and operator action is authenticated, authorized, scoped and auditable | Accepted architecture                           |
+| SEC-02 | User ownership is enforced at the service/data boundary         | Prevents IDOR and cross-user access; `/me` is the normal user scope                                             | Accepted architecture                           |
+| SEC-03 | Support/admin receive metadata projections only by default      | Limits insider exposure; chat, memory and health details require an approved, audited exception                 | Accepted architecture; exact matrix TBD         |
+| SEC-04 | MFA/step-up is required for privileged and destructive actions  | Reduces account takeover and deletion/export abuse                                                              | Control required; provider/baseline TBD         |
+| SEC-05 | Minimal Memory is off by default and consent-gated              | Memory is optional, reviewable, revocable and deletable; no silent auto-save                                    | Accepted product/AI contract                    |
+| SEC-06 | Revocation fails closed immediately; cleanup is asynchronous    | Prevents continued use while queues, indexes, caches, providers and backups converge                            | Accepted lifecycle rule; propagation SLA TBD    |
+| SEC-07 | Model output is untrusted                                       | Models cannot grant access, consent, tool permission, safety override or source-of-truth status                 | Accepted AI security rule                       |
+| SEC-08 | Tools use explicit allowlists and confirmation                  | Prevents prompt-injected or hallucinated actions; every execution is validated and audited                      | Accepted AI contract; tool inventory TBD        |
+| SEC-09 | Provider-neutral adapter and minimal payloads                   | Enables provider replacement and avoids retaining raw provider payloads                                         | Accepted architecture; provider/region TBD      |
+| SEC-10 | Encryption in transit and at rest with managed key controls     | Reduces disclosure impact; keys/secrets are not stored in application data or logs                              | Control required; KMS/rotation details TBD      |
+| SEC-11 | Append-only, redacted audit trail                               | Supports accountability without putting health/chat content into ordinary logs                                  | Accepted architecture; retention TBD            |
+| SEC-12 | Deletion, export and backup lifecycle are first-class controls  | Account deletion must cover active, derived, queued, provider and backup copies with evidence                   | Accepted lifecycle rule; legal hold/windows TBD |
+| SEC-13 | Safety modes are deterministic policy states around model calls | Wellness MVP must redirect/escalate unsafe or clinical requests and never present diagnosis/treatment as fact   | Accepted AI/UI contract; owner/thresholds TBD   |
+| SEC-14 | Synthetic-only security test data                               | Prevents test environments from becoming an unapproved health-data store                                        | Accepted testing rule                           |
 
 ## 3. Product-to-security traceability
 
-| Source requirement | Security/privacy control | Evidence document |
-| --- | --- | --- |
-| Wellness-only, non-diagnostic MVP | Safety modes, refusal/redirect, clinical-claim tests and human ownership | PRD; 08 safety; 10 AI/security/testing |
-| Guest → account upgrade | Rate limits, enumeration resistance, verification, session security and consent capture | PRD; 07 auth/security; 10 auth/threat |
-| Personalization and progress | `/me` ownership, row-level predicates, input validation, integrity tests | PRD; 05 DB; 07 API; 10 threat/testing |
-| AI chat | Context minimization, prompt isolation, output validation, provider abstraction and redacted telemetry | PRD; 08 AI; 10 AI/privacy |
-| Permission-based Minimal Memory | Consent/version records, proposal/confirmation UI, revoke/delete, derived-copy cleanup | 05 DB; 08 memory; 09 UX; 10 privacy/retention/AI |
-| Reminders/notifications | Least-content payloads, channel/quiet-hour controls, delivery audit without health text | PRD; 05 DB; 09 screens; 10 privacy/threat |
-| Account deletion/export | Step-up, queued lifecycle, tombstones, provider/backup treatment and evidence | 07 API; 09 UX; 10 retention/incident |
-| Security-first platform | Encryption, secrets, RBAC, audit, backups, validation, monitoring and incident response | 03 architecture; 04 review; 10 security |
-| Future personal-AI extensibility | Versioned policies, provider-neutral interfaces, scoped tools, schema/API evolution gates | 08 architecture; 10 AI/testing/decisions |
+| Source requirement                | Security/privacy control                                                                               | Evidence document                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Wellness-only, non-diagnostic MVP | Safety modes, refusal/redirect, clinical-claim tests and human ownership                               | PRD; 08 safety; 10 AI/security/testing           |
+| Guest → account upgrade           | Rate limits, enumeration resistance, verification, session security and consent capture                | PRD; 07 auth/security; 10 auth/threat            |
+| Personalization and progress      | `/me` ownership, row-level predicates, input validation, integrity tests                               | PRD; 05 DB; 07 API; 10 threat/testing            |
+| AI chat                           | Context minimization, prompt isolation, output validation, provider abstraction and redacted telemetry | PRD; 08 AI; 10 AI/privacy                        |
+| Permission-based Minimal Memory   | Consent/version records, proposal/confirmation UI, revoke/delete, derived-copy cleanup                 | 05 DB; 08 memory; 09 UX; 10 privacy/retention/AI |
+| Reminders/notifications           | Least-content payloads, channel/quiet-hour controls, delivery audit without health text                | PRD; 05 DB; 09 screens; 10 privacy/threat        |
+| Account deletion/export           | Step-up, queued lifecycle, tombstones, provider/backup treatment and evidence                          | 07 API; 09 UX; 10 retention/incident             |
+| Security-first platform           | Encryption, secrets, RBAC, audit, backups, validation, monitoring and incident response                | 03 architecture; 04 review; 10 security          |
+| Future personal-AI extensibility  | Versioned policies, provider-neutral interfaces, scoped tools, schema/API evolution gates              | 08 architecture; 10 AI/testing/decisions         |
 
 ## 4. Compliance readiness posture
 
 The MVP is not declared compliant or certified. Applicability depends on launch geography, age, business model, data relationships and legal review. The readiness posture is intentionally “controls planned / applicability pending”:
 
-| Regime | Current posture | Design implication |
-| --- | --- | --- |
-| GDPR | Potentially relevant; applicability and roles TBD | Purpose limitation, minimization, security, access/erasure workflows and breach process are designed for review |
-| CCPA/CPRA | Potentially relevant for California consumers; thresholds/applicability TBD | Notice, access/delete/correct/opt-out handling and no dark patterns require product/legal confirmation |
-| COPPA | Age/minimum-age and actual-knowledge posture TBD | Do not knowingly collect from under-13 users until age/parental-consent decision is approved |
-| HIPAA | Not assumed applicable; entity/BAA relationship TBD | Do not market as HIPAA-covered; assess covered-entity/business-associate role before integrations |
-| FTC HBNR | Potentially relevant to a consumer health app; scope/legal review TBD | Maintain incident evidence and a notification decision path |
-| SOC 2 | Future readiness, not certification | Map controls/evidence to Trust Services Criteria if a later assurance project is approved |
-| PCI DSS | Keep payment data out of NexusAI where possible; applicability depends on payment integration | Use a tokenized payment provider and confirm scope before subscriptions |
+| Regime    | Current posture                                                                               | Design implication                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| GDPR      | Potentially relevant; applicability and roles TBD                                             | Purpose limitation, minimization, security, access/erasure workflows and breach process are designed for review |
+| CCPA/CPRA | Potentially relevant for California consumers; thresholds/applicability TBD                   | Notice, access/delete/correct/opt-out handling and no dark patterns require product/legal confirmation          |
+| COPPA     | Age/minimum-age and actual-knowledge posture TBD                                              | Do not knowingly collect from under-13 users until age/parental-consent decision is approved                    |
+| HIPAA     | Not assumed applicable; entity/BAA relationship TBD                                           | Do not market as HIPAA-covered; assess covered-entity/business-associate role before integrations               |
+| FTC HBNR  | Potentially relevant to a consumer health app; scope/legal review TBD                         | Maintain incident evidence and a notification decision path                                                     |
+| SOC 2     | Future readiness, not certification                                                           | Map controls/evidence to Trust Services Criteria if a later assurance project is approved                       |
+| PCI DSS   | Keep payment data out of NexusAI where possible; applicability depends on payment integration | Use a tokenized payment provider and confirm scope before subscriptions                                         |
 
 References: [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/2016-05-04/eng), [CPPA FAQ](https://cppa.ca.gov/faq), [CPPA regulations](https://cppa.ca.gov/regulations/), [FTC COPPA Rule](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa), [HHS covered entities/business associates](https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html), [FTC Health Breach Notification Rule](https://www.ftc.gov/legal-library/browse/rules/health-breach-notification-rule), [AICPA SOC 2 criteria](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2/), [PCI DSS](https://www.pcisecuritystandards.org/standards/pci-dss/).
 

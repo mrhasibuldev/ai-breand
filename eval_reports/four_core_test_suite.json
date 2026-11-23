@@ -18,9 +18,7 @@
           "duration_s": 1.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -34,9 +32,7 @@
           "duration_s": 0.28,
           "generated_text": "The first person is a total of 10 + 3 = <<10+10=15>>15 students. #### 20",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -50,9 +46,7 @@
           "duration_s": 0.9,
           "generated_text": "The Roman is a sundography, which is the most popular in the United States. The city is the largest city of the world's largest city and the city islands. The city is the largest city",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -66,9 +60,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -82,9 +74,7 @@
           "duration_s": 0.22,
           "generated_text": "The total of the following are the balloon?",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -98,9 +88,7 @@
           "duration_s": 0.95,
           "generated_text": "The number of fish is 3/4 = <<3*3=15>>15 The total number of pairs of pennies. The total number of pets is 6 + 2 = <<6+3=10>>10 pairs of waterms. #### 4",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -114,9 +102,7 @@
           "duration_s": 2.37,
           "generated_text": "The first-senselled in the 1965. The first-year-mosted the first time of the first season, the first two-third of the second-founder-pounded the",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -130,9 +116,7 @@
           "duration_s": 0.01,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -146,9 +130,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -162,9 +144,7 @@
           "duration_s": 0.22,
           "generated_text": "The first person is a total of 10 + 3 = <<10+3=15>>15 #### 6",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -178,9 +158,7 @@
           "duration_s": 0.81,
           "generated_text": "The Res is a mountainderney. It is a machine of the magnetic moon and the mountains are the might.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -194,9 +172,7 @@
           "duration_s": 1.17,
           "generated_text": "The first-selleduction of the first-founderation of the first-third of the second-set-pounder, and the first-th-mosted the first-th-se",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -210,9 +186,7 @@
           "duration_s": 1.21,
           "generated_text": "I would be able to get a new book. I want to do not have a good choice for you. I't want to go to the same time. I can also have a lot of myself. I don’t want",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -226,9 +200,7 @@
           "duration_s": 1.08,
           "generated_text": ", and the length of the sundrawn's. The first radio is a bencholfrict, which is the most popular in the United States.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -242,9 +214,7 @@
           "duration_s": 0.81,
           "generated_text": "The Roman is a benchola is a sundography. It is a mountain of the city of the city in the United States.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -258,9 +228,7 @@
           "duration_s": 0.84,
           "generated_text": "The number of pootes is 3/4 = <<3*3=15>>15 pairs of fish. The total number of pennies is 2/5 * 4 = <<2*2=4>>4 pairs of waterms. #### 6",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -274,9 +242,7 @@
           "duration_s": 0.96,
           "generated_text": "The term is the most important to be a model that is a machine of the magneticism. It is a model that is a model that is a model that is a model that is a",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -290,9 +256,7 @@
           "duration_s": 0.01,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -306,9 +270,7 @@
           "duration_s": 1.17,
           "generated_text": "The term is a multurality of the United States. The first largest city islands in the world's largest city in the world. It is the most population of the United States and the largest city in the",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -322,9 +284,7 @@
           "duration_s": 0.87,
           "generated_text": "The Co is a city of the United States, which is the largest city in the world. It is the most popular sports are located in the world's age of the United States and the United States.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -338,9 +298,7 @@
           "duration_s": 0.69,
           "generated_text": "The name is the difference between the city. It is a country that is a city of the world's age of the United States, which is the largest city in the world's largest city.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -354,9 +312,7 @@
           "duration_s": 0.01,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -370,9 +326,7 @@
           "duration_s": 0.44,
           "generated_text": "The first radio of the first time, the first time is a total of 10 + 3 = <<10+3=15>>15 feet. #### 6",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -386,9 +340,7 @@
           "duration_s": 0.86,
           "generated_text": "The cost of the price of the price of the price of the price of the price of the price of the price of the price of the price of the price of the price of the price of the price of the price of the price of",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -402,9 +354,7 @@
           "duration_s": 0.84,
           "generated_text": "The total number of fish is equal to the number of pets is in the summer. The number of turtle is 3/4 = <<3*3=15>>15 pieces of water. #### 4",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -418,9 +368,7 @@
           "duration_s": 0.33,
           "generated_text": "The total number of fish is 3 * 2 = <<2*2=4>>4. #### 6",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -434,9 +382,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -450,9 +396,7 @@
           "duration_s": 0.49,
           "generated_text": "The first person can be a number of fish: - 2 = <<2*2=4>>4 pairs of water. #### 3",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -466,9 +410,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -482,9 +424,7 @@
           "duration_s": 0.76,
           "generated_text": "The total number of turtles in the second year, which is 3/4 = <<3*3=15>>15 years old. The total number of goals is 6 x 2 = <<4*2=8>>8 years old. #### 4",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -498,9 +438,7 @@
           "duration_s": 0.01,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -514,9 +452,7 @@
           "duration_s": 0.27,
           "generated_text": "The total number of fish is 38 = <<34/2=2>>27",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -530,9 +466,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -546,9 +480,7 @@
           "duration_s": 0.71,
           "generated_text": "The total number of goals in the second year, and the first two years older than the age of the game. If the third of the second year, how many points did the score?",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -562,9 +494,7 @@
           "duration_s": 0.34,
           "generated_text": "The first radioletes are: 3 * 2 = <<3*3=15>>15 fish. #### 6",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -578,9 +508,7 @@
           "duration_s": 0.53,
           "generated_text": "The total number of pennyms is 3/4 = <<3*100=40>>40 The total number of pairs of pets. #### 4",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -594,9 +522,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -610,9 +536,7 @@
           "duration_s": 0.48,
           "generated_text": "The difference between the following are the city of the city, which is a number of population of countries in the United States.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -626,9 +550,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -642,9 +564,7 @@
           "duration_s": 1.08,
           "generated_text": "The Roman is a sundography, the mountainderney, which is a machine of the magneticheado, and the machines are in the world.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -658,9 +578,7 @@
           "duration_s": 0.43,
           "generated_text": "The number of fish is 3/4 = <<3*3=15>>15 The total number of pairs of pennies. #### 6",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -674,9 +592,7 @@
           "duration_s": 0.01,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -690,9 +606,7 @@
           "duration_s": 0.64,
           "generated_text": "The number of students are girls in the class. There are 3rd, and each of them are 2/5 times as many people who are there. How many students are there?",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -706,9 +620,7 @@
           "duration_s": 0.67,
           "generated_text": "I's first, I was a total of 20 = <<20/5=4>>4 more than the second day. If he had 10 more pages, how many pages did he have left?",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -722,9 +634,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -738,9 +648,7 @@
           "duration_s": 0.65,
           "generated_text": "The following are the most important thing to be a list of the following as either a good way, or a good idea that can be a good for a lot of yourself.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -754,9 +662,7 @@
           "duration_s": 0.38,
           "generated_text": ", and the total number of students who are in the class. If there are 50 students, how many students are there?",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -770,9 +676,7 @@
           "duration_s": 1.42,
           "generated_text": "The following are the most popular sports: Africa, and Genezo, Sli, Kira, Mountain, Porthem, By, Vala, Roman,",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -786,9 +690,7 @@
           "duration_s": 0.98,
           "generated_text": "The Systemy is a mountained by the machine of the magnetic mior. The magnetic magnetic magnetic magnetic magnetic m",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -802,9 +704,7 @@
           "duration_s": 0.45,
           "generated_text": "The city is a country in the world. The city is the largest city of the United States, which is the largest city of the city.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -818,9 +718,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -834,9 +732,7 @@
           "duration_s": 0.72,
           "generated_text": "The difference between the following are the city of the city, which is a number of population of countries in the United States.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -850,9 +746,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -866,9 +760,7 @@
           "duration_s": 0.58,
           "generated_text": "The city is the largest city in the United States, and the world's largest city in the United States.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -882,9 +774,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -898,9 +788,7 @@
           "duration_s": 0.02,
           "generated_text": "",
           "status": "EMPTY_OUTPUT",
-          "quality_flags": [
-            "EMPTY"
-          ],
+          "quality_flags": ["EMPTY"],
           "output_lang": "empty",
           "provenance_model": "nexus-core-01",
           "checkpoint": "checkpoint_final.pt"
@@ -925,9 +813,7 @@
           "duration_s": 2.64,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -943,9 +829,7 @@
           "duration_s": 0.91,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -961,9 +845,7 @@
           "duration_s": 1.54,
           "generated_text": "Fastest: Nadia, then Rina, then Arif, slowest: Salma.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -979,9 +861,7 @@
           "duration_s": 0.95,
           "generated_text": "Mit before Jamal prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -997,9 +877,7 @@
           "duration_s": 0.42,
           "generated_text": "Salma finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1015,9 +893,7 @@
           "duration_s": 0.43,
           "generated_text": "Tanvir finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1033,9 +909,7 @@
           "duration_s": 0.41,
           "generated_text": "Karim finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1051,9 +925,7 @@
           "duration_s": 0.43,
           "generated_text": "Tanvir finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1069,9 +941,7 @@
           "duration_s": 0.43,
           "generated_text": "Tanvir finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1087,9 +957,7 @@
           "duration_s": 0.38,
           "generated_text": "Karim finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1105,9 +973,7 @@
           "duration_s": 0.38,
           "generated_text": "Rahim finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1123,9 +989,7 @@
           "duration_s": 0.43,
           "generated_text": "Tanvir finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1141,9 +1005,7 @@
           "duration_s": 2.98,
           "generated_text": "No, Rahim must sit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mita, slowest: No, slowest: No, slowest: No",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1159,9 +1021,7 @@
           "duration_s": 3.14,
           "generated_text": "No, Rahim must sit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mita, slowest: No, slowest: No, slowest: No",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1177,9 +1037,7 @@
           "duration_s": 0.31,
           "generated_text": "A cup costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1195,9 +1053,7 @@
           "duration_s": 0.25,
           "generated_text": "A cup costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1213,9 +1069,7 @@
           "duration_s": 0.28,
           "generated_text": "A cup costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1231,9 +1085,7 @@
           "duration_s": 0.32,
           "generated_text": "A cup costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1249,9 +1101,7 @@
           "duration_s": 0.3,
           "generated_text": "A cup costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1267,9 +1117,7 @@
           "duration_s": 0.27,
           "generated_text": "A cup costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1285,9 +1133,7 @@
           "duration_s": 0.54,
           "generated_text": "Mit before Arif finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1303,9 +1149,7 @@
           "duration_s": 0.36,
           "generated_text": "Mita finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1321,9 +1165,7 @@
           "duration_s": 0.36,
           "generated_text": "Mita finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1339,9 +1181,7 @@
           "duration_s": 0.75,
           "generated_text": "Mita finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1357,9 +1197,7 @@
           "duration_s": 0.96,
           "generated_text": "No, before Tanvir must ses, Tanvir porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1375,9 +1213,7 @@
           "duration_s": 1.01,
           "generated_text": "No, before Tanvir must ses, Tanvir porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1393,9 +1229,7 @@
           "duration_s": 0.45,
           "generated_text": "নাদিয়া প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1411,9 +1245,7 @@
           "duration_s": 0.8,
           "generated_text": "নাদিয়া প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1429,9 +1261,7 @@
           "duration_s": 0.59,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1447,9 +1277,7 @@
           "duration_s": 0.3,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1465,9 +1293,7 @@
           "duration_s": 0.29,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1483,9 +1309,7 @@
           "duration_s": 0.32,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1501,9 +1325,7 @@
           "duration_s": 0.29,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1519,9 +1341,7 @@
           "duration_s": 0.33,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1537,9 +1357,7 @@
           "duration_s": 0.31,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1555,9 +1373,7 @@
           "duration_s": 0.41,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1573,9 +1389,7 @@
           "duration_s": 0.63,
           "generated_text": "No, Salma must sit before Karim.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1591,9 +1405,7 @@
           "duration_s": 0.97,
           "generated_text": "No, Salma must sit before Karim.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1609,9 +1421,7 @@
           "duration_s": 0.77,
           "generated_text": "No, Salma must sit before Karim.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1627,9 +1437,7 @@
           "duration_s": 0.39,
           "generated_text": "Karim finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1645,9 +1453,7 @@
           "duration_s": 0.48,
           "generated_text": "Mit before Salma finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1663,9 +1469,7 @@
           "duration_s": 0.69,
           "generated_text": "Mit before Salma finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1681,9 +1485,7 @@
           "duration_s": 0.37,
           "generated_text": "Rahim finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1699,9 +1501,7 @@
           "duration_s": 1.71,
           "generated_text": "Fastest: Tanvir, then Nadia, then Nadia, slowest: Rina.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1717,9 +1517,7 @@
           "duration_s": 1.17,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1735,9 +1533,7 @@
           "duration_s": 0.37,
           "generated_text": "Rahim finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1753,9 +1549,7 @@
           "duration_s": 1.11,
           "generated_text": "No, then Tanvir prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1771,9 +1565,7 @@
           "duration_s": 1.21,
           "generated_text": "Karim prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1789,9 +1581,7 @@
           "duration_s": 0.65,
           "generated_text": "Tanvir finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1807,9 +1597,7 @@
           "duration_s": 0.5,
           "generated_text": "Salma finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1825,9 +1613,7 @@
           "duration_s": 1.16,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1843,9 +1629,7 @@
           "duration_s": 0.72,
           "generated_text": "No, No, Lima must sit before Jamal.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1861,9 +1645,7 @@
           "duration_s": 1.1,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1879,9 +1661,7 @@
           "duration_s": 0.48,
           "generated_text": "Salma finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1897,9 +1677,7 @@
           "duration_s": 0.41,
           "generated_text": "Lima finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1915,9 +1693,7 @@
           "duration_s": 0.41,
           "generated_text": "Rina finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1933,9 +1709,7 @@
           "duration_s": 0.41,
           "generated_text": "Jamal finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1951,9 +1725,7 @@
           "duration_s": 0.39,
           "generated_text": "Jamal finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1969,9 +1741,7 @@
           "duration_s": 0.93,
           "generated_text": "Rahim prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -1987,9 +1757,7 @@
           "duration_s": 1.93,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2005,9 +1773,7 @@
           "duration_s": 1.06,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2023,9 +1789,7 @@
           "duration_s": 1.08,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2041,9 +1805,7 @@
           "duration_s": 0.95,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2059,9 +1821,7 @@
           "duration_s": 0.65,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2077,9 +1837,7 @@
           "duration_s": 0.7,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2095,9 +1853,7 @@
           "duration_s": 0.75,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2113,9 +1869,7 @@
           "duration_s": 0.64,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2131,9 +1885,7 @@
           "duration_s": 0.67,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2149,9 +1901,7 @@
           "duration_s": 0.68,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2167,9 +1917,7 @@
           "duration_s": 0.69,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2185,9 +1933,7 @@
           "duration_s": 0.68,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2203,9 +1949,7 @@
           "duration_s": 0.67,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2221,9 +1965,7 @@
           "duration_s": 0.68,
           "generated_text": "Hyan, Rina porashona kore.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2239,9 +1981,7 @@
           "duration_s": 0.38,
           "generated_text": "Karim finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2257,9 +1997,7 @@
           "duration_s": 0.34,
           "generated_text": "Rina finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2275,9 +2013,7 @@
           "duration_s": 0.83,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2293,9 +2029,7 @@
           "duration_s": 0.66,
           "generated_text": "No, Rahim must sit before Arif.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2311,9 +2045,7 @@
           "duration_s": 0.7,
           "generated_text": "No, Rahim must sit before Arif.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2329,9 +2061,7 @@
           "duration_s": 0.39,
           "generated_text": "Rahim finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2347,9 +2077,7 @@
           "duration_s": 0.46,
           "generated_text": "সালমা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2365,9 +2093,7 @@
           "duration_s": 0.46,
           "generated_text": "সালমা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2383,9 +2109,7 @@
           "duration_s": 0.53,
           "generated_text": "সালমা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2401,9 +2125,7 @@
           "duration_s": 0.6,
           "generated_text": "সালমা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2419,9 +2141,7 @@
           "duration_s": 0.5,
           "generated_text": "সালমা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2437,9 +2157,7 @@
           "duration_s": 0.35,
           "generated_text": "Arif finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2455,9 +2173,7 @@
           "duration_s": 0.37,
           "generated_text": "Arif finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2473,9 +2189,7 @@
           "duration_s": 0.34,
           "generated_text": "Nad finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2491,9 +2205,7 @@
           "duration_s": 0.34,
           "generated_text": "Nad finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2509,9 +2221,7 @@
           "duration_s": 0.64,
           "generated_text": "No, Rahim must sit before Tanvir.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2527,9 +2237,7 @@
           "duration_s": 0.36,
           "generated_text": "Nadia finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2545,9 +2253,7 @@
           "duration_s": 0.89,
           "generated_text": "Salma prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2563,9 +2269,7 @@
           "duration_s": 0.81,
           "generated_text": "Karim prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2581,9 +2285,7 @@
           "duration_s": 0.83,
           "generated_text": "Rahim prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2599,9 +2301,7 @@
           "duration_s": 0.45,
           "generated_text": "Tanvir finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2617,9 +2317,7 @@
           "duration_s": 0.53,
           "generated_text": "Mit before Karim finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2635,9 +2333,7 @@
           "duration_s": 0.32,
           "generated_text": "Jamal finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2653,9 +2349,7 @@
           "duration_s": 0.65,
           "generated_text": "No, Arif must sit before Rahim.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2671,9 +2365,7 @@
           "duration_s": 0.66,
           "generated_text": "No, Arif must sit before Rahim.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2689,9 +2381,7 @@
           "duration_s": 0.43,
           "generated_text": "সালমা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2707,9 +2397,7 @@
           "duration_s": 0.49,
           "generated_text": "Jamal finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2725,9 +2413,7 @@
           "duration_s": 1.12,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2743,9 +2429,7 @@
           "duration_s": 0.39,
           "generated_text": "Rina finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2761,9 +2445,7 @@
           "duration_s": 0.42,
           "generated_text": "Nadia finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2779,9 +2461,7 @@
           "duration_s": 0.47,
           "generated_text": "Nadia finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2797,9 +2477,7 @@
           "duration_s": 0.39,
           "generated_text": "Jamal finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2815,9 +2493,7 @@
           "duration_s": 0.45,
           "generated_text": "লিনা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2833,9 +2509,7 @@
           "duration_s": 1.6,
           "generated_text": "Fastest: Lima, then Karima, then Nadia, slowest: Salma.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2851,9 +2525,7 @@
           "duration_s": 0.56,
           "generated_text": "No, Rahim must sit before Jamal.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2869,9 +2541,7 @@
           "duration_s": 0.37,
           "generated_text": "Nadia finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2887,9 +2557,7 @@
           "duration_s": 1.66,
           "generated_text": "Fastest: Salma, then Rahim, then Arif, slowest: Mit before Rina.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2905,9 +2573,7 @@
           "duration_s": 2.95,
           "generated_text": "No, Jamal must sit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mita, slowest: Mit before Mit before Mit before Mit before Mit",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2923,9 +2589,7 @@
           "duration_s": 2.81,
           "generated_text": "No, Jamal must sit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mit before Mita, slowest: Mit before Mit before Mit before Mit before Mit",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2941,9 +2605,7 @@
           "duration_s": 0.37,
           "generated_text": "Arif finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2959,9 +2621,7 @@
           "duration_s": 0.42,
           "generated_text": "লিনা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2977,9 +2637,7 @@
           "duration_s": 0.42,
           "generated_text": "লিনা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -2995,9 +2653,7 @@
           "duration_s": 0.43,
           "generated_text": "লিনা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3013,9 +2669,7 @@
           "duration_s": 0.42,
           "generated_text": "লিনা প্রথম শেষ করেছে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3031,9 +2685,7 @@
           "duration_s": 1.73,
           "generated_text": "Fastest: Fastest: Karim, then Jamal, slowest: Rina, slowest: Rina.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3049,9 +2701,7 @@
           "duration_s": 1.49,
           "generated_text": "Fastest: Rahim, then Tanvir, then Jamal, slowest: Rina.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3067,9 +2717,7 @@
           "duration_s": 0.3,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3085,9 +2733,7 @@
           "duration_s": 0.29,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3103,9 +2749,7 @@
           "duration_s": 0.3,
           "generated_text": "A key costs less.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3121,9 +2765,7 @@
           "duration_s": 0.32,
           "generated_text": "Rina finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3139,9 +2781,7 @@
           "duration_s": 0.83,
           "generated_text": "Not necessarily — we only know {a} is taller than {b}.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3157,9 +2797,7 @@
           "duration_s": 1.59,
           "generated_text": "Fastest: Rahim, then Tanvir, then Lima, slowest: Nadia.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3175,9 +2813,7 @@
           "duration_s": 0.85,
           "generated_text": "Karim prothome sesh korse.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3193,9 +2829,7 @@
           "duration_s": 0.38,
           "generated_text": "Nadia finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3211,9 +2845,7 @@
           "duration_s": 0.37,
           "generated_text": "Nadia finished first.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3229,9 +2861,7 @@
           "duration_s": 0.42,
           "generated_text": "Tanvir finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3247,9 +2877,7 @@
           "duration_s": 0.37,
           "generated_text": "Lima finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3265,9 +2893,7 @@
           "duration_s": 0.37,
           "generated_text": "Arif finished last.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3283,9 +2909,7 @@
           "duration_s": 1.55,
           "generated_text": "Fastest: Tanvir, then Karim, then Jamal, slowest: Arif.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-02",
           "checkpoint": "checkpoint_final.pt",
@@ -3311,9 +2935,7 @@
           "duration_s": 1.16,
           "generated_text": "-3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3331,9 +2953,7 @@
           "duration_s": 0.14,
           "generated_text": "270.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3351,9 +2971,7 @@
           "duration_s": 0.13,
           "generated_text": "155।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3371,9 +2989,7 @@
           "duration_s": 0.12,
           "generated_text": "10.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3391,9 +3007,7 @@
           "duration_s": 0.12,
           "generated_text": "10.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3411,9 +3025,7 @@
           "duration_s": 0.14,
           "generated_text": "23.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3431,9 +3043,7 @@
           "duration_s": 0.11,
           "generated_text": "125।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3451,9 +3061,7 @@
           "duration_s": 0.12,
           "generated_text": "155।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3471,9 +3079,7 @@
           "duration_s": 0.1,
           "generated_text": "34.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3491,9 +3097,7 @@
           "duration_s": 0.12,
           "generated_text": "65.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3511,9 +3115,7 @@
           "duration_s": 0.11,
           "generated_text": "52।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3531,9 +3133,7 @@
           "duration_s": 0.1,
           "generated_text": "12.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3551,9 +3151,7 @@
           "duration_s": 0.12,
           "generated_text": "93.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3571,9 +3169,7 @@
           "duration_s": 0.1,
           "generated_text": "3।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3591,9 +3187,7 @@
           "duration_s": 0.1,
           "generated_text": "52.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3611,9 +3205,7 @@
           "duration_s": 0.1,
           "generated_text": "22.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3631,9 +3223,7 @@
           "duration_s": 0.09,
           "generated_text": "6.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3651,9 +3241,7 @@
           "duration_s": 0.09,
           "generated_text": "6.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3671,9 +3259,7 @@
           "duration_s": 0.1,
           "generated_text": "63।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3691,9 +3277,7 @@
           "duration_s": 0.09,
           "generated_text": "92.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3711,9 +3295,7 @@
           "duration_s": 0.1,
           "generated_text": "92.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3731,9 +3313,7 @@
           "duration_s": 0.09,
           "generated_text": "52।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3751,9 +3331,7 @@
           "duration_s": 0.09,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3771,9 +3349,7 @@
           "duration_s": 0.08,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3791,9 +3367,7 @@
           "duration_s": 0.08,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3811,9 +3385,7 @@
           "duration_s": 0.09,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3831,9 +3403,7 @@
           "duration_s": 0.09,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3851,9 +3421,7 @@
           "duration_s": 0.09,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3871,9 +3439,7 @@
           "duration_s": 0.09,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3891,9 +3457,7 @@
           "duration_s": 0.09,
           "generated_text": "5.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3911,9 +3475,7 @@
           "duration_s": 0.12,
           "generated_text": "102.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3931,9 +3493,7 @@
           "duration_s": 0.1,
           "generated_text": "12.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3951,9 +3511,7 @@
           "duration_s": 0.09,
           "generated_text": "2।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3971,9 +3529,7 @@
           "duration_s": 0.13,
           "generated_text": "210.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -3991,9 +3547,7 @@
           "duration_s": 0.09,
           "generated_text": "52।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4011,9 +3565,7 @@
           "duration_s": 0.09,
           "generated_text": "42.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4031,9 +3583,7 @@
           "duration_s": 0.1,
           "generated_text": "12.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4051,9 +3601,7 @@
           "duration_s": 0.08,
           "generated_text": "1.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4071,9 +3619,7 @@
           "duration_s": 0.11,
           "generated_text": "22.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4091,9 +3637,7 @@
           "duration_s": 0.11,
           "generated_text": "23.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4111,9 +3655,7 @@
           "duration_s": 0.11,
           "generated_text": "270.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4131,9 +3673,7 @@
           "duration_s": 0.09,
           "generated_text": "12.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4151,9 +3691,7 @@
           "duration_s": 0.09,
           "generated_text": "12.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4171,9 +3709,7 @@
           "duration_s": 0.12,
           "generated_text": "155।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4191,9 +3727,7 @@
           "duration_s": 0.1,
           "generated_text": "62.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4211,9 +3745,7 @@
           "duration_s": 0.12,
           "generated_text": "43.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4231,9 +3763,7 @@
           "duration_s": 0.12,
           "generated_text": "-22.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4251,9 +3781,7 @@
           "duration_s": 0.11,
           "generated_text": "-22.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4271,9 +3799,7 @@
           "duration_s": 0.12,
           "generated_text": "93.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4291,9 +3817,7 @@
           "duration_s": 0.12,
           "generated_text": "93.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4311,9 +3835,7 @@
           "duration_s": 0.09,
           "generated_text": "55.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4331,9 +3853,7 @@
           "duration_s": 0.13,
           "generated_text": "210.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4351,9 +3871,7 @@
           "duration_s": 0.11,
           "generated_text": "63.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4371,9 +3889,7 @@
           "duration_s": 0.09,
           "generated_text": "55.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4391,9 +3907,7 @@
           "duration_s": 0.09,
           "generated_text": "10.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4411,9 +3925,7 @@
           "duration_s": 0.09,
           "generated_text": "34.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4431,9 +3943,7 @@
           "duration_s": 0.12,
           "generated_text": "29.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4451,9 +3961,7 @@
           "duration_s": 0.07,
           "generated_text": "1.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4471,9 +3979,7 @@
           "duration_s": 0.07,
           "generated_text": "1.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4491,9 +3997,7 @@
           "duration_s": 0.08,
           "generated_text": "600.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4511,9 +4015,7 @@
           "duration_s": 0.11,
           "generated_text": "210.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4531,9 +4033,7 @@
           "duration_s": 0.12,
           "generated_text": "x = 3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4551,9 +4051,7 @@
           "duration_s": 0.1,
           "generated_text": "55।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4571,9 +4069,7 @@
           "duration_s": 0.12,
           "generated_text": "43.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4591,9 +4087,7 @@
           "duration_s": 0.1,
           "generated_text": "17.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4611,9 +4105,7 @@
           "duration_s": 0.12,
           "generated_text": "67।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4631,9 +4123,7 @@
           "duration_s": 0.12,
           "generated_text": "29.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4651,9 +4141,7 @@
           "duration_s": 0.1,
           "generated_text": "55।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4671,9 +4159,7 @@
           "duration_s": 0.12,
           "generated_text": "69.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4691,9 +4177,7 @@
           "duration_s": 0.12,
           "generated_text": "83.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4711,9 +4195,7 @@
           "duration_s": 0.12,
           "generated_text": "65.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4731,9 +4213,7 @@
           "duration_s": 0.12,
           "generated_text": "-2.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4751,9 +4231,7 @@
           "duration_s": 0.1,
           "generated_text": "10.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4771,9 +4249,7 @@
           "duration_s": 0.12,
           "generated_text": "x = 9.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4791,9 +4267,7 @@
           "duration_s": 0.11,
           "generated_text": "15।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4811,9 +4285,7 @@
           "duration_s": 0.12,
           "generated_text": "77।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4831,9 +4303,7 @@
           "duration_s": 0.09,
           "generated_text": "3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4851,9 +4321,7 @@
           "duration_s": 0.09,
           "generated_text": "3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4871,9 +4339,7 @@
           "duration_s": 0.08,
           "generated_text": "3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4891,9 +4357,7 @@
           "duration_s": 0.1,
           "generated_text": "22.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4911,9 +4375,7 @@
           "duration_s": 0.1,
           "generated_text": "35।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4931,9 +4393,7 @@
           "duration_s": 0.12,
           "generated_text": "23.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4951,9 +4411,7 @@
           "duration_s": 0.11,
           "generated_text": "69.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4971,9 +4429,7 @@
           "duration_s": 0.13,
           "generated_text": "x = 3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -4991,9 +4447,7 @@
           "duration_s": 0.12,
           "generated_text": "x = 3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -5011,9 +4465,7 @@
           "duration_s": 0.12,
           "generated_text": "x = 3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -5031,9 +4483,7 @@
           "duration_s": 0.12,
           "generated_text": "x = 3.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "other",
           "provenance_model": "nexus-core-03",
           "checkpoint": "checkpoint_final.pt",
@@ -5066,9 +4516,7 @@
           "duration_s": 3.86,
           "generated_text": "নদী হলো স্বাভাবিক পানির স্রোত যা সমুদ্র, হ্রদীর দিকে আক হ্রদীর দিকে বয়ে যায়।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5084,9 +4532,7 @@
           "duration_s": 1.61,
           "generated_text": "নদী হলো স্বাভাবিক পানির স্রোত যা সমুদ্র, হ্রদীর দিকে বয়ে যায়।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5102,9 +4548,7 @@
           "duration_s": 1.52,
           "generated_text": "নদী হলো স্বাভাবিক পানির স্রোত যা সমুদ্র, হ্রদীর দিকে বয়ে যায়।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5120,9 +4564,7 @@
           "duration_s": 1.52,
           "generated_text": "নদী হলো স্বাভাবিক পানির স্রোত যা সমুদ্র, হ্রদীর দিকে বয়ে যায়।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5138,9 +4580,7 @@
           "duration_s": 0.96,
           "generated_text": "A hospital is a healthcare institution providing medical treatment to patients.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5156,9 +4596,7 @@
           "duration_s": 0.98,
           "generated_text": "A hospital is a healthcare institution providing medical treatment to patients.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5174,9 +4612,7 @@
           "duration_s": 0.98,
           "generated_text": "A hospital is a healthcare institution providing medical treatment to patients.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5192,9 +4628,7 @@
           "duration_s": 1.0,
           "generated_text": "A hospital is a healthcare institution providing medical treatment to patients.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5210,9 +4644,7 @@
           "duration_s": 0.85,
           "generated_text": "হাসপাতাল হলো একটি স্বাস্থ্যসেবা প্রতিষ্ঠান যা রোগীদের চিকিৎসা সেবা দেয়।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5228,9 +4660,7 @@
           "duration_s": 1.11,
           "generated_text": "I cannot know current events; my training data has a cutoff.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5246,9 +4676,7 @@
           "duration_s": 1.48,
           "generated_text": "An algorithm is a step-by-step procedure for solving a problem or performing a task.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5264,9 +4692,7 @@
           "duration_s": 1.4,
           "generated_text": "An algorithm is a step-step procedure for solving a problem or performing a task.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5282,9 +4708,7 @@
           "duration_s": 1.43,
           "generated_text": "An algorithm is a step-step procedure for solving a problem or performing a task.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5300,9 +4724,7 @@
           "duration_s": 1.47,
           "generated_text": "An algorithm is a step-step procedure for solving a problem or performing a task.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5318,9 +4740,7 @@
           "duration_s": 1.57,
           "generated_text": "An algorithm is a step- that captep procedure for solving a problem or performing a task.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5336,9 +4756,7 @@
           "duration_s": 1.1,
           "generated_text": "স্কুল হলো এমন একটি প্রতিষ্ঠান যেখানে শিক্ষার্থীরা academic বিষয় ও দক্ষতা শেখে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5354,9 +4772,7 @@
           "duration_s": 1.48,
           "generated_text": "স্কুল হলো এমন একটি প্রতিষ্ঠান যেখানে শিক্ষার্থীরা academic বিষয় ও দক্ষতা শেখীর দিকে নির্মিত হয়।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5372,9 +4788,7 @@
           "duration_s": 1.14,
           "generated_text": "স্কুল হলো এমন একটি প্রতিষ্ঠান যেখানে শিক্ষার্থীরা academic বিষয় ও দক্ষতা শেখে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5390,9 +4804,7 @@
           "duration_s": 1.17,
           "generated_text": "স্কুল হলো এমন একটি প্রতিষ্ঠান যেখানে শিক্ষার্থীরা academic বিষয় ও দক্ষতা শেখে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5408,9 +4820,7 @@
           "duration_s": 0.97,
           "generated_text": "ইন্টারনেট একটি বিশ্বব্যাপী নেটওয়ার্ক যা কম্পিউটারগুলোকে তথ্য ভাগাভাগি করতে সংযুক্ত করে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5426,9 +4836,7 @@
           "duration_s": 1.08,
           "generated_text": "ইন্টারনেট একটি বিশ্বব্যাপী নেটওয়ার্ক যা কম্পিউটারগুলোকে তথ্য ভাগাভাগি করতে সংযুক্ত করে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5444,9 +4852,7 @@
           "duration_s": 1.0,
           "generated_text": "ইন্টারনেট একটি বিশ্বব্যাপী নেটওয়ার্ক যা কম্পিউটারগুলোকে তথ্য ভাগাভাগি করতে সংযুক্ত করে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5462,9 +4868,7 @@
           "duration_s": 1.02,
           "generated_text": "ইন্টারনেট একটি বিশ্বব্যাপী নেটওয়ার্ক যা কম্পিউটারগুলোকে তথ্য ভাগাভাগি করতে সংযুক্ত করে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5480,9 +4884,7 @@
           "duration_s": 1.18,
           "generated_text": "A database is an organized collection of data stored and accessed electronically.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5498,9 +4900,7 @@
           "duration_s": 1.22,
           "generated_text": "A database is an organized collection of data stored and accessed electronically.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5516,9 +4916,7 @@
           "duration_s": 1.24,
           "generated_text": "A database is an organized collection of data stored and accessed electronically.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5534,9 +4932,7 @@
           "duration_s": 1.15,
           "generated_text": "A database is an organized collection of data stored and accessed electronically.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5552,9 +4948,7 @@
           "duration_s": 1.12,
           "generated_text": "A database is an organized collection of data stored and accessed electronically.",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "en_or_bg",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5570,9 +4964,7 @@
           "duration_s": 2.42,
           "generated_text": "Photosynthesis হলো যেভাবে গাছ সূর্যের আলো, পানি ও CO2 দিয়ে খাদ্য তৈরি করে ও CO2 দিয়ে খাদ্য তৈরি করে ও অক্সিজেন ছাড়ে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5588,9 +4980,7 @@
           "duration_s": 2.1,
           "generated_text": "Photosynthesis হলো যেভাবে গাছ সূর্যের আলো, পানি ও CO2 দিয়ে খাদ্য তৈরি করে ও অক্সিজেন ছাড়ে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",
@@ -5606,9 +4996,7 @@
           "duration_s": 2.0,
           "generated_text": "Photosynthesis হলো যেভাবে গাছ সূর্যের আলো, পানি ও CO2 দিয়ে খাদ্য তৈরি করে ও অক্সিজেন ছাড়ে।",
           "status": "ok",
-          "quality_flags": [
-            "MECHANICAL_OK"
-          ],
+          "quality_flags": ["MECHANICAL_OK"],
           "output_lang": "bn",
           "provenance_model": "nexus-core-04",
           "checkpoint": "checkpoint_final.pt",

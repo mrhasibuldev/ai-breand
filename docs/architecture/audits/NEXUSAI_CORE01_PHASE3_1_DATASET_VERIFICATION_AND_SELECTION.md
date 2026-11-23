@@ -18,17 +18,17 @@
 
 ## 2. CURRENT CORE-01 VERIFICATION (independent, this session)
 
-| Claim | Verified? | Evidence |
-|---|---|---|
-| Model exists | ✅ VERIFIED | `core01/transformer.py`, instantiated live |
-| 8,842,560 params | ✅ VERIFIED | `count_parameters()` = 8,842,560 exactly |
-| UNTRAINED status | ✅ VERIFIED | `model_status = UNTRAINED`; inference returns warning, no gibberish |
-| Config d256/L6/H8/dff1024/vocab8000/ctx512 | ✅ VERIFIED | `nexusai_core_01/config/model_config.py` |
-| Tokenizer compatible | ✅ VERIFIED | Phase 1 test: 8K vocab, special IDs match |
-| Training pipeline exists | ✅ VERIFIED | `training.py` (Pretraining + Instruction engines, checkpoint/resume) |
-| Training occurred | ❌ NO | No checkpoints under `models/nexusai_core_01/checkpoints/` |
-| Checkpoints to protect | legacy `checkpoints_medium/` (2.47M model) + tokenizer | untouched |
-| Architecture limits | ctx 512 fine for chat; 8K vocab adequate for bn/en/banglish per Phase 2 UNK=0.13% | — |
+| Claim                                      | Verified?                                                                         | Evidence                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Model exists                               | ✅ VERIFIED                                                                       | `core01/transformer.py`, instantiated live                           |
+| 8,842,560 params                           | ✅ VERIFIED                                                                       | `count_parameters()` = 8,842,560 exactly                             |
+| UNTRAINED status                           | ✅ VERIFIED                                                                       | `model_status = UNTRAINED`; inference returns warning, no gibberish  |
+| Config d256/L6/H8/dff1024/vocab8000/ctx512 | ✅ VERIFIED                                                                       | `nexusai_core_01/config/model_config.py`                             |
+| Tokenizer compatible                       | ✅ VERIFIED                                                                       | Phase 1 test: 8K vocab, special IDs match                            |
+| Training pipeline exists                   | ✅ VERIFIED                                                                       | `training.py` (Pretraining + Instruction engines, checkpoint/resume) |
+| Training occurred                          | ❌ NO                                                                             | No checkpoints under `models/nexusai_core_01/checkpoints/`           |
+| Checkpoints to protect                     | legacy `checkpoints_medium/` (2.47M model) + tokenizer                            | untouched                                                            |
+| Architecture limits                        | ctx 512 fine for chat; 8K vocab adequate for bn/en/banglish per Phase 2 UNK=0.13% | —                                                                    |
 
 **VERIFIED FACT**: Core-01 is ready for a small training experiment; no architecture change needed for Stage 1-2.
 
@@ -36,12 +36,12 @@
 
 ## 3. THREE-LANGUAGE REQUIREMENTS → DATA MAPPING
 
-| Language | Need | Best verified sources |
-|---|---|---|
-| **Bengali (bn)** | fluency, Q&A, reasoning, instruction | B-CORE (pretrain), alpaca_chat_bangla, IndicTalk-native, project phase9/10 |
-| **English (en)** | fluency, reasoning, instruction | GSM8K, Dolly, project data, B-CORE is bn-only so English comes from existing+new |
-| **Romanized Bengali (Banglish)** | understand informal spelling, respond appropriately | IndicTalk-Romanized, Ayon128 pairs, project staging bn_latn; **scarce** |
-| **Mixed bn-en** | code-switching | IndicTalk (code-mixed by design), Samanantar pairs |
+| Language                         | Need                                                | Best verified sources                                                            |
+| -------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **Bengali (bn)**                 | fluency, Q&A, reasoning, instruction                | B-CORE (pretrain), alpaca_chat_bangla, IndicTalk-native, project phase9/10       |
+| **English (en)**                 | fluency, reasoning, instruction                     | GSM8K, Dolly, project data, B-CORE is bn-only so English comes from existing+new |
+| **Romanized Bengali (Banglish)** | understand informal spelling, respond appropriately | IndicTalk-Romanized, Ayon128 pairs, project staging bn_latn; **scarce**          |
+| **Mixed bn-en**                  | code-switching                                      | IndicTalk (code-mixed by design), Samanantar pairs                               |
 
 **VERIFIED FACT**: IndicTalk is the single most valuable find — 145K Bengali rows with BOTH `Native` and `Romanized` script variants, persona-based multi-turn, code-mixed, CC BY 4.0.
 
@@ -49,16 +49,16 @@
 
 ## 4. INTELLIGENCE CATEGORY → DATA MAPPING
 
-| Capability | What teaches it | Available verified data | Gap |
-|---|---|---|---|
-| A. Language understanding | pretrain corpus + conversations | B-CORE, IndicTalk, phase9/10 | bn volume OK via B-CORE |
-| B. Logical reasoning | GSM8K (math CoT), synthetic reasoning | GSM8K 760K tok; reasoning-specific bn data = GAP | need bn reasoning set |
-| C. Decision-making | comparison/pro-con examples | Alpaca-style instruction sets; no dedicated verified bn set | GAP — may need project-generated |
-| D. Problem-solving | GSM8K, troubleshooting text | GSM8K, some Dolly | partial |
-| E. Emotional intelligence | empathetic dialogue | love_emotion staging (project), IndicTalk personas | thin but project-controllable |
-| F. Personality/conversation | consistent persona SFT | train_v2, phase9_1, IndicTalk | project data helps |
-| G. Instruction following | SFT instruction/response | alpaca_chat_bangla (CC-BY-2.0), IndicTalk | solid |
-| H. Math/analytical | GSM8K | 760K tok MIT | good for en; bn math = bangla_math (GPL — risky) |
+| Capability                  | What teaches it                       | Available verified data                                     | Gap                                              |
+| --------------------------- | ------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
+| A. Language understanding   | pretrain corpus + conversations       | B-CORE, IndicTalk, phase9/10                                | bn volume OK via B-CORE                          |
+| B. Logical reasoning        | GSM8K (math CoT), synthetic reasoning | GSM8K 760K tok; reasoning-specific bn data = GAP            | need bn reasoning set                            |
+| C. Decision-making          | comparison/pro-con examples           | Alpaca-style instruction sets; no dedicated verified bn set | GAP — may need project-generated                 |
+| D. Problem-solving          | GSM8K, troubleshooting text           | GSM8K, some Dolly                                           | partial                                          |
+| E. Emotional intelligence   | empathetic dialogue                   | love_emotion staging (project), IndicTalk personas          | thin but project-controllable                    |
+| F. Personality/conversation | consistent persona SFT                | train_v2, phase9_1, IndicTalk                               | project data helps                               |
+| G. Instruction following    | SFT instruction/response              | alpaca_chat_bangla (CC-BY-2.0), IndicTalk                   | solid                                            |
+| H. Math/analytical          | GSM8K                                 | 760K tok MIT                                                | good for en; bn math = bangla_math (GPL — risky) |
 
 **VERIFIED FACT**: reasoning/decision/emotion in BENGALI specifically is the thinnest category — most verified-safe Bengali data is general text + instruction, not structured reasoning.
 
@@ -66,25 +66,25 @@
 
 ## 5. OFFICIAL DATASET SOURCE VERIFICATION (primary sources checked this session)
 
-| Dataset | Repo | Rows/Size | License (verified on card) | Commercial? | Verdict |
-|---|---|---|---|---|---|
-| B-CORE | huggingface.co/datasets/nahid-hub/B-CORE-bengali-corpus | 16.5M docs / 4.32B tok | **CC BY 4.0** | ✅ w/ attribution | **A — RECOMMENDED** |
-| IndicTalk | huggingface.co/datasets/LingoIITGN/IndicTalk | 145K bn rows (native+romanized) | **CC BY 4.0** | ✅ w/ attribution | **A — RECOMMENDED** |
-| Ayon128/Banglish-English | huggingface.co/datasets/Ayon128/Banglish-English | 14K pairs | **MIT** | ✅ | **A — RECOMMENDED** |
-| Mahadih534/alpaca_chat_bangla | huggingface.co/datasets/Mahadih534/alpaca_chat_bangla | 51.8K | **CC-BY-2.0** | ✅ w/ attribution | **A — RECOMMENDED** |
-| GSM8K | openai/gsm8k | 8,792 | **MIT** | ✅ | **A — RECOMMENDED** |
-| Dolly 15K | databricks-dolly-15k | 15K | **CC BY-SA 3.0** | ⚠️ share-alike | **B — CONDITIONAL** |
-| Samanantar (bn) | indicnlp.ai4bharat.org/samanantar | millions pairs | **CC0 packaging** (source rights vary) | ⚠️ per-source | **B — CONDITIONAL** |
-| bangla-alpaca-orca | BanglaLLM/bangla-alpaca-orca | 172K | **GPL-3.0** | ❌ copyleft risk | **C/D — AVOID for product** |
-| dailydialogue_bn | csebuetnlp/dailydialogue_bn | 13.1K | **CC BY-NC-SA 4.0** | ❌ non-commercial | **D — REJECTED** |
-| XL-Sum | csebuetnlp/xlsum | bn subset | **CC BY-NC-SA 4.0** | ❌ | **D — REJECTED** |
-| Alpaca raw | tatsu-lab/alpaca | 52K | non-commercial | ❌ | **D — REJECTED** |
-| tanziro dhaka-chat | tanziro/bangla-romanized-dhaka-shortchat-small-sft | 18.5K | **UNVERIFIED** + derived from GPL sources | ❓ | **C — CONDITIONAL** |
-| bangla_math_by_Ashrafur | via BanglaLLM | 859K | UNVERIFIED | ❓ | **C — CONDITIONAL** |
-| Bhasha-SFT bn subset | soketlabs/bhasha-sft | subset of 13M | mixed per-source | ⚠️ | **C — CONDITIONAL** |
-| BanglaSafe | via BanglaLLM | 879 | research | eval only | **eval set** |
-| Belebele bn_Beng/Latn | facebook/belebele | eval | research | **eval set** |
-| banglish_bench | sifat-febo/banglish_bench | 700 | UNVERIFIED | eval | **eval set** |
+| Dataset                       | Repo                                                    | Rows/Size                       | License (verified on card)                | Commercial?       | Verdict                     |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------- | ----------------------------------------- | ----------------- | --------------------------- |
+| B-CORE                        | huggingface.co/datasets/nahid-hub/B-CORE-bengali-corpus | 16.5M docs / 4.32B tok          | **CC BY 4.0**                             | ✅ w/ attribution | **A — RECOMMENDED**         |
+| IndicTalk                     | huggingface.co/datasets/LingoIITGN/IndicTalk            | 145K bn rows (native+romanized) | **CC BY 4.0**                             | ✅ w/ attribution | **A — RECOMMENDED**         |
+| Ayon128/Banglish-English      | huggingface.co/datasets/Ayon128/Banglish-English        | 14K pairs                       | **MIT**                                   | ✅                | **A — RECOMMENDED**         |
+| Mahadih534/alpaca_chat_bangla | huggingface.co/datasets/Mahadih534/alpaca_chat_bangla   | 51.8K                           | **CC-BY-2.0**                             | ✅ w/ attribution | **A — RECOMMENDED**         |
+| GSM8K                         | openai/gsm8k                                            | 8,792                           | **MIT**                                   | ✅                | **A — RECOMMENDED**         |
+| Dolly 15K                     | databricks-dolly-15k                                    | 15K                             | **CC BY-SA 3.0**                          | ⚠️ share-alike    | **B — CONDITIONAL**         |
+| Samanantar (bn)               | indicnlp.ai4bharat.org/samanantar                       | millions pairs                  | **CC0 packaging** (source rights vary)    | ⚠️ per-source     | **B — CONDITIONAL**         |
+| bangla-alpaca-orca            | BanglaLLM/bangla-alpaca-orca                            | 172K                            | **GPL-3.0**                               | ❌ copyleft risk  | **C/D — AVOID for product** |
+| dailydialogue_bn              | csebuetnlp/dailydialogue_bn                             | 13.1K                           | **CC BY-NC-SA 4.0**                       | ❌ non-commercial | **D — REJECTED**            |
+| XL-Sum                        | csebuetnlp/xlsum                                        | bn subset                       | **CC BY-NC-SA 4.0**                       | ❌                | **D — REJECTED**            |
+| Alpaca raw                    | tatsu-lab/alpaca                                        | 52K                             | non-commercial                            | ❌                | **D — REJECTED**            |
+| tanziro dhaka-chat            | tanziro/bangla-romanized-dhaka-shortchat-small-sft      | 18.5K                           | **UNVERIFIED** + derived from GPL sources | ❓                | **C — CONDITIONAL**         |
+| bangla_math_by_Ashrafur       | via BanglaLLM                                           | 859K                            | UNVERIFIED                                | ❓                | **C — CONDITIONAL**         |
+| Bhasha-SFT bn subset          | soketlabs/bhasha-sft                                    | subset of 13M                   | mixed per-source                          | ⚠️                | **C — CONDITIONAL**         |
+| BanglaSafe                    | via BanglaLLM                                           | 879                             | research                                  | eval only         | **eval set**                |
+| Belebele bn_Beng/Latn         | facebook/belebele                                       | eval                            | research                                  | **eval set**      |
+| banglish_bench                | sifat-febo/banglish_bench                               | 700                             | UNVERIFIED                                | eval              | **eval set**                |
 
 **Labeling**: A=RECOMMENDED, B=CONDITIONAL, C=LOW PRIORITY, D=REJECTED.
 
@@ -122,25 +122,28 @@
 ## 9. RECOMMENDED DATASET SELECTION (final)
 
 ### Pretraining corpus (Stage A)
-| Source | Lang | Est. tokens | Why |
-|---|---|---|---|
-| B-CORE subset (~0.5-1% of corpus) | bn | ~5-20M | Bengali fluency foundation |
-| Project phase9/10 + train_v2 + staging | bn/en/mixed | ~0.1M | persona-aligned |
-| IndicTalk bn (native+romanized) | bn/banglish/mixed | ~2-4M est | conversation + code-mix |
-| GSM8K | en | ~0.76M | math reasoning |
-| Dolly subset | en | ~1-2M | general instruction text |
-| Ayon128 Banglish-English | banglish | ~0.3M est | romanized pairs |
+
+| Source                                 | Lang              | Est. tokens | Why                        |
+| -------------------------------------- | ----------------- | ----------- | -------------------------- |
+| B-CORE subset (~0.5-1% of corpus)      | bn                | ~5-20M      | Bengali fluency foundation |
+| Project phase9/10 + train_v2 + staging | bn/en/mixed       | ~0.1M       | persona-aligned            |
+| IndicTalk bn (native+romanized)        | bn/banglish/mixed | ~2-4M est   | conversation + code-mix    |
+| GSM8K                                  | en                | ~0.76M      | math reasoning             |
+| Dolly subset                           | en                | ~1-2M       | general instruction text   |
+| Ayon128 Banglish-English               | banglish          | ~0.3M est   | romanized pairs            |
 
 ### Instruction/reasoning SFT (Stage B)
-| Source | Purpose |
-|---|---|
-| alpaca_chat_bangla (CC-BY-2.0) | bn instruction following |
-| IndicTalk | multi-turn conversation |
-| GSM8K | math reasoning |
-| project phase9_1 sft + love_emotion | persona/emotion |
-| Ayon128 | banglish↔en |
+
+| Source                              | Purpose                  |
+| ----------------------------------- | ------------------------ |
+| alpaca_chat_bangla (CC-BY-2.0)      | bn instruction following |
+| IndicTalk                           | multi-turn conversation  |
+| GSM8K                               | math reasoning           |
+| project phase9_1 sft + love_emotion | persona/emotion          |
+| Ayon128                             | banglish↔en              |
 
 ### Evaluation (Stage C — never train on)
+
 - BanglaSafe (879), Belebele bn configs, banglish_bench (700), held-out phase10 test.
 
 ---

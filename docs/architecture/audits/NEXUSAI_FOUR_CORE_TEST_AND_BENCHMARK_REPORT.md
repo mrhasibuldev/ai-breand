@@ -4,20 +4,20 @@
 
 ## Suites executed
 
-| Suite | Command | Cases | Result |
-|---|---|---|---|
-| Stage-1 generation matrix | `python packages/ai-core/evaluation/verify_four_core_generation.py --models nexus-core-01,nexus-core-02,nexus-core-03,nexus-core-04,nexus-medium --max-new-tokens 48` | 24 prompts x 5 models | all strict loads PASS; see JSON |
-| Four-core test suite | `python packages/ai-core/evaluation/four_core_test_suite.py` | core-01: 56 authored; core-02: 132 held-out; core-03: 87 held-out; core-04: 31 held-out | see below |
-| Repair regression | `python packages/ai-core/tests/four_core/test_generation_repairs.py` | 6 tests | 6 PASS, 0 FAIL |
+| Suite                     | Command                                                                                                                                                               | Cases                                                                                   | Result                          |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------- |
+| Stage-1 generation matrix | `python packages/ai-core/evaluation/verify_four_core_generation.py --models nexus-core-01,nexus-core-02,nexus-core-03,nexus-core-04,nexus-medium --max-new-tokens 48` | 24 prompts x 5 models                                                                   | all strict loads PASS; see JSON |
+| Four-core test suite      | `python packages/ai-core/evaluation/four_core_test_suite.py`                                                                                                          | core-01: 56 authored; core-02: 132 held-out; core-03: 87 held-out; core-04: 31 held-out | see below                       |
+| Repair regression         | `python packages/ai-core/tests/four_core/test_generation_repairs.py`                                                                                                  | 6 tests                                                                                 | 6 PASS, 0 FAIL                  |
 
 ## Held-out results (deterministic scoring only — no external AI evaluator)
 
-| Core | Non-empty | Empty rate | Metric | Value | Interpretation |
-|---|---|---|---|---|---|
-| core-01 | 38/56 | 32.1% | mechanical flags | 18 EMPTY (immediate EOS) | undertrained base LM; PARTIALLY VERIFIED |
-| core-02 | 132/132 | 0% | mean surface-sim vs reference | 0.884 | high sim = template memorization, NOT reasoning; PARTIALLY VERIFIED |
-| core-03 | 87/87 | 0% | numeric oracle (exact match) | 8/87 = 9.2% | FAILED quality gate (consistent with prior 9% arith eval); format correct, math unreliable |
-| core-04 | 31/31 | 0% | mean surface-sim vs reference | 0.900 | strong memorized-KB recall on its 318-record corpus; PARTIALLY VERIFIED (narrow domain) |
+| Core    | Non-empty | Empty rate | Metric                        | Value                    | Interpretation                                                                             |
+| ------- | --------- | ---------- | ----------------------------- | ------------------------ | ------------------------------------------------------------------------------------------ |
+| core-01 | 38/56     | 32.1%      | mechanical flags              | 18 EMPTY (immediate EOS) | undertrained base LM; PARTIALLY VERIFIED                                                   |
+| core-02 | 132/132   | 0%         | mean surface-sim vs reference | 0.884                    | high sim = template memorization, NOT reasoning; PARTIALLY VERIFIED                        |
+| core-03 | 87/87     | 0%         | numeric oracle (exact match)  | 8/87 = 9.2%              | FAILED quality gate (consistent with prior 9% arith eval); format correct, math unreliable |
+| core-04 | 31/31     | 0%         | mean surface-sim vs reference | 0.900                    | strong memorized-KB recall on its 318-record corpus; PARTIALLY VERIFIED (narrow domain)    |
 
 Core-01 authored-set detail: outputs are English-biased document-continuation text with math-corpus artifacts (`<<a+b=c>>`, `####`); Bengali/Banglish prompts mostly produce English text or immediate EOS. Language consistency: poor.
 

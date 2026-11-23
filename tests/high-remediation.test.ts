@@ -235,7 +235,9 @@ describe('HIGH #5 development data boundary', () => {
     vi.stubEnv('NODE_ENV', 'production');
     expect(() => new SliceStore()).toThrow('development/test-only');
     expect(() => new SliceStore('development')).toThrow('development/test-only');
-    await expect(buildApp({ env: { NODE_ENV: 'development' } })).rejects.toThrow('development/test-only');
+    await expect(buildApp({ env: { NODE_ENV: 'development' } })).rejects.toThrow(
+      'development/test-only',
+    );
   });
 
   it('refuses reads and writes from an existing store when the process becomes production', () => {

@@ -11,12 +11,14 @@
 Tokenizer evaluation was initiated but training on collected Wikipedia data with large vocabulary sizes (10K-30K) took too long due to BPE implementation inefficiency. The current BPE tokenizer (v1.1.0) successfully preserves whitespace in small-scale tests but is not optimized for large vocabulary training on small datasets.
 
 **Completed**:
+
 - ✅ BPE tokenizer v1.1.0 with whitespace preservation
 - ✅ Round-trip tests on small vocabulary (55 tokens) - 8/9 passed
 - ✅ Wikipedia data collection (19 articles, 1,380 words)
 - ✅ Tokenizer evaluation script created
 
 **Incomplete**:
+
 - ❌ Large vocabulary size evaluation (10K-30K) - training too slow
 - ❌ Optimal vocabulary size selection
 - ❌ Character-to-token ratio measurement on production vocab sizes
@@ -32,19 +34,21 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 **Status**: ✅ FIXED (v1.1.0)
 
 **Changes Made**:
+
 - Added space token to vocabulary initialization
 - Modified encode() to preserve whitespace by encoding space token explicitly
 - Modified decode() to handle space token correctly
 - Version updated to 1.1.0
 
 **Test Results** (vocab size 55):
+
 - ✅ "আমার নাম NexusAI" → round-trip PASSED
 - ✅ "আমি একটি AI Brain তৈরি করছি।" → round-trip PASSED
 - ✅ "My name is NexusAI." → round-trip PASSED
 - ✅ "I am building an AI Brain." → round-trip PASSED
 - ✅ "Hello, how are you?" → round-trip PASSED
-- ✅ Multiple spaces: "Hello  world" → round-trip PASSED
-- ✅ Leading/trailing spaces: "  Hello world  " → round-trip PASSED
+- ✅ Multiple spaces: "Hello world" → round-trip PASSED
+- ✅ Leading/trailing spaces: " Hello world " → round-trip PASSED
 - ✅ Empty string: "" → round-trip PASSED
 - ❌ "বাংলা এবং English mixed sentence" → "বাংলা এবং English mixed sentenAIe" (vocab size limitation)
 
@@ -58,6 +62,7 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 **Dependencies**: None (no external packages required)
 
 **Features**:
+
 - Configurable vocabulary size
 - Special tokens (PAD, UNK, BOS, EOS, USER, ASSISTANT, SEP)
 - Save/load functionality
@@ -78,6 +83,7 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 ### B.2 Training Issue
 
 **Problem**: Training took too long on large vocabulary sizes
+
 - Started training on 1,380 words with vocab size 1K
 - Process ran for >30 seconds without completing
 - BPE implementation likely inefficient for large vocab on small datasets
@@ -85,6 +91,7 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 **Root Cause**: BPE implementation O(n^2) complexity for large vocab sizes with small datasets
 
 **Options**:
+
 1. Optimize BPE implementation (use priority queue, more efficient merge selection)
 2. Use SentencePiece (requires pip install sentencepiece)
 3. Accept smaller vocabulary size for initial evaluation
@@ -102,6 +109,7 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 **License**: CC BY-SA 3.0
 
 **Data Quality**: ✅ HIGH
+
 - No empty documents
 - No duplicates
 - Valid UTF-8 encoding
@@ -110,11 +118,13 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 ### C.2 Data Suitability
 
 **For Tokenizer Training**: ✅ SUITABLE
+
 - 1,380 words is sufficient for tokenizer testing
 - Bilingual coverage (English and Bengali)
 - High quality
 
 **For Model Training**: ❌ INSUFFICIENT
+
 - Target: 1-5 million words
 - Current: 1,380 words (0.1% of target)
 
@@ -127,6 +137,7 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 **Without Large-Scale Evaluation**: Cannot provide data-driven recommendation
 
 **Heuristic Recommendation**: 30K-50K tokens
+
 - Industry standard for bilingual tokenizers
 - Sufficient for English and Bengali vocabulary
 - Subword tokenization handles morphology
@@ -136,6 +147,7 @@ Tokenizer evaluation was initiated but training on collected Wikipedia data with
 ### D.2 Required Evaluation Metrics
 
 To provide data-driven recommendation, need:
+
 - Unknown token rate on representative samples
 - Character-to-token ratio
 - Bengali word fragmentation
@@ -157,12 +169,14 @@ These metrics require successful tokenizer training at multiple vocab sizes, whi
 ### E.2 Availability
 
 **Status**: ❌ NOT INSTALLED
+
 - `pip install sentencepiece` required
 - Not tested due to missing dependency
 
 ### E.3 Recommendation
 
 **For Production**: Use SentencePiece instead of custom BPE
+
 - Industry-standard tokenizer
 - Optimized implementation
 - Better whitespace handling
@@ -178,12 +192,14 @@ These metrics require successful tokenizer training at multiple vocab sizes, whi
 ### F.1 Tokenizer
 
 **Immediate**:
+
 - Optimize BPE implementation OR install SentencePiece
 - Complete vocabulary size evaluation
 - Select optimal vocabulary size based on metrics
 - Re-test round-trip with production vocab size
 
 **Future**:
+
 - Integrate with ML service
 - Update training scripts
 - Reinitialize model for new vocab size
@@ -191,10 +207,12 @@ These metrics require successful tokenizer training at multiple vocab sizes, whi
 ### F.2 Data Collection
 
 **Completed**:
+
 - ✅ Wikipedia English (14 articles)
 - ✅ Wikipedia Bengali (5 articles)
 
 **Remaining**:
+
 - ❌ More Bengali content for balance
 - ❌ Instruction-following datasets (Alpaca, Dolly)
 - ❌ Reasoning datasets (GSM8K, MATH)
@@ -205,6 +223,7 @@ These metrics require successful tokenizer training at multiple vocab sizes, whi
 ## G. PRODUCTION SAFETY
 
 **Confirmed Unchanged**:
+
 - ✅ Production tokenizer (SimpleTokenizer with 74 tokens) - UNCHANGED
 - ✅ Production model (MediumTransformer) - UNCHANGED
 - ✅ Production checkpoint - UNCHANGED
@@ -212,6 +231,7 @@ These metrics require successful tokenizer training at multiple vocab sizes, whi
 - ✅ Frontend - UNCHANGED
 
 **Experimental Artifacts**:
+
 - BPE tokenizer v1.1.0 (isolated in tokenizer directory)
 - Collected Wikipedia data (isolated in data/collected/)
 - Not integrated into production
@@ -245,17 +265,20 @@ None
 ## I. NEXT RECOMMENDATION
 
 **Option 1 (Recommended)**: Install SentencePiece and use it for production tokenizer
+
 - `pip install sentencepiece`
 - Train SentencePiece on collected data
 - Evaluate vocabulary sizes 10K, 20K, 30K, 50K
 - Select optimal vocabulary size based on metrics
 
 **Option 2**: Optimize custom BPE implementation
+
 - Implement priority queue for efficient merge selection
 - Reduce O(n^2) complexity
 - Retry vocabulary size evaluation
 
 **Option 3**: Accept heuristic recommendation
+
 - Use 30K vocabulary size without evaluation
 - Proceed with integration
 - Accept risk of suboptimal vocabulary size

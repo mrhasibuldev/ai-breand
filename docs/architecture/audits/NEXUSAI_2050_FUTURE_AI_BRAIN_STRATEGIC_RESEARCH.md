@@ -14,6 +14,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **KEY FINDINGS**:
 
 **Current State (2026)**:
+
 - **Model**: 2.47M parameter MediumTransformer (custom architecture)
 - **Architecture**: Decoder-only Transformer with 2 layers, 2 attention heads, 128-dim embeddings
 - **Tokenizer**: SentencePiece BPE with 8K vocabulary (excellent multilingual support)
@@ -23,6 +24,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 - **Dataset**: Insufficient for model improvement (~35K tokens, needs 50-100M tokens for 10M params)
 
 **Critical Obstacles**:
+
 1. **Dataset Size**: Current dataset ~35K tokens, needs 100-500M tokens for meaningful improvement
 2. **Context Window**: 128 tokens severely limits conversation and reasoning
 3. **Training Infrastructure**: CPU-only training impractical beyond 10M parameters
@@ -30,6 +32,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 5. **Evaluation Infrastructure**: No automated evaluation or benchmarking
 
 **Recommended Path Forward**:
+
 - **Immediate (0-3 months)**: Expand dataset to 50-100M tokens, increase context to 512 tokens, scale model to 10M parameters
 - **Short-term (3-12 months)**: Acquire GPU infrastructure, implement efficient training (FlashAttention), scale to 100M parameters
 - **Medium-term (1-2 years)**: Implement distributed training, scale to 300M-1B parameters, add multimodal support
@@ -38,6 +41,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Architecture Recommendation**: Resource-efficient architecture with incremental scaling - maintain custom transformer implementation while adopting modern optimizations (FlashAttention, RoPE, GQA) at appropriate stages.
 
 **Estimated Investment**:
+
 - Stage 1 (10M params): $500-2,000 (cloud) or $3,000-5,000 (local GPU)
 - Stage 2 (100M params): $2,000-5,000 (cloud) or $5,000-10,000 (local)
 - Stage 3 (1B params): $25,000-50,000 (local or cloud)
@@ -84,18 +88,21 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Technology Stack
 
 **Frontend**:
+
 - Next.js 15.5.24
 - React 19.0.0
 - TypeScript 5.0.0
 - Tailwind CSS
 
 **Backend**:
+
 - Fastify 5.12.5
 - TypeScript 5.0.0
 - Neon PostgreSQL
 - Neon Object Storage (configured but credentials missing)
 
 **ML Service**:
+
 - Python 3.14
 - PyTorch >=2.0.0
 - FastAPI >=0.100.0
@@ -103,6 +110,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 - NumPy >=1.24.0
 
 **AI Brain**:
+
 - Custom MediumTransformer (2.47M parameters)
 - SentencePiece BPE tokenizer (8K vocabulary)
 - Custom training pipeline
@@ -129,6 +137,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Architecture**: Custom MediumTransformer (Decoder-only)
 
 **Configuration** (from checkpoint metadata):
+
 ```python
 {
   'vocab_size': 8000,
@@ -152,18 +161,21 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Architecture Components**:
 
 **1. Token Embedding**
+
 - File: `packages/ai-core/neural/embedding.py`
 - Class: `TokenEmbedding`
 - Embedding dimension: 128
 - Scales by √d_model (standard practice)
 
 **2. Positional Encoding**
+
 - File: `packages/ai-core/neural/embedding.py`
 - Class: `PositionalEncoding`
 - Type: Sinusoidal (absolute position encoding)
 - Max length: 128
 
 **3. Multi-Head Attention**
+
 - File: `packages/ai-core/neural/attention.py`
 - Class: `MultiHeadAttention`
 - Heads: 2
@@ -172,6 +184,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 - Masking: Causal (autoregressive), verified via `torch.tril`
 
 **4. Feed-Forward Network**
+
 - File: `packages/ai-core/neural/ffn.py`
 - Class: `FeedForwardNetwork`
 - Hidden dimension: 512 (4x d_model)
@@ -179,15 +192,18 @@ This comprehensive strategic investigation provides a complete technical assessm
 - Dropout: 0.1
 
 **5. Transformer Block**
+
 - File: `packages/ai-core/neural/small_transformer.py`
 - Class: `TransformerBlock`
 - Architecture: Pre-norm (norm before attention/FFN)
 - Residual connections with dropout
 
 **6. Output Layer**
+
 - Linear projection to vocabulary size (8000)
 
 **7. Generation**
+
 - Method: `generate()` in MediumTransformer
 - Sampling: Temperature, top-k, top-p, repetition penalty
 - Greedy decoding available
@@ -198,6 +214,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **File**: `packages/ai-core/training/train_phase1_medium.py`
 
 **Training Loop**:
+
 - Optimizer: AdamW (lr=0.0003, weight_decay=0.01)
 - Loss: Cross-entropy with target shifting (next-token prediction)
 - Gradient clipping: 1.0
@@ -213,6 +230,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Service**: FastAPI with `/orchestrate` endpoint
 
 **Intents**: Deterministic handlers for:
+
 - Greetings
 - Capability questions
 - Identity questions
@@ -226,6 +244,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Origin**: `train_phase1_medium.py` (verified by state dict key matching)
 
 **Evidence**:
+
 - Checkpoint state dict keys: `transformer_blocks.0.self_attention.w_q.weight`
 - Training script architecture: Custom MediumTransformer
 - Phase 10 training script uses PyT `nn.TransformerEncoder` (different keys)
@@ -237,83 +256,83 @@ This comprehensive strategic investigation provides a complete technical assessm
 
 ### A. Core Neural Network
 
-| Capability | Status | Evidence | File Path |
-|------------|--------|----------|------------|
-| Transformer architecture | IMPLEMENTED AND VERIFIED | MediumTransformer class | `packages/ai-core/neural/medium_transformer.py` |
-| Embedding system | IMPLEMENTED AND VERIFIED | TokenEmbedding with √d_model scaling | `packages/ai-core/neural/embedding.py` |
-| Attention mechanism | IMPLEMENTED AND VERIFIED | MultiHeadAttention with causal masking | `packages/ai-core/neural/attention.py` |
-| Feed-forward network | IMPLEMENTED AND VERIFIED | FeedForwardNetwork with GELU | `packages/ai-core/neural/ffn.py` |
-| Positional encoding | IMPLEMENTED AND VERIFIED | Sinusoidal positional encoding | `packages/ai-core/neural/embedding.py` |
-| Normalization | IMPLEMENTED AND VERIFIED | LayerNorm (pre-norm) | `packages/ai-core/neural/small_transformer.py` |
-| Output projection | IMPLEMENTED AND VERIFIED | Linear layer to vocab size | `packages/ai-core/neural/medium_transformer.py` |
-| Context processing | IMPLEMENTED BUT INCOMPLETE | 128-token context window, no KV cache | `packages/ai-core/neural/medium_transformer.py` |
+| Capability               | Status                     | Evidence                               | File Path                                       |
+| ------------------------ | -------------------------- | -------------------------------------- | ----------------------------------------------- |
+| Transformer architecture | IMPLEMENTED AND VERIFIED   | MediumTransformer class                | `packages/ai-core/neural/medium_transformer.py` |
+| Embedding system         | IMPLEMENTED AND VERIFIED   | TokenEmbedding with √d_model scaling   | `packages/ai-core/neural/embedding.py`          |
+| Attention mechanism      | IMPLEMENTED AND VERIFIED   | MultiHeadAttention with causal masking | `packages/ai-core/neural/attention.py`          |
+| Feed-forward network     | IMPLEMENTED AND VERIFIED   | FeedForwardNetwork with GELU           | `packages/ai-core/neural/ffn.py`                |
+| Positional encoding      | IMPLEMENTED AND VERIFIED   | Sinusoidal positional encoding         | `packages/ai-core/neural/embedding.py`          |
+| Normalization            | IMPLEMENTED AND VERIFIED   | LayerNorm (pre-norm)                   | `packages/ai-core/neural/small_transformer.py`  |
+| Output projection        | IMPLEMENTED AND VERIFIED   | Linear layer to vocab size             | `packages/ai-core/neural/medium_transformer.py` |
+| Context processing       | IMPLEMENTED BUT INCOMPLETE | 128-token context window, no KV cache  | `packages/ai-core/neural/medium_transformer.py` |
 
 ### B. Language Capabilities
 
-| Capability | Status | Evidence | File Path |
-|------------|--------|----------|------------|
-| Bengali | IMPLEMENTED AND VERIFIED | 0% unknown tokens in tests | Audit reports |
-| English | IMPLEMENTED AND VERIFIED | 0% unknown tokens in tests | Audit reports |
-| Romanized Bengali | IMPLEMENTED AND VERIFIED | 0% unknown tokens (Latin chars) | Audit reports |
-| Multilingual understanding | IMPLEMENTED BUT INCOMPLETE | Model trained on mixed data, but small scale | Phase 10 dataset |
-| Language detection | IMPLEMENTED AND VERIFIED | Unicode-based detection in ML service | `packages/ai-core/ml-service/main.py` |
+| Capability                     | Status                     | Evidence                                               | File Path                             |
+| ------------------------------ | -------------------------- | ------------------------------------------------------ | ------------------------------------- |
+| Bengali                        | IMPLEMENTED AND VERIFIED   | 0% unknown tokens in tests                             | Audit reports                         |
+| English                        | IMPLEMENTED AND VERIFIED   | 0% unknown tokens in tests                             | Audit reports                         |
+| Romanized Bengali              | IMPLEMENTED AND VERIFIED   | 0% unknown tokens (Latin chars)                        | Audit reports                         |
+| Multilingual understanding     | IMPLEMENTED BUT INCOMPLETE | Model trained on mixed data, but small scale           | Phase 10 dataset                      |
+| Language detection             | IMPLEMENTED AND VERIFIED   | Unicode-based detection in ML service                  | `packages/ai-core/ml-service/main.py` |
 | Language-consistent generation | IMPLEMENTED BUT INCOMPLETE | Intent routing preserves language, neural quality poor | `packages/ai-core/ml-service/main.py` |
-| Code-switching | IMPLEMENTED AND VERIFIED | Handles mixed Bengali-English correctly | Audit reports |
-| Translation | NOT IMPLEMENTED | No translation capability | - |
+| Code-switching                 | IMPLEMENTED AND VERIFIED   | Handles mixed Bengali-English correctly                | Audit reports                         |
+| Translation                    | NOT IMPLEMENTED            | No translation capability                              | -                                     |
 
 ### C. Intelligence Capabilities
 
-| Capability | Status | Evidence | File Path |
-|------------|--------|----------|------------|
-| General conversation | IMPLEMENTED BUT INCOMPLETE | Neural model produces gibberish, handlers provide responses | Audit reports |
-| Instruction following | NOT IMPLEMENTED | No instruction-following training | - |
-| Logical reasoning | NOT IMPLEMENTED | No reasoning-specific training | - |
-| Mathematical reasoning | PARTIALLY IMPLEMENTED | 28.6% math content in dataset, but poor quality | Audit reports |
-| Problem solving | NOT IMPLEMENTED | No problem-solving capability | - |
-| Knowledge understanding | PARTIALLY IMPLEMENTED | Wikipedia collected, but not integrated into model | Audit reports |
-| Contextual reasoning | NOT IMPLEMENTED | 128-token context insufficient for reasoning | - |
-| Multi-step reasoning | NOT IMPLEMENTED | No multi-step reasoning capability | - |
-| Structured responses | NOT IMPLEMENTED | No structured output format | - |
+| Capability              | Status                     | Evidence                                                    | File Path     |
+| ----------------------- | -------------------------- | ----------------------------------------------------------- | ------------- |
+| General conversation    | IMPLEMENTED BUT INCOMPLETE | Neural model produces gibberish, handlers provide responses | Audit reports |
+| Instruction following   | NOT IMPLEMENTED            | No instruction-following training                           | -             |
+| Logical reasoning       | NOT IMPLEMENTED            | No reasoning-specific training                              | -             |
+| Mathematical reasoning  | PARTIALLY IMPLEMENTED      | 28.6% math content in dataset, but poor quality             | Audit reports |
+| Problem solving         | NOT IMPLEMENTED            | No problem-solving capability                               | -             |
+| Knowledge understanding | PARTIALLY IMPLEMENTED      | Wikipedia collected, but not integrated into model          | Audit reports |
+| Contextual reasoning    | NOT IMPLEMENTED            | 128-token context insufficient for reasoning                | -             |
+| Multi-step reasoning    | NOT IMPLEMENTED            | No multi-step reasoning capability                          | -             |
+| Structured responses    | NOT IMPLEMENTED            | No structured output format                                 | -             |
 
 ### D. Learning Capabilities
 
-| Capability | Status | Evidence | File Path |
-|------------|--------|----------|------------|
-| Pretraining | IMPLEMENTED AND VERIFIED | train_phase1_medium.py with Phase 10 dataset | `packages/ai-core/training/train_phase1_medium.py` |
-| Supervised fine-tuning | NOT IMPLEMENTED | No fine-tuning pipeline | - |
-| Instruction tuning | NOT IMPLEMENTED | No instruction tuning dataset or pipeline | - |
-| Continued pretraining | NOT IMPLEMENTED | No mechanism for continued training | - |
-| Dataset processing | IMPLEMENTED AND VERIFIED | Multiple data collection and cleaning scripts | `packages/ai-core/data/` |
-| Evaluation | PARTIALLY IMPLEMENTED | Basic evaluator exists, no automated benchmarks | `packages/ai-core/evaluation/evaluator.py` |
-| Checkpoint management | IMPLEMENTED AND VERIFIED | CheckpointManager in training pipeline | `packages/ai-core/training/checkpoint.py` |
-| Training reproducibility | PARTIALLY IMPLEMENTED | Random seed set, but no full experiment tracking | `packages/ai-core/training/train_phase1_medium.py` |
+| Capability               | Status                   | Evidence                                         | File Path                                          |
+| ------------------------ | ------------------------ | ------------------------------------------------ | -------------------------------------------------- |
+| Pretraining              | IMPLEMENTED AND VERIFIED | train_phase1_medium.py with Phase 10 dataset     | `packages/ai-core/training/train_phase1_medium.py` |
+| Supervised fine-tuning   | NOT IMPLEMENTED          | No fine-tuning pipeline                          | -                                                  |
+| Instruction tuning       | NOT IMPLEMENTED          | No instruction tuning dataset or pipeline        | -                                                  |
+| Continued pretraining    | NOT IMPLEMENTED          | No mechanism for continued training              | -                                                  |
+| Dataset processing       | IMPLEMENTED AND VERIFIED | Multiple data collection and cleaning scripts    | `packages/ai-core/data/`                           |
+| Evaluation               | PARTIALLY IMPLEMENTED    | Basic evaluator exists, no automated benchmarks  | `packages/ai-core/evaluation/evaluator.py`         |
+| Checkpoint management    | IMPLEMENTED AND VERIFIED | CheckpointManager in training pipeline           | `packages/ai-core/training/checkpoint.py`          |
+| Training reproducibility | PARTIALLY IMPLEMENTED    | Random seed set, but no full experiment tracking | `packages/ai-core/training/train_phase1_medium.py` |
 
 ### E. Memory Capabilities
 
-| Capability | Status | Evidence | File Path |
-|------------|--------|----------|------------|
-| Conversation context | IMPLEMENTED AND VERIFIED | ContextBuilder loads conversation history | `apps/api/src/context-builder.ts` |
-| Long-term memory | IMPLEMENTED AND VERIFIED | MemoryService with consent tracking | `apps/api/src/memory-service.ts` |
-| User preference memory | IMPLEMENTED AND VERIFIED | MemoryRepository with categories | Database schema |
-| Knowledge retrieval | NOT IMPLEMENTED | RAG system exists but not integrated in production | `packages/ai-core/data/rag_system.py` |
-| Memory storage | IMPLEMENTED AND VERIFIED | Neon PostgreSQL | Database schema |
-| Memory retrieval | IMPLEMENTED AND VERIFIED | MemoryService retrieval API | `apps/api/src/memory-service.ts` |
-| Context summarization | NOT IMPLEMENTED | No summarization of long conversations | - |
+| Capability             | Status                   | Evidence                                           | File Path                             |
+| ---------------------- | ------------------------ | -------------------------------------------------- | ------------------------------------- |
+| Conversation context   | IMPLEMENTED AND VERIFIED | ContextBuilder loads conversation history          | `apps/api/src/context-builder.ts`     |
+| Long-term memory       | IMPLEMENTED AND VERIFIED | MemoryService with consent tracking                | `apps/api/src/memory-service.ts`      |
+| User preference memory | IMPLEMENTED AND VERIFIED | MemoryRepository with categories                   | Database schema                       |
+| Knowledge retrieval    | NOT IMPLEMENTED          | RAG system exists but not integrated in production | `packages/ai-core/data/rag_system.py` |
+| Memory storage         | IMPLEMENTED AND VERIFIED | Neon PostgreSQL                                    | Database schema                       |
+| Memory retrieval       | IMPLEMENTED AND VERIFIED | MemoryService retrieval API                        | `apps/api/src/memory-service.ts`      |
+| Context summarization  | NOT IMPLEMENTED          | No summarization of long conversations             | -                                     |
 
 ### F. Advanced Capabilities
 
-| Capability | Status | Evidence | File Path |
-|------------|--------|----------|------------|
-| Tool calling | NOT IMPLEMENTED | No tool-use capability | - |
-| Planning | NOT IMPLEMENTED | No planning or goal-setting capability | - |
-| Agent workflows | NOT IMPLEMENTED | No agentic framework | - |
-| Multimodal processing | NOT IMPLEMENTED | Text-only architecture | - |
-| Image understanding | NOT IMPLEMENTED | No vision capability | - |
-| Audio understanding | NOT IMPLEMENTED | No audio capability | - |
-| Voice interaction | NOT IMPLEMENTED | No speech capability | - |
-| Vision-language capabilities | NOT IMPLEMENTED | No multimodal capability | - |
+| Capability                     | Status                | Evidence                                | File Path                             |
+| ------------------------------ | --------------------- | --------------------------------------- | ------------------------------------- |
+| Tool calling                   | NOT IMPLEMENTED       | No tool-use capability                  | -                                     |
+| Planning                       | NOT IMPLEMENTED       | No planning or goal-setting capability  | -                                     |
+| Agent workflows                | NOT IMPLEMENTED       | No agentic framework                    | -                                     |
+| Multimodal processing          | NOT IMPLEMENTED       | Text-only architecture                  | -                                     |
+| Image understanding            | NOT IMPLEMENTED       | No vision capability                    | -                                     |
+| Audio understanding            | NOT IMPLEMENTED       | No audio capability                     | -                                     |
+| Voice interaction              | NOT IMPLEMENTED       | No speech capability                    | -                                     |
+| Vision-language capabilities   | NOT IMPLEMENTED       | No multimodal capability                | -                                     |
 | Retrieval-augmented generation | PARTIALLY IMPLEMENTED | RAG system exists but not in production | `packages/ai-core/data/rag_system.py` |
-| External tool integration | NOT IMPLEMENTED | No external API integration | - |
+| External tool integration      | NOT IMPLEMENTED       | No external API integration             | -                                     |
 
 ---
 
@@ -323,54 +342,54 @@ This comprehensive strategic investigation provides a complete technical assessm
 
 ### Storage Requirements Summary
 
-| Model Size | Parameters | FP32 | FP16/BF16 | 8-bit | 4-bit |
-|------------|------------|------|-----------|-------|-------|
-| Current | 2.46M | 9.84 MB | 4.92 MB | 2.46 MB | 1.23 MB |
-| 10M | 10M | 40 MB | 20 MB | 10 MB | 5 MB |
-| 50M | 50M | 200 MB | 100 MB | 50 MB | 25 MB |
-| 100M | 100M | 400 MB | 200 MB | 100 MB | 50 MB |
-| 500M | 500M | 2 GB | 1 GB | 500 MB | 250 MB |
-| 1B | 1B | 4 GB | 2 GB | 1 GB | 500 MB |
-| 7B | 7B | 28 GB | 14 GB | 7 GB | 3.5 GB |
-| 13B | 13B | 52 GB | 26 GB | 13 GB | 6.5 GB |
-| 70B | 70B | 280 GB | 140 GB | 70 GB | 35 GB |
+| Model Size | Parameters | FP32    | FP16/BF16 | 8-bit   | 4-bit   |
+| ---------- | ---------- | ------- | --------- | ------- | ------- |
+| Current    | 2.46M      | 9.84 MB | 4.92 MB   | 2.46 MB | 1.23 MB |
+| 10M        | 10M        | 40 MB   | 20 MB     | 10 MB   | 5 MB    |
+| 50M        | 50M        | 200 MB  | 100 MB    | 50 MB   | 25 MB   |
+| 100M       | 100M       | 400 MB  | 200 MB    | 100 MB  | 50 MB   |
+| 500M       | 500M       | 2 GB    | 1 GB      | 500 MB  | 250 MB  |
+| 1B         | 1B         | 4 GB    | 2 GB      | 1 GB    | 500 MB  |
+| 7B         | 7B         | 28 GB   | 14 GB     | 7 GB    | 3.5 GB  |
+| 13B        | 13B        | 52 GB   | 26 GB     | 13 GB   | 6.5 GB  |
+| 70B        | 70B        | 280 GB  | 140 GB    | 70 GB   | 35 GB   |
 
 ### Training Memory Requirements
 
 | Model Size | Static Memory (16B/param) | Activations (2×) | Total (2×) |
-|------------|---------------------------|------------------|------------|
-| 10M | 160 MB | 20 MB | 180 MB |
-| 100M | 1.6 GB | 200 MB | 1.8 GB |
-| 500M | 8 GB | 1 GB | 9 GB |
-| 1B | 16 GB | 2 GB | 18 GB |
-| 7B | 112 GB | 14 GB | 126 GB |
+| ---------- | ------------------------- | ---------------- | ---------- |
+| 10M        | 160 MB                    | 20 MB            | 180 MB     |
+| 100M       | 1.6 GB                    | 200 MB           | 1.8 GB     |
+| 500M       | 8 GB                      | 1 GB             | 9 GB       |
+| 1B         | 16 GB                     | 2 GB             | 18 GB      |
+| 7B         | 112 GB                    | 14 GB            | 126 GB     |
 
 ### GPU Requirements
 
-| Model Size | Training (Single GPU) | Inference (FP16) |
-|------------|----------------------|------------------|
-| 10M | Any GPU (≥4GB) | Any GPU (≥4GB) |
-| 100M | GPU ≥12GB | GPU ≥8GB |
-| 500M | GPU ≥16GB | GPU ≥8GB |
-| 1B | GPU ≥24GB | GPU ≥12GB |
-| 7B | 4× A100 40GB or 2× A100 80GB | GPU ≥24GB |
+| Model Size | Training (Single GPU)        | Inference (FP16) |
+| ---------- | ---------------------------- | ---------------- |
+| 10M        | Any GPU (≥4GB)               | Any GPU (≥4GB)   |
+| 100M       | GPU ≥12GB                    | GPU ≥8GB         |
+| 500M       | GPU ≥16GB                    | GPU ≥8GB         |
+| 1B         | GPU ≥24GB                    | GPU ≥12GB        |
+| 7B         | 4× A100 40GB or 2× A100 80GB | GPU ≥24GB        |
 
 ### Training Time Estimates (1B Token Dataset on A100 at 40% MFU)
 
-| Model Size | Parameters | A100-hours | Days |
-|------------|------------|-----------|------|
-| 10M | 10M | 0.13 hours (8 min) | <0.1 |
-| 100M | 100M | 1.33 hours (80 min) | 0.05 |
-| 500M | 500M | 6.67 hours | 0.28 |
-| 1B | 1B | 13.33 hours | 0.56 |
-| 7B | 7B | 93.33 hours | 3.89 |
+| Model Size | Parameters | A100-hours          | Days |
+| ---------- | ---------- | ------------------- | ---- |
+| 10M        | 10M        | 0.13 hours (8 min)  | <0.1 |
+| 100M       | 100M       | 1.33 hours (80 min) | 0.05 |
+| 500M       | 500M       | 6.67 hours          | 0.28 |
+| 1B         | 1B         | 13.33 hours         | 0.56 |
+| 7B         | 7B         | 93.33 hours         | 3.89 |
 
 ### Recommended Scaling Strategy
 
 **Phase 1 (Current → 10M)**: Scale to 10M parameters with GPU training  
 **Phase 2 (10M → 100M)**: Scale to 100M parameters with multi-GPU training  
 **Phase 3 (100M → 1B)**: Scale to 1B parameters with distributed training  
-**Phase 4 (1B → 7B)**: Evaluate if competitive advantage justifies cost  
+**Phase 4 (1B → 7B)**: Evaluate if competitive advantage justifies cost
 
 **Key Insight**: Diminishing returns beyond 1B parameters for many applications. For NexusAI's health domain, 10M-100M parameters may be sufficient with high-quality data.
 
@@ -683,22 +702,26 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Recommendations by Stage
 
 **Current Stage (2.46M - 10M)**:
+
 - **PyTorch**: Upgrade to latest version (2.9.1)
 - **Accelerate**: Add for cleaner code and GPU readiness
 - **No new frameworks needed**
 
 **10M - 100M Stage**:
+
 - **PyTorch DDP**: For multi-GPU training
 - **FlashAttention**: For GPU efficiency
 - **vLLM**: For production serving
 - **ONNX Runtime**: For mobile/edge deployment
 
 **300M - 1B Stage**:
+
 - **DeepSpeed ZeRO-2/3**: For memory efficiency
 - **PyTorch FSDP2**: Alternative to DeepSpeed
 - **Triton**: For custom kernel optimization
 
 **3B - 7B Stage**:
+
 - **DeepSpeed ZeRO-3 + Infinity**: Required
 - **3D Parallelism**: Data + Model + Pipeline
 - **vLLM with Tensor Parallelism**: Essential for serving
@@ -714,6 +737,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 
 **Total**: ~35K tokens (insufficient for 10M+ parameters)  
 **Composition**:
+
 - Phase 10: 1,449 samples
 - Pilot dataset: 100 conversations (pending review)
 - Love/emotion staging: 300 examples (prepared, not integrated)
@@ -730,6 +754,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Recommended Data Sources
 
 **Immediate Priority**:
+
 1. ✅ Dolly 15K (already collected, CC BY-SA 3.0)
 2. ✅ GSM8K (already collected, MIT)
 3. ✅ Love/emotion staging (prepared, project-owned)
@@ -739,6 +764,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 7. ⚠️ Bangla LLM Data (verify license)
 
 **Avoid**:
+
 - Non-commercial datasets (Alpaca, DailyDialog, EmpatheticDialogues)
 
 ---
@@ -799,24 +825,28 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Recommended Approach by Stage
 
 **Stage 1 (2.5M → 10M)**:
+
 - **Method**: Pretraining from scratch with expanded dataset
 - **Dataset**: 50-100M tokens (20K-25K samples)
 - **Training**: GPU training with mixed precision
 - **Duration**: 6-12 hours
 
 **Stage 2 (10M → 100M)**:
+
 - **Method**: Continued pretraining with larger dataset
 - **Dataset**: 500M-5B tokens (100K-500K samples)
 - **Training**: Multi-GPU with DDP
 - **Duration**: 2-5 days
 
 **Stage 3 (100M → 1B)**:
+
 - **Method**: Continued pretraining with massive dataset
 - **Dataset**: 30B-100B tokens (1M-5M samples)
 - **Training**: Distributed training with DeepSpeed ZeRO-2
 - **Duration**: 2-4 weeks
 
 **Stage 4 (1B → 7B)**:
+
 - **Method**: Evaluate fine-tuning pre-trained models vs training from scratch
 - **Dataset**: 300B-1T tokens (15M-50M samples)
 - **Training**: DeepSpeed ZeRO-3 with 3D parallelism
@@ -827,6 +857,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Recommendation**: Use retrieval-augmented generation (RAG) for knowledge rather than training all knowledge into the model
 
 **Benefits**:
+
 - Easier to update knowledge
 - Reduces training cost
 - Improves factual accuracy
@@ -871,12 +902,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### NexusAI Adaptability Strategy
 
 **Key Principles**:
+
 1. Modular design with clear interfaces
 2. Protocol-based design (avoid framework lock-in)
 3. Adapter pattern for framework flexibility
 4. Standard data formats for portability
 
 **Immediate Priorities**:
+
 1. Implement model abstraction layer
 2. Extend context window to 512-1024 tokens
 3. Enhance memory system with vector embeddings
@@ -889,66 +922,79 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Required Safeguards
 
 **Model Security**:
+
 - Checkpoint encryption
 - Access control for model weights
 - Secure model distribution
 
 **Training Data Provenance**:
+
 - Document all data sources
 - Track licenses and permissions
 - Maintain dataset lineage
 
 **Dataset Licensing**:
+
 - Legal review for commercial use
 - Attribution tracking
 - License compliance monitoring
 
 **Privacy**:
+
 - User consent for data collection
 - Data anonymization
 - Compliance with GDPR/local regulations
 
 **Checkpoint Integrity**:
+
 - Checksum verification
 - Digital signatures
 - Immutable storage
 
 **Reproducible Training**:
+
 - Random seed tracking
 - Configuration versioning
 - Experiment reproducibility
 
 **Model Versioning**:
+
 - Semantic versioning
 - Backward compatibility tracking
 - A/B testing framework
 
 **Evaluation Integrity**:
+
 - Automated benchmarking
 - Human evaluation for sensitive domains
 - Red teaming for safety
 
 **Prompt Injection Protection**:
+
 - Input validation
 - Sanitization
 - Output filtering
 
 **Tool Execution Security**:
+
 - Permission system
 - Sandboxing
 - Audit logging
 
 **Memory Isolation**:
+
 - User data segregation
 - Consent enforcement
 - Memory access controls
 
 **Output Safety**:
+
 - Content filtering
 - Safety classifiers
 - Human review for critical decisions
 
 **Backup and Recovery**:
+
 - Multi-region backup
 - Disaster recovery plan
 - Regular integrity checks
@@ -959,51 +1005,51 @@ This comprehensive strategic investigation provides a complete technical assessm
 
 ### CRITICAL Priorities
 
-| Area | Existing Status | Missing Components | Required Improvements | Priority |
-|------|----------------|-------------------|----------------------|----------|
-| Dataset Size | 35K tokens | 50-100M tokens needed for 10M params | Expand dataset, collect Dolly/GSM8K, integrate staging data | CRITICAL |
-| Context Window | 128 tokens | 512-2048 tokens needed | Increase max_len, regenerate positional encoding | CRITICAL |
-| Training Infrastructure | CPU-only | GPU training required | Acquire GPU, implement GPU training pipeline | CRITICAL |
-| Model Quality | Gibberish output | High-quality neural responses | Scale model to 10M+ params, improve training | CRITICAL |
-| Evaluation | Basic evaluator | Automated benchmarks | Implement comprehensive evaluation suite | HIGH |
-| Experiment Tracking | None | MLflow or W&B | Set up experiment tracking | HIGH |
-| Long Context | 128 tokens | KV cache, context compression | Implement KV cache, increase context | HIGH |
+| Area                    | Existing Status  | Missing Components                   | Required Improvements                                       | Priority |
+| ----------------------- | ---------------- | ------------------------------------ | ----------------------------------------------------------- | -------- |
+| Dataset Size            | 35K tokens       | 50-100M tokens needed for 10M params | Expand dataset, collect Dolly/GSM8K, integrate staging data | CRITICAL |
+| Context Window          | 128 tokens       | 512-2048 tokens needed               | Increase max_len, regenerate positional encoding            | CRITICAL |
+| Training Infrastructure | CPU-only         | GPU training required                | Acquire GPU, implement GPU training pipeline                | CRITICAL |
+| Model Quality           | Gibberish output | High-quality neural responses        | Scale model to 10M+ params, improve training                | CRITICAL |
+| Evaluation              | Basic evaluator  | Automated benchmarks                 | Implement comprehensive evaluation suite                    | HIGH     |
+| Experiment Tracking     | None             | MLflow or W&B                        | Set up experiment tracking                                  | HIGH     |
+| Long Context            | 128 tokens       | KV cache, context compression        | Implement KV cache, increase context                        | HIGH     |
 
 ### HIGH Priorities
 
-| Area | Existing Status | Missing Components | Required Improvements | Priority |
-|------|----------------|-------------------|----------------------|----------|
-| Inference Service | FastAPI basic | Production optimization | vLLM for production serving | HIGH |
-| Multimodal | None | Vision/audio capabilities | Add vision encoder, multimodal fusion | HIGH |
-| Agentic | None | Tool-use, planning | Implement agent framework | HIGH |
-| Memory Retrieval | RAG exists | Not in production | Integrate RAG into production | HIGH |
-| Reasoning | Math content in dataset | Reasoning training | Add reasoning datasets, chain-of-thought | HIGH |
+| Area              | Existing Status         | Missing Components        | Required Improvements                    | Priority |
+| ----------------- | ----------------------- | ------------------------- | ---------------------------------------- | -------- |
+| Inference Service | FastAPI basic           | Production optimization   | vLLM for production serving              | HIGH     |
+| Multimodal        | None                    | Vision/audio capabilities | Add vision encoder, multimodal fusion    | HIGH     |
+| Agentic           | None                    | Tool-use, planning        | Implement agent framework                | HIGH     |
+| Memory Retrieval  | RAG exists              | Not in production         | Integrate RAG into production            | HIGH     |
+| Reasoning         | Math content in dataset | Reasoning training        | Add reasoning datasets, chain-of-thought | HIGH     |
 
 ### MEDIUM Priorities
 
-| Area | Existing Status | Missing Components | Required Improvements | Priority |
-|------|----------------|-------------------|----------------------|----------|
-| Distributed Training | None | Multi-GPU training | Implement DDP/FSDP | MEDIUM |
-| Model Versioning | Basic | Semantic versioning | Implement DVC + MLflow Model Registry | MEDIUM |
-| Symbolic Reasoning | None | Safety rules | Implement neuro-symbolic layer | MEDIUM |
-| Constitutional AI | None | Safety principles | Implement constitutional classifiers | MEDIUM |
+| Area                 | Existing Status | Missing Components  | Required Improvements                 | Priority |
+| -------------------- | --------------- | ------------------- | ------------------------------------- | -------- |
+| Distributed Training | None            | Multi-GPU training  | Implement DDP/FSDP                    | MEDIUM   |
+| Model Versioning     | Basic           | Semantic versioning | Implement DVC + MLflow Model Registry | MEDIUM   |
+| Symbolic Reasoning   | None            | Safety rules        | Implement neuro-symbolic layer        | MEDIUM   |
+| Constitutional AI    | None            | Safety principles   | Implement constitutional classifiers  | MEDIUM   |
 
 ### LOW PriorITIES
 
-| Area | Existing Status | Missing Components | Required Improvements | Priority |
-|------|----------------|-------------------|----------------------|----------|
-| RMSNorm | LayerNorm | RMSNorm | Replace LayerNorm with RMSNorm | LOW |
-| SwiGLU | GELU | SwiGLU | Replace GELU with SwiGLU | LOW |
-| MoE | None | Mixture of Experts | Not needed until 3B+ params | LOW |
-| Recursive Self-Improvement | None | Self-improvement | Experimental, high risk | LOW |
+| Area                       | Existing Status | Missing Components | Required Improvements          | Priority |
+| -------------------------- | --------------- | ------------------ | ------------------------------ | -------- |
+| RMSNorm                    | LayerNorm       | RMSNorm            | Replace LayerNorm with RMSNorm | LOW      |
+| SwiGLU                     | GELU            | SwiGLU             | Replace GELU with SwiGLU       | LOW      |
+| MoE                        | None            | Mixture of Experts | Not needed until 3B+ params    | LOW      |
+| Recursive Self-Improvement | None            | Self-improvement   | Experimental, high risk        | LOW      |
 
 ### FUTURE RESEARCH
 
-| Area | Existing Status | Missing Components | Required Improvements | Priority |
-|------|----------------|-------------------|----------------------|----------|
-| World Models | None | Embodied simulation | Monitor research for health applications | FUTURE |
-| Embodied AI | None | Physical interaction | Evaluate for wearables | FUTURE |
-| Quantum Computing | None | Quantum ML | Monitor research | FUTURE |
+| Area              | Existing Status | Missing Components   | Required Improvements                    | Priority |
+| ----------------- | --------------- | -------------------- | ---------------------------------------- | -------- |
+| World Models      | None            | Embodied simulation  | Monitor research for health applications | FUTURE   |
+| Embodied AI       | None            | Physical interaction | Evaluate for wearables                   | FUTURE   |
+| Quantum Computing | None            | Quantum ML           | Monitor research                         | FUTURE   |
 
 ---
 
@@ -1014,11 +1060,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Model Family**: Custom Transformer with Incremental Scaling
 
 **Parameter Scaling Stages**:
+
 - Stage 1: 10M parameters (d_model=256, n_layers=6, n_heads=8, d_ff=1024, max_len=512)
 - Stage 2: 100M parameters (d_model=512, n_layers=12, n_heads=16, d_ff=2048, max_len=2048)
 - Stage 3: 1B parameters (d_model=2048, n_layers=24, n_heads=32, d_ff=8192, max_len=4096)
 
 **Transformer Configuration**:
+
 - **Attention**: Standard multi-head attention with FlashAttention (GPU)
 - **Normalization**: LayerNorm (upgrade to RMSNorm at 1B+)
 - **Activation**: GELU (upgrade to SwiGLU at 1B+)
@@ -1026,54 +1074,64 @@ This comprehensive strategic investigation provides a complete technical assessm
 - **Context Length**: 512 → 2048 → 4096
 
 **Tokenizer Strategy**:
+
 - Stage 1-2: Keep 8K BPE
 - Stage 3: Upgrade to 16K BPE
 - Stage 4: Consider 32K BPE
 
 **Training Architecture**:
+
 - Stage 1: Single GPU with mixed precision
 - Stage 2: PyTorch DDP (2-4 GPUs)
 - Stage 3: DeepSpeed ZeRO-2 (4-8 GPUs)
 - Stage 4: DeepSpeed ZeRO-3 (8-16 GPUs)
 
 **Data Pipeline**:
+
 - Dataset collection and cleaning scripts
 - Tokenization with SentencePiece
 - Train/validation/test split
 - Data versioning with DVC
 
 **Evaluation Pipeline**:
+
 - MLflow for experiment tracking
 - Automated benchmarks (perplexity, BLEU, ROUGE)
 - Human evaluation for critical domains
 
 **Inference Architecture**:
+
 - FastAPI for development
 - vLLM for production (at 100M+ stage)
 - llama.cpp for edge deployment
 
 **Memory Architecture**:
+
 - RAG system for knowledge retrieval
 - Vector embeddings for semantic memory
 - Hierarchical memory (at 1B+ stage)
 
 **Multilingual Support**:
+
 - Bengali, English, Romanized Bengali
 - Language detection and routing
 - Language-consistent generation
 
 **Multimodal Expansion Strategy**:
+
 - Stage 1-2: Text-only
 - Stage 3: Add vision encoder (CLIP or SigLIP)
 - Stage 4: Add audio input for accessibility
 
 **Hardware Strategy**:
+
 - Stage 1: Single GPU (RTX 4090 or cloud T4/L4)
 - Stage 2: 2-4 GPUs (RTX 4090 or A100)
 - Stage 3: 4-8 GPUs (A100 40GB/80GB)
 - Stage 4: 8-16 GPUs (A100/H100 80GB)
 
-**Why This Architecture**: 
+**Why This Architecture**:
+
 - Incremental scaling allows learning at each stage
 - Resource-efficient compared to jumping to 7B immediately
 - Maintains custom architecture independence
@@ -1097,6 +1155,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Cost**: $150,000-500,000
 
 **Why Not Recommended Now**:
+
 - Overkill for current use case
 - High risk without proven dataset
 - No incremental learning stages
@@ -1111,11 +1170,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Approach**: Use Llama 4, Mistral, or similar as base, fine-tune for NexusAI domain
 
 **Pros**:
+
 - Skip pretraining, jump to capable model quickly
 - Leverage massive pretraining
 - Lower cost than training from scratch
 
 **Cons**:
+
 - Not independent architecture (violates core vision)
 - Dependent on external model updates
 - Licensing restrictions may apply
@@ -1128,11 +1189,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Approach**: Combine neural model with symbolic reasoning layer
 
 **Pros**:
+
 - Better interpretability
 - Easier to enforce safety rules
 - Improved reasoning for structured tasks
 
 **Cons**:
+
 - Complex to implement
 - Limited research on effectiveness
 - May limit generative capability
@@ -1144,11 +1207,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Approach: Replace attention with state space models (Mamba, Mamba-2)
 
 **Pros**:
+
 - O(N) complexity vs O(N²) for attention
 - Efficient long-context processing
 - Reduced memory for KV cache
 
 **Cons**:
+
 - Unproven at large scale
 - Ecosystem less mature
 - May require retraining from scratch
@@ -1162,11 +1227,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 0 — Existing System Verification
 
 **Objectives**:
+
 - Verify current model capabilities
 - Document baseline performance
 - Identify immediate blockers
 
 **Required Components**:
+
 - Current 2.47M parameter model
 - Existing ML service
 - Current dataset
@@ -1182,11 +1249,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: LOW
 
 **Completion Criteria**:
+
 - Baseline performance documented
 - Neural model quality assessed
 - Immediate blockers identified
 
 **Testing Requirements**:
+
 - Direct neural inference tests
 - Dataset quality assessment
 - Memory leak tests
@@ -1200,12 +1269,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 1 — Architecture and Engineering Foundation
 
 **Objectives**:
+
 - Expand dataset to 50-100M tokens
 - Scale model to 10M parameters
 - Increase context to 512 tokens
 - Implement GPU training
 
 **Required Components**:
+
 - Expanded dataset (20K-25K samples)
 - GPU hardware (RTX 4090 or cloud T4/L4)
 - Experiment tracking (MLflow)
@@ -1222,6 +1293,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: MEDIUM
 
 **Completion Criteria**:
+
 - Dataset expanded to 50-100M tokens
 - Model scaled to 10M parameters
 - Context increased to 512 tokens
@@ -1229,6 +1301,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 - MLflow tracking configured
 
 **Testing Requirements**:
+
 - GPU training validation
 - Context window tests
 - Dataset quality checks
@@ -1242,12 +1315,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 2 — Dataset and Tokenizer Strategy
 
 **Objectives**:
+
 - Integrate collected datasets (Dolly, GSM8K, love/emotion, pilot)
 - Verify and collect B-CORE and Bangla LLM Data
 - Evaluate 16K tokenizer
 - Implement multi-turn conversations
 
 **Required Components**:
+
 - Integrated training dataset (100K-500K samples)
 - Verified licenses for all data sources
 - Multi-turn conversation examples
@@ -1264,12 +1339,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: MEDIUM
 
 **Completion Criteria**:
+
 - All collected datasets integrated
 - Multi-turn conversations added
 - 16K tokenizer evaluated
 - Dataset provenance documented
 
 **Testing Requirements**:
+
 - Tokenizer performance tests
 - Dataset deduplication
 - License compliance check
@@ -1283,12 +1360,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 3 — Baseline Model Improvement
 
 **Objectives**:
+
 - Scale model to 100M parameters
 - Implement FlashAttention
 - Increase context to 2048 tokens
 - Implement vLLM for production
 
 **Required Components**:
+
 - 100M parameter model
 - FlashAttention integration
 - 2048-token context
@@ -1305,6 +1384,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: MEDIUM-HIGH
 
 **Completion Criteria**:
+
 - Model scaled to 100M parameters
 - FlashAttention integrated
 - Context increased to 2048 tokens
@@ -1312,6 +1392,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 - Quality benchmarks met
 
 **Testing Requirements**:
+
 - FlashAttention performance tests
 - Long-context generation tests
 - Inference throughput tests
@@ -1325,12 +1406,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 4 — Scaling to Larger Models
 
 **Objectives**:
+
 - Evaluate 300M-1B parameter models
 - Implement distributed training
 - Add DeepSpeed ZeRO-2
 - Implement hierarchical memory
 
 **Required Components**:
+
 - 300M-1B parameter model
 - DeepSpeed ZeRO-2
 - 4-8 GPUs (40-80GB VRAM)
@@ -1347,12 +1430,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: HIGH
 
 **Completion Criteria**:
+
 - Distributed training operational
 - DeepSpeed ZeRO-2 implemented
 - Hierarchical memory operational
 - 300M-1B model trained
 
 **Testing Requirements**:
+
 - Distributed training stability tests
 - Memory efficiency tests
 - Hierarchical memory retrieval tests
@@ -1366,12 +1451,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 5 — Advanced Training and Reasoning
 
 **Objectives**:
+
 - Implement instruction tuning
 - Add reasoning datasets
 - Implement chain-of-thought training
 - Add constitutional AI for safety
 
 **Required Components**:
+
 - Instruction-tuning dataset
 - Reasoning datasets (math, logic)
 - Constitutional classifiers
@@ -1388,12 +1475,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: HIGH
 
 **Completion Criteria**:
+
 - Instruction tuning operational
 - Reasoning capabilities improved
 - Constitutional AI operational
 - Safety guardrails tested
 
 **Testing Requirements**:
+
 - Safety classifier tests
 - Reasoning benchmark tests
 - Red teaming
@@ -1407,12 +1496,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 6 — Memory and Agent Capabilities
 
 **Objectives**:
+
 - Integrate RAG into production
 - Implement tool-use framework
 - Add agent planning
 - Implement multi-agent coordination
 
 **Required Components**:
+
 - RAG system in production
 - Tool-use framework
 - Planning module
@@ -1429,12 +1520,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: VERY HIGH
 
 **Completion Criteria**:
+
 - RAG operational in production
 - Tool-use framework operational
 - Planning module operational
 - Multi-agent system tested
 
 **Testing Requirements**:
+
 - Tool execution tests
 - Planning integration tests
 - Multi-agent coordination tests
@@ -1448,11 +1541,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 7 — Multimodal Intelligence
 
 **Objectives**:
+
 - Add vision input capability
 - Add audio input for accessibility
 - Implement multimodal fusion
 
 **Required Components**:
+
 - Vision encoder (CLIP or SigLIP)
 - Audio encoder
 - Multimodal fusion layer
@@ -1468,11 +1563,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: HIGH
 
 **Completion Criteria**:
+
 - Vision input operational
 - Audio input operational
 - Multimodal fusion working
 
 **Testing Requirements**:
+
 - Vision encoding tests
 - Audio encoding tests
 - Multimodal generation tests
@@ -1486,12 +1583,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 8 — Advanced AI Research
 
 **Objectives**:
+
 - Evaluate Mamba-2 for efficiency
 - Evaluate RoPE for long context
 - Monitor neuroscience-inspired architectures
 - Monitor recursive self-improvement research
 
 **Required Components**:
+
 - Research evaluation framework
 - Experimental models
 - Research publications tracking
@@ -1507,11 +1606,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: VERY HIGH
 
 **Completion Criteria**:
+
 - Research evaluated and documented
 - Experimental models tested
 - Research trends documented
 
 **Testing Requirements**:
+
 - Benchmark comparisons
 - A/B tests with production
 
@@ -1524,12 +1625,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### PHASE 9 — Long-Term 2030-2050 Technology Evolution
 
 **Objectives**:
+
 - Monitor AGI research
 - Monitor quantum computing
 - Evaluate new architectures
 - Maintain architectural adaptability
 
 **Required Components**:
+
 - Research monitoring system
 - Architecture evaluation framework
 - Technology radar
@@ -1545,11 +1648,13 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Estimated Complexity**: VERY HIGH
 
 **Completion Criteria**:
+
 - Research tracked and documented
 - Architecture adaptability maintained
 - Technology decisions evidence-based
 
 **Testing Requirements**:
+
 - Architecture evaluation tests
 - Technology adoption criteria
 
@@ -1564,21 +1669,25 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Financial Risks
 
 **1. Overinvestment in Large Models**
+
 - Risk: Spending $150,000+ on 7B model without competitive advantage
 - Mitigation: Incremental scaling with evaluation at each stage
 - Probability: MEDIUM
 
 **2. Cloud Cost Overrun**
+
 - Risk: Cloud training costs exceeding budget
 - Mitigation: Use spot instances, local hardware for stable workloads
 - Probability: MEDIUM
 
 **3. Hardware Obsolescence**
+
 - Risk: Hardware depreciates before ROI achieved
 - Mitigation: Cloud training for flexibility
 - Probability: MEDIUM
 
 **4. Dataset Licensing**
+
 - Risk: License violations for commercial use
 - Mitigation: Legal review, prioritize permissive licenses
 - Probability: LOW
@@ -1586,21 +1695,25 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Technical Risks
 
 **1. Model Quality Fails to Improve**
+
 - Risk: 100M parameter model still produces poor quality
 - Mitigation: Focus on data quality first, then model scale
 - Probability: MEDIUM
 
 **2. Training Instability at Scale**
+
 - Risk: Distributed training fails or is unstable
 - Mitigation: Proven frameworks (DeepSpeed), start with simple setups
 - Probability: MEDIUM
 
 **3. Context Window Limitations**
+
 - Risk: 2048 tokens insufficient for health domain
 - Mitigation: Hierarchical memory, context compression
 - Probability: LOW
 
 **4. Memory System Complexity**
+
 - Risk: RAG integration fails or degrades quality
 - Mitigation: Incremental integration, maintain fallback
 - Probability: MEDIUM
@@ -1608,16 +1721,19 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Infrastructure Risks
 
 **1. Vendor Lock-in**
+
 - Risk: Locked into specific cloud provider or framework
 - Mitigation: Use open-source tools, containerization, standard formats
 - Probability: LOW
 
 **2. GPU Availability**
+
 - Risk: GPU shortage or long lead times
 - Mitigation: Multiple cloud providers, spot instances
 - Probability: MEDIUM
 
 **3. Data Privacy**
+
 - Risk: Data breach or privacy violation
 - Mitigation: Encryption, access controls, compliance monitoring
 - Probability: LOW
@@ -1686,12 +1802,14 @@ This comprehensive strategic investigation provides a complete technical assessm
 **Recommended Approach**: Incremental scaling with evidence-based evaluation at each stage
 
 **Path**:
+
 1. **Immediate (0-3 months)**: Fix fundamental blockers (dataset, context, GPU training) → 10M parameters
 2. **Short-term (3-12 months)**: Build quality foundation → 100M parameters with efficient training
 3. **Medium-term (1-2 years)**: Scale to competitive model → 1B parameters with distributed training
 4. **Long-term (2-5 years)**: Evaluate if 3B-7B parameters needed → based on competitive analysis
 
 **Resource-Efficient Architecture**: Recommended over ambitious jump to 7B
+
 - Total estimated cost: $5,000-50,000 (vs $150,000-500,000 for 7B)
 - Incremental learning: Evaluate at each stage
 - Lower risk: Can pause at any stage if ROI insufficient
@@ -1708,6 +1826,7 @@ This comprehensive strategic investigation provides a complete technical assessm
 ### Realistic 2050 Vision
 
 NexusAI can become a competitive independent AI system in its domain (health and wellness) through:
+
 - Custom architecture with independent training
 - High-quality multilingual (Bengali/English/Romanized Bengali) capabilities
 - Long-context understanding (16K+ tokens)
@@ -1848,6 +1967,7 @@ However, achieving general-purpose AGI is speculative and should not be assumed.
 **NO SOFTWARE INSTALLATION**: No dependencies were installed or upgraded.
 
 **TESTS PERFORMED**:
+
 - Read-only inspection of neural network architecture files
 - Read-only inspection of training scripts
 - Read-only inspection of inference service
@@ -1856,6 +1976,7 @@ However, achieving general-purpose AGI is speculative and should not be assumed.
 - Background subagent research (model scaling, frameworks, datasets, infrastructure, future AI directions)
 
 **TESTS SKIPPED**:
+
 - Direct inference tests (already performed in previous audit)
 - Training execution (forbidden)
 - GPU benchmarking (no GPU available)

@@ -91,6 +91,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Location**: `packages/ai-core/neural/`
 
 **Models**:
+
 1. **SmallTransformer** (`transformer.py`)
    - d_model: 128
    - n_layers: 4
@@ -111,6 +112,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
    - **Currently Loaded**: MediumTransformer
 
 **Shared Components**:
+
 - `attention.py` — Multi-head attention mechanism
 - `embedding.py` — Token and positional embeddings
 - `ffn.py` — Feed-forward networks
@@ -122,6 +124,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Implementation**: SimpleTokenizer (word-level tokenizer)
 
 **Special Tokens**:
+
 - `<PAD>` (0)
 - `<UNK>` (1)
 - `<BOS>` (2)
@@ -136,6 +139,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Location**: `packages/ai-core/training/`
 
 **Components**:
+
 - `pipeline.py` — TrainingPipeline class (main training loop)
 - `dataset.py` — TextDataset class (data loading)
 - `checkpoint.py` — CheckpointManager class (checkpoint save/load)
@@ -149,6 +153,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Implementation**: TextGenerator class
 
 **Features**:
+
 - Autoregressive text generation
 - Temperature sampling
 - Top-k filtering
@@ -162,6 +167,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Implementation**: ModelEvaluator class
 
 **Tests**:
+
 - Basic generation
 - Unseen prompts
 - Question answering
@@ -182,6 +188,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Port**: 8000 (binds to 127.0.0.1)
 
 **Endpoints**:
+
 - `GET /` — Root endpoint with endpoint list
 - `GET /health` — Health check
 - `GET /model/status` — Model status (⚠️ HARDCODED, INACCURATE)
@@ -191,6 +198,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 - `POST /pipeline/run` — Run autonomous pipeline
 
 **Dependencies**: `ml-service/requirements.txt`
+
 - torch>=2.0.0
 - numpy>=1.24.0
 - fastapi>=0.100.0
@@ -204,6 +212,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Location**: `packages/ai-core/knowledge/`
 
 **Components**:
+
 1. **Simple Retrieval** (`store/simple_retrieval.py`)
    - Keyword-based retrieval
    - Data from `knowledge/cleaned/` directory
@@ -219,6 +228,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Location**: `packages/ai-core/data/`
 
 **Datasets**:
+
 - `train_v2.json` — 502 conversation samples (used for inference tokenizer rebuilding)
 - `public_datasets/v1.0_cleaned/train_cleaned.json` — 19 text samples (used for training)
 - `public_datasets/v1.0/train.json` — Additional dataset
@@ -230,9 +240,11 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Location**: `packages/ai-core/models/`
 
 **Small Model Checkpoints**:
+
 - `checkpoints/checkpoint_epoch_1.pt` through `checkpoint_epoch_5.pt`
 
 **Medium Model Checkpoints**:
+
 - `checkpoints_medium/checkpoint_epoch_1.pt` through `checkpoint_epoch_5.pt`
 - `checkpoints_medium/final_model.pt` (currently loaded)
 
@@ -245,6 +257,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **Endpoint**: `POST /api/v1/ai/chat`
 
 **Behavior**:
+
 - Receives message from frontend
 - Forwards to ML service at `http://127.0.0.1:8000/orchestrate`
 - Extracts `response` field from ML service response
@@ -257,6 +270,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 **File**: `apps/web/app/components/ChatInterface.tsx`
 
 **Behavior**:
+
 - User submits message via chat interface
 - Sends to backend at `http://localhost:4000/api/v1/ai/chat`
 - Receives response and displays in chat
@@ -266,11 +280,13 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 ## Current Coupling Points
 
 ### Technical Coupling (Legitimate)
+
 - HTTP API contract between backend and ML service
 - Service URL configuration via `AI_SERVICE_URL` environment variable
 - JSON request/response format
 
 ### Problematic Coupling (Needs Removal)
+
 1. **Hardcoded NexusAI responses** in ML service (lines 540-611 in main.py)
    - Bengali/English deterministic greetings
    - NexusAI identity responses
@@ -288,6 +304,7 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 ## Independence Assessment
 
 ### What is Independent
+
 - ✅ Neural model code (no React/Next.js imports)
 - ✅ Tokenizer (no application dependencies)
 - ✅ Training pipeline (no application dependencies)
@@ -297,12 +314,14 @@ The NexusAI AI Core is a PyTorch-based neural AI system located in `packages/ai-
 - ✅ Checkpoint loading (no application dependencies)
 
 ### What is Coupled
+
 - ❌ ML service has hardcoded NexusAI-specific logic
 - ❌ ML service has hardcoded filesystem paths
 - ❌ ML service has hardcoded system prompt
 - ❌ Deterministic responses are application-specific
 
 ### Standalone Capability
+
 **Verdict**: PARTIALLY
 
 The neural model, tokenizer, training, and inference can run standalone. The ML service needs cleanup to remove application-specific logic and paths.
@@ -327,6 +346,7 @@ ai-core/
 ```
 
 ### Key Principles
+
 1. Configuration-driven (no hardcoded values)
 2. Interface-based (pluggable components)
 3. Application-agnostic (no NexusAI branding)

@@ -53,7 +53,7 @@ export class UnconfiguredDatabaseClient implements DatabaseClient {
 
 /**
  * Create a database client based on configuration
- * 
+ *
  * This factory abstracts the provider, allowing easy switching between
  * Supabase and self-hosted PostgreSQL without changing application code.
  */

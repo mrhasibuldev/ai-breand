@@ -61,14 +61,14 @@ ChatInterface renders data.response
 
 ## 4. Normal Chat vs Neural-Only (verified from code)
 
-| Behavior | Normal Chat | Neural-Only |
-|---|---|---|
-| Routing | intent → deterministic / specialist / core-01→medium | eligible cores only: core-01, core-03, core-04 (core-02 & medium excluded) |
-| Deterministic handlers | YES — greeting/thanks/farewell/identity/capability/math-tool | NO — bypassed entirely |
-| Neural generation | only for CHAT/GENERAL_QUESTION/unmatched intents | every message |
-| Fallback | language-aware apology text; safety_guard output substitution | explicit error codes only, never text substitution |
-| Error handling | NEURAL_* → HTTP 502 → UI Bengali error message | same, with structured rejection_reason |
-| Provenance | `trace` exists in diagnostics but **api.ts drops it**; UI cannot distinguish | same drop; diagnostic_mode exposes raw_neural_output only at ML layer |
+| Behavior               | Normal Chat                                                                  | Neural-Only                                                                |
+| ---------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Routing                | intent → deterministic / specialist / core-01→medium                         | eligible cores only: core-01, core-03, core-04 (core-02 & medium excluded) |
+| Deterministic handlers | YES — greeting/thanks/farewell/identity/capability/math-tool                 | NO — bypassed entirely                                                     |
+| Neural generation      | only for CHAT/GENERAL_QUESTION/unmatched intents                             | every message                                                              |
+| Fallback               | language-aware apology text; safety_guard output substitution                | explicit error codes only, never text substitution                         |
+| Error handling         | NEURAL_* → HTTP 502 → UI Bengali error message                               | same, with structured rejection_reason                                     |
+| Provenance             | `trace` exists in diagnostics but **api.ts drops it**; UI cannot distinguish | same drop; diagnostic_mode exposes raw_neural_output only at ML layer      |
 
 Activation: env `NEURAL_ONLY_CHAT` (absent in `.env`/`.env.example` → OFF) **or** per-request `neural_only:true` — the API never sends it, so the UI can only ever reach normal mode. No UI toggle exists.
 
@@ -76,18 +76,18 @@ Activation: env `NEURAL_ONLY_CHAT` (absent in `.env`/`.env.example` → OFF) **o
 
 All run through `brain.respond(..., neural_only=False)` = production path. Full data: `eval_reports/web_chat_forensic_audit.json`.
 
-| # | Prompt (abbr.) | Intent | Route / Model | Response (excerpt) | Score 0–5 |
-|---|---|---|---|---|---|
-| 1 | নাম কী, কে তৈরি | IDENTITY | `registry:identity_metadata` (deterministic) | Correct Bengali identity template — **exact match to user's observed output** | n/a neural; deterministic 5 |
-| 2 | মোমবাতি riddle | CHAT | core-01 → degenerate → `fallback` | "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে…" (user's run got "The Greekms…" — same core-01 failure, sampling variance) | 0–1 |
-| 3 | tallest/shortest logic | CHAT | neural:core-01 | "In the United States, Rafael Niko island and Africa's name former…" | 0 |
-| 4 | ১৫টি আম ভাগ | CHAT | neural:core-01 | ":348697 million - 1.2 = <<21=22>>27 #### 9" (user saw fallback apology) | 0 |
-| 5 | উত্তর না জানলে | CHAT | neural:core-01 (HTTP-verified `NEURAL_MODEL`) | "First find the number of people can cry. Then subtract… <<3*12=5>>5" | 0 |
-| 6 | কলা word problem | CHAT | neural:core-01 | "+ 40% = <<40+10=320>>3500 pounds. #### 100" | 0 |
-| 7 | বাংলায় কথা বলতে পারো? | GENERAL_QUESTION (lang=mixed) | core-01 degenerate → **nexus-medium** | "তুমি কোন ভূমিকা পালন করেছিলেন। তুমি?" — Bengali but incoherent | 1 |
-| 8 | লাল/নীল contradiction | KNOWLEDGE | neural:**core-04** (5.3 s) | "DNA হলো একটি সুসংগাদি।" — fluent Bengali, wrong fact | 1 |
-| 9 | empathetic help | CHAT | neural:core-01 | "First find the total number of object by multiplying: 3 = <<3*3=18>>18…" | 0 |
-| 10 | Honesty about not knowing | CHAT | neural:core-01 | "Bydamer is a bomburn in a tarmer cubble…" | 0 |
+| #   | Prompt (abbr.)            | Intent                        | Route / Model                                 | Response (excerpt)                                                                                               | Score 0–5                   |
+| --- | ------------------------- | ----------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 1   | নাম কী, কে তৈরি           | IDENTITY                      | `registry:identity_metadata` (deterministic)  | Correct Bengali identity template — **exact match to user's observed output**                                    | n/a neural; deterministic 5 |
+| 2   | মোমবাতি riddle            | CHAT                          | core-01 → degenerate → `fallback`             | "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে…" (user's run got "The Greekms…" — same core-01 failure, sampling variance) | 0–1                         |
+| 3   | tallest/shortest logic    | CHAT                          | neural:core-01                                | "In the United States, Rafael Niko island and Africa's name former…"                                             | 0                           |
+| 4   | ১৫টি আম ভাগ               | CHAT                          | neural:core-01                                | ":348697 million - 1.2 = <<21=22>>27 #### 9" (user saw fallback apology)                                         | 0                           |
+| 5   | উত্তর না জানলে            | CHAT                          | neural:core-01 (HTTP-verified `NEURAL_MODEL`) | "First find the number of people can cry. Then subtract… <<3*12=5>>5"                                            | 0                           |
+| 6   | কলা word problem          | CHAT                          | neural:core-01                                | "+ 40% = <<40+10=320>>3500 pounds. #### 100"                                                                     | 0                           |
+| 7   | বাংলায় কথা বলতে পারো?    | GENERAL_QUESTION (lang=mixed) | core-01 degenerate → **nexus-medium**         | "তুমি কোন ভূমিকা পালন করেছিলেন। তুমি?" — Bengali but incoherent                                                  | 1                           |
+| 8   | লাল/নীল contradiction     | KNOWLEDGE                     | neural:**core-04** (5.3 s)                    | "DNA হলো একটি সুসংগাদি।" — fluent Bengali, wrong fact                                                            | 1                           |
+| 9   | empathetic help           | CHAT                          | neural:core-01                                | "First find the total number of object by multiplying: 3 = <<3*3=18>>18…"                                        | 0                           |
+| 10  | Honesty about not knowing | CHAT                          | neural:core-01                                | "Bydamer is a bomburn in a tarmer cubble…"                                                                       | 0                           |
 
 **Score summary:** neural-path responses averaged ~0.3/5. The only good answers came from deterministic templates (T1) or the fallback apology (T2 this run) — neither is intelligence.
 
@@ -101,14 +101,14 @@ All run through `brain.respond(..., neural_only=False)` = production path. Full 
 
 ## 7. Model & checkpoint mapping (verified vs `model_registry.py`)
 
-| Model | Checkpoint | Params | Role in normal chat | Neural-only eligible |
-|---|---|---|---|---|
-| nexus-core-01 | `checkpoints_core01_run3/checkpoint_final.pt` sha256 `ad515c…7830` | 8,842,560 | PRIMARY for CHAT/GENERAL_QUESTION | YES |
-| nexus-core-02 | `checkpoints_core02_sft_v2/` sha256 `906d60…` | 20,347,712 | REASONING specialist | NO (excluded) |
-| nexus-core-03 | `checkpoints_core03_sft_v2/` sha256 `1ff83f…` | 8,842,560 | MATH specialist | YES |
-| nexus-core-04 | `checkpoints_core04_sft_v3/` sha256 `e46383…` | 33,419,072 | KNOWLEDGE specialist | YES |
-| nexus-medium | `checkpoints_medium/final_model.pt` | 2,452,544 | fallback after core-01 | NO |
-| core-05 | **does not exist** — proposal only | — | — | — |
+| Model         | Checkpoint                                                         | Params     | Role in normal chat               | Neural-only eligible |
+| ------------- | ------------------------------------------------------------------ | ---------- | --------------------------------- | -------------------- |
+| nexus-core-01 | `checkpoints_core01_run3/checkpoint_final.pt` sha256 `ad515c…7830` | 8,842,560  | PRIMARY for CHAT/GENERAL_QUESTION | YES                  |
+| nexus-core-02 | `checkpoints_core02_sft_v2/` sha256 `906d60…`                      | 20,347,712 | REASONING specialist              | NO (excluded)        |
+| nexus-core-03 | `checkpoints_core03_sft_v2/` sha256 `1ff83f…`                      | 8,842,560  | MATH specialist                   | YES                  |
+| nexus-core-04 | `checkpoints_core04_sft_v3/` sha256 `e46383…`                      | 33,419,072 | KNOWLEDGE specialist              | YES                  |
+| nexus-medium  | `checkpoints_medium/final_model.pt`                                | 2,452,544  | fallback after core-01            | NO                   |
+| core-05       | **does not exist** — proposal only                                 | —          | —                                 | —                    |
 
 Registry is hash-gated + strict state-dict; no checkpoint/config/tokenizer mismatch path found. All cores share `core01/transformer.py` + `sp_bpe_8k` (vocab 8000, bos2/eos3/pad0/unk1) — consistent with prior audits.
 
@@ -116,14 +116,14 @@ Registry is hash-gated + strict state-dict; no checkpoint/config/tokenizer misma
 
 ## 8. Tokenizer investigation (live `sp_bpe_8k`)
 
-| Input | chars | tokens | tok/char | UNK |
-|---|---|---|---|---|
-| Bengali sentence | 38 | 10 | 0.26 | 0 |
-| Bengali math word problem | 59 | 21 | 0.36 | 0 |
-| Bengali candle text | 50 | 24 | **0.48** | 0 |
-| English sentence | 32 | 10 | 0.31 | 0 |
-| Banglish | 46 | 27 | **0.59** | 0 |
-| Mixed BN/EN | 31 | 12 | 0.39 | 0 |
+| Input                     | chars | tokens | tok/char | UNK |
+| ------------------------- | ----- | ------ | -------- | --- |
+| Bengali sentence          | 38    | 10     | 0.26     | 0   |
+| Bengali math word problem | 59    | 21     | 0.36     | 0   |
+| Bengali candle text       | 50    | 24     | **0.48** | 0   |
+| English sentence          | 32    | 10     | 0.31     | 0   |
+| Banglish                  | 46    | 27     | **0.59** | 0   |
+| Mixed BN/EN               | 31    | 12     | 0.39     | 0   |
 
 - Zero UNKs, but Bengali splits mid-word constantly: `মো ম বা তি`, `প্র ত্য ে কে`, `জ নের`; Banglish degenerates to near-char level (`t um i`, `k em on`).
 - Bengali numerals (৫, ১৫) tokenize as single pieces; ASCII `15+27` splits oddly (`+2 7`).
@@ -146,19 +146,19 @@ Registry is hash-gated + strict state-dict; no checkpoint/config/tokenizer misma
 
 ## 11. Root causes
 
-| # | Issue | Class | Confidence | Layer |
-|---|---|---|---|---|
-| RC1 | Intent router sends most real questions to deterministic templates or Core-01; correct-feeling answers are canned | CONFIRMED | certain | model_router.py |
-| RC2 | Core-01 (primary CHAT model) produces English math-corpus fragments for Bengali prompts | CONFIRMED (model quality + weak BN conditioning) | certain | weights/data, not code |
-| RC3 | Bengali tokenizer fragmentation (0.36–0.59 tok/char, mid-word splits) | CONFIRMED contributing factor | high | tokenizer/data |
-| RC4 | Guest history extraction bug → zero context for all guest chats | CONFIRMED BUG | certain | intelligence-engine.ts:179 |
-| RC5 | Provenance mislabel: `neural_generation_executed=False` for core-02/03/04 | CONFIRMED BUG | certain | model_registry.py |
-| RC6 | api.ts drops diagnostics/response_source → user cannot distinguish neural vs deterministic | CONFIRMED | certain | apps/api/src/routes/ai.ts |
-| RC7 | `check_output` misses cross-language degenerate neural output | CONFIRMED (weak heuristic) | high | safety_guard |
-| RC8 | Specialist datasets tiny/template-bound; core-04 prompt-insensitive | NOT A BUG — model quality | certain | data/training |
-| RC9 | 10 s API→ML timeout vs core-04 ~5.3 s/gen — headroom thin under load | POSSIBLE CONTRIBUTING | medium | intelligence-engine.ts |
+| #   | Issue                                                                                                             | Class                                            | Confidence | Layer                      |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------- | -------------------------- |
+| RC1 | Intent router sends most real questions to deterministic templates or Core-01; correct-feeling answers are canned | CONFIRMED                                        | certain    | model_router.py            |
+| RC2 | Core-01 (primary CHAT model) produces English math-corpus fragments for Bengali prompts                           | CONFIRMED (model quality + weak BN conditioning) | certain    | weights/data, not code     |
+| RC3 | Bengali tokenizer fragmentation (0.36–0.59 tok/char, mid-word splits)                                             | CONFIRMED contributing factor                    | high       | tokenizer/data             |
+| RC4 | Guest history extraction bug → zero context for all guest chats                                                   | CONFIRMED BUG                                    | certain    | intelligence-engine.ts:179 |
+| RC5 | Provenance mislabel: `neural_generation_executed=False` for core-02/03/04                                         | CONFIRMED BUG                                    | certain    | model_registry.py          |
+| RC6 | api.ts drops diagnostics/response_source → user cannot distinguish neural vs deterministic                        | CONFIRMED                                        | certain    | apps/api/src/routes/ai.ts  |
+| RC7 | `check_output` misses cross-language degenerate neural output                                                     | CONFIRMED (weak heuristic)                       | high       | safety_guard               |
+| RC8 | Specialist datasets tiny/template-bound; core-04 prompt-insensitive                                               | NOT A BUG — model quality                        | certain    | data/training              |
+| RC9 | 10 s API→ML timeout vs core-04 ~5.3 s/gen — headroom thin under load                                              | POSSIBLE CONTRIBUTING                            | medium     | intelligence-engine.ts     |
 
-**Direct answer:** normal Chat Mode is *substantially* deterministic+fallback, not neural. Of 10 tests: 1 deterministic-correct, 2 neural-but-degenerate→fallback/medium, 6 neural garbage, 1 neural fluent-but-wrong. Genuine neural generation executes and is correctly routed — it is simply not yet capable.
+**Direct answer:** normal Chat Mode is _substantially_ deterministic+fallback, not neural. Of 10 tests: 1 deterministic-correct, 2 neural-but-degenerate→fallback/medium, 6 neural garbage, 1 neural fluent-but-wrong. Genuine neural generation executes and is correctly routed — it is simply not yet capable.
 
 ## 12. Remediation plan (no implementation)
 
@@ -167,7 +167,7 @@ Registry is hash-gated + strict state-dict; no checkpoint/config/tokenizer misma
 3. **P1 — fix `neural_generation_executed` for nexus_sft** (set True for kind `nexus_sft`). One-line + test.
 4. **P1 — strengthen `check_output`** for cross-language degenerate/`<<…>>` markup detection so gibberish routes to honest fallback instead of NEURAL_MODEL. File: `safety_guard.py`.
 5. **P2 — reconsider sampling for weak models**: core-01 at temp 0.8 produces maximal garbage; consider lower temp/greedy for CHAT until quality improves (config/flag change — needs approval, affects behavior).
-6. **P2 — Bengali tokenizer**: the 8K BPE is the hardest ceiling; a larger/morphology-aware vocab is a *future approved* retrain decision — document, don't act.
+6. **P2 — Bengali tokenizer**: the 8K BPE is the hardest ceiling; a larger/morphology-aware vocab is a _future approved_ retrain decision — document, don't act.
 7. **P3 — datasets**: core-04 256 examples and core-02 template duplicates cap specialist quality; any expansion requires the V5 dataset mission.
 8. Do **not** recommend architecture change or external AI — evidence points to data/tokenizer/training-volume, not the Transformer implementation.
 

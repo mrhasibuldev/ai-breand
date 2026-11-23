@@ -1,4 +1,5 @@
 # v3 Quality Report (rule-based)
+
 - Records parse: all JSONL valid (builder writes + re-read verified).
 - Unique IDs: enforced (sample_id sequence).
 - Roles: user-first, assistant-last, alternating — validated.

@@ -11,6 +11,7 @@
 **Status**: BLOCKED — TRAINING NOT SAFE TO START
 
 **Critical Blockers**:
+
 1. **Simulated human review**: The pilot dataset (9 records) has `review_status: "approved"` but the earlier B4-B2-P1 report explicitly states that human review was simulated, not actual. These records are not eligible for training.
 2. **Insufficient dataset size**: Only 9 conversations exist, far below the target 100. Training on 9 records would be meaningless and likely harmful.
 3. **Training script incompatibility**: Existing training scripts (`train_medium_model.py`) expect a simple JSON array of strings, not the v2.0 schema format with metadata.
@@ -32,6 +33,7 @@
 ### Git Status Summary
 
 **Modified Files** (Phase 1C and earlier):
+
 - M cookies.txt (protected, not inspected)
 - M packages/ai-core/compare_models.py
 - M packages/ai-core/evaluation/evaluator.py
@@ -39,9 +41,10 @@
 - M packages/ai-core/neural/medium_transformer.py (import fix)
 - D packages/ai-core/neural/transformer.py (renamed to small_transformer.py)
 - Multiple training/evaluation scripts
-- Various __pycache__ files
+- Various **pycache** files
 
 **Untracked Files** (Stage B4-B2 and B4-B2-P1):
+
 - ?? STAGE_B4B2-P1-FINAL-REPORT.md
 - ?? STAGE_B4B2_AUDIT_REPORT.md
 - ?? STAGE_B4B2_FINAL_REPORT.md
@@ -82,12 +85,14 @@
 
 **Schema Version**: v2.0  
 **Components**:
+
 - `Dataset`: Complete dataset with metadata, statistics, conversations
 - `ConversationRecord`: Single conversation with comprehensive metadata
 - `Message`: Individual message in a conversation
 - Enums: Language, Domain, SourceType, ReviewStatus, LicenseStatus, PrivacyStatus, Split
 
 **Key Fields**:
+
 - `record_id`: Unique record identifier
 - `conversation_id`: Unique conversation identifier
 - `review_status`: pending/approved/rejected
@@ -102,6 +107,7 @@
 **Status**: VERIFIED
 
 **Validation Checks**:
+
 - Required fields (15 fields)
 - Field types
 - Enum values
@@ -113,6 +119,7 @@
 - Exact duplicates (MD5 hash)
 
 **Limitations**:
+
 - No near-duplicate detection
 - No API key/token/password detection
 - Case-sensitive duplicate detection
@@ -122,6 +129,7 @@
 **Status**: VERIFIED
 
 **Functions**:
+
 - `create_dataset()`: Create new dataset
 - `add_record()`: Add record with validation
 - `approve_record()`: Approve record
@@ -132,6 +140,7 @@
 - `block_unverified_records()`: Block unverified licenses
 
 **Export Safety**:
+
 - Approved-only filtering
 - Overwrite protection (default enabled)
 - Dry-run mode
@@ -142,12 +151,14 @@
 **File**: `pilots/b4-b2-p1/pilot_dataset_reviewed.json`
 
 **Critical Finding**: All 9 records have:
+
 - `review_status`: "approved"
 - `reviewer`: "pilot-reviewer"
 - `review_date`: "2026-10-29"
 - `quality_score`: 0.85
 
 **However**, the STAGE_B4B2-P1-FINAL-REPORT.md explicitly states:
+
 > "Human review was simulated for workflow validation. Actual production data requires real manual review."
 
 **Assessment**: The approved status is SIMULATED, not genuine. These records are NOT eligible for training without actual human review.
@@ -183,12 +194,14 @@
 **dropout**: 0.1
 
 **Training History**:
+
 - Training samples: 19
 - Training epochs: 5
 - Final train loss: 0.193
 - Final val loss: 0.158
 
 **Known Limitations**:
+
 - 74-token vocabulary is critically small
 - Word-level tokenization inadequate for Bengali morphology
 - Trained on only 19 samples
@@ -214,6 +227,7 @@
 **Tokenization Method**: `text.lower().split()`
 
 **Limitations**:
+
 - 74-token vocabulary is critically small
 - Word-level tokenization inadequate for Bengali morphology
 - No subword segmentation
@@ -235,6 +249,7 @@
 ### 4.1 Existing Training Scripts
 
 **Files Found**:
+
 - `train_medium_model.py` - Main training script
 - `train_with_v2.py` - Alternative training script
 - `training/pipeline.py` - Training pipeline
@@ -245,11 +260,13 @@
 ### 4.2 Training Script Format Incompatibility
 
 **Finding**: `train_medium_model.py` expects:
+
 ```python
 texts = ["string1", "string2", ...]  # Simple JSON array of strings
 ```
 
 **But v2.0 dataset format is**:
+
 ```json
 {
   "schema_version": "2.0",
@@ -266,6 +283,7 @@ texts = ["string1", "string2", ...]  # Simple JSON array of strings
 ```
 
 **Assessment**: Existing training scripts are NOT compatible with v2.0 dataset schema. Adaptation required to:
+
 1. Parse v2.0 schema
 2. Extract conversation messages
 3. Convert to training format
@@ -282,16 +300,19 @@ texts = ["string1", "string2", ...]  # Simple JSON array of strings
 **Status**: PARTIALLY INSPECTED
 
 **Endpoints**:
+
 - `/health` - Health check
 - `/orchestrate` - Main inference endpoint
 
 **Model Loading**:
+
 - Loads from `models/production/current.json`
 - Loads checkpoint from specified path
 - Loads tokenizer from checkpoint
 - Lazy loading (loads on first request)
 
 **Inference Path**:
+
 - Language detection (Unicode-based)
 - Intent classification (pattern-based)
 - Routing: deterministic handler OR neural model OR fallback
@@ -367,6 +388,7 @@ texts = ["string1", "string2", ...]  # Simple JSON array of strings
 ## 8. Verified Facts
 
 ### Verified
+
 - ✅ Repository state recorded
 - ✅ Branch: main, HEAD: b9c3fcf
 - ✅ Disk space: 4.23 GB free (C drive)
@@ -378,6 +400,7 @@ texts = ["string1", "string2", ...]  # Simple JSON array of strings
 - ✅ Training scripts exist
 
 ### Uncertain
+
 - ❌ Actual human review status (confirmed simulated)
 - ❌ Training script compatibility with v2.0 schema (confirmed incompatible)
 - ❌ Split generation on approved data (not performed)

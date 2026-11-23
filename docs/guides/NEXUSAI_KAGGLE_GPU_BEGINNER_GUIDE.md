@@ -6,15 +6,15 @@ How to use your existing Kaggle account to run NexusAI Core-01 GPU diagnostics a
 
 ## 1. Key concepts (read first)
 
-| Term | What it means |
-|---|---|
-| **Kaggle Notebook** | A cloud Jupyter notebook that runs on Kaggle's machines. Your code cells run there, not on your PC. |
-| **GPU Accelerator** | The graphics card the notebook uses. Free tier offers **T4 x2** (two NVIDIA T4, 16GB each). You pick it in notebook settings. |
-| **Input** | Files/datasets you attach to a notebook (e.g., our code, tokenizer, datasets). Stored under `/kaggle/input/`. |
-| **Working Directory** | `/kaggle/working/` — your notebook's scratch space, **20GB, persists between sessions**. Put checkpoints here. |
-| **Notebook Output** | Saved versions of your notebook + any files you explicitly save as output. |
-| **Session** | One running notebook. Free GPU sessions last **up to ~12 hours** and die after ~20 min idle. |
-| **Quota** | ~30 GPU-hours per week, resets Saturday UTC. One hour on T4 x2 counts as one hour (not two). |
+| Term                  | What it means                                                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Kaggle Notebook**   | A cloud Jupyter notebook that runs on Kaggle's machines. Your code cells run there, not on your PC.                           |
+| **GPU Accelerator**   | The graphics card the notebook uses. Free tier offers **T4 x2** (two NVIDIA T4, 16GB each). You pick it in notebook settings. |
+| **Input**             | Files/datasets you attach to a notebook (e.g., our code, tokenizer, datasets). Stored under `/kaggle/input/`.                 |
+| **Working Directory** | `/kaggle/working/` — your notebook's scratch space, **20GB, persists between sessions**. Put checkpoints here.                |
+| **Notebook Output**   | Saved versions of your notebook + any files you explicitly save as output.                                                    |
+| **Session**           | One running notebook. Free GPU sessions last **up to ~12 hours** and die after ~20 min idle.                                  |
+| **Quota**             | ~30 GPU-hours per week, resets Saturday UTC. One hour on T4 x2 counts as one hour (not two).                                  |
 
 ## 2. Before you start (one-time)
 
@@ -46,13 +46,16 @@ Expected: `CUDA: True`, a Tesla T4 name, and an `nvidia-smi` table.
 ## 5. Get NexusAI code onto Kaggle (when approved)
 
 **Option A — Kaggle Dataset (recommended for code):**
+
 1. Zip `packages/ai-core/core01/`, `packages/ai-core/models/nexusai_core_01/`, and the tokenizer folder.
 2. **Datasets → New Dataset** → upload zip → it appears under `/kaggle/input/<dataset-name>/`.
 
 **Option B — GitHub:**
+
 ```python
 !git clone https://github.com/mrhasibuldev/ai-breand.git
 ```
+
 (works because our code is already pushed; private repo would need a token — do NOT share tokens in notebooks)
 
 ## 6. Load Core-01 and run a diagnostic (needs approval first)

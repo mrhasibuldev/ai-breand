@@ -24,7 +24,8 @@ This document defines the master strategy for building a large-scale, legally co
 
 **Current Data Directory Size**: 0.8 MB (867.8 KB)
 
-**Storage Constraints**: 
+**Storage Constraints**:
+
 - Limited free space on C: drive
 - D: drive nearly full
 - Cannot download large datasets without storage planning
@@ -37,59 +38,66 @@ This document defines the master strategy for building a large-scale, legally co
 ### Existing Datasets
 
 #### Pilot Datasets
+
 **Location**: `packages/ai-core/data/pilots/b4-b2-p1/`
 
-| File | Size | Conversations | Status |
-|------|------|---------------|--------|
-| pilot_dataset.json | 12.9 KB | 9 | Original human-authored |
-| pilot_dataset_expansion_drafts.json | 95.1 KB | 71 | Original drafts |
-| combined_for_review.json | 109.6 KB | 80 | Combined for review |
-| pilot_dataset_pending_review.json | - | - | Pending review status |
-| pilot_dataset_reviewed.json | - | - | Simulated approvals (audit only) |
+| File                                | Size     | Conversations | Status                           |
+| ----------------------------------- | -------- | ------------- | -------------------------------- |
+| pilot_dataset.json                  | 12.9 KB  | 9             | Original human-authored          |
+| pilot_dataset_expansion_drafts.json | 95.1 KB  | 71            | Original drafts                  |
+| combined_for_review.json            | 109.6 KB | 80            | Combined for review              |
+| pilot_dataset_pending_review.json   | -        | -             | Pending review status            |
+| pilot_dataset_reviewed.json         | -        | -             | Simulated approvals (audit only) |
 
 **Verified Counts**:
+
 - Pilot: 9 conversations ✅
 - Expansion: 71 conversations (metadata claimed 91, actual 71) ❌
 - Combined: 80 conversations ✅
 
 **Language Distribution (Combined)**:
+
 - Bengali: 13
 - English: 50
 - Mixed: 17
 - Total: 80
 
 #### Training Datasets
+
 **Location**: `packages/ai-core/data/`
 
-| File | Size | Records | Format | Status |
-|------|------|--------|--------|--------|
-| train_v2.json | 149.0 KB | 502 | List of message lists | Training data |
-| conversational_data.json | 5.1 KB | - | Unknown format | Legacy |
-| merged_train.json | - | - | - | Legacy |
-| train_final.json | - | - | - | Legacy |
+| File                     | Size     | Records | Format                | Status        |
+| ------------------------ | -------- | ------- | --------------------- | ------------- |
+| train_v2.json            | 149.0 KB | 502     | List of message lists | Training data |
+| conversational_data.json | 5.1 KB   | -       | Unknown format        | Legacy        |
+| merged_train.json        | -        | -       | -                     | Legacy        |
+| train_final.json         | -        | -       | -                     | Legacy        |
 
 #### Public Datasets
+
 **Location**: `packages/ai-core/data/public_datasets/`
 
-| Path | Size | Description |
-|------|------|-------------|
-| v1.0/ | - | Cleaned public dataset |
-| v1.0_cleaned/ | - | Further cleaned version |
-| bengali_english_mixed.json | - | Mixed language dataset |
+| Path                       | Size | Description             |
+| -------------------------- | ---- | ----------------------- |
+| v1.0/                      | -    | Cleaned public dataset  |
+| v1.0_cleaned/              | -    | Further cleaned version |
+| bengali_english_mixed.json | -    | Mixed language dataset  |
 
 #### Synthetic Datasets
+
 **Location**: `packages/ai-core/data/synthetic/`
 
-| File | Description |
-|------|-------------|
-| train.json | Synthetic training data |
+| File            | Description               |
+| --------------- | ------------------------- |
+| train.json      | Synthetic training data   |
 | validation.json | Synthetic validation data |
 
 #### User Data
+
 **Location**: `packages/ai-core/data/user_data/`
 
-| File | Description |
-|------|-------------|
+| File                | Description      |
+| ------------------- | ---------------- |
 | sample_dataset.json | Sample user data |
 
 ### Dataset Schema
@@ -98,6 +106,7 @@ This document defines the master strategy for building a large-scale, legally co
 **Schema File**: `dataset_schema.py`
 
 **Key Fields**:
+
 - record_id: Unique identifier
 - conversation_id: Conversation identifier
 - messages: List of messages (user/assistant)
@@ -119,7 +128,8 @@ This document defines the master strategy for building a large-scale, legally co
 
 ### Human Review Status
 
-**Current Status**: 
+**Current Status**:
+
 - 80 conversations pending review
 - 0 genuinely human-approved
 - CLI review workflow implemented
@@ -136,6 +146,7 @@ This document defines the master strategy for building a large-scale, legally co
 **Required Data**: 20,000+ conversations
 
 **Data Types**:
+
 - Daily conversations (greetings, casual chat)
 - Question answering (what, how, why)
 - Storytelling and narrative
@@ -144,6 +155,7 @@ This document defines the master strategy for building a large-scale, legally co
 - Formal and informal registers
 
 **Quality Criteria**:
+
 - Native or highly proficient Bengali
 - Proper grammar and spelling
 - Natural conversation flow
@@ -157,6 +169,7 @@ This document defines the master strategy for building a large-scale, legally co
 **Required Data**: 30,000+ conversations
 
 **Data Types**:
+
 - General conversation
 - Question answering
 - Instructions and explanations
@@ -164,6 +177,7 @@ This document defines the master strategy for building a large-scale, legally co
 - Formal and informal registers
 
 **Quality Criteria**:
+
 - Correct grammar and spelling
 - Natural language use
 - Diverse vocabulary
@@ -176,12 +190,14 @@ This document defines the master strategy for building a large-scale, legally co
 **Required Data**: 10,000+ conversations
 
 **Data Types**:
+
 - Code-switched conversations
 - Mixed-language expressions
 - Transliterated Bengali
 - Casual messaging style
 
 **Quality Criteria**:
+
 - Natural code-switching patterns
 - Authentic transliteration
 - Context-appropriate mixing
@@ -193,11 +209,13 @@ This document defines the master strategy for building a large-scale, legally co
 **Required Data**: 5,000+ conversations
 
 **Data Types**:
+
 - Natural code-switching
 - Contextual language switching
 - Mixed-language explanations
 
 **Quality Criteria**:
+
 - Natural switching patterns
 - Grammatical correctness in both languages
 - Appropriate mixing
@@ -208,35 +226,35 @@ This document defines the master strategy for building a large-scale, legally co
 
 #### Domain Coverage Matrix
 
-| Domain | Required | Current | Gap | Priority |
-|--------|----------|---------|-----|----------|
-| General Conversation | 30,000 | 80 | 29,920 | CRITICAL |
-| General Knowledge | 10,000 | 0 | 10,000 | HIGH |
-| Science | 5,000 | 0 | 5,000 | HIGH |
-| Mathematics | 3,000 | 0 | 3,000 | HIGH |
-| Physics | 2,000 | 0 | 2,000 | MEDIUM |
-| Chemistry | 2,000 | 0 | 2,000 | MEDIUM |
-| Biology | 2,000 | 0 | 2,000 | MEDIUM |
-| Computer Science | 3,000 | 0 | 3,000 | HIGH |
-| Programming | 2,000 | 0 | 2,000 | MEDIUM |
-| History | 2,000 | 0 | 2,000 | MEDIUM |
-| Geography | 2,000 | 0 | 2,000 | MEDIUM |
-| Education | 2,000 | 0 | 2,000 | MEDIUM |
-| Language & Grammar | 2,000 | 0 | 2,000 | MEDIUM |
-| Writing | 2,000 | 0 | 2,000 | MEDIUM |
-| Logical Reasoning | 5,000 | 0 | 5,000 | CRITICAL |
-| Critical Thinking | 3,000 | 0 | 3,000 | HIGH |
-| Problem-Solving | 5,000 | 0 | 5,000 | CRITICAL |
-| Planning | 2,000 | 0 | 2,000 | HIGH |
-| Decision-Making | 2,000 | 0 | 2,000 | HIGH |
-| Everyday Life | 3,000 | 0 | 3,000 | MEDIUM |
-| Health & Wellness | 2,000 | 0 | 2,000 | MEDIUM |
-| Technology | 2,000 | 0 | 2,000 | MEDIUM |
-| Business & Economics | 2,000 | 0 | 2,000 | LOW |
-| Creativity | 2,000 | 0 | 2,000 | LOW |
-| Storytelling | 2,000 | 0 | 2,000 | LOW |
-| Safety & AI Behavior | 2,000 | 0 | 2,000 | CRITICAL |
-| Instructions & Tasks | 3,000 | 0 | 3,000 | HIGH |
+| Domain               | Required | Current | Gap    | Priority |
+| -------------------- | -------- | ------- | ------ | -------- |
+| General Conversation | 30,000   | 80      | 29,920 | CRITICAL |
+| General Knowledge    | 10,000   | 0       | 10,000 | HIGH     |
+| Science              | 5,000    | 0       | 5,000  | HIGH     |
+| Mathematics          | 3,000    | 0       | 3,000  | HIGH     |
+| Physics              | 2,000    | 0       | 2,000  | MEDIUM   |
+| Chemistry            | 2,000    | 0       | 2,000  | MEDIUM   |
+| Biology              | 2,000    | 0       | 2,000  | MEDIUM   |
+| Computer Science     | 3,000    | 0       | 3,000  | HIGH     |
+| Programming          | 2,000    | 0       | 2,000  | MEDIUM   |
+| History              | 2,000    | 0       | 2,000  | MEDIUM   |
+| Geography            | 2,000    | 0       | 2,000  | MEDIUM   |
+| Education            | 2,000    | 0       | 2,000  | MEDIUM   |
+| Language & Grammar   | 2,000    | 0       | 2,000  | MEDIUM   |
+| Writing              | 2,000    | 0       | 2,000  | MEDIUM   |
+| Logical Reasoning    | 5,000    | 0       | 5,000  | CRITICAL |
+| Critical Thinking    | 3,000    | 0       | 3,000  | HIGH     |
+| Problem-Solving      | 5,000    | 0       | 5,000  | CRITICAL |
+| Planning             | 2,000    | 0       | 2,000  | HIGH     |
+| Decision-Making      | 2,000    | 0       | 2,000  | HIGH     |
+| Everyday Life        | 3,000    | 0       | 3,000  | MEDIUM   |
+| Health & Wellness    | 2,000    | 0       | 2,000  | MEDIUM   |
+| Technology           | 2,000    | 0       | 2,000  | MEDIUM   |
+| Business & Economics | 2,000    | 0       | 2,000  | LOW      |
+| Creativity           | 2,000    | 0       | 2,000  | LOW      |
+| Storytelling         | 2,000    | 0       | 2,000  | LOW      |
+| Safety & AI Behavior | 2,000    | 0       | 2,000  | CRITICAL |
+| Instructions & Tasks | 3,000    | 0       | 3,000  | HIGH     |
 
 **Total Required**: ~95,000 examples across all domains
 **Current**: 80 conversations
@@ -246,24 +264,24 @@ This document defines the master strategy for building a large-scale, legally co
 
 #### Skill Type Requirements
 
-| Skill Type | Required Examples | Current | Data Format | Priority |
-|------------|------------------|---------|-------------|----------|
-| Conversational Understanding | 30,000 | 80 | Conversations | CRITICAL |
-| Instruction Following | 10,000 | 0 | Instruction-response | CRITICAL |
-| Context Retention | 5,000 | 0 | Long conversations | HIGH |
-| Multi-turn Conversations | 20,000 | 80 | Conversations | CRITICAL |
-| Step-by-Step Reasoning | 5,000 | 0 | Reasoning chains | CRITICAL |
-| Mathematical Problem-Solving | 3,000 | 0 | Math problems | HIGH |
-| Coding & Debugging | 2,000 | 0 | Code examples | MEDIUM |
-| Summarization | 3,000 | 0 | Document-summary pairs | MEDIUM |
-| Information Extraction | 3,000 | 0 | Text-entity pairs | MEDIUM |
-| Classification | 3,000 | 0 | Text-label pairs | MEDIUM |
-| Planning | 2,000 | 0 | Plan-task pairs | HIGH |
-| Decision-Making | 2,000 | 0 | Scenario-decision pairs | HIGH |
-| Error Correction | 2,000 | 0 | Error-fix pairs | MEDIUM |
-| Explanation Generation | 5,000 | 0 | Question-explanation pairs | HIGH |
-| Uncertainty & Factual Accuracy | 2,000 | 0 | Fact-checking pairs | CRITICAL |
-| Safety & Refusal | 2,000 | 0 | Harmful request-refusal | CRITICAL |
+| Skill Type                     | Required Examples | Current | Data Format                | Priority |
+| ------------------------------ | ----------------- | ------- | -------------------------- | -------- |
+| Conversational Understanding   | 30,000            | 80      | Conversations              | CRITICAL |
+| Instruction Following          | 10,000            | 0       | Instruction-response       | CRITICAL |
+| Context Retention              | 5,000             | 0       | Long conversations         | HIGH     |
+| Multi-turn Conversations       | 20,000            | 80      | Conversations              | CRITICAL |
+| Step-by-Step Reasoning         | 5,000             | 0       | Reasoning chains           | CRITICAL |
+| Mathematical Problem-Solving   | 3,000             | 0       | Math problems              | HIGH     |
+| Coding & Debugging             | 2,000             | 0       | Code examples              | MEDIUM   |
+| Summarization                  | 3,000             | 0       | Document-summary pairs     | MEDIUM   |
+| Information Extraction         | 3,000             | 0       | Text-entity pairs          | MEDIUM   |
+| Classification                 | 3,000             | 0       | Text-label pairs           | MEDIUM   |
+| Planning                       | 2,000             | 0       | Plan-task pairs            | HIGH     |
+| Decision-Making                | 2,000             | 0       | Scenario-decision pairs    | HIGH     |
+| Error Correction               | 2,000             | 0       | Error-fix pairs            | MEDIUM   |
+| Explanation Generation         | 5,000             | 0       | Question-explanation pairs | HIGH     |
+| Uncertainty & Factual Accuracy | 2,000             | 0       | Fact-checking pairs        | CRITICAL |
+| Safety & Refusal               | 2,000             | 0       | Harmful request-refusal    | CRITICAL |
 
 **Note**: Not all data needs to be question-answer pairs. Conversations, instructions, plans, and multi-turn dialogs are equally important.
 
@@ -279,19 +297,23 @@ This document defines the master strategy for building a large-scale, legally co
 ### Estimated Storage Requirements
 
 **Raw Data** (uncompressed):
+
 - 95,000 conversations at ~2 KB each = ~190 MB
 - With metadata and overhead = ~250 MB
 
 **Processed Data**:
+
 - Normalized text = ~200 MB
 - Embeddings (if pre-computed) = ~500 MB
 - Total processed = ~700 MB
 
 **Backups**:
+
 - 1 backup = ~700 MB
 - Total with backup = ~1.4 GB
 
 **Growth Over Time**:
+
 - Version 1.0: ~1.4 GB
 - Version 2.0: +1.4 GB = ~2.8 GB
 - Version 3.0: +1.4 GB = ~4.2 GB
@@ -299,12 +321,14 @@ This document defines the master strategy for building a large-scale, legally co
 ### Storage Strategy
 
 **Immediate (C: Drive)**:
+
 - Keep current 0.8 MB data
 - Add up to 1 GB new data
 - Keep 1 backup = ~2 GB total
 - **Risk**: May exceed C: drive capacity
 
 **Recommended**:
+
 1. **External Storage**: Add external HDD or SSD (1-2 TB)
 2. **Cloud Storage**: Use cloud storage for backups (Google Drive, Dropbox, etc.)
 3. **Compression**: Use compression for raw data storage
@@ -359,6 +383,7 @@ This document defines the master strategy for building a large-scale, legally co
 ### Minimum Requirements
 
 **For All Records**:
+
 - Valid schema compliance
 - Required fields present
 - No PII (unless explicitly marked and handled)
@@ -369,27 +394,32 @@ This document defines the master strategy for building a large-scale, legally co
 - Quality score above threshold
 
 **Bengali-Specific**:
+
 - Native or highly proficient language
 - Proper grammar and spelling
 - Cultural appropriateness
 - No machine translation from English
 
 **Banglish-Specific**:
+
 - Natural code-switching patterns
 - Authentic transliteration
 - Context-appropriate mixing
 
 **Reasoning-Specific**:
+
 - Clear logical structure
 - Correct reasoning chains
 - Step-by-step explanations where applicable
 
 **Math-Specific**:
+
 - Clear problem statements
 - Correct solutions
 - Step-by-step work shown
 
 **Code-Specific**:
+
 - Correct syntax
 - Functional code
 - Safe code (no vulnerabilities)

@@ -20,11 +20,7 @@ export interface IntentResult {
 }
 
 export type ResponseSource =
-  | 'DETERMINISTIC_HANDLER'
-  | 'NEURAL_MODEL'
-  | 'VALIDATED_MODEL'
-  | 'FALLBACK'
-  | 'ERROR';
+  'DETERMINISTIC_HANDLER' | 'NEURAL_MODEL' | 'VALIDATED_MODEL' | 'FALLBACK' | 'ERROR';
 
 export interface ProcessingStage {
   name: string;

@@ -18,18 +18,18 @@
 
 ## 2. CURRENT CORE-01 VERIFICATION — VERIFIED
 
-| Item | Status | Evidence |
-|---|---|---|
-| Architecture exists | VERIFIED | `core01/transformer.py`, `models/nexusai_core_01/config/model_config.py` |
-| Parameter count | VERIFIED | `count_parameters()` = **8,842,560** (re-run this session) |
-| Status | VERIFIED | `model_status = UNTRAINED` |
-| Tokenizer | VERIFIED | 8K SentencePiece, compatible, UNK=0.13% |
-| Pretraining engine | VERIFIED | `PretrainingEngine` in `core01/training.py` |
-| SFT engine | VERIFIED | `InstructionTuningEngine` |
-| Checkpoint save/resume | VERIFIED | `CheckpointManager` + `TrainingCheckpoint` |
-| Evaluation | VERIFIED | `ModelEvaluator` (9 tests, all pass) |
-| GPU compat | VERIFIED (code) | device auto-detects cuda/cpu |
-| Any training done | VERIFIED NO | no checkpoints under `nexusai_core_01/checkpoints/` |
+| Item                   | Status          | Evidence                                                                 |
+| ---------------------- | --------------- | ------------------------------------------------------------------------ |
+| Architecture exists    | VERIFIED        | `core01/transformer.py`, `models/nexusai_core_01/config/model_config.py` |
+| Parameter count        | VERIFIED        | `count_parameters()` = **8,842,560** (re-run this session)               |
+| Status                 | VERIFIED        | `model_status = UNTRAINED`                                               |
+| Tokenizer              | VERIFIED        | 8K SentencePiece, compatible, UNK=0.13%                                  |
+| Pretraining engine     | VERIFIED        | `PretrainingEngine` in `core01/training.py`                              |
+| SFT engine             | VERIFIED        | `InstructionTuningEngine`                                                |
+| Checkpoint save/resume | VERIFIED        | `CheckpointManager` + `TrainingCheckpoint`                               |
+| Evaluation             | VERIFIED        | `ModelEvaluator` (9 tests, all pass)                                     |
+| GPU compat             | VERIFIED (code) | device auto-detects cuda/cpu                                             |
+| Any training done      | VERIFIED NO     | no checkpoints under `nexusai_core_01/checkpoints/`                      |
 
 **Conclusion**: No architectural problem found. Core-01 is ready as-is.
 
@@ -43,13 +43,13 @@ No training has ever run on Core-01. Only random-init forward passes in tests.
 
 ## 4. HARDWARE & STORAGE REALITY — VERIFIED THIS SESSION
 
-| Resource | Actual | Needed for training | Verdict |
-|---|---|---|---|
-| GPU | **None** (CUDA unavailable) | any real training | ❌ BLOCKED locally |
-| RAM | 8.5 GB total / **1.4 GB free** | ~4-8 GB for batch | ❌ too tight |
-| CPU | 4 cores, PyTorch 2.14.1+cpu | — | smoke tests only |
-| Disk C: | **4.8 GB free** | corpus ~1-3 GB + ckpts | ❌ critical |
-| Disk D: | 0.1 GB free | — | ❌ unusable |
+| Resource | Actual                         | Needed for training    | Verdict            |
+| -------- | ------------------------------ | ---------------------- | ------------------ |
+| GPU      | **None** (CUDA unavailable)    | any real training      | ❌ BLOCKED locally |
+| RAM      | 8.5 GB total / **1.4 GB free** | ~4-8 GB for batch      | ❌ too tight       |
+| CPU      | 4 cores, PyTorch 2.14.1+cpu    | —                      | smoke tests only   |
+| Disk C:  | **4.8 GB free**                | corpus ~1-3 GB + ckpts | ❌ critical        |
+| Disk D:  | 0.1 GB free                    | —                      | ❌ unusable        |
 
 **VERIFIED FACT**: Local machine cannot store or train the planned corpus. Free cloud GPU (Kaggle/Colab) is mandatory for Phase 4 execution.
 
@@ -57,15 +57,15 @@ No training has ever run on Core-01. Only random-init forward passes in tests.
 
 ## 5. SELECTED DATASETS (from Phase 3.1 verified-safe list)
 
-| # | Dataset | Source | License | Role | Est. usable tokens |
-|---|---|---|---|---|---|
-| 1 | B-CORE subset | HF nahid-hub/B-CORE | CC BY 4.0 | Bengali pretrain | ~8M (sampled) |
-| 2 | IndicTalk bn | HF LingoIITGN/IndicTalk | CC BY 4.0 | bn conversation + Romanized + mixed | ~2-4M |
-| 3 | alpaca_chat_bangla | HF Mahadih534 | CC-BY-2.0 | bn instruction/SFT | ~2M subset |
-| 4 | GSM8K | openai/gsm8k | MIT | math reasoning | ~0.76M |
-| 5 | Ayon128 Banglish-English | HF Ayon128 | MIT | Banglish pairs | ~0.3M |
-| 6 | Dolly 15K subset | databricks | CC BY-SA 3.0 | en general (optional) | ~1-1.5M |
-| 7 | Project data (phase9/10, train_v2, staging) | local | owned | persona/emotion | ~0.1M |
+| #   | Dataset                                     | Source                  | License      | Role                                | Est. usable tokens |
+| --- | ------------------------------------------- | ----------------------- | ------------ | ----------------------------------- | ------------------ |
+| 1   | B-CORE subset                               | HF nahid-hub/B-CORE     | CC BY 4.0    | Bengali pretrain                    | ~8M (sampled)      |
+| 2   | IndicTalk bn                                | HF LingoIITGN/IndicTalk | CC BY 4.0    | bn conversation + Romanized + mixed | ~2-4M              |
+| 3   | alpaca_chat_bangla                          | HF Mahadih534           | CC-BY-2.0    | bn instruction/SFT                  | ~2M subset         |
+| 4   | GSM8K                                       | openai/gsm8k            | MIT          | math reasoning                      | ~0.76M             |
+| 5   | Ayon128 Banglish-English                    | HF Ayon128              | MIT          | Banglish pairs                      | ~0.3M              |
+| 6   | Dolly 15K subset                            | databricks              | CC BY-SA 3.0 | en general (optional)               | ~1-1.5M            |
+| 7   | Project data (phase9/10, train_v2, staging) | local                   | owned        | persona/emotion                     | ~0.1M              |
 
 **Excluded (verified unsafe/irrelevant)**: Alpaca raw (NC), dailydialogue_bn (NC-SA), XL-Sum (NC-SA), bangla-alpaca-orca (GPL-3.0), Bangla-SFT-50k (synthetic+unclear), knowledge/ (private), training/original_dataset.jsonl (junk).
 
@@ -76,6 +76,7 @@ No training has ever run on Core-01. Only random-init forward passes in tests.
 ## 6. LANGUAGE DISTRIBUTION TARGET (planned)
 
 For the ~15M-token Stage-2 corpus:
+
 - Bengali script: ~35% (~5M)
 - English: ~30% (~4.5M)
 - Romanized Bengali: ~15% (~2M)
@@ -106,14 +107,14 @@ Parallel translation pairs counted separately from natural conversation. Bengali
 
 Before downloading, requesting approval for:
 
-| Dataset | Source | Why | Size | License | Destination |
-|---|---|---|---|---|---|
-| B-CORE sample (~0.1-0.2%) | huggingface.co/datasets/nahid-hub/B-CORE-bengali-corpus | Bengali pretrain | ~200-500 MB streamed | CC BY 4.0 | `data/corpus_v1/bn_bcore/` |
-| IndicTalk bn | huggingface.co/datasets/LingoIITGN/IndicTalk | conversation+Banglish | ~50-150 MB | CC BY 4.0 | `data/corpus_v1/indic_talk/` |
-| alpaca_chat_bangla | huggingface.co/datasets/Mahadih534/alpaca_chat_bangla | bn SFT | ~30-80 MB | CC-BY-2.0 | `data/corpus_v1/bn_sft/` |
-| GSM8K | github/openai gsm8k | math reasoning | ~5 MB | MIT | `data/corpus_v1/gsm8k/` |
-| Ayon128 Banglish-English | HF Ayon128/Banglish-English | Banglish pairs | ~5 MB | MIT | `data/corpus_v1/banglish/` |
-| Dolly subset (optional) | HF databricks-dolly-15k | en general | ~5-10 MB | CC BY-SA 3.0 | `data/corpus_v1/en_dolly/` |
+| Dataset                   | Source                                                  | Why                   | Size                 | License      | Destination                  |
+| ------------------------- | ------------------------------------------------------- | --------------------- | -------------------- | ------------ | ---------------------------- |
+| B-CORE sample (~0.1-0.2%) | huggingface.co/datasets/nahid-hub/B-CORE-bengali-corpus | Bengali pretrain      | ~200-500 MB streamed | CC BY 4.0    | `data/corpus_v1/bn_bcore/`   |
+| IndicTalk bn              | huggingface.co/datasets/LingoIITGN/IndicTalk            | conversation+Banglish | ~50-150 MB           | CC BY 4.0    | `data/corpus_v1/indic_talk/` |
+| alpaca_chat_bangla        | huggingface.co/datasets/Mahadih534/alpaca_chat_bangla   | bn SFT                | ~30-80 MB            | CC-BY-2.0    | `data/corpus_v1/bn_sft/`     |
+| GSM8K                     | github/openai gsm8k                                     | math reasoning        | ~5 MB                | MIT          | `data/corpus_v1/gsm8k/`      |
+| Ayon128 Banglish-English  | HF Ayon128/Banglish-English                             | Banglish pairs        | ~5 MB                | MIT          | `data/corpus_v1/banglish/`   |
+| Dolly subset (optional)   | HF databricks-dolly-15k                                 | en general            | ~5-10 MB             | CC BY-SA 3.0 | `data/corpus_v1/en_dolly/`   |
 
 **Problem**: `data/corpus_v1/` on C: has only 4.8 GB free — fits if kept ≤ ~2 GB, but tight. Alternative: process on Kaggle directly (download there, don't store locally), keeping only manifests locally.
 
@@ -123,17 +124,17 @@ Before downloading, requesting approval for:
 
 ## 11. TRAINING APPROVAL REQUEST — BLOCKED BY APPROVAL
 
-| Item | Value |
-|---|---|
-| Model | nexusai-core-01 (8,842,560 params, UNTRAINED) |
-| Stage | A: pretraining (then B: SFT) |
-| Corpus | corpus_v1 (~15M tokens target) |
-| Hardware | Kaggle 2×T4 (free) — local CPU insufficient |
-| Config | seq512, batch 8-16, AdamW 3e-4, ~3 epochs, ckpt every 30min |
-| Est. runtime | ~8-15 GPU-hours (1-2 sessions) |
-| Checkpoint dest | `models/nexusai_core_01/checkpoints/` + `experiments/exp01/` |
-| Untouched | legacy checkpoints_medium/, tokenizer, all app code, knowledge/ |
-| Risks | free GPU not guaranteed; session kills → resume from ckpt; Bengali quality may still be weak |
+| Item            | Value                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| Model           | nexusai-core-01 (8,842,560 params, UNTRAINED)                                                |
+| Stage           | A: pretraining (then B: SFT)                                                                 |
+| Corpus          | corpus_v1 (~15M tokens target)                                                               |
+| Hardware        | Kaggle 2×T4 (free) — local CPU insufficient                                                  |
+| Config          | seq512, batch 8-16, AdamW 3e-4, ~3 epochs, ckpt every 30min                                  |
+| Est. runtime    | ~8-15 GPU-hours (1-2 sessions)                                                               |
+| Checkpoint dest | `models/nexusai_core_01/checkpoints/` + `experiments/exp01/`                                 |
+| Untouched       | legacy checkpoints_medium/, tokenizer, all app code, knowledge/                              |
+| Risks           | free GPU not guaranteed; session kills → resume from ckpt; Bengali quality may still be weak |
 
 ---
 
@@ -148,6 +149,7 @@ Before downloading, requesting approval for:
 ## 13. RECOMMENDED NEXT STEP
 
 Owner chooses:
+
 - **Option A (recommended)**: approve dataset download → I build `corpus_v1/` + manifest + token stats → then request training approval for Kaggle run.
 - **Option B**: approve a Kaggle-first flow where datasets download directly on Kaggle (no local storage needed) — requires owner to create/verify Kaggle account.
 - **Option C**: free up disk space first, then local CPU smoke test only.

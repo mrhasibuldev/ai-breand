@@ -1,4 +1,5 @@
 # v4 Quality Report
+
 - v3 carryover curated: math+logic capped 460/1274 (deterministic hash).
 - All records: roles/order/non-empty/answer!=question validated.
 - Exact-question dedup + prefix near-dup (>3) quarantine.

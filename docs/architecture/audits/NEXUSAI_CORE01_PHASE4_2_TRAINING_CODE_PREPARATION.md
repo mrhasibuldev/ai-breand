@@ -19,6 +19,7 @@
 Inspected `core01/training.py` (396 lines), `core01/transformer.py`, `core01/inference.py`, `core01/dataset.py`, `core01/evaluation.py`, `models/nexusai_core_01/config/model_config.py`, `core01/__init__.py`.
 
 Verified gaps (all confirmed before editing):
+
 - FP32-only loop, no `torch.autocast`/`GradScaler` — VERIFIED
 - No gradient accumulation — VERIFIED
 - No DDP/multi-GPU — VERIFIED (out of scope per prompt)
@@ -28,16 +29,17 @@ Verified gaps (all confirmed before editing):
 
 ## 3. VERIFIED MODEL SPECIFICATIONS
 
-| Spec | Value | Status |
-|---|---|---|
-| Parameters | 8,842,560 | VERIFIED (re-counted post-change) |
-| vocab/d_model/layers/heads/d_ff/max_len | 8000/256/6/8/1024/512 | VERIFIED |
-| Status | UNTRAINED | VERIFIED |
-| Tokenizer | 8K SentencePiece BPE | VERIFIED compatible |
+| Spec                                    | Value                 | Status                            |
+| --------------------------------------- | --------------------- | --------------------------------- |
+| Parameters                              | 8,842,560             | VERIFIED (re-counted post-change) |
+| vocab/d_model/layers/heads/d_ff/max_len | 8000/256/6/8/1024/512 | VERIFIED                          |
+| Status                                  | UNTRAINED             | VERIFIED                          |
+| Tokenizer                               | 8K SentencePiece BPE  | VERIFIED compatible               |
 
 ## 4. FILES INSPECTED / MODIFIED
 
 **Modified (3 files):**
+
 - `packages/ai-core/core01/training.py`
 - `packages/ai-core/core01/__init__.py`
 - `packages/ai-core/models/nexusai_core_01/config/model_config.py`
@@ -87,20 +89,20 @@ Verified gaps (all confirmed before editing):
 
 ## 10. TESTS PERFORMED AND EXACT RESULTS
 
-| Test | Result |
-|---|---|
-| `py_compile` all 3 modified files | PASS |
-| Config validation (fp32 default, bf16, bad-precision rejection) | PASS |
-| `resolve_device`/`resolve_amp_dtype` on CPU | PASS |
-| RNG state get/set round-trip | PASS |
-| Param count = 8,842,560 | PASS |
-| Engine init CPU, AMP off | PASS |
-| Accumulation step count (8 batches/accum3 → 3 steps) | PASS |
-| Loss finite | PASS |
-| Checkpoint save: exists, no .tmp leftover, rng_state+tokenizer_path present | PASS |
-| Resume: step/epoch/weights restored | PASS |
-| **Total new tests** | **23/23 PASS** |
-| Existing `test_core01.py` regression | **9/9 PASS** |
+| Test                                                                        | Result         |
+| --------------------------------------------------------------------------- | -------------- |
+| `py_compile` all 3 modified files                                           | PASS           |
+| Config validation (fp32 default, bf16, bad-precision rejection)             | PASS           |
+| `resolve_device`/`resolve_amp_dtype` on CPU                                 | PASS           |
+| RNG state get/set round-trip                                                | PASS           |
+| Param count = 8,842,560                                                     | PASS           |
+| Engine init CPU, AMP off                                                    | PASS           |
+| Accumulation step count (8 batches/accum3 → 3 steps)                        | PASS           |
+| Loss finite                                                                 | PASS           |
+| Checkpoint save: exists, no .tmp leftover, rng_state+tokenizer_path present | PASS           |
+| Resume: step/epoch/weights restored                                         | PASS           |
+| **Total new tests**                                                         | **23/23 PASS** |
+| Existing `test_core01.py` regression                                        | **9/9 PASS**   |
 
 Test script: `C:\Users\Nusaiba\AppData\Local\Temp\test_phase42.py` (outside repo, synthetic data, CPU, temp dirs only).
 
@@ -126,6 +128,7 @@ Test script: `C:\Users\Nusaiba\AppData\Local\Temp\test_phase42.py` (outside repo
 ## 14. FUTURE GPU DIAGNOSTIC REQUIREMENTS — REQUIRES APPROVAL
 
 Before real training on Kaggle:
+
 1. Owner creates/verifies Kaggle account + phone.
 2. Upload `core01/` + `models/nexusai_core_01/` + tokenizer to Kaggle dataset/input.
 3. 50-100 step smoke run: measure tokens/sec, watch for NaN, verify checkpoint write/read on `/kaggle/working`.

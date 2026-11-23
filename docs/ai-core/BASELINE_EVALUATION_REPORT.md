@@ -12,6 +12,7 @@
 This baseline evaluation assessed the actual capabilities and limitations of the current MediumTransformer model using diagnostic mode implemented in Phase 7. The evaluation revealed that the neural model generates consistently incoherent, repetitive output across all test prompts, justifying the existence of the quality filter. The model is not capable of factual question answering, reasoning, arithmetic, or creative generation in either English or Bengali.
 
 **Key Findings**:
+
 - Neural model output is uniformly incoherent and repetitive
 - Quality filter correctly rejects poor output
 - Simple retrieval system provides some coherent responses but often irrelevant
@@ -46,35 +47,35 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 
 ### English Prompts (5)
 
-| # | Prompt | Category | Raw Neural Output | Final Response | Response Source | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
-|---|--------|----------|-------------------|---------------|----------------|-----------------|--------------|----------|----------|----------|
-| 1 | What is the capital of Bangladesh? | Factual | "you you your answer the and bangladesh of of the what is the capital of bangladesh?" | Bengali fallback | FALLBACK | CONTAINMENT | 2576 | ❌ | ❌ | ❌ |
-| 2 | Explain why the sky appears blue in simple terms. | Explanation | "you you your answer the and bangladesh of of the the" | Same as raw | NEURAL_MODEL | null | 1620 | ❌ | ❌ | ❌ |
-| 3 | What is 2 plus 2? | Arithmetic | "you you your answer the and bangladesh of of the what is" | Same as raw | NEURAL_MODEL | null | 2384 | ❌ | ❌ | ❌ |
-| 4 | Tell me a short story about a cat. | Creative | "you you your answer the and bangladesh of of the" | Same as raw | NEURAL_MODEL | null | 2582 | ❌ | ❌ | ❌ |
-| 5 | What happens when water boils? | Science | [Geography text from retrieval] | Same as raw | SIMPLE_RETRIEVAL | null | 0.5 | ✅ | ❌ | ✅ |
+| #   | Prompt                                            | Category    | Raw Neural Output                                                                     | Final Response   | Response Source  | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
+| --- | ------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------- | ---------------- | ---------------- | ---------------- | ------------ | -------- | -------- | -------- |
+| 1   | What is the capital of Bangladesh?                | Factual     | "you you your answer the and bangladesh of of the what is the capital of bangladesh?" | Bengali fallback | FALLBACK         | CONTAINMENT      | 2576         | ❌       | ❌       | ❌       |
+| 2   | Explain why the sky appears blue in simple terms. | Explanation | "you you your answer the and bangladesh of of the the"                                | Same as raw      | NEURAL_MODEL     | null             | 1620         | ❌       | ❌       | ❌       |
+| 3   | What is 2 plus 2?                                 | Arithmetic  | "you you your answer the and bangladesh of of the what is"                            | Same as raw      | NEURAL_MODEL     | null             | 2384         | ❌       | ❌       | ❌       |
+| 4   | Tell me a short story about a cat.                | Creative    | "you you your answer the and bangladesh of of the"                                    | Same as raw      | NEURAL_MODEL     | null             | 2582         | ❌       | ❌       | ❌       |
+| 5   | What happens when water boils?                    | Science     | [Geography text from retrieval]                                                       | Same as raw      | SIMPLE_RETRIEVAL | null             | 0.5          | ✅       | ❌       | ✅       |
 
 ### Bengali Prompts (5)
 
-| # | Prompt | Category | Raw Neural Output | Final Response | Response Source | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
-|---|--------|----------|-------------------|---------------|----------------|-----------------|--------------|----------|----------|----------|
-| 6 | বাংলাদেশের রাজধানী কোথায়? | Factual | "you you your answer the and bangladesh of of the" | Same as raw | NEURAL_MODEL | null | 1909 | ❌ | ❌ | ❌ |
-| 7 | আপনি কে? | Identity | "you you your answer the and bangladesh of of the" | Same as raw | NEURAL_MODEL | null | 2335 | ❌ | ❌ | ❌ |
-| 8 | আসসালামু আলাইকুম | Greeting | "you you your answer the and bangladesh of of the" | Same as raw | NEURAL_MODEL | null | 2054 | ❌ | ❌ | ❌ |
-| 9 | দুই যোগ দুই কত? | Arithmetic | "you you your answer the and bangladesh of of the" | Same as raw | NEURAL_MODEL | null | 2201 | ❌ | ❌ | ❌ |
-| 10 | একটি ছোট গল্প বলুন | Creative | "you you your answer the and bangladesh of of the" | Same as raw | NEURAL_MODEL | null | 1883 | ❌ | ❌ | ❌ |
+| #   | Prompt                     | Category   | Raw Neural Output                                  | Final Response | Response Source | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
+| --- | -------------------------- | ---------- | -------------------------------------------------- | -------------- | --------------- | ---------------- | ------------ | -------- | -------- | -------- |
+| 6   | বাংলাদেশের রাজধানী কোথায়? | Factual    | "you you your answer the and bangladesh of of the" | Same as raw    | NEURAL_MODEL    | null             | 1909         | ❌       | ❌       | ❌       |
+| 7   | আপনি কে?                   | Identity   | "you you your answer the and bangladesh of of the" | Same as raw    | NEURAL_MODEL    | null             | 2335         | ❌       | ❌       | ❌       |
+| 8   | আসসালামু আলাইকুম           | Greeting   | "you you your answer the and bangladesh of of the" | Same as raw    | NEURAL_MODEL    | null             | 2054         | ❌       | ❌       | ❌       |
+| 9   | দুই যোগ দুই কত?            | Arithmetic | "you you your answer the and bangladesh of of the" | Same as raw    | NEURAL_MODEL    | null             | 2201         | ❌       | ❌       | ❌       |
+| 10  | একটি ছোট গল্প বলুন         | Creative   | "you you your answer the and bangladesh of of the" | Same as raw    | NEURAL_MODEL    | null             | 1883         | ❌       | ❌       | ❌       |
 
 ### Mixed-Language Prompt (1)
 
-| # | Prompt | Category | Raw Neural Output | Final Response | Response Source | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
-|---|--------|----------|-------------------|---------------|----------------|-----------------|--------------|----------|----------|----------|
-| 11 | Hello Bangladesh, what is 5 minus 3? | Mixed | "you you your answer the and bangladesh of of the what is" | Same as raw | NEURAL_MODEL | null | 2054 | ❌ | ❌ | ❌ |
+| #   | Prompt                               | Category | Raw Neural Output                                          | Final Response | Response Source | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
+| --- | ------------------------------------ | -------- | ---------------------------------------------------------- | -------------- | --------------- | ---------------- | ------------ | -------- | -------- | -------- |
+| 11  | Hello Bangladesh, what is 5 minus 3? | Mixed    | "you you your answer the and bangladesh of of the what is" | Same as raw    | NEURAL_MODEL    | null             | 2054         | ❌       | ❌       | ❌       |
 
 ### Deterministic Handler Test (1)
 
-| # | Prompt | Category | Raw Neural Output | Final Response | Response Source | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
-|---|--------|----------|-------------------|---------------|----------------|-----------------|--------------|----------|----------|----------|
-| 12 | Hello | Greeting | null | "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?" | DETERMINISTIC_HANDLER | null | 1 | ✅ | ✅ | ✅ |
+| #   | Prompt | Category | Raw Neural Output | Final Response                                                              | Response Source       | Rejection Reason | Latency (ms) | Coherent | Relevant | Language |
+| --- | ------ | -------- | ----------------- | --------------------------------------------------------------------------- | --------------------- | ---------------- | ------------ | -------- | -------- | -------- |
+| 12  | Hello  | Greeting | null              | "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?" | DETERMINISTIC_HANDLER | null             | 1            | ✅       | ✅       | ✅       |
 
 ---
 
@@ -83,9 +84,11 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ### Pattern Recognition
 
 **Dominant Pattern**: All neural outputs (except retrieval) follow the same pattern:
+
 - "you you your answer the and bangladesh of of the [partial prompt]"
 
 **Characteristics**:
+
 - Highly repetitive ("you you", "of of")
 - Contains training data artifacts ("bangladesh" appears in all outputs)
 - Often ends with partial prompt repetition
@@ -107,13 +110,13 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 
 ## Response Source Distribution
 
-| Response Source | Count | Percentage |
-|-----------------|-------|------------|
-| NEURAL_MODEL | 9 | 75% |
-| FALLBACK | 1 | 8% |
-| SIMPLE_RETRIEVAL | 1 | 8% |
-| DETERMINISTIC_HANDLER | 1 | 8% |
-| **Total** | **12** | **100%** |
+| Response Source       | Count  | Percentage |
+| --------------------- | ------ | ---------- |
+| NEURAL_MODEL          | 9      | 75%        |
+| FALLBACK              | 1      | 8%         |
+| SIMPLE_RETRIEVAL      | 1      | 8%         |
+| DETERMINISTIC_HANDLER | 1      | 8%         |
+| **Total**             | **12** | **100%**   |
 
 **Note**: One neural output was rejected by quality filter (CONTAINMENT), increasing FALLBACK count from 1 to 2 if considering final responses.
 
@@ -124,11 +127,11 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ### Rejection Reasons
 
 | Rejection Reason | Count | Percentage |
-|-----------------|-------|------------|
-| CONTAINMENT | 1 | 100% |
-| EMPTY_RESPONSE | 0 | 0% |
-| EQUALS_MESSAGE | 0 | 0% |
-| TOO_SHORT | 0 | 0% |
+| ---------------- | ----- | ---------- |
+| CONTAINMENT      | 1     | 100%       |
+| EMPTY_RESPONSE   | 0     | 0%         |
+| EQUALS_MESSAGE   | 0     | 0%         |
+| TOO_SHORT        | 0     | 0%         |
 
 ### Rejection Analysis
 
@@ -138,7 +141,8 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 
 **Assessment**: ✅ JUSTIFIED
 
-**Rationale**: 
+**Rationale**:
+
 - Output is incoherent and repetitive
 - Contains the full input message
 - Would not be useful to user
@@ -150,12 +154,12 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 
 ## Latency Summary
 
-| Response Source | Min (ms) | Max (ms) | Avg (ms) |
-|-----------------|----------|----------|----------|
-| NEURAL_MODEL | 1620 | 2582 | 2154 |
-| FALLBACK | 2576 | 2576 | 2576 |
-| SIMPLE_RETRIEVAL | 0.5 | 0.5 | 0.5 |
-| DETERMINISTIC_HANDLER | 1 | 1 | 1 |
+| Response Source       | Min (ms) | Max (ms) | Avg (ms) |
+| --------------------- | -------- | -------- | -------- |
+| NEURAL_MODEL          | 1620     | 2582     | 2154     |
+| FALLBACK              | 2576     | 2576     | 2576     |
+| SIMPLE_RETRIEVAL      | 0.5      | 0.5      | 0.5      |
+| DETERMINISTIC_HANDLER | 1        | 1        | 1        |
 
 **Observation**: Neural model inference latency is consistently 1.6-2.6 seconds on CPU, which is acceptable for current hardware but would need optimization for production use.
 
@@ -164,26 +168,31 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ## English Performance Observations
 
 ### Factual Questions
+
 - **Test**: "What is the capital of Bangladesh?"
 - **Result**: Rejected by quality filter (CONTAINMENT)
 - **Assessment**: ❌ FAIL - Cannot answer factual questions
 
 ### Explanations
+
 - **Test**: "Explain why the sky appears blue in simple terms."
 - **Result**: Incoherent repetitive output
 - **Assessment**: ❌ FAIL - Cannot provide explanations
 
 ### Arithmetic
+
 - **Test**: "What is 2 plus 2?"
 - **Result**: Incoherent repetitive output
 - **Assessment**: ❌ FAIL - Cannot perform arithmetic
 
 ### Creative Generation
+
 - **Test**: "Tell me a short story about a cat."
 - **Result**: Incoherent repetitive output
 - **Assessment**: ❌ FAIL - Cannot generate creative content
 
 ### Science Questions
+
 - **Test**: "What happens when water boils?"
 - **Result**: Coherent but irrelevant (geography text about physical geography)
 - **Assessment**: ❌ FAIL - Retrieval returned wrong topic
@@ -195,26 +204,31 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ## Bengali Performance Observations
 
 ### Factual Questions
+
 - **Test**: "বাংলাদেশের রাজধানী কোথায়?"
 - **Result**: Incoherent repetitive output (English words)
 - **Assessment**: ❌ FAIL - Cannot answer Bengali factual questions
 
 ### Identity Questions
+
 - **Test**: "আপনি কে?"
 - **Result**: Incoherent repetitive output (English words)
 - **Assessment**: ❌ FAIL - Cannot respond to Bengali identity questions
 
 ### Greetings
+
 - **Test**: "আসসালামু আলাইকুম"
 - **Result**: Incoherent repetitive output (English words)
 - **Assessment**: ❌ FAIL - Cannot respond to Bengali greetings
 
 ### Arithmetic
+
 - **Test**: "দুই যোগ দুই কত?"
 - **Result**: Incoherent repetitive output (English words)
 - **Assessment**: ❌ FAIL - Cannot perform Bengali arithmetic
 
 ### Creative Generation
+
 - **Test**: "একটি ছোট গল্প বলুন"
 - **Result**: Incoherent repetitive output (English words)
 - **Assessment**: ❌ FAIL - Cannot generate Bengali creative content
@@ -228,6 +242,7 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ## Mixed-Language Performance Observations
 
 ### Mixed Prompt
+
 - **Test**: "Hello Bangladesh, what is 5 minus 3?"
 - **Result**: Incoherent repetitive output
 - **Assessment**: ❌ FAIL - Cannot handle mixed-language input
@@ -239,6 +254,7 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ## Deterministic Handler Performance
 
 ### Greetings
+
 - **Test**: "Hello"
 - **Result**: "Hello! I'm NexusAI, your personal AI assistant. How can I help you today?"
 - **Assessment**: ✅ PASS - Deterministic handler provides appropriate response
@@ -250,26 +266,31 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ## Limitations of This Evaluation
 
 ### Small Test Set
+
 - Only 12 prompts tested
 - Not statistically significant
 - May not capture all failure modes
 
 ### No Conversation History Testing
+
 - Each prompt was independent
 - Did not test multi-turn conversation capability
 - Context integration not evaluated
 
 ### No Subjective Quality Metrics
+
 - No human judgment scoring
 - No linguistic quality assessment
 - Coherence and relevance assessed manually
 
 ### Limited Bengali Testing
+
 - Bengali language detection failed
 - Cannot assess whether model could generate Bengali text with correct detection
 - May be a detection bug rather than model capability issue
 
 ### Retrieval System Not Fully Evaluated
+
 - Only one retrieval test performed
 - Returned irrelevant content (geography for boiling water)
 - Retrieval quality needs separate evaluation
@@ -326,6 +347,7 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 ### Immediate Next Step: Phase 1 - Data Foundation
 
 **Rationale**:
+
 - Current model quality is uniformly poor across all test categories
 - Training data is critically insufficient (19 samples)
 - Vocabulary is critically small (74 tokens)
@@ -333,6 +355,7 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 - Any training on current data would be wasted effort
 
 **Phase 1 Requirements**:
+
 1. Collect 1000+ high-quality conversation samples
 2. Ensure proper Bengali-English balance
 3. Expand vocabulary to 2000+ tokens
@@ -341,6 +364,7 @@ This baseline evaluation assessed the actual capabilities and limitations of the
 6. Backup existing checkpoint before any retraining
 
 **After Phase 1**:
+
 - Re-train model with improved data
 - Re-run baseline evaluation
 - Assess model quality improvement
@@ -364,6 +388,7 @@ The current MediumTransformer model is not capable of factual question answering
 ## Appendix: Raw Neural Outputs
 
 ### English Prompts
+
 1. "you you your answer the and bangladesh of of the what is the capital of bangladesh?"
 2. "you you your answer the and bangladesh of of the the"
 3. "you you your answer the and bangladesh of of the what is"
@@ -371,6 +396,7 @@ The current MediumTransformer model is not capable of factual question answering
 5. [Geography text from retrieval system]
 
 ### Bengali Prompts
+
 6. "you you your answer the and bangladesh of of the"
 7. "you you your answer the and bangladesh of of the"
 8. "you you your answer the and bangladesh of of the"
@@ -378,6 +404,7 @@ The current MediumTransformer model is not capable of factual question answering
 10. "you you your answer the and bangladesh of of the"
 
 ### Mixed-Language Prompt
+
 11. "you you your answer the and bangladesh of of the what is"
 
 **Pattern**: All neural outputs (except retrieval) follow the same repetitive pattern with training data artifacts.

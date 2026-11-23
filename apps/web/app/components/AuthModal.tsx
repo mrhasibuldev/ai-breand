@@ -2,7 +2,7 @@
 
 /**
  * Authentication Modal Component
- * 
+ *
  * Provides signup and login functionality
  */
 
@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { X, Mail, Lock } from 'lucide-react';
 import { signUp, signIn } from '../../lib/backend-auth';
 import { useAuth } from './AuthContext';
+import Skeleton from './Skeleton';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -62,22 +63,14 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'login' }: Au
         {/* Header */}
         <div className="auth-modal-header">
           <h2>{mode === 'login' ? 'Log In' : 'Create Account'}</h2>
-          <button
-            className="auth-modal-close"
-            onClick={onClose}
-            aria-label="Close"
-          >
+          <button className="auth-modal-close" onClick={onClose} aria-label="Close">
             <X size={20} />
           </button>
         </div>
 
         {/* Content */}
         <div className="auth-modal-content">
-          {error && (
-            <div className="auth-error-message">
-              {error}
-            </div>
-          )}
+          {error && <div className="auth-error-message">{error}</div>}
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="auth-form-group">
@@ -118,7 +111,13 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'login' }: Au
               className="auth-submit-button"
               disabled={loading || !email || !password}
             >
-              {loading ? 'Processing...' : mode === 'login' ? 'Log In' : 'Create Account'}
+              {loading ? (
+                <Skeleton className="h-5 w-24" />
+              ) : mode === 'login' ? (
+                'Log In'
+              ) : (
+                'Create Account'
+              )}
             </button>
           </form>
 

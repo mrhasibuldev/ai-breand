@@ -1,22 +1,24 @@
 # NexusAI Core-01 — Full Training Configuration & Execution Plan
+
 # (prepared; execute ONLY after smoke-test PASS + owner approval)
 
 ## Recommended config (T4, pending smoke-test VRAM evidence)
 
-| Param | Value | Reason |
-|---|---|---|
-| device | `cuda` | T4 |
-| precision | `fp16` | sm_75, no bf16; GradScaler path verified |
-| batch_size | **16** micro | conservative; adjust per smoke peak VRAM |
-| gradient_accumulation | **2** | effective batch 32 |
-| seq len | 512 (config-fixed) | PackedTextDataset |
-| lr | 3e-4, warmup 500 | config default |
-| epochs | 1–3 over ~98.5M tok | ~6–18k optimizer steps (estimate) |
-| ckpt/eval interval | 500 / 500 | Drive persistence |
-| ckpt dir | `Drive/NexusAI/checkpoints_full/` | separate from smoke |
-| resume | `--resume checkpoint_last.pt` | verified working |
+| Param                 | Value                             | Reason                                   |
+| --------------------- | --------------------------------- | ---------------------------------------- |
+| device                | `cuda`                            | T4                                       |
+| precision             | `fp16`                            | sm_75, no bf16; GradScaler path verified |
+| batch_size            | **16** micro                      | conservative; adjust per smoke peak VRAM |
+| gradient_accumulation | **2**                             | effective batch 32                       |
+| seq len               | 512 (config-fixed)                | PackedTextDataset                        |
+| lr                    | 3e-4, warmup 500                  | config default                           |
+| epochs                | 1–3 over ~98.5M tok               | ~6–18k optimizer steps (estimate)        |
+| ckpt/eval interval    | 500 / 500                         | Drive persistence                        |
+| ckpt dir              | `Drive/NexusAI/checkpoints_full/` | separate from smoke                      |
+| resume                | `--resume checkpoint_last.pt`     | verified working                         |
 
 Driver cmd template (module form — REQUIRED):
+
 ```
 cd /content/nexusai/packages/ai-core && python -m core01.pretraining_driver \
   --train-file <train.jsonl> --val-file <val.jsonl> \

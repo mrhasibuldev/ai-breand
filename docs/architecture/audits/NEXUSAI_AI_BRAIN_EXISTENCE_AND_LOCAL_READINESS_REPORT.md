@@ -26,23 +26,23 @@
 
 ## Readiness matrix
 
-| Capability | Status | Evidence | Remaining |
-|---|---|---|---|
-| Own neural model exists | VERIFIED PASS | transformer.py, 8.84M params | — |
-| Checkpoint integrity (runs 1–3) | VERIFIED PASS | audit reports, strict reload | local copies pending |
-| Run3 model load | BLOCKED | ckpt on Drive only | download |
-| GPU training pipeline | VERIFIED PASS | 3 completed runs | — |
-| Training resume | VERIFIED PASS | run1→2→3 chain | — |
-| Checkpoint export/download | PARTIAL | Drive save works; manual download | automate |
-| CPU-only model loading | VERIFIED PASS | 0.3s, 252MB | — |
-| CPU-only text generation | VERIFIED PASS | ~40 tok/s | real-ckpt quality test |
-| Bengali conversation | FAILED (not trained) | <0.1% BN tokens | BN training stage |
-| English conversation | PARTIAL | 3 epochs/7.4M tokens | more data+epochs |
-| Banglish understanding | NOT IMPLEMENTED | no data | corpus creation |
-| Reasoning | NOT IMPLEMENTED | no reasoning data | Stage 6 |
-| Decision-making | NOT IMPLEMENTED | no decision data | Stage 6 |
-| Offline operation | PARTIAL | core path offline; app needs DB optional | verify end-to-end |
-| External AI independence | VERIFIED PASS | no external AI in core path | keep enforcing |
+| Capability                      | Status               | Evidence                                 | Remaining              |
+| ------------------------------- | -------------------- | ---------------------------------------- | ---------------------- |
+| Own neural model exists         | VERIFIED PASS        | transformer.py, 8.84M params             | —                      |
+| Checkpoint integrity (runs 1–3) | VERIFIED PASS        | audit reports, strict reload             | local copies pending   |
+| Run3 model load                 | BLOCKED              | ckpt on Drive only                       | download               |
+| GPU training pipeline           | VERIFIED PASS        | 3 completed runs                         | —                      |
+| Training resume                 | VERIFIED PASS        | run1→2→3 chain                           | —                      |
+| Checkpoint export/download      | PARTIAL              | Drive save works; manual download        | automate               |
+| CPU-only model loading          | VERIFIED PASS        | 0.3s, 252MB                              | —                      |
+| CPU-only text generation        | VERIFIED PASS        | ~40 tok/s                                | real-ckpt quality test |
+| Bengali conversation            | FAILED (not trained) | <0.1% BN tokens                          | BN training stage      |
+| English conversation            | PARTIAL              | 3 epochs/7.4M tokens                     | more data+epochs       |
+| Banglish understanding          | NOT IMPLEMENTED      | no data                                  | corpus creation        |
+| Reasoning                       | NOT IMPLEMENTED      | no reasoning data                        | Stage 6                |
+| Decision-making                 | NOT IMPLEMENTED      | no decision data                         | Stage 6                |
+| Offline operation               | PARTIAL              | core path offline; app needs DB optional | verify end-to-end      |
+| External AI independence        | VERIFIED PASS        | no external AI in core path              | keep enforcing         |
 
 ## FINAL STATUS: **MODEL EXISTS BUT NOT FULLY VERIFIED**
 

@@ -20,60 +20,60 @@ Decision labels:
 
 ## 2. Confirmed decisions inherited from canonical documents
 
-| ID | Decision | Source | Database consequence |
-| --- | --- | --- | --- |
-| DB-C-01 | Product is NexusAI — Personal AI Health & Wellness Companion. | `00`–`04` | Model wellness domains only; no operations-copilot entities. |
-| DB-C-02 | V1 is web-first and wellness-only, not diagnosis/treatment/emergency care. | PRD + Architecture | No clinical/medication/disease entities; safety metadata only. |
-| DB-C-03 | Guest demo is limited and must not create private durable memory. | PRD + Architecture | No guest-owned durable business records in this model. |
-| DB-C-04 | MVP supports goals, routines, daily plans, tasks, check-ins, progress, chat, reminders, and consent-based Minimal Memory. | PRD | These domains are represented as bounded entities. |
-| DB-C-05 | Memory is off by default, user-approved, inspectable, editable, deletable, and revocable. | PRD + Architecture | `consent_records` and `memory_records` have explicit lifecycle/evidence. |
-| DB-C-06 | Privacy/security by design requires encryption, access control, auditability, validation, backups, export, and deletion behavior. | PRD + Architecture Review | Restricted fields, audit/lifecycle entities, and infrastructure handoffs are documented. |
-| DB-C-07 | AI provider/model must remain replaceable; proprietary NexusAI model is future direction. | Vision + Discovery + Architecture | Provider alias/usage metadata is separate from conversations/messages. |
-| DB-C-08 | Product is currently treated as an individual-user experience; organization/household scope is not approved. | Discovery + Architecture Review | `account_id` ownership is used; organization/tenant entity is deferred. |
-| DB-C-09 | Subscription/payment is not an approved MVP requirement. | PRD/Discovery | No billing entities are included. |
+| ID      | Decision                                                                                                                          | Source                            | Database consequence                                                                     |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
+| DB-C-01 | Product is NexusAI — Personal AI Health & Wellness Companion.                                                                     | `00`–`04`                         | Model wellness domains only; no operations-copilot entities.                             |
+| DB-C-02 | V1 is web-first and wellness-only, not diagnosis/treatment/emergency care.                                                        | PRD + Architecture                | No clinical/medication/disease entities; safety metadata only.                           |
+| DB-C-03 | Guest demo is limited and must not create private durable memory.                                                                 | PRD + Architecture                | No guest-owned durable business records in this model.                                   |
+| DB-C-04 | MVP supports goals, routines, daily plans, tasks, check-ins, progress, chat, reminders, and consent-based Minimal Memory.         | PRD                               | These domains are represented as bounded entities.                                       |
+| DB-C-05 | Memory is off by default, user-approved, inspectable, editable, deletable, and revocable.                                         | PRD + Architecture                | `consent_records` and `memory_records` have explicit lifecycle/evidence.                 |
+| DB-C-06 | Privacy/security by design requires encryption, access control, auditability, validation, backups, export, and deletion behavior. | PRD + Architecture Review         | Restricted fields, audit/lifecycle entities, and infrastructure handoffs are documented. |
+| DB-C-07 | AI provider/model must remain replaceable; proprietary NexusAI model is future direction.                                         | Vision + Discovery + Architecture | Provider alias/usage metadata is separate from conversations/messages.                   |
+| DB-C-08 | Product is currently treated as an individual-user experience; organization/household scope is not approved.                      | Discovery + Architecture Review   | `account_id` ownership is used; organization/tenant entity is deferred.                  |
+| DB-C-09 | Subscription/payment is not an approved MVP requirement.                                                                          | PRD/Discovery                     | No billing entities are included.                                                        |
 
 ## 3. Database design recommendations
 
 These are professional recommendations for review, not silent requirements.
 
-| ID | Recommendation | Rationale | Revisit trigger |
-| --- | --- | --- | --- |
-| DB-R-01 | Use opaque generated IDs (`UUID` logical type). | Prevents guessable user-facing identifiers and keeps provider/business keys separate. | Physical database or interoperability requirement. |
-| DB-R-02 | Keep a modular logical model even if V1 deploys as one database/application. | Preserves domain ownership without premature microservices. | Scale/team boundary or separate compliance boundary. |
-| DB-R-03 | Use explicit lifecycle states and soft-delete markers for user-owned content; use append-biased records for audit/consent/safety. | Supports correction, deletion workflows, and accountability. | Legal retention/erasure policy. |
-| DB-R-04 | Encrypt restricted wellness fields before persistence and exclude raw content from logs/telemetry. | Limits exposure if storage or observability systems are accessed. | Key management/provider/region decision. |
-| DB-R-05 | Treat `account_id` as a mandatory ownership dimension on user-owned entities and check it with every foreign key. | Prevents cross-account reads/writes and eases future scope migration. | Organization/household decision. |
-| DB-R-06 | Do not persist unapproved candidate memories in durable `memory_records`; keep them ephemeral until user confirmation. | Aligns with consent-before-memory and data minimization. | UX/product explicitly approves a short-lived candidate queue. |
-| DB-R-07 | Keep progress dashboards derived from `check_ins`; do not make a second editable progress source. | Avoids divergent totals and normalization problems. | Measured scale requires a derived read model. |
-| DB-R-08 | Track export/deletion/memory-clear as idempotent lifecycle requests. | Makes destructive/privacy operations resumable and auditable. | Workflow engine or legal hold requirement. |
-| DB-R-09 | Keep provider alias, model class, usage, and latency in operational metadata only. | Supports provider replacement and avoids raw provider-data retention. | Billing/quality-evaluation requirement. |
-| DB-R-10 | Default external notification channels to disabled until separate consent/provider policy is approved. | Fail-closed privacy posture while email/push/SMS remain unresolved. | Channel and notification policy decision. |
+| ID      | Recommendation                                                                                                                    | Rationale                                                                             | Revisit trigger                                               |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| DB-R-01 | Use opaque generated IDs (`UUID` logical type).                                                                                   | Prevents guessable user-facing identifiers and keeps provider/business keys separate. | Physical database or interoperability requirement.            |
+| DB-R-02 | Keep a modular logical model even if V1 deploys as one database/application.                                                      | Preserves domain ownership without premature microservices.                           | Scale/team boundary or separate compliance boundary.          |
+| DB-R-03 | Use explicit lifecycle states and soft-delete markers for user-owned content; use append-biased records for audit/consent/safety. | Supports correction, deletion workflows, and accountability.                          | Legal retention/erasure policy.                               |
+| DB-R-04 | Encrypt restricted wellness fields before persistence and exclude raw content from logs/telemetry.                                | Limits exposure if storage or observability systems are accessed.                     | Key management/provider/region decision.                      |
+| DB-R-05 | Treat `account_id` as a mandatory ownership dimension on user-owned entities and check it with every foreign key.                 | Prevents cross-account reads/writes and eases future scope migration.                 | Organization/household decision.                              |
+| DB-R-06 | Do not persist unapproved candidate memories in durable `memory_records`; keep them ephemeral until user confirmation.            | Aligns with consent-before-memory and data minimization.                              | UX/product explicitly approves a short-lived candidate queue. |
+| DB-R-07 | Keep progress dashboards derived from `check_ins`; do not make a second editable progress source.                                 | Avoids divergent totals and normalization problems.                                   | Measured scale requires a derived read model.                 |
+| DB-R-08 | Track export/deletion/memory-clear as idempotent lifecycle requests.                                                              | Makes destructive/privacy operations resumable and auditable.                         | Workflow engine or legal hold requirement.                    |
+| DB-R-09 | Keep provider alias, model class, usage, and latency in operational metadata only.                                                | Supports provider replacement and avoids raw provider-data retention.                 | Billing/quality-evaluation requirement.                       |
+| DB-R-10 | Default external notification channels to disabled until separate consent/provider policy is approved.                            | Fail-closed privacy posture while email/push/SMS remain unresolved.                   | Channel and notification policy decision.                     |
 
 ## 4. Explicit assumptions carried into Phase 05
 
-| ID | Assumption | Why needed now | Must be replaced by |
-| --- | --- | --- | --- |
-| DB-A-01 | Individual `account_id` ownership is the only active scope. | Avoids speculative organization tables. | Approved organization/household scope decision. |
-| DB-A-02 | Auth credentials are owned by an isolated auth subsystem/provider; core data stores only opaque identity/session metadata. | Keeps credential handling out of wellness domain. | Approved authentication architecture. |
-| DB-A-03 | In-app reminders are the only approved MVP channel; email/push fields are future-compatible and safe-off. | PRD requires in-app reminders while other channels are TBD. | Channel consent/provider decision. |
-| DB-A-04 | Age is represented, if collected, only as an optional coarse age band; exact DOB is not needed by current requirements. | Avoids inventing sensitive identity data while age policy is unresolved. | Minimum-age/age-assurance decision. |
-| DB-A-05 | Guest demo interactions are ephemeral and may be handled outside the durable database. | Prevents unconsented private persistence. | Privacy-approved guest retention requirement. |
-| DB-A-06 | Logical `ENCRYPTED_TEXT`/`ENCRYPTED_JSON` types represent an application/data-service boundary, not a chosen encryption product. | Documents sensitivity without selecting vendor/algorithm prematurely. | Security/tech-stack decision. |
+| ID      | Assumption                                                                                                                       | Why needed now                                                           | Must be replaced by                             |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
+| DB-A-01 | Individual `account_id` ownership is the only active scope.                                                                      | Avoids speculative organization tables.                                  | Approved organization/household scope decision. |
+| DB-A-02 | Auth credentials are owned by an isolated auth subsystem/provider; core data stores only opaque identity/session metadata.       | Keeps credential handling out of wellness domain.                        | Approved authentication architecture.           |
+| DB-A-03 | In-app reminders are the only approved MVP channel; email/push fields are future-compatible and safe-off.                        | PRD requires in-app reminders while other channels are TBD.              | Channel consent/provider decision.              |
+| DB-A-04 | Age is represented, if collected, only as an optional coarse age band; exact DOB is not needed by current requirements.          | Avoids inventing sensitive identity data while age policy is unresolved. | Minimum-age/age-assurance decision.             |
+| DB-A-05 | Guest demo interactions are ephemeral and may be handled outside the durable database.                                           | Prevents unconsented private persistence.                                | Privacy-approved guest retention requirement.   |
+| DB-A-06 | Logical `ENCRYPTED_TEXT`/`ENCRYPTED_JSON` types represent an application/data-service boundary, not a chosen encryption product. | Documents sensitivity without selecting vendor/algorithm prematurely.    | Security/tech-stack decision.                   |
 
 ## 5. Unresolved decisions — do not invent
 
-| ID | Pending decision | Impacted entities/capabilities | Owner/gate |
-| --- | --- | --- | --- |
-| DB-T-01 | Launch geography and privacy/regulatory jurisdiction | Account/profile, consent, retention, emergency guidance | Product + Legal/Privacy |
-| DB-T-02 | Minimum age, age assurance, and whether age is collected | `user_profiles`, onboarding, access policy | Product + Legal/Privacy |
-| DB-T-03 | AI provider retention/training policy, regional processing, deletion guarantees | Conversations, messages, usage, provider adapter | Architecture + Privacy |
-| DB-T-04 | Memory revocation/deletion propagation across cache, queue, provider, exports, and backups | `memory_records`, lifecycle workflow, derived context | Architecture + Privacy |
-| DB-T-05 | Authentication provider, MFA baseline, session duration, recovery assurance | `accounts`, `auth_sessions`, authorization | Security |
-| DB-T-06 | Admin/support role matrix, break-glass scope, approval, and expiry | `support_access_events`, `audit_events` | Security + Operations |
-| DB-T-07 | Safety policy owner, policy retention, escalation governance | `safety_events`, message handling, audit | Product + Safety |
-| DB-T-08 | Exact retention periods and legal-hold behavior per data class | All soft-delete/append-only entities, backups | Privacy/Legal |
-| DB-T-09 | RTO/RPO, availability targets, beta scale, and cost budget | Backups, indexes, operational histories, queue sizing | Technical PM/Operations |
-| DB-T-10 | Future organization/household scope | Ownership keys, authorization, migration strategy | Product/Architecture |
+| ID      | Pending decision                                                                           | Impacted entities/capabilities                          | Owner/gate              |
+| ------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------------------- |
+| DB-T-01 | Launch geography and privacy/regulatory jurisdiction                                       | Account/profile, consent, retention, emergency guidance | Product + Legal/Privacy |
+| DB-T-02 | Minimum age, age assurance, and whether age is collected                                   | `user_profiles`, onboarding, access policy              | Product + Legal/Privacy |
+| DB-T-03 | AI provider retention/training policy, regional processing, deletion guarantees            | Conversations, messages, usage, provider adapter        | Architecture + Privacy  |
+| DB-T-04 | Memory revocation/deletion propagation across cache, queue, provider, exports, and backups | `memory_records`, lifecycle workflow, derived context   | Architecture + Privacy  |
+| DB-T-05 | Authentication provider, MFA baseline, session duration, recovery assurance                | `accounts`, `auth_sessions`, authorization              | Security                |
+| DB-T-06 | Admin/support role matrix, break-glass scope, approval, and expiry                         | `support_access_events`, `audit_events`                 | Security + Operations   |
+| DB-T-07 | Safety policy owner, policy retention, escalation governance                               | `safety_events`, message handling, audit                | Product + Safety        |
+| DB-T-08 | Exact retention periods and legal-hold behavior per data class                             | All soft-delete/append-only entities, backups           | Privacy/Legal           |
+| DB-T-09 | RTO/RPO, availability targets, beta scale, and cost budget                                 | Backups, indexes, operational histories, queue sizing   | Technical PM/Operations |
+| DB-T-10 | Future organization/household scope                                                        | Ownership keys, authorization, migration strategy       | Product/Architecture    |
 
 ## 6. Decision dependencies
 

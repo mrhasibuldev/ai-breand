@@ -5,6 +5,7 @@ Flag: `NEURAL_ONLY_CHAT` (server-side env on ml-service; default OFF).
 Enable: `NEURAL_ONLY_CHAT=1 python main.py` in packages/ai-core/ml-service.
 
 ## Files modified
+
 - packages/ai-core/ml-service/model_router.py — neural-only branch:
   eligible cores {core-01, core-03, core-04} only (core-02 + nexus-medium
   excluded per audit); intent-specialist selection (MATH->core03,
@@ -24,8 +25,10 @@ Enable: `NEURAL_ONLY_CHAT=1 python main.py` in packages/ai-core/ml-service.
 - apps/api/src/routes/ai.ts — NEURAL_* errors -> HTTP 502 {error: CODE}.
 
 ## Live E2E results (real :4000/api/v1/ai/chat, flag ON)
+
 PASS neural routing (all 10 prompts reached neural cores; greetings and
 identity now model-generated — gibberish but genuinely neural):
+
 - "What is gravity?" -> neural core-04 -> correct fact (PASS)
 - "Explain artificial intelligence." -> core-04 -> correct fact (PASS)
 - "Hello!", "What is your name?", "Who created you?", "Tumi kemon acho?",
@@ -38,6 +41,7 @@ identity now model-generated — gibberish but genuinely neural):
   empty/timeout surfaces as explicit error, never fake text)
 
 ## Failure-injection evidence (observed live, not synthetic)
+
 - Empty neural output -> INVALID_MODEL_OUTPUT / 502 (observed)
 - Generation timeout/slow model -> 503 AI service unavailable (observed;
   code path is fetch AbortController -> 'AI service timeout' -> 503)
@@ -45,17 +49,20 @@ identity now model-generated — gibberish but genuinely neural):
   stochastic sampling means not every run triggers it)
 
 ## Before/after response_source
+
 BEFORE (flag off): deterministic:greeting, registry:identity_metadata,
 tool:deterministic_math, FALLBACK, DETERMINISTIC_HANDLER.
 AFTER (flag on): only NEURAL_MODEL | INVALID_MODEL_OUTPUT |
 MODEL_GENERATION_FAILED | SAFETY_BLOCKED. Zero non-neural answer text.
 
 ## Chat Interface
+
 No UI changes needed: existing isError path renders honest error
 notifications on non-200 responses. Guest + auth paths share the same
 endpoint. Desktop/mobile untouched.
 
 ## Known limitations
+
 - Answer quality remains poor (core-01 gibberish on open chat; core-03
   arithmetic below gate; core-04 hallucination on unseen topics).
 - Neural-only mode is dev-flag only; NOT production default.
@@ -63,11 +70,13 @@ endpoint. Desktop/mobile untouched.
 - core-02 excluded from conversational routing per audit (template bias).
 
 ## Rollback
+
 Unset NEURAL_ONLY_CHAT (or remove env) + restart ml-service; restore
 intelligence-engine.ts/ai.ts via git checkout if needed. Old path fully
 preserved — flag defaults OFF.
 
 ## Verdict
+
 PASS (architecture) — 100% of returned conversational text in neural-only
 mode originates from neural inference or is an explicit error. Quality
 metrics reported separately and remain limited pending conversational

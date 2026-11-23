@@ -13,21 +13,22 @@ optimizer step had ever been executed from restored state.
 
 ## 2. Source files inspected (read-only)
 
-| Stage | Path | Lines |
-|---|---|---|
-| Subprocess command (`--resume`, `RESUME_SRC`) | `docs/notebooks/COLAB_RUN4_TRAIN_CELL.py` | ~55–65 |
-| Arg parser (`--resume`) | `packages/ai-core/core01/pretraining_driver.py` | 160–163 |
-| Resume call | `pretraining_driver.py` | ~315–318 |
-| `PretrainingEngine.load_checkpoint` | `packages/ai-core/core01/training.py` | 453–486 |
-| `CheckpointManager.load/save` | `training.py` | 131–190 |
-| `TrainingCheckpoint` fields | `training.py` | 101–115 |
-| Optimizer step / `current_step += 1` | `training.py` (`train_epoch`) | ~340–356 |
-| `save_checkpoint` (rng/scaler capture) | `training.py` | 406–449 |
-| Model class | `core01/transformer.py` | 244 |
+| Stage                                         | Path                                            | Lines    |
+| --------------------------------------------- | ----------------------------------------------- | -------- |
+| Subprocess command (`--resume`, `RESUME_SRC`) | `docs/notebooks/COLAB_RUN4_TRAIN_CELL.py`       | ~55–65   |
+| Arg parser (`--resume`)                       | `packages/ai-core/core01/pretraining_driver.py` | 160–163  |
+| Resume call                                   | `pretraining_driver.py`                         | ~315–318 |
+| `PretrainingEngine.load_checkpoint`           | `packages/ai-core/core01/training.py`           | 453–486  |
+| `CheckpointManager.load/save`                 | `training.py`                                   | 131–190  |
+| `TrainingCheckpoint` fields                   | `training.py`                                   | 101–115  |
+| Optimizer step / `current_step += 1`          | `training.py` (`train_epoch`)                   | ~340–356 |
+| `save_checkpoint` (rng/scaler capture)        | `training.py`                                   | 406–449  |
+| Model class                                   | `core01/transformer.py`                         | 244      |
 
 ## 3. Run3 checkpoint compatibility audit
 
 File: `packages/ai-core/models/checkpoints_core01_run3/checkpoint_final.pt`
+
 - size `106,777,501` B — sha256 `ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830` ✅
 - Format: `dict` → `TrainingCheckpoint(**data)` — all 12 dataclass fields present ✅
 - `epoch=3`, `step=1341`, `model_status=PRETRAINING_COMPLETED`, losses 4.426/4.217 ✅
@@ -54,12 +55,12 @@ documented, not hidden.
 
 ## 5. Synthetic tests (Phase D) — via `PretrainingEngine`/`CheckpointManager`
 
-| Test | Result |
-|---|---|
-| D1 synthetic save→load round-trip (epoch/step/weights) | PASS |
-| D2 missing checkpoint → `FileNotFoundError` | PASS |
-| D3 corrupt checkpoint → `UnpicklingError` | PASS |
-| D4 incompatible model state → `RuntimeError` (strict load) | PASS |
+| Test                                                       | Result |
+| ---------------------------------------------------------- | ------ |
+| D1 synthetic save→load round-trip (epoch/step/weights)     | PASS   |
+| D2 missing checkpoint → `FileNotFoundError`                | PASS   |
+| D3 corrupt checkpoint → `UnpicklingError`                  | PASS   |
+| D4 incompatible model state → `RuntimeError` (strict load) | PASS   |
 
 ## 6. Real Run3 resume smoke test (Phase E) — exactly ONE optimizer step
 
@@ -67,15 +68,15 @@ Environment: Windows CPU, `device=cpu`, `precision=fp32` (GradScaler=None —
 scaler-restore branch verified in source, not exercised; documented).
 Run3 ckpt **copied** to temp dir (original opened read-only, never written).
 
-| Step | Evidence |
-|---|---|
-| Pre-step state | `current_step=0, current_epoch=0` |
-| `engine.load_checkpoint('run3_copy.pt')` | `epoch=3, step=1341` restored (0.6 s) |
-| Model params | `8,842,560` |
-| Scheduler | `last_epoch=1341` restored |
-| One step (mirrors `train_epoch` inner update: zero_grad→forward→backward→clip→step→scheduler→`current_step+=1`) | loss=12.4020 finite, all grads finite, **step 1341→1342**, 99 tensors changed |
-| Temp checkpoint | `smoke_step.pt`, 106,770,075 B, sha256 `f7236ce35580ed33…`, `model_status=PRETRAINING_IN_PROGRESS` (finalize=False — honest) |
-| Temp reload (fresh engine+model) | `step=1342, epoch=3`, all weights identical |
+| Step                                                                                                            | Evidence                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Pre-step state                                                                                                  | `current_step=0, current_epoch=0`                                                                                            |
+| `engine.load_checkpoint('run3_copy.pt')`                                                                        | `epoch=3, step=1341` restored (0.6 s)                                                                                        |
+| Model params                                                                                                    | `8,842,560`                                                                                                                  |
+| Scheduler                                                                                                       | `last_epoch=1341` restored                                                                                                   |
+| One step (mirrors `train_epoch` inner update: zero_grad→forward→backward→clip→step→scheduler→`current_step+=1`) | loss=12.4020 finite, all grads finite, **step 1341→1342**, 99 tensors changed                                                |
+| Temp checkpoint                                                                                                 | `smoke_step.pt`, 106,770,075 B, sha256 `f7236ce35580ed33…`, `model_status=PRETRAINING_IN_PROGRESS` (finalize=False — honest) |
+| Temp reload (fresh engine+model)                                                                                | `step=1342, epoch=3`, all weights identical                                                                                  |
 
 Optimizer-step accounting: exactly one `optimizer.step()` call, one
 `current_step` increment, no epoch loop, no `--max-steps` run, no retry.

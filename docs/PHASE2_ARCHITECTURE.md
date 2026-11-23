@@ -14,9 +14,11 @@ The knowledge system must be able to grow **without** retraining the entire mode
 ## LAYER A — RAW DATA STORAGE
 
 ### Purpose
+
 Store original collected material separately from processed data. Never overwrite the original source.
 
 ### Directory Structure
+
 ```
 packages/ai-core/knowledge/
 ├── raw/
@@ -48,6 +50,7 @@ packages/ai-core/knowledge/
 ```
 
 ### Raw Document Schema
+
 ```json
 {
   "document_id": "raw_20240115_abc123",
@@ -72,6 +75,7 @@ packages/ai-core/knowledge/
 ```
 
 ### Metadata Tracking
+
 - **Source provenance**: Where did it come from?
 - **Collection timestamp**: When was it collected?
 - **File integrity**: SHA-256 hash
@@ -83,51 +87,60 @@ packages/ai-core/knowledge/
 ## LAYER B — DATA CLEANING PIPELINE
 
 ### Purpose
+
 Deterministic preprocessing pipeline to transform raw data into clean, standardized format.
 
 ### Pipeline Stages
 
 #### Stage 1: Extraction
+
 - Extract text from various formats (HTML, PDF, DOCX, etc.)
 - Preserve structure (headings, paragraphs, lists)
 - Extract metadata (title, author, date)
 
 #### Stage 2: Normalization
+
 - Normalize encoding (UTF-8)
 - Normalize whitespace (collapse multiple spaces)
 - Normalize line endings
 - Remove control characters
 
 #### Stage 3: Deduplication
+
 - Detect exact duplicates (hash-based)
 - Detect near-duplicates (minhash, simhash)
 - Keep the highest quality version
 - Track duplicates for reference
 
 #### Stage 4: Quality Filtering
+
 - Remove corrupted records
 - Remove extremely short documents (< 50 chars)
 - Remove spam/advertisement patterns
 - Detect low-quality content (excessive repetition, gibberish)
 
 #### Stage 5: Language Detection
+
 - Detect document language
 - Classify as: en, bn, mixed, unknown
 - Filter unsupported languages if needed
 
 #### Stage 6: Content Validation
+
 - Validate structure (has meaningful content)
 - Validate minimum length
 - Validate maximum length (truncate if needed)
 - Detect and remove boilerplate text
 
 #### Stage 7: Metadata Enrichment
+
 - Assign quality score (0.0 - 1.0)
 - Assign trust level (TIER_1 to TIER_4)
 - Classify information lifetime (STATIC, SLOW_CHANGING, TIME_SENSITIVE)
 - Add processing timestamps
 
 ### Cleaned Document Schema
+
 ```json
 {
   "document_id": "clean_20240115_def456",
@@ -157,6 +170,7 @@ Deterministic preprocessing pipeline to transform raw data into clean, standardi
 ```
 
 ### Directory Structure
+
 ```
 packages/ai-core/knowledge/
 ├── cleaned/
@@ -174,9 +188,11 @@ packages/ai-core/knowledge/
 ## LAYER C — KNOWLEDGE INGESTION PIPELINE
 
 ### Purpose
+
 Reusable pipeline to ingest knowledge from multiple sources.
 
 ### Pipeline Flow
+
 ```
 SOURCE
   ↓
@@ -200,41 +216,49 @@ STORE
 ### Supported Sources
 
 #### 1. Public Documentation
+
 - API documentation
 - Technical manuals
 - User guides
 - Requirements: Permissive license (MIT, Apache, CC-BY)
 
 #### 2. Educational Datasets
+
 - Wikipedia dumps
 - Open educational resources
 - Public domain textbooks
 - Requirements: Public domain or CC license
 
 #### 3. Public-Domain Books
+
 - Project Gutenberg
 - Open Library
 - Requirements: Verified public domain
 
 #### 4. Structured Datasets
+
 - CSV/JSON datasets
 - Knowledge graphs
 - Requirements: Clear license, attribution
 
 #### 5. Licensed Datasets
+
 - Commercial datasets with license
 - Requirements: Valid license, usage compliance
 
 #### 6. User-Provided Documents
+
 - Uploaded by users
 - Requirements: User consent, privacy checked
 
 #### 7. Approved Web Sources
+
 - Whitelisted domains
 - RSS feeds
 - Requirements: robots.txt respected, ToS compliant
 
 #### 8. Internal Knowledge Files
+
 - Company documentation
 - Internal wikis
 - Requirements: Access control, classification
@@ -242,12 +266,14 @@ STORE
 ### Chunking Strategy
 
 #### Semantic Chunking
+
 - Split by paragraphs
 - Preserve section boundaries
 - Chunk size: 200-500 tokens
 - Overlap: 50 tokens
 
 #### Metadata per Chunk
+
 ```json
 {
   "chunk_id": "chunk_20240115_ghi789",
@@ -264,6 +290,7 @@ STORE
 ```
 
 ### Ingestion API
+
 ```python
 class KnowledgeIngestionPipeline:
     async def ingest_from_url(self, url: str, source_config: dict) -> IngestionResult
@@ -277,17 +304,20 @@ class KnowledgeIngestionPipeline:
 ## LAYER D — KNOWLEDGE STORE
 
 ### Purpose
+
 Proper knowledge store separate from model weights. AI should NOT need to retrain to add new information.
 
 ### Components
 
 #### 1. Document Store
+
 - Store full documents
 - Index by document_id
 - Support retrieval by metadata
 - Store in database (PostgreSQL/Supabase)
 
 **Schema:**
+
 ```sql
 CREATE TABLE documents (
   document_id TEXT PRIMARY KEY,
@@ -310,11 +340,13 @@ CREATE TABLE documents (
 ```
 
 #### 2. Chunk Store
+
 - Store document chunks
 - Link to parent document
 - Support chunk retrieval
 
 **Schema:**
+
 ```sql
 CREATE TABLE chunks (
   chunk_id TEXT PRIMARY KEY,
@@ -331,11 +363,13 @@ CREATE TABLE chunks (
 ```
 
 #### 3. Metadata Store
+
 - Store document metadata
 - Support filtering and search
 - Track provenance
 
 **Schema:**
+
 ```sql
 CREATE TABLE document_metadata (
   document_id TEXT PRIMARY KEY,
@@ -345,11 +379,13 @@ CREATE TABLE document_metadata (
 ```
 
 #### 4. Embedding Index
+
 - Store vector embeddings
 - Support similarity search
 - Use pgvector or external vector DB
 
 **Schema (with pgvector):**
+
 ```sql
 CREATE TABLE chunk_embeddings (
   chunk_id TEXT PRIMARY KEY,
@@ -363,12 +399,14 @@ CREATE INDEX ON chunk_embeddings USING ivfflat (embedding vector_cosine_ops);
 ```
 
 #### 5. Retrieval Layer
+
 - Query processing
 - Similarity search
 - Metadata filtering
 - Result ranking
 
 ### Directory Structure
+
 ```
 packages/ai-core/knowledge/
 ├── store/
@@ -386,9 +424,11 @@ packages/ai-core/knowledge/
 ## LAYER E — RETRIEVAL SYSTEM
 
 ### Purpose
+
 Retrieve relevant knowledge for user queries.
 
 ### Retrieval Interface
+
 ```python
 class RetrievalEngine:
     async def retrieve_knowledge(
@@ -418,27 +458,32 @@ class RetrievalResult:
 ### Retrieval Strategies
 
 #### 1. Semantic Search
+
 - Use embedding similarity
 - Cosine similarity
 - Top-k retrieval
 
 #### 2. Keyword Search
+
 - Full-text search (PostgreSQL FTS)
 - BM25 ranking
 - Phrase matching
 
 #### 3. Hybrid Search
+
 - Combine semantic + keyword
 - Reciprocal rank fusion (RRF)
 - Boost factors
 
 #### 4. Metadata Filtering
+
 - Filter by trust level
 - Filter by language
 - Filter by information lifetime
 - Custom metadata filters
 
 ### Retrieval Flow
+
 ```
 USER QUERY
   ↓
@@ -462,11 +507,13 @@ RETURN RESULTS
 ```
 
 ### Confidence Scoring
+
 - **High confidence**: score > 0.8, TIER_1 or TIER_2
 - **Medium confidence**: score 0.5-0.8, TIER_3
 - **Low confidence**: score < 0.5 or TIER_4
 
 ### Insufficiency Detection
+
 - If no results found
 - If all scores below threshold
 - If filtered out by metadata
@@ -477,9 +524,11 @@ RETURN RESULTS
 ## LAYER F — KNOWLEDGE VALIDATION
 
 ### Purpose
+
 Validate knowledge before it enters the trusted knowledge base.
 
 ### Validation Pipeline
+
 ```
 SOURCE
   ↓
@@ -499,6 +548,7 @@ STORE
 ### Source Trust Levels
 
 #### TIER_1: Highly Authoritative
+
 - Peer-reviewed academic papers
 - Official documentation
 - Government publications
@@ -506,6 +556,7 @@ STORE
 - Example: IEEE papers, W3C specs
 
 #### TIER_2: Reliable Secondary Sources
+
 - Reputable news outlets
 - Established encyclopedias
 - Technical blogs from experts
@@ -513,6 +564,7 @@ STORE
 - Example: Wikipedia, arXiv, MDN
 
 #### TIER_3: General Public Sources
+
 - User-generated content
 - Blogs (unverified)
 - Forums (Q&A sites)
@@ -520,6 +572,7 @@ STORE
 - Example: Stack Overflow, Medium
 
 #### TIER_4: Unverified Material
+
 - User uploads (unverified)
 - Crowdsourced data
 - Automatically collected
@@ -528,12 +581,14 @@ STORE
 ### Quality Scoring
 
 #### Factors
+
 - **Content quality**: Grammar, structure, completeness (0-0.3)
 - **Source authority**: Domain reputation, author credentials (0-0.3)
 - **Freshness**: Recency, update frequency (0-0.2)
 - **Citations**: References to other sources (0-0.2)
 
 #### Score Calculation
+
 ```python
 quality_score = (
     content_quality * 0.3 +
@@ -544,11 +599,13 @@ quality_score = (
 ```
 
 ### Consistency Checking
+
 - Detect contradictions with existing knowledge
 - Flag for manual review
 - Version tracking for updates
 
 ### Duplicate Detection
+
 - Exact duplicates (hash match)
 - Near duplicates (minhash similarity > 0.9)
 - Keep highest quality version
@@ -559,17 +616,20 @@ quality_score = (
 ## LAYER G — CONVERSATIONAL MEMORY
 
 ### Purpose
+
 Memory separate from general knowledge. Multi-layer memory system.
 
 ### Memory Layers
 
 #### 1. Short-Term Memory
+
 - Current conversation context
 - Last N messages (configurable, default 10)
 - Temporary, session-based
 - No persistence
 
 **Schema:**
+
 ```typescript
 interface ShortTermMemory {
   conversation_id: string;
@@ -586,12 +646,14 @@ interface ConversationMessage {
 ```
 
 #### 2. Episodic Memory
+
 - Important events from previous conversations
 - User preferences explicitly stated
 - Significant interactions
 - Persistent, with retention policy
 
 **Schema:**
+
 ```typescript
 interface EpisodicMemory {
   episode_id: string;
@@ -615,12 +677,14 @@ interface EpisodicMemoryStore {
 ```
 
 #### 3. User Memory
+
 - Stable user preferences/facts
 - Explicitly shared by user
 - System is allowed to retain
 - Persistent, revocable
 
 **Schema:**
+
 ```typescript
 interface UserMemory {
   memory_id: string;
@@ -646,12 +710,14 @@ interface UserMemoryStore {
 ```
 
 #### 4. Semantic Knowledge
+
 - General world knowledge
 - Retrieved from knowledge store
 - Not user-specific
 - Shared across all users
 
 **Schema:**
+
 ```typescript
 interface SemanticKnowledge {
   knowledge_id: string;
@@ -666,6 +732,7 @@ interface SemanticKnowledge {
 ```
 
 ### Memory Architecture
+
 ```
 ┌─────────────────────────────────────────┐
 │         MEMORY COORDINATOR              │
@@ -683,6 +750,7 @@ interface SemanticKnowledge {
 ```
 
 ### Memory API
+
 ```python
 class MemoryCoordinator:
     async def store_short_term(self, conversation_id: str, message: ConversationMessage)
@@ -700,9 +768,11 @@ class MemoryCoordinator:
 ## LAYER H — CONVERSATION ENGINE
 
 ### Purpose
+
 Human-like conversation handling with reference resolution and context awareness.
 
 ### Response Pipeline
+
 ```
 USER MESSAGE
   ↓
@@ -736,12 +806,14 @@ FEEDBACK COLLECTION
 ### Reference Resolution
 
 #### Types of References
+
 1. **Anaphoric**: "What did I ask earlier?"
 2. **Elliptical**: "What about the second option?"
 3. **Deictic**: "Explain that more simply"
 4. **Temporal**: "Remember what I told you yesterday"
 
 #### Resolution Strategy
+
 - Maintain conversation state
 - Track entity mentions
 - Resolve using context history
@@ -750,18 +822,21 @@ FEEDBACK COLLECTION
 ### Confidence Assessment
 
 #### Confidence Levels
+
 - **HIGH**: Knowledge retrieved, high similarity, trusted source
 - **MEDIUM**: Knowledge retrieved, medium similarity, medium trust
 - **LOW**: No knowledge retrieved, low trust, or ambiguous
 - **UNKNOWN**: Complete lack of information
 
 #### Response Strategy
+
 - **HIGH**: Provide direct answer with citation
 - **MEDIUM**: Provide answer with uncertainty disclaimer
 - **LOW**: Admit lack of knowledge, suggest alternatives
 - **UNKNOWN**: "I don't have information about that"
 
 ### Response Style
+
 - **Concise**: For simple questions
 - **Detailed**: For complex topics
 - **Conversational**: For casual interaction
@@ -773,9 +848,11 @@ FEEDBACK COLLECTION
 ## LAYER I — TRAINING DATA PIPELINE
 
 ### Purpose
+
 Generate training datasets from collected data. Collected data should NOT automatically become training data.
 
 ### Pipeline Flow
+
 ```
 RAW DATA
   ↓
@@ -799,20 +876,22 @@ TRAINING
 ### Dataset Versions
 
 #### Versioning Scheme
+
 - `dataset_v001`: Initial version
 - `dataset_v002`: Added new sources
 - `dataset_v003`: Improved cleaning
 - Each version is immutable
 
 #### Version Metadata
+
 ```json
 {
   "dataset_version": "dataset_v003",
   "created_at": "2024-01-15T10:00:00Z",
   "sources": [
-    {"source": "wikipedia", "count": 10000},
-    {"source": "books", "count": 500},
-    {"source": "documentation", "count": 2000}
+    { "source": "wikipedia", "count": 10000 },
+    { "source": "books", "count": 500 },
+    { "source": "documentation", "count": 2000 }
   ],
   "total_examples": 12500,
   "training_examples": 10000,
@@ -828,6 +907,7 @@ TRAINING
 ### Training Metadata Tracking
 
 Every training run must record:
+
 - Dataset version
 - Number of examples
 - Training configuration
@@ -839,6 +919,7 @@ Every training run must record:
 - Timestamp
 
 **Schema:**
+
 ```sql
 CREATE TABLE training_runs (
   run_id TEXT PRIMARY KEY,
@@ -861,9 +942,11 @@ CREATE TABLE training_runs (
 ## LAYER J — TRAINING STRATEGY
 
 ### Purpose
+
 Reproducible training with candidate evaluation and promotion.
 
 ### Training Process
+
 ```
 SELECT DATASET VERSION
   ↓
@@ -881,6 +964,7 @@ ELSE DISCARD
 ```
 
 ### Reproducibility
+
 - Fixed random seeds
 - Deterministic data loading
 - Versioned dependencies
@@ -888,6 +972,7 @@ ELSE DISCARD
 - Checkpoint at each epoch
 
 ### Checkpointing
+
 - Save model state every N epochs
 - Save optimizer state
 - Save training configuration
@@ -895,23 +980,27 @@ ELSE DISCARD
 - Allow resume from checkpoint
 
 ### Validation
+
 - Separate validation set
 - Compute validation loss each epoch
 - Early stopping if no improvement
 - Save best model separately
 
 ### Candidate Evaluation
+
 - Evaluate on benchmark suite
 - Compare with current model
 - Metric: accuracy, retrieval, memory, conversation
 - Threshold: Must improve by > 5%
 
 ### Promotion/Rejection
+
 - **Promote**: If better than current by threshold
 - **Reject**: If worse or equal
 - **Rollback**: If promoted model fails in production
 
 ### Model Versioning
+
 - `model_v001`: Initial model
 - `model_v002`: Trained on dataset_v002
 - `model_v003`: Fine-tuned on specific task
@@ -922,9 +1011,11 @@ ELSE DISCARD
 ## LAYER K — CONTINUOUS LEARNING LOOP
 
 ### Purpose
+
 Controlled learning loop. NOT uncontrolled recursive self-training.
 
 ### Loop Flow
+
 ```
 COLLECT
   ↓
@@ -950,24 +1041,28 @@ PROMOTE ONLY IF BETTER
 ### Control Mechanisms
 
 #### Data Quality Control
+
 - Minimum quality threshold (0.7)
 - Maximum synthetic data ratio (20%)
 - Human review for ambiguous data
 - Reject low-confidence data
 
 #### Training Frequency Control
+
 - Minimum time between training runs (7 days)
 - Minimum new data threshold (1000 examples)
 - Manual approval for training
 - Monitoring for degradation
 
 #### Evaluation Control
+
 - Must pass automated benchmark
 - Must have human review
 - Must have A/B testing if deployed
 - Rollback mechanism
 
 ### Anti-Recursion Safeguards
+
 - Track synthetic data generation
 - Limit synthetic data ratio
 - Detect circular dependencies
@@ -978,29 +1073,35 @@ PROMOTE ONLY IF BETTER
 ## LAYER L — USER FEEDBACK LOOP
 
 ### Purpose
+
 Collect feedback signals to identify improvement areas.
 
 ### Feedback Types
 
 #### 1. Retrieval Success
+
 - Did retrieval find relevant information?
 - Binary: yes/no
 
 #### 2. User Feedback
+
 - Explicit rating (1-5 stars)
 - Thumbs up/down
 - "Helpful" / "Not helpful"
 
 #### 3. Answer Quality
+
 - Correctness (user correction)
 - Completeness
 - Clarity
 
 #### 4. Correction
+
 - User provides correct answer
 - System learns from correction
 
 #### 5. Failure Type
+
 - Knowledge missing
 - Retrieval failure
 - Context failure
@@ -1010,6 +1111,7 @@ Collect feedback signals to identify improvement areas.
 - Unknown
 
 ### Feedback Schema
+
 ```sql
 CREATE TABLE feedback (
   feedback_id TEXT PRIMARY KEY,
@@ -1027,6 +1129,7 @@ CREATE TABLE feedback (
 ```
 
 ### Feedback Analysis
+
 - Aggregate feedback by failure type
 - Identify knowledge gaps
 - Prioritize data acquisition
@@ -1038,46 +1141,55 @@ CREATE TABLE feedback (
 ## LAYER M — EVALUATION SYSTEM
 
 ### Purpose
+
 Automated evaluation suite with benchmark dataset.
 
 ### Benchmark Categories
 
 #### 1. General Knowledge
+
 - Factual questions
 - Concept explanations
 - Definitions
 
 #### 2. Reasoning
+
 - Mathematical problems
 - Logical deductions
 - Multi-step reasoning
 
 #### 3. Language
+
 - Translation
 - Summarization
 - Grammar correction
 
 #### 4. Conversation
+
 - Reference resolution
 - Context retention
 - Coherence
 
 #### 5. Factual Retrieval
+
 - Knowledge base queries
 - Source attribution
 - Accuracy
 
 #### 6. Memory
+
 - User fact recall
 - Preference retention
 - Episode memory
 
 #### 7. Instruction Following
+
 - Task completion
 - Format compliance
 - Constraint satisfaction
 
 ### Benchmark Dataset
+
 ```json
 {
   "benchmark_id": "benchmark_v001",
@@ -1104,6 +1216,7 @@ Automated evaluation suite with benchmark dataset.
 ```
 
 ### Evaluation Report
+
 ```json
 {
   "evaluation_id": "eval_20240115_abc123",
@@ -1117,12 +1230,12 @@ Automated evaluation suite with benchmark dataset.
     "failed": 15,
     "accuracy": 0.85,
     "by_category": {
-      "general_knowledge": {"passed": 20, "total": 25, "accuracy": 0.8},
-      "reasoning": {"passed": 15, "total": 20, "accuracy": 0.75},
-      "language": {"passed": 18, "total": 20, "accuracy": 0.9},
-      "conversation": {"passed": 17, "total": 20, "accuracy": 0.85},
-      "factual_retrieval": {"passed": 10, "total": 10, "accuracy": 1.0},
-      "memory": {"passed": 5, "total": 5, "accuracy": 1.0}
+      "general_knowledge": { "passed": 20, "total": 25, "accuracy": 0.8 },
+      "reasoning": { "passed": 15, "total": 20, "accuracy": 0.75 },
+      "language": { "passed": 18, "total": 20, "accuracy": 0.9 },
+      "conversation": { "passed": 17, "total": 20, "accuracy": 0.85 },
+      "factual_retrieval": { "passed": 10, "total": 10, "accuracy": 1.0 },
+      "memory": { "passed": 5, "total": 5, "accuracy": 1.0 }
     },
     "retrieval_accuracy": 0.92,
     "memory_accuracy": 1.0,
@@ -1132,6 +1245,7 @@ Automated evaluation suite with benchmark dataset.
 ```
 
 ### Regression Testing
+
 - Compare with previous model version
 - Detect performance degradation
 - Fail if regression > 5%
@@ -1142,9 +1256,11 @@ Automated evaluation suite with benchmark dataset.
 ## LAYER N — KNOWLEDGE GAP DETECTION
 
 ### Purpose
+
 Detect when AI cannot answer and prioritize knowledge acquisition.
 
 ### Gap Detection
+
 ```json
 {
   "gap_id": "gap_20240115_xyz789",
@@ -1159,12 +1275,14 @@ Detect when AI cannot answer and prioritize knowledge acquisition.
 ```
 
 ### Gap Analysis
+
 - Aggregate gaps by topic
 - Identify high-frequency gaps
 - Prioritize by user impact
 - Suggest data sources
 
 ### Gap Resolution
+
 - Search approved sources
 - Ingest relevant documents
 - Validate quality
@@ -1176,23 +1294,27 @@ Detect when AI cannot answer and prioritize knowledge acquisition.
 ## LAYER O — KNOWLEDGE FRESHNESS
 
 ### Purpose
+
 Classify information by lifetime and handle time-sensitive data appropriately.
 
 ### Information Lifetime Classes
 
 #### STATIC
+
 - Mathematical definitions
 - Scientific constants
 - Historical facts (past events)
 - Lifetime: Permanent
 
 #### SLOW_CHANGING
+
 - Government policies (rarely change)
 - Scientific theories (evolve slowly)
 - Geographic information (rarely changes)
 - Lifetime: Years
 
 #### TIME_SENSITIVE
+
 - Current events
 - Stock prices
 - Weather
@@ -1200,11 +1322,13 @@ Classify information by lifetime and handle time-sensitive data appropriately.
 - Lifetime: Hours to days
 
 ### Handling Strategy
+
 - **STATIC**: Bake into model weights (fine-tuning)
 - **SLOW_CHANGING**: Store in knowledge store, refresh periodically
 - **TIME_SENSITIVE**: Retrieve from current sources, do not store
 
 ### Freshness Tracking
+
 ```json
 {
   "document_id": "doc_20240115_abc123",
@@ -1217,6 +1341,7 @@ Classify information by lifetime and handle time-sensitive data appropriately.
 ```
 
 ### Auto-Refresh
+
 - Monitor sources for updates
 - Re-ingest when changes detected
 - Update knowledge store
@@ -1227,9 +1352,11 @@ Classify information by lifetime and handle time-sensitive data appropriately.
 ## LAYER P — DATA SAFETY
 
 ### Purpose
+
 Protect sensitive data and respect privacy.
 
 ### Data to NOT Collect/Store
+
 - Passwords
 - Authentication tokens
 - Private credentials
@@ -1238,18 +1365,21 @@ Protect sensitive data and respect privacy.
 - Sensitive personal information without legitimate reason
 
 ### Data Retention Rules
+
 - **Short-term memory**: Session only (expires on logout)
 - **Episodic memory**: Configurable (default 1 year)
 - **User memory**: Until consent revoked
 - **Semantic knowledge**: Permanent (public knowledge)
 
 ### Deletion Mechanisms
+
 - Delete by document_id
 - Delete by user_id (user data)
 - Delete by date range
 - Bulk delete for GDPR requests
 
 ### Consent Tracking
+
 ```json
 {
   "consent_id": "consent_20240115_abc123",
@@ -1262,6 +1392,7 @@ Protect sensitive data and respect privacy.
 ```
 
 ### Privacy Controls
+
 - Anonymize user data before training
 - Hash user IDs for identification
 - Separate user data from training data
@@ -1272,11 +1403,13 @@ Protect sensitive data and respect privacy.
 ## LAYER Q — INTERNAL API DESIGN
 
 ### Purpose
+
 Clean, modular interfaces for all components.
 
 ### Core APIs
 
 #### Knowledge Ingestion
+
 ```python
 class KnowledgeIngestionAPI:
     async def ingest_document(self, document: RawDocument) -> CleanedDocument
@@ -1285,6 +1418,7 @@ class KnowledgeIngestionAPI:
 ```
 
 #### Knowledge Store
+
 ```python
 class KnowledgeStoreAPI:
     async def store_document(self, document: CleanedDocument) -> str
@@ -1295,6 +1429,7 @@ class KnowledgeStoreAPI:
 ```
 
 #### Retrieval
+
 ```python
 class RetrievalAPI:
     async def retrieve_knowledge(self, query: str, options: RetrievalOptions) -> List[RetrievalResult]
@@ -1304,6 +1439,7 @@ class RetrievalAPI:
 ```
 
 #### Memory
+
 ```python
 class MemoryAPI:
     async def store_memory(self, memory: Union[EpisodicMemory, UserMemory]) -> str
@@ -1314,6 +1450,7 @@ class MemoryAPI:
 ```
 
 #### Training
+
 ```python
 class TrainingAPI:
     async def create_training_dataset(self, config: DatasetConfig) -> str
@@ -1324,6 +1461,7 @@ class TrainingAPI:
 ```
 
 #### Evaluation
+
 ```python
 class EvaluationAPI:
     async def run_benchmark(self, model_version: str) -> EvaluationReport
@@ -1332,6 +1470,7 @@ class EvaluationAPI:
 ```
 
 #### Feedback
+
 ```python
 class FeedbackAPI:
     async def record_feedback(self, feedback: Feedback) -> str
@@ -1340,6 +1479,7 @@ class FeedbackAPI:
 ```
 
 ### Module Independence
+
 - Each module has its own API
 - No direct dependencies between modules
 - Communication through well-defined interfaces
@@ -1350,11 +1490,13 @@ class FeedbackAPI:
 ## LAYER R — OBSERVABILITY
 
 ### Purpose
+
 Structured logging and health checks for all components.
 
 ### Structured Logging
 
 #### Log Format
+
 ```json
 {
   "timestamp": "2024-01-15T10:00:00Z",
@@ -1374,6 +1516,7 @@ Structured logging and health checks for all components.
 ```
 
 #### Important Operations to Log
+
 - Document ingestion
 - Knowledge retrieval
 - Model inference
@@ -1386,6 +1529,7 @@ Structured logging and health checks for all components.
 ### Health Checks
 
 #### Components to Monitor
+
 - API health
 - Model health
 - Database health
@@ -1395,6 +1539,7 @@ Structured logging and health checks for all components.
 - Memory system health
 
 #### Health Check Endpoints
+
 ```python
 GET /health
 GET /health/api
@@ -1407,22 +1552,24 @@ GET /health/memory
 ```
 
 #### Health Check Response
+
 ```json
 {
   "status": "healthy",
   "components": {
-    "api": {"status": "healthy", "latency_ms": 5},
-    "model": {"status": "healthy", "version": "model_v003"},
-    "database": {"status": "healthy", "connection_pool": "5/20"},
-    "knowledge_store": {"status": "healthy", "document_count": 12500},
-    "retrieval": {"status": "healthy", "avg_latency_ms": 50},
-    "training": {"status": "idle", "last_run": "2024-01-14"},
-    "memory": {"status": "healthy", "active_users": 42}
+    "api": { "status": "healthy", "latency_ms": 5 },
+    "model": { "status": "healthy", "version": "model_v003" },
+    "database": { "status": "healthy", "connection_pool": "5/20" },
+    "knowledge_store": { "status": "healthy", "document_count": 12500 },
+    "retrieval": { "status": "healthy", "avg_latency_ms": 50 },
+    "training": { "status": "idle", "last_run": "2024-01-14" },
+    "memory": { "status": "healthy", "active_users": 42 }
   }
 }
 ```
 
 ### Metrics
+
 - Document ingestion rate
 - Retrieval latency
 - Retrieval success rate
@@ -1448,6 +1595,7 @@ This architecture provides:
 8. **Continuous Improvement**: Learning loop, gap detection
 
 The AI will be able to:
+
 - Answer factual questions using retrieved knowledge
 - Remember user preferences across sessions
 - Learn from feedback
@@ -1460,6 +1608,7 @@ The AI will be able to:
 ## NEXT PHASE
 
 **Phase 3:** Build Knowledge Ingestion Pipeline
+
 - Implement raw data storage
 - Implement data cleaning pipeline
 - Implement chunking strategy

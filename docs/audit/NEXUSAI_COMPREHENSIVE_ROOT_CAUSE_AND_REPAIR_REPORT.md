@@ -9,6 +9,7 @@
 ## A. EXECUTIVE SUMMARY
 
 **Issues Investigated**: 6 total
+
 - Settings → Account → Profile Editing
 - Authentication Failed
 - Request Timeout
@@ -17,14 +18,17 @@
 - Profile Design & Settings UI Regression
 
 **Frontend Fixes Implemented**: 1
+
 - Settings Profile Edit stacking context fix
 
 **Backend Issues Identified**: 3 (require backend investigation)
+
 - Authentication session validation
 - AI service availability
 - Request timeout causes
 
 **Build Status**: ✅ PASS
+
 - TypeScript: PASS
 - ESLint: PASS (only warnings, no errors)
 - Production Build: PASS
@@ -34,6 +38,7 @@
 ## B. INITIAL GIT STATUS
 
 ### B.1 Modified Files (Pre-Existing)
+
 - `apps/api/src/routes/storage.ts`
 - `apps/web/app/components/MainContent.tsx`
 - `apps/web/app/components/Sidebar.tsx`
@@ -43,6 +48,7 @@
 - Python cache files
 
 ### B.2 New Components (Pre-Existing)
+
 - `LogoutConfirmDialog.tsx`
 - `MobileProfileScreen.tsx`
 - `MobileSettingsDetailScreen.tsx`
@@ -51,6 +57,7 @@
 - `ThemeProvider.tsx`
 
 ### B.3 Changes Made in This Session
+
 - `apps/web/app/components/Settings.tsx` (modified - stacking context fix)
 - `apps/web/app/page.tsx` (modified - callback wiring)
 
@@ -65,32 +72,37 @@
 **Problem**: Profile Edit dialog not opening reliably from Settings
 
 **Root Cause**: Stacking Context Problem
+
 - ProfileEdit was rendered INSIDE Settings dialog as a child component
 - Settings dialog is full-screen on mobile (100vw × 100vh)
 - ProfileEdit's z-index: 3500 was relative to Settings' stacking context, not global
 - This caused the editor to be clipped or hidden behind the Settings dialog
 
 **Evidence**:
+
 ```tsx
 // BEFORE (Settings.tsx lines 159-173)
-{isProfileEditOpen && (
-  <ProfileEdit
-    initialName={editingProfileName}
-    initialEmail={editingProfileEmail}
-    initialPhotoUrl={editingProfilePhoto}
-    onSave={(name, email, photoUrl) => {
-      setEditingProfileName(name);
-      setEditingProfileEmail(email);
-      setEditingProfilePhoto(photoUrl);
-      onProfileSave(name, email, photoUrl);
-      setIsProfileEditOpen(false);
-    }}
-    onClose={() => setIsProfileEditOpen(false)}
-  />
-)}
+{
+  isProfileEditOpen && (
+    <ProfileEdit
+      initialName={editingProfileName}
+      initialEmail={editingProfileEmail}
+      initialPhotoUrl={editingProfilePhoto}
+      onSave={(name, email, photoUrl) => {
+        setEditingProfileName(name);
+        setEditingProfileEmail(email);
+        setEditingProfilePhoto(photoUrl);
+        onProfileSave(name, email, photoUrl);
+        setIsProfileEditOpen(false);
+      }}
+      onClose={() => setIsProfileEditOpen(false)}
+    />
+  );
+}
 ```
 
 **Fix**: Move ProfileEdit to page level
+
 1. Remove ProfileEdit rendering from inside Settings
 2. Add `onProfileEditRequest` callback to Settings props
 3. ProfileEdit now renders at page level (global stacking context)
@@ -105,12 +117,14 @@
 **Problem**: Console shows "Authentication failed" despite HTTP 200 from `/api/v1/auth/session`
 
 **Root Cause**: Backend Issue (Not Frontend)
+
 - Frontend authentication logic is correct
 - Backend may be returning `{ authenticated: false }` with HTTP 200
 - Cookie configuration may be incorrect
 - Session validation logic may be misconfigured
 
 **Evidence**:
+
 ```typescript
 // AuthContext.tsx lines 46-55
 const session = await getSession();
@@ -127,6 +141,7 @@ if (session.authenticated && session.account_id && session.email) {
 **Frontend Fix**: None required - logic is correct
 
 **Backend Investigation Required**:
+
 1. Verify `/api/v1/auth/session` response format
 2. Verify cookie domain/path configuration
 3. Verify session expiration logic
@@ -139,12 +154,14 @@ if (session.authenticated && session.account_id && session.email) {
 **Problem**: "Request timeout" errors in `backend-conversation.ts`
 
 **Root Cause**: Backend/Infrastructure Issue (Not Frontend)
+
 - Timeout implementation is correct (15 seconds)
 - Backend may be slow or unavailable
 - Database queries may be slow
 - Network issues
 
 **Evidence**:
+
 ```typescript
 // backend-conversation.ts line 8
 const REQUEST_TIMEOUT = 15000; // 15 seconds
@@ -153,6 +170,7 @@ const REQUEST_TIMEOUT = 15000; // 15 seconds
 **Frontend Fix**: None required - timeout implementation is correct
 
 **Backend Investigation Required**:
+
 1. Verify API server responsiveness
 2. Check database query performance
 3. Add backend logging for slow operations
@@ -164,11 +182,13 @@ const REQUEST_TIMEOUT = 15000; // 15 seconds
 **Problem**: "Guest request failed: Error: AI service unavailable" (HTTP 502)
 
 **Root Cause**: Backend ML Service Issue (Not Frontend)
+
 - Frontend correctly sends request and handles 502 error
 - Python ML service is not responding
 - Backend-to-ML service connection is broken
 
 **Evidence**:
+
 ```typescript
 // ChatInterface.tsx lines 250-261
 if (response.status === 502) {
@@ -179,6 +199,7 @@ if (response.status === 502) {
 **Frontend Fix**: None required - error handling is correct
 
 **Backend Investigation Required**:
+
 1. Verify Python ML service is running
 2. Verify backend AI route configuration
 3. Check ML service logs
@@ -191,11 +212,13 @@ if (response.status === 502) {
 **Problem**: User reports conversations not working correctly
 
 **Root Cause**: Logic Appears Correct
+
 - Console shows "Loaded conversations from backend: 57"
 - Backend API is responding
 - Conversation loading logic is correct
 
 **Evidence**:
+
 ```typescript
 // useConversationManager.ts lines 47-48
 setConversations(convMap);
@@ -205,6 +228,7 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 **Frontend Fix**: None required - logic appears correct
 
 **Further Investigation Required**:
+
 1. Identify specific conversation-related issues
 2. Verify backend conversation API behavior
 3. Test conversation operations
@@ -216,12 +240,14 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 **Problem**: Profile appearance changed unexpectedly
 
 **Root Cause**: Needs Visual Inspection
+
 - Recent CSS changes may have affected appearance
 - Settings navigation text visibility was previously fixed
 
 **Frontend Fix**: Depends on visual inspection
 
 **Further Investigation Required**:
+
 1. Visual inspection of Profile and Settings
 2. Compare with expected design
 3. Adjust CSS if needed
@@ -230,14 +256,14 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 
 ## D. ROOT CAUSE MATRIX
 
-| Issue | Root Cause | Affected Files | Priority | Frontend Fix | Status |
-|-------|-----------|----------------|----------|--------------|--------|
-| Settings Profile Edit | Stacking context - ProfileEdit inside Settings dialog | Settings.tsx, page.tsx | HIGH | YES | VERIFIED FIXED |
-| Authentication Failed | Backend session validation or cookie configuration | Backend API routes | HIGH | NO | BACKEND ISSUE |
-| Request Timeout | Backend/infrastructure latency or unavailability | Backend infrastructure | MEDIUM | NO | BACKEND ISSUE |
-| AI Service Unavailable | Python ML service not responding (HTTP 502) | Backend ML integration | HIGH | NO | BACKEND ISSUE |
-| Messenger System | Logic appears correct; needs specific issue identification | None identified | LOW | NO | NEEDS INVESTIGATION |
-| Profile UI Regression | CSS changes may have affected appearance | globals.css | MEDIUM | MAYBE | NEEDS INSPECTION |
+| Issue                  | Root Cause                                                 | Affected Files         | Priority | Frontend Fix | Status              |
+| ---------------------- | ---------------------------------------------------------- | ---------------------- | -------- | ------------ | ------------------- |
+| Settings Profile Edit  | Stacking context - ProfileEdit inside Settings dialog      | Settings.tsx, page.tsx | HIGH     | YES          | VERIFIED FIXED      |
+| Authentication Failed  | Backend session validation or cookie configuration         | Backend API routes     | HIGH     | NO           | BACKEND ISSUE       |
+| Request Timeout        | Backend/infrastructure latency or unavailability           | Backend infrastructure | MEDIUM   | NO           | BACKEND ISSUE       |
+| AI Service Unavailable | Python ML service not responding (HTTP 502)                | Backend ML integration | HIGH     | NO           | BACKEND ISSUE       |
+| Messenger System       | Logic appears correct; needs specific issue identification | None identified        | LOW      | NO           | NEEDS INVESTIGATION |
+| Profile UI Regression  | CSS changes may have affected appearance                   | globals.css            | MEDIUM   | MAYBE        | NEEDS INSPECTION    |
 
 ---
 
@@ -246,6 +272,7 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 ### E.1 File: apps/web/app/components/Settings.tsx
 
 **Changes Made**:
+
 1. Removed `ProfileEdit` import
 2. Removed `onProfileSave` prop from interface
 3. Added `onProfileEditRequest` prop to interface
@@ -265,6 +292,7 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 ### E.2 File: apps/web/app/page.tsx
 
 **Changes Made**:
+
 1. Modified `handleProfileEditClick` to close Settings before opening ProfileEdit
 2. Added `onProfileEditRequest` prop to Settings component
 3. Removed `onProfileSave` prop from Settings component
@@ -281,6 +309,7 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 **page.tsx**: Shows the complete diff including previous work + new changes
 
 **New Changes Only**:
+
 ```diff
 // page.tsx
 - setIsProfileEditOpen(true);
@@ -297,26 +326,36 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 ## F. PROTECTED SYSTEMS CONFIRMATION
 
 ### F.1 Neon PostgreSQL Database
+
 **Status**: ✅ PROTECTED
+
 - No schema changes
 - No migration changes
 
 ### F.2 Authentication Architecture
+
 **Status**: ✅ PROTECTED
+
 - No authentication logic changes
 - No security bypass
 
 ### F.3 AI Brain Architecture
+
 **Status**: ✅ PROTECTED
+
 - No model changes
 - No training changes
 
 ### F.4 Storage Architecture
+
 **Status**: ✅ PROTECTED
+
 - No S3/Neon changes
 
 ### F.5 Desktop Layout
+
 **Status**: ✅ PROTECTED
+
 - No desktop UI changes
 - Mobile-specific fix only
 
@@ -325,6 +364,7 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 ## G. TESTING RESULTS
 
 ### G.1 Source Code Verification
+
 - [x] ProfileEdit removed from Settings dialog
 - [x] onProfileEditRequest callback added
 - [x] handleProfileEditClick closes Settings
@@ -333,11 +373,13 @@ console.log('[ConversationManager] Loaded conversations from backend:', convMap.
 - [x] Mobile and desktop paths unified
 
 ### G.2 Build Verification
+
 **TypeScript Compilation**: ✅ PASS
 **ESLint**: ✅ PASS (only warnings, no errors)
 **Production Build**: ✅ PASS
 
 **Build Output**:
+
 ```
 ✓ Compiled successfully in 4.8s
 ✓ Generating static pages (4/4)
@@ -347,9 +389,11 @@ Route (app)                                 Size  First Load JS
 ```
 
 ### G.3 Runtime Testing
+
 **Status**: NOT TESTED (no browser automation available)
 
 **Manual Testing Required**:
+
 - [ ] Mobile Profile → Profile Editing
 - [ ] Settings → Account → Profile → Profile Editing
 - [ ] Profile Information Loading
@@ -364,22 +408,22 @@ Route (app)                                 Size  First Load JS
 
 ## H. VALIDATION MATRIX
 
-| Test | Status | Evidence |
-|------|--------|----------|
-| Mobile Profile → Profile Editing | NOT TESTED | Requires manual browser testing |
-| Settings → Profile → Profile Editing | SOURCE VERIFIED | Stacking context fixed |
-| Profile Information Loading | SOURCE VERIFIED | Logic correct |
-| Profile Save | SOURCE VERIFIED | Handler correct |
-| Profile Cancel | SOURCE VERIFIED | Handler correct |
-| Profile Data Persistence | SOURCE VERIFIED | Handler correct |
-| Avatar Functionality | SOURCE VERIFIED | Implementation correct |
-| Mobile Responsive Layout | SOURCE VERIFIED | CSS supports mobile viewports |
-| Desktop Regression | SOURCE VERIFIED | Desktop z-index unchanged |
-| TypeScript | PASS | Build successful |
-| Production Build | PASS | Build successful |
-| Authentication Fix | NOT APPLICABLE | Backend issue |
-| Timeout Fix | NOT APPLICABLE | Backend issue |
-| AI Service Fix | NOT APPLICABLE | Backend issue |
+| Test                                 | Status          | Evidence                        |
+| ------------------------------------ | --------------- | ------------------------------- |
+| Mobile Profile → Profile Editing     | NOT TESTED      | Requires manual browser testing |
+| Settings → Profile → Profile Editing | SOURCE VERIFIED | Stacking context fixed          |
+| Profile Information Loading          | SOURCE VERIFIED | Logic correct                   |
+| Profile Save                         | SOURCE VERIFIED | Handler correct                 |
+| Profile Cancel                       | SOURCE VERIFIED | Handler correct                 |
+| Profile Data Persistence             | SOURCE VERIFIED | Handler correct                 |
+| Avatar Functionality                 | SOURCE VERIFIED | Implementation correct          |
+| Mobile Responsive Layout             | SOURCE VERIFIED | CSS supports mobile viewports   |
+| Desktop Regression                   | SOURCE VERIFIED | Desktop z-index unchanged       |
+| TypeScript                           | PASS            | Build successful                |
+| Production Build                     | PASS            | Build successful                |
+| Authentication Fix                   | NOT APPLICABLE  | Backend issue                   |
+| Timeout Fix                          | NOT APPLICABLE  | Backend issue                   |
+| AI Service Fix                       | NOT APPLICABLE  | Backend issue                   |
 
 ---
 
@@ -388,18 +432,21 @@ Route (app)                                 Size  First Load JS
 ### I.1 Backend Issues (Require Backend Investigation)
 
 **Authentication** (HIGH Priority)
+
 - Verify `/api/v1/auth/session` response format
 - Verify cookie domain/path configuration
 - Verify session expiration logic
 - Verify auth middleware
 
 **AI Service** (HIGH Priority)
+
 - Verify Python ML service is running
 - Verify backend AI route configuration
 - Check ML service logs
 - Verify backend-to-ML service connection
 
 **Timeout** (MEDIUM Priority)
+
 - Verify API server responsiveness
 - Check database query performance
 - Add backend logging for slow operations
@@ -407,11 +454,13 @@ Route (app)                                 Size  First Load JS
 ### I.2 Frontend Issues (Require Further Investigation)
 
 **Messenger System** (LOW Priority)
+
 - Identify specific conversation-related issues
 - Verify backend conversation API behavior
 - Test conversation operations
 
 **Profile UI Regression** (MEDIUM Priority)
+
 - Visual inspection of Profile and Settings
 - Compare with expected design
 - Adjust CSS if needed
@@ -421,6 +470,7 @@ Route (app)                                 Size  First Load JS
 ## J. MANUAL TEST CHECKLIST
 
 ### J.1 Mobile Profile → Profile Editing
+
 1. Open mobile Profile screen
 2. Tap Edit Profile button
 3. **Verify Profile Edit dialog appears**
@@ -433,6 +483,7 @@ Route (app)                                 Size  First Load JS
 10. **Verify changes persist**
 
 ### J.2 Settings → Account → Profile → Profile Editing
+
 1. Open mobile Settings
 2. Tap Account & Profile
 3. **Verify Account & Profile opens**
@@ -450,6 +501,7 @@ Route (app)                                 Size  First Load JS
 15. **Verify changes persist**
 
 ### J.3 Desktop Regression
+
 1. Open desktop Profile Menu
 2. Click Settings
 3. Navigate to Profile
@@ -465,6 +517,7 @@ Route (app)                                 Size  First Load JS
 ### K.1 Implementation Summary
 
 **Frontend Fix Implemented**: Settings Profile Edit Stacking Context
+
 - **Root Cause**: ProfileEdit rendered inside Settings dialog created stacking context problem
 - **Fix**: Moved ProfileEdit to page level, added callback to Settings
 - **Files Modified**: Settings.tsx, page.tsx
@@ -472,11 +525,13 @@ Route (app)                                 Size  First Load JS
 - **Regression Risk**: LOW (same pattern as mobile profile)
 
 **Backend Issues Identified**: 3
+
 - Authentication session validation (HIGH)
 - AI service availability (HIGH)
 - Request timeout causes (MEDIUM)
 
 **Logic Appears Correct**: 2
+
 - Messenger/Conversation system (LOW)
 - Profile UI regression (MEDIUM - needs visual inspection)
 

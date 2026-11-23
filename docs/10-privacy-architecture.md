@@ -28,29 +28,29 @@ The product must not assume that “health and wellness” data is outside priva
 
 ## 3. Data classification
 
-| Level | Meaning | Handling baseline |
-| --- | --- | --- |
-| `PUBLIC` | Intended for anyone, such as published wellness disclaimer/policy copy | Integrity-controlled, cacheable where appropriate |
-| `INTERNAL` | Operational information not intended for public disclosure | Role-limited, not in client responses unless needed |
-| `PERSONAL` | Identifies or describes a user/account | Account ownership, access control, encryption in transit/at rest |
-| `RESTRICTED` | Wellness, behavior, chat, plan, or memory content whose disclosure could harm trust | Strong encryption, purpose/consent gate, no raw logs, narrow access |
+| Level               | Meaning                                                                                    | Handling baseline                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `PUBLIC`            | Intended for anyone, such as published wellness disclaimer/policy copy                     | Integrity-controlled, cacheable where appropriate                                         |
+| `INTERNAL`          | Operational information not intended for public disclosure                                 | Role-limited, not in client responses unless needed                                       |
+| `PERSONAL`          | Identifies or describes a user/account                                                     | Account ownership, access control, encryption in transit/at rest                          |
+| `RESTRICTED`        | Wellness, behavior, chat, plan, or memory content whose disclosure could harm trust        | Strong encryption, purpose/consent gate, no raw logs, narrow access                       |
 | `HIGHLY RESTRICTED` | Credentials, tokens, keys, recovery proofs, export artifacts, privileged/security evidence | Dedicated secret/key/store boundary, strict access, audited, shortest practical retention |
 
 ## 4. Data inventory and handling
 
-| Data category | Classification | Primary purpose | Allowed access | Default prohibitions |
-| --- | --- | --- | --- | --- |
-| Email/account identity | PERSONAL | Authentication/account contact | Auth/account service; user self-view; narrow support | Provider prompts/log labels unless necessary |
-| Profile/name/age or age-band/timezone | PERSONAL or RESTRICTED depending on field | Onboarding and personalization | User and purpose-specific services | Hidden age inference; unnecessary provider disclosure |
-| Wellness profile/goals/routines | RESTRICTED | Planning and progress | User-owned services and approved context | Cross-account/support default access |
-| Tasks/plans/check-ins/progress | RESTRICTED | Daily wellness tracking | User-owned services; bounded AI context | Clinical scoring or unrelated analytics |
-| Conversations/messages | RESTRICTED | User chat history and current context | User-owned chat; AI gateway per request; support not default | Raw logs, unrestricted support, provider retention assumptions |
-| Approved memory values | RESTRICTED/HIGHLY RESTRICTED | Explicit personalization purpose | Memory policy/service and user; narrow audited support only | Auto-save, unconsented retrieval, notification body, model training |
-| Consent records | RESTRICTED | Evidence of choices and policy versions | User safe projection, privacy/security roles | Silent rewriting or inferred consent |
-| Audit/safety/support events | INTERNAL/RESTRICTED | Accountability, security, incident review | Narrow operators/security; user-safe projections | Raw content, broad support/admin visibility |
-| AI provider metadata | INTERNAL | Usage, latency, failure, policy operations | Operations/security; user coarse usage | Prompts, completions, secrets, provider payloads |
-| Export artifacts | HIGHLY RESTRICTED | User-requested data copy | Requesting user and authorized lifecycle worker | Public URLs, indefinite retention, support browsing |
-| Backups/replicas/derived indexes | RESTRICTED/HIGHLY RESTRICTED | Recovery/availability or bounded retrieval | Recovery/platform roles only | Restore into active service without lifecycle reconciliation |
+| Data category                         | Classification                            | Primary purpose                            | Allowed access                                               | Default prohibitions                                                |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Email/account identity                | PERSONAL                                  | Authentication/account contact             | Auth/account service; user self-view; narrow support         | Provider prompts/log labels unless necessary                        |
+| Profile/name/age or age-band/timezone | PERSONAL or RESTRICTED depending on field | Onboarding and personalization             | User and purpose-specific services                           | Hidden age inference; unnecessary provider disclosure               |
+| Wellness profile/goals/routines       | RESTRICTED                                | Planning and progress                      | User-owned services and approved context                     | Cross-account/support default access                                |
+| Tasks/plans/check-ins/progress        | RESTRICTED                                | Daily wellness tracking                    | User-owned services; bounded AI context                      | Clinical scoring or unrelated analytics                             |
+| Conversations/messages                | RESTRICTED                                | User chat history and current context      | User-owned chat; AI gateway per request; support not default | Raw logs, unrestricted support, provider retention assumptions      |
+| Approved memory values                | RESTRICTED/HIGHLY RESTRICTED              | Explicit personalization purpose           | Memory policy/service and user; narrow audited support only  | Auto-save, unconsented retrieval, notification body, model training |
+| Consent records                       | RESTRICTED                                | Evidence of choices and policy versions    | User safe projection, privacy/security roles                 | Silent rewriting or inferred consent                                |
+| Audit/safety/support events           | INTERNAL/RESTRICTED                       | Accountability, security, incident review  | Narrow operators/security; user-safe projections             | Raw content, broad support/admin visibility                         |
+| AI provider metadata                  | INTERNAL                                  | Usage, latency, failure, policy operations | Operations/security; user coarse usage                       | Prompts, completions, secrets, provider payloads                    |
+| Export artifacts                      | HIGHLY RESTRICTED                         | User-requested data copy                   | Requesting user and authorized lifecycle worker              | Public URLs, indefinite retention, support browsing                 |
+| Backups/replicas/derived indexes      | RESTRICTED/HIGHLY RESTRICTED              | Recovery/availability or bounded retrieval | Recovery/platform roles only                                 | Restore into active service without lifecycle reconciliation        |
 
 ## 5. Consent and purpose architecture
 
@@ -126,15 +126,15 @@ Perform a documented privacy/safety review before enabling:
 
 ## 10. Compliance readiness (not an applicability or compliance claim)
 
-| Framework/regime | Readiness relevance | Applicability status |
-| --- | --- | --- |
-| GDPR / UK GDPR-style obligations | Data minimization, purpose limitation, transparency, access/correction/erasure, security, processor/transfer controls, and accountability are useful design requirements. The GDPR text describes purpose limitation/data minimization and erasure rights. | `POTENTIALLY RELEVANT`; depends on offering/monitoring people in covered jurisdictions and legal-role analysis |
-| CCPA/CPRA | California consumer rights, sensitive-personal-information handling, purpose limitation, minimization, deletion/correction/access, and non-discrimination may be relevant. CPPA materials describe these rights and requirements. | `POTENTIALLY RELEVANT`; thresholds, business role, data practices, and 2026 rules require counsel review |
-| COPPA and age rules | If the service is directed to children under 13 or has actual knowledge of collecting their information, parental-consent and related controls may apply. | `PENDING`; minimum age, age assurance, and audience are unresolved |
-| HIPAA Privacy/Security Rules | HHS states HIPAA applies to covered entities and business associates; a consumer wellness product is not automatically a covered entity. Relationship, data source, and service role must be assessed. | `POTENTIALLY RELEVANT`; no HIPAA applicability is claimed |
-| FTC Health Breach Notification Rule | Consumer health applications outside HIPAA may have breach-notification obligations for unsecured identifiable health information. | `POTENTIALLY RELEVANT`; U.S. product/data-flow assessment required |
-| SOC 2 | A future independent examination/report against Trust Services Criteria can provide assurance over security, availability, processing integrity, confidentiality, and privacy controls. | `FUTURE READINESS`; not a law or current attestation |
-| PCI DSS | Relevant only if NexusAI stores, processes, or transmits payment-card data or affects the cardholder-data environment. The MVP has no approved payment/card flow. | `NOT IN CURRENT MVP SCOPE`; reassess before subscriptions/payments |
+| Framework/regime                    | Readiness relevance                                                                                                                                                                                                                                        | Applicability status                                                                                           |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| GDPR / UK GDPR-style obligations    | Data minimization, purpose limitation, transparency, access/correction/erasure, security, processor/transfer controls, and accountability are useful design requirements. The GDPR text describes purpose limitation/data minimization and erasure rights. | `POTENTIALLY RELEVANT`; depends on offering/monitoring people in covered jurisdictions and legal-role analysis |
+| CCPA/CPRA                           | California consumer rights, sensitive-personal-information handling, purpose limitation, minimization, deletion/correction/access, and non-discrimination may be relevant. CPPA materials describe these rights and requirements.                          | `POTENTIALLY RELEVANT`; thresholds, business role, data practices, and 2026 rules require counsel review       |
+| COPPA and age rules                 | If the service is directed to children under 13 or has actual knowledge of collecting their information, parental-consent and related controls may apply.                                                                                                  | `PENDING`; minimum age, age assurance, and audience are unresolved                                             |
+| HIPAA Privacy/Security Rules        | HHS states HIPAA applies to covered entities and business associates; a consumer wellness product is not automatically a covered entity. Relationship, data source, and service role must be assessed.                                                     | `POTENTIALLY RELEVANT`; no HIPAA applicability is claimed                                                      |
+| FTC Health Breach Notification Rule | Consumer health applications outside HIPAA may have breach-notification obligations for unsecured identifiable health information.                                                                                                                         | `POTENTIALLY RELEVANT`; U.S. product/data-flow assessment required                                             |
+| SOC 2                               | A future independent examination/report against Trust Services Criteria can provide assurance over security, availability, processing integrity, confidentiality, and privacy controls.                                                                    | `FUTURE READINESS`; not a law or current attestation                                                           |
+| PCI DSS                             | Relevant only if NexusAI stores, processes, or transmits payment-card data or affects the cardholder-data environment. The MVP has no approved payment/card flow.                                                                                          | `NOT IN CURRENT MVP SCOPE`; reassess before subscriptions/payments                                             |
 
 Official reference material consulted for this readiness summary:
 

@@ -3,27 +3,33 @@
  * Safe HTTP fetching for authorized sources with SSRF protection
  */
 
-import { SourceAdapter, SourceConfig, CollectionOptions, CollectionResult, CollectionItem } from './SourceAdapter.js';
+import {
+  SourceAdapter,
+  SourceConfig,
+  CollectionOptions,
+  CollectionResult,
+  CollectionItem,
+} from './SourceAdapter.js';
 import { URL } from 'url';
 import { createHash } from 'crypto';
 
 // Private IP ranges to block (SSRF protection)
 const PRIVATE_IP_RANGES = [
-  '127.0.0.0/8',      // Loopback
-  '10.0.0.0/8',       // Private Class A
-  '172.16.0.0/12',    // Private Class B
-  '192.168.0.0/16',   // Private Class C
-  '169.254.0.0/16',   // Link-local
-  '::1/128',          // IPv6 loopback
-  'fc00::/7',         // IPv6 private
-  'fe80::/10',        // IPv6 link-local
+  '127.0.0.0/8', // Loopback
+  '10.0.0.0/8', // Private Class A
+  '172.16.0.0/12', // Private Class B
+  '192.168.0.0/16', // Private Class C
+  '169.254.0.0/16', // Link-local
+  '::1/128', // IPv6 loopback
+  'fc00::/7', // IPv6 private
+  'fe80::/10', // IPv6 link-local
 ];
 
 // Cloud metadata endpoints to block
 const BLOCKED_METADATA_ENDPOINTS = [
-  '169.254.169.254',  // AWS
-  'metadata.google.internal',  // GCP
-  'metadata.azure.microsoft.com',  // Azure
+  '169.254.169.254', // AWS
+  'metadata.google.internal', // GCP
+  'metadata.azure.microsoft.com', // Azure
 ];
 
 interface RobotsTxtRule {
@@ -51,14 +57,14 @@ export class HttpSourceAdapter implements SourceAdapter {
       }
 
       const url = new URL(config.sourceUrl);
-      
+
       // Check protocol
       if (url.protocol !== 'http:' && url.protocol !== 'https:') {
         errors.push('Only http and https protocols are allowed');
       }
 
       // Check for blocked endpoints
-      if (BLOCKED_METADATA_ENDPOINTS.some(endpoint => url.hostname === endpoint)) {
+      if (BLOCKED_METADATA_ENDPOINTS.some((endpoint) => url.hostname === endpoint)) {
         errors.push('Cloud metadata endpoints are blocked');
       }
 
@@ -66,14 +72,13 @@ export class HttpSourceAdapter implements SourceAdapter {
       if (this.isPrivateIP(url.hostname)) {
         errors.push('Private IP addresses are not allowed');
       }
-
     } catch (error) {
       errors.push(`Invalid URL: ${error}`);
     }
 
     return {
       valid: errors.length === 0,
-      errors
+      errors,
     };
   }
 
@@ -96,7 +101,7 @@ export class HttpSourceAdapter implements SourceAdapter {
         bytesDownloaded: 0,
         durationMs: 0,
         items: [],
-        errors: ['sourceUrl is required']
+        errors: ['sourceUrl is required'],
       };
     }
 
@@ -114,7 +119,7 @@ export class HttpSourceAdapter implements SourceAdapter {
             bytesDownloaded: 0,
             durationMs: Date.now() - startTime,
             items: [],
-            errors: ['robots.txt disallows crawling']
+            errors: ['robots.txt disallows crawling'],
           };
         }
       }
@@ -130,7 +135,7 @@ export class HttpSourceAdapter implements SourceAdapter {
           bytesDownloaded: 0,
           durationMs: Date.now() - startTime,
           items: [],
-          errors: ['Rate limit exceeded']
+          errors: ['Rate limit exceeded'],
         };
       }
 
@@ -147,7 +152,9 @@ export class HttpSourceAdapter implements SourceAdapter {
         // Check size limit
         if (options.maxDocumentSize && sizeBytes > options.maxDocumentSize) {
           itemsSkipped++;
-          errors.push(`Document size (${sizeBytes} bytes) exceeds limit (${options.maxDocumentSize} bytes)`);
+          errors.push(
+            `Document size (${sizeBytes} bytes) exceeds limit (${options.maxDocumentSize} bytes)`,
+          );
         } else {
           // Calculate checksum
           const checksum = createHash('sha256').update(content).digest('hex');
@@ -162,7 +169,7 @@ export class HttpSourceAdapter implements SourceAdapter {
             httpStatus: response.status,
             checksum,
             sizeBytes,
-            ...(options.dryRun !== true ? { content } : {})
+            ...(options.dryRun !== true ? { content } : {}),
           };
 
           items.push(item);
@@ -170,7 +177,6 @@ export class HttpSourceAdapter implements SourceAdapter {
           bytesDownloaded += sizeBytes;
         }
       }
-
     } catch (error) {
       itemsFailed++;
       errors.push(String(error));
@@ -185,7 +191,7 @@ export class HttpSourceAdapter implements SourceAdapter {
       bytesDownloaded,
       durationMs: Date.now() - startTime,
       items,
-      errors
+      errors,
     };
   }
 
@@ -197,7 +203,7 @@ export class HttpSourceAdapter implements SourceAdapter {
     return {
       requestsPerWindow: 100,
       windowSeconds: 60,
-      concurrentRequests: 5
+      concurrentRequests: 5,
     };
   }
 
@@ -213,33 +219,32 @@ export class HttpSourceAdapter implements SourceAdapter {
         const response = await fetch(url, {
           headers: {
             'User-Agent': 'NexusAI-KnowledgeCollector/1.0 (https://nexusai.com)',
-            'Accept': 'text/html,application/xhtml+xml,application/xml,text/plain'
+            Accept: 'text/html,application/xhtml+xml,application/xml,text/plain',
           },
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         clearTimeout(timeoutId);
 
-        if (response.ok || response.status >= 400 && response.status < 500) {
+        if (response.ok || (response.status >= 400 && response.status < 500)) {
           return response;
         }
 
         // Retry on 5xx errors
         if (response.status >= 500 && attempt < maxRetries) {
           const delay = Math.pow(2, attempt) * 1000; // Exponential backoff
-          await new Promise(resolve => setTimeout(resolve, delay));
+          await new Promise((resolve) => setTimeout(resolve, delay));
           continue;
         }
 
         return response;
-
       } catch (error) {
         if (attempt === maxRetries) {
           throw error;
         }
 
         const delay = Math.pow(2, attempt) * 1000;
-        await new Promise(resolve => setTimeout(resolve, delay));
+        await new Promise((resolve) => setTimeout(resolve, delay));
       }
     }
 
@@ -252,7 +257,7 @@ export class HttpSourceAdapter implements SourceAdapter {
       const robotsUrl = `${urlObj.protocol}//${urlObj.host}/robots.txt`;
 
       const response = await fetch(robotsUrl, {
-        headers: { 'User-Agent': 'NexusAI-KnowledgeCollector/1.0' }
+        headers: { 'User-Agent': 'NexusAI-KnowledgeCollector/1.0' },
       });
 
       if (!response.ok) {
@@ -286,7 +291,6 @@ export class HttpSourceAdapter implements SourceAdapter {
       }
 
       return true;
-
     } catch (error) {
       // If robots.txt check fails, allow crawling conservatively
       return true;
@@ -302,7 +306,7 @@ export class HttpSourceAdapter implements SourceAdapter {
     const timestamps = this.rateLimitStore.get(key) || [];
 
     // Remove timestamps outside the window
-    const recent = timestamps.filter(t => now - t < windowMs);
+    const recent = timestamps.filter((t) => now - t < windowMs);
 
     if (recent.length >= limits.requestsPerWindow) {
       return false;
@@ -319,7 +323,11 @@ export class HttpSourceAdapter implements SourceAdapter {
       return true;
     }
 
-    if (hostname.startsWith('192.168.') || hostname.startsWith('10.') || hostname.startsWith('172.')) {
+    if (
+      hostname.startsWith('192.168.') ||
+      hostname.startsWith('10.') ||
+      hostname.startsWith('172.')
+    ) {
       return true;
     }
 
@@ -329,11 +337,14 @@ export class HttpSourceAdapter implements SourceAdapter {
   private extractTitle(url: string): string {
     try {
       const urlObj = new URL(url);
-      const pathParts = urlObj.pathname.split('/').filter(p => p);
+      const pathParts = urlObj.pathname.split('/').filter((p) => p);
       if (pathParts.length > 0) {
         const lastPart = pathParts[pathParts.length - 1];
         if (lastPart) {
-          return lastPart.replace(/-/g, ' ').replace(/_/g, ' ').replace(/\.[^/.]+$/, '');
+          return lastPart
+            .replace(/-/g, ' ')
+            .replace(/_/g, ' ')
+            .replace(/\.[^/.]+$/, '');
         }
       }
       return urlObj.hostname;

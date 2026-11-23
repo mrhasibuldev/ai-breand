@@ -54,21 +54,25 @@ C:\Users\Nusaiba\Desktop\Ai Breand
 ### 1.3 Verified Dependencies
 
 **Root:**
+
 - dotenv@18.0.8
 
 **@nexusai/web:**
+
 - @supabase/supabase-js@2.117.3 ← **REMOVE**
 - next@15.5.24
 - react@19.2.8
 - lucide-react@1.55.0
 
 **@nexusai/api:**
+
 - fastify@5.12.5
 - @nexusai/database-core (provider-independent)
 - @nexusai/repositories (uses database-core)
 - No Supabase dependencies
 
 **@nexusai/database-core:**
+
 - pg@8.23.1 (PostgreSQL driver)
 - Already provider-independent
 
@@ -79,6 +83,7 @@ C:\Users\Nusaiba\Desktop\Ai Breand
 ### 2.1 Package Dependencies
 
 **Files with Supabase package imports:**
+
 - `apps/web/package.json` - Contains `@supabase/supabase-js@2.117.3`
 
 **Action Required:** Remove `@supabase/supabase-js` from `apps/web/package.json`
@@ -86,12 +91,14 @@ C:\Users\Nusaiba\Desktop\Ai Breand
 ### 2.2 Supabase Client Usage
 
 **Frontend Supabase Client:**
+
 - `apps/web/lib/supabase-client.ts` - Main Supabase client initialization
   - Creates Supabase client using `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
   - Exports `supabase` and `supabaseStorage` instances
   - Contains helper functions: `getCurrentUserSafe()`, `signOut()`, `isSupabaseConfigured()`
 
 **Files importing Supabase client:**
+
 1. `apps/web/lib/conversation-service.ts` - Direct database queries via Supabase
 2. `apps/web/lib/message-service.ts` - Direct database queries via Supabase
 3. `apps/web/lib/profile-service.ts` - Direct database queries via Supabase
@@ -108,6 +115,7 @@ C:\Users\Nusaiba\Desktop\Ai Breand
 ### 2.3 Supabase Environment Variables
 
 **Current `.env.example`:**
+
 ```bash
 # Database Configuration
 DATABASE_PROVIDER=supabase
@@ -121,15 +129,18 @@ SUPABASE_SERVICE_ROLE_KEY=
 ```
 
 **Frontend Environment Variables (public):**
+
 - `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anonymous key
 
 **Backend Environment Variables (private):**
+
 - `DATABASE_URL` - PostgreSQL connection string (already generic)
 - `DATABASE_PROVIDER` - Currently 'supabase', can be 'postgresql'
 - `SUPABASE_SERVICE_ROLE_KEY` - Not used in current code
 
 **Action Required:**
+
 - Remove `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
 - Keep `DATABASE_URL` (will point to Neon)
 - Change `DATABASE_PROVIDER` to 'postgresql'
@@ -137,6 +148,7 @@ SUPABASE_SERVICE_ROLE_KEY=
 ### 2.4 Supabase Usage Patterns
 
 **Pattern 1: Direct Database Access (VIOLATION)**
+
 ```typescript
 // apps/web/lib/conversation-service.ts
 const { data } = await supabase
@@ -149,24 +161,27 @@ const { data } = await supabase
 **Impact:** Frontend bypasses backend API, violates architecture
 
 **Pattern 2: Supabase Auth**
+
 ```typescript
 // apps/web/app/components/AuthContext.tsx
-const { data: { session } } = await client.auth.getSession();
+const {
+  data: { session },
+} = await client.auth.getSession();
 ```
 
 **Impact:** Authentication depends on Supabase Auth service
 
 **Pattern 3: Supabase Storage**
+
 ```typescript
 // apps/web/lib/avatar-service.ts
-const { data } = await supabaseStorage.storage
-  .from('avatars')
-  .upload(filePath, file);
+const { data } = await supabaseStorage.storage.from('avatars').upload(filePath, file);
 ```
 
 **Impact:** File storage depends on Supabase Storage
 
 **Pattern 4: RLS Policies**
+
 ```sql
 -- packages/database-core/migrations/RLS_POLICIES.sql
 CREATE POLICY ... USING (auth.uid() = account_id);
@@ -183,6 +198,7 @@ CREATE POLICY ... USING (auth.uid() = account_id);
 **Location:** `packages/database-core/`
 
 **Key Files:**
+
 - `src/config.ts` - Configuration reader (provider-independent)
 - `src/index.ts` - Client factory (always returns PostgresClient)
 - `src/postgres-client.ts` - PostgreSQL client implementation
@@ -191,6 +207,7 @@ CREATE POLICY ... USING (auth.uid() = account_id);
 - `migrations/*.sql` - SQL migration files
 
 **Current Configuration:**
+
 ```typescript
 export interface DatabaseConfig {
   readonly provider: 'supabase' | 'postgresql';
@@ -200,9 +217,11 @@ export interface DatabaseConfig {
 ```
 
 **Architecture Decision (Verified):**
+
 > "For database connectivity, we use PostgreSQL connection strings for both Supabase and self-hosted. This makes migration from Supabase to self-hosted PostgreSQL straightforward (just change connection string)."
 
 **Impact:** Database layer is ALREADY provider-independent. Can switch to Neon with only:
+
 1. Change `DATABASE_PROVIDER` to 'postgresql'
 2. Change `DATABASE_URL` to Neon connection string
 3. No code changes required in database-core
@@ -210,6 +229,7 @@ export interface DatabaseConfig {
 ### 3.2 Migrations
 
 **Migration Files:**
+
 1. `001_bootstrap.sql` - Create schema, extensions, functions
 2. `002_core_identity.sql` - accounts, auth_sessions tables
 3. `003_user_profiles.sql` - user_profiles table
@@ -232,6 +252,7 @@ export interface DatabaseConfig {
 **Schema:** `nexus` (custom schema, not Supabase-specific)
 
 **RLS Policy Issue:**
+
 ```sql
 -- Uses Supabase-specific function
 CREATE POLICY ... USING (auth.uid() = account_id);
@@ -244,12 +265,14 @@ CREATE POLICY ... USING (auth.uid() = account_id);
 **Location:** `packages/repositories/`
 
 **Repository Classes:**
+
 - `ProfileRepository` - Profile CRUD
 - `ConversationRepository` - Conversation CRUD
 - `MessageRepository` - Message CRUD
 - `MemoryRepository` - Memory CRUD
 
 **Current Usage:**
+
 - Backend API routes use these repositories (`apps/api/src/routes/*.ts`)
 - Frontend does NOT use these repositories (bypasses API)
 
@@ -258,19 +281,18 @@ CREATE POLICY ... USING (auth.uid() = account_id);
 ### 3.4 Backend API Database Integration
 
 **Current Implementation:**
+
 ```typescript
 // apps/api/src/app.ts
 if (process.env.DATABASE_URL) {
-  Promise.all([
-    import('./routes/profile.js'),
-    import('./routes/conversations.js'),
-  ]);
+  Promise.all([import('./routes/profile.js'), import('./routes/conversations.js')]);
 }
 ```
 
 **Issue:** Database routes only load if `DATABASE_URL` is set
 
 **Authentication Issue:**
+
 ```typescript
 // apps/api/src/routes/profile.ts
 const accountId = request.headers['x-account-id'] as string;
@@ -287,6 +309,7 @@ const accountId = request.headers['x-account-id'] as string;
 ### 4.1 Current Authentication Implementation
 
 **Frontend Authentication:**
+
 - **Provider:** Supabase Auth
 - **Location:** `apps/web/app/components/AuthContext.tsx`
 - **Method:** Supabase JavaScript SDK
@@ -294,12 +317,14 @@ const accountId = request.headers['x-account-id'] as string;
 - **Session Restoration:** `client.auth.getSession()` on mount
 
 **Backend Authentication:**
+
 - **Provider:** DevAuthService (development-only, in-memory)
 - **Location:** `apps/api/src/app.ts`
 - **Method:** HTTP-only cookies with session tokens
 - **Issue:** Production disabled (throws error in production mode)
 
 **Auth-Core Package:**
+
 - **Location:** `packages/auth-core/`
 - **Status:** Interfaces only, no implementation
 - **Adapters:** `UnconfiguredIdentityAdapter` (throws error)
@@ -307,6 +332,7 @@ const accountId = request.headers['x-account-id'] as string;
 ### 4.2 Authentication Flow
 
 **Current Flow (Supabase):**
+
 ```
 User → Frontend (Supabase Auth) → Supabase Auth Service
                           ↓
@@ -316,6 +342,7 @@ User → Frontend (Supabase Auth) → Supabase Auth Service
 ```
 
 **Target Flow (Self-Managed):**
+
 ```
 User → Frontend → Backend API (Custom Auth) → Neon
                           ↓
@@ -327,6 +354,7 @@ User → Frontend → Backend API (Custom Auth) → Neon
 ### 4.3 Auth Dependencies
 
 **Supabase Auth Usage:**
+
 - `apps/web/app/components/AuthContext.tsx` - Session management
 - `apps/web/lib/supabase-client.ts` - Auth client initialization
 - `apps/web/app/components/useConversationManager.ts` - Auth check before operations
@@ -344,21 +372,25 @@ User → Frontend → Backend API (Custom Auth) → Neon
 **Location:** `apps/web/lib/avatar-service.ts`
 
 **Implementation:**
+
 - Upload to Supabase Storage bucket 'avatars'
 - Public URL generation via Supabase Storage API
 - localStorage fallback for missing infrastructure
 
 **Fallback:**
+
 - If Supabase Storage unavailable, stores images as Data URLs in localStorage
 - Not production-ready for multi-instance deployment
 
 ### 5.2 Storage Dependencies
 
 **Supabase Storage Usage:**
+
 - `apps/web/lib/avatar-service.ts` - Upload, delete, public URL
 - `apps/web/lib/profile-service.ts` - Avatar URL generation
 
 **Metadata Storage:**
+
 - `nexus.user_profiles.avatar_storage_path` - Path in storage
 - `nexus.file_metadata` - File metadata table
 
@@ -371,12 +403,14 @@ User → Frontend → Backend API (Custom Auth) → Neon
 ### 6.1 Guest Chat Flow
 
 **Current Implementation:**
+
 - **Location:** `apps/web/app/components/ChatInterface.tsx`
 - **Method:** In-memory state only, no persistence
 - **API Call:** Directly to Python ML service at `http://127.0.0.1:8000/orchestrate`
 - **Issue:** Bypasses backend API, calls Python service directly
 
 **Request Flow:**
+
 ```
 Frontend (Guest) → Python ML Service (localhost:8000) → Response
 ```
@@ -386,17 +420,20 @@ Frontend (Guest) → Python ML Service (localhost:8000) → Response
 ### 6.2 Authenticated Chat Flow
 
 **Current Implementation:**
+
 - **Location:** `apps/web/app/components/useConversationManager.ts`
 - **Method:** Supabase persistence for conversations and messages
 - **API Call:** Direct to Python ML service (bypasses backend)
 - **Issue:** Uses Supabase directly, bypasses backend API
 
 **Request Flow:**
+
 ```
 Frontend → Supabase (conversations/messages) → Python ML Service → Supabase (save response)
 ```
 
 **Issues Identified:**
+
 1. Frontend bypasses backend API
 2. Direct Supabase database access
 3. No message persistence for guest mode
@@ -409,6 +446,7 @@ Frontend → Supabase (conversations/messages) → Python ML Service → Supabas
 **Symptom:** Messages disappear after failed requests
 
 **Root Cause Analysis:**
+
 - Frontend clears input before request completes
 - If request fails, message is lost
 - No retry mechanism
@@ -427,11 +465,13 @@ Frontend → Supabase (conversations/messages) → Python ML Service → Supabas
 **Framework:** FastAPI
 
 **Endpoints:**
+
 - `/orchestrate` - Main orchestration endpoint
 - `/generate` - Text generation
 - Data upload endpoints
 
 **CORS Configuration:**
+
 ```python
 app.add_middleware(
     CORSMiddleware,
@@ -487,6 +527,7 @@ app.add_middleware(
 ### 9.1 Current Environment Variables
 
 **Required Variables:**
+
 ```bash
 NODE_ENV=development
 WEB_PORT=3000
@@ -502,6 +543,7 @@ SUPABASE_SERVICE_ROLE_KEY=
 ```
 
 **Runtime Config Check:**
+
 ```typescript
 // packages/config/src/index.ts
 if (nodeEnv === 'production' && !env.DATABASE_URL) errors.push('DATABASE_URL');
@@ -512,10 +554,12 @@ if (nodeEnv === 'production' && !env.DATABASE_URL) errors.push('DATABASE_URL');
 ### 9.2 Environment Variable Loading
 
 **Backend:**
+
 - Uses `dotenv/config` in `apps/api/src/server.ts`
 - Loads from `.env` file
 
 **Frontend:**
+
 - Next.js loads from `.env.local` and `.env`
 - Public variables must start with `NEXT_PUBLIC_`
 
@@ -528,6 +572,7 @@ if (nodeEnv === 'production' && !env.DATABASE_URL) errors.push('DATABASE_URL');
 ### 10.1 Build Status
 
 **Last Known Build Results:**
+
 - ✅ database-core: BUILDS successfully
 - ✅ repositories: BUILDS successfully
 - ✅ auth-core: BUILDS successfully
@@ -542,9 +587,11 @@ if (nodeEnv === 'production' && !env.DATABASE_URL) errors.push('DATABASE_URL');
 ### 10.2 Test Status
 
 **Database Core Tests:**
+
 - `packages/database-core/src/config.test.ts` - PASSED (6/6 tests)
 
 **Other Tests:**
+
 - Various test files exist in `tests/` directory
 - Status unknown (not run during audit)
 
@@ -620,12 +667,14 @@ if (nodeEnv === 'production' && !env.DATABASE_URL) errors.push('DATABASE_URL');
 ## 13. RECOMMENDED MIGRATION ORDER
 
 ### Phase 1: Database Layer (Neon Connection)
+
 - Change `DATABASE_PROVIDER` to 'postgresql'
 - Configure `DATABASE_URL` for Neon
 - Run migrations on Neon
 - Verify database connectivity
 
 ### Phase 2: Backend Authentication
+
 - Implement password hashing (bcrypt/argon2)
 - Implement session management (HTTP-only cookies)
 - Add signup/login/logout endpoints
@@ -633,29 +682,34 @@ if (nodeEnv === 'production' && !env.DATABASE_URL) errors.push('DATABASE_URL');
 - Replace DevAuthService with real auth
 
 ### Phase 3: Frontend API Integration
+
 - Replace Supabase client calls with backend API calls
 - Remove `@supabase/supabase-js` dependency
 - Update AuthContext to use backend auth
 - Remove public Supabase environment variables
 
 ### Phase 4: Storage Abstraction
+
 - Create storage interface
 - Implement local storage for development
 - Migrate avatar uploads to backend API
 - Remove Supabase Storage dependency
 
 ### Phase 5: Chat System
+
 - Route chat requests through backend API
 - Backend orchestrates ML service calls
 - Implement backend-to-ML service communication
 - Fix message disappearing issue
 
 ### Phase 6: Memory & RAG Integration
+
 - Connect memory repository to backend
 - Integrate RAG into orchestration
 - (Separate from database migration)
 
 ### Phase 7: Cleanup
+
 - Remove all Supabase packages
 - Remove Supabase environment variables
 - Remove unused Supabase code

@@ -5,6 +5,7 @@ Core-05 = planned NEW general-purpose model (independent config+weights,
 Run 5 = existing name for next Core-01 SFT run (separate, pending approval).
 
 Docs:
+
 - audits/NEXUSAI_CORE05_RUN5_FORENSIC_AUDIT.md — verified inventory
 - future/NEXUSAI_CORE05_GENERAL_INTELLIGENCE_BLUEPRINT.md — what/why
 - future/NEXUSAI_CORE05_MODEL_ARCHITECTURE_DESIGN.md — scales+choice

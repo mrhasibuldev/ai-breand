@@ -15,13 +15,13 @@ Do not select a final cloud region or provider until launch geography, privacy r
 
 ## 2. Cloud-category comparison
 
-| Option | MVP cost/complexity | Managed PostgreSQL/storage/queues | Security and recovery | Scaling | Lock-in | Decision |
-| --- | --- | --- | --- | --- | --- | --- |
-| AWS-light managed | Broadest primitives, mature IAM/KMS/RDS/object storage, many regions; more configuration | Strong; queue/cache can be added only when needed | Mature private networking, backup/PITR and audit ecosystem | Clear path from small service to larger workloads | Medium–high service-specific lock-in; portable interfaces reduce it | **Reference option, pending geography/cost** |
-| GCP-light managed | Good managed containers/PostgreSQL/object storage and strong developer workflow | Strong, with product-specific tradeoffs | Strong IAM/KMS/logging; region/data-processing review needed | Good autoscaling path | Medium | Candidate alternative |
-| Azure-light managed | Good enterprise identity/network integration and PostgreSQL options | Strong for Microsoft-oriented teams | Strong policy/compliance tooling; higher learning overhead for small team | Good | Medium–high | Candidate alternative |
-| Simpler managed platform | Fastest setup and lower early operations | May bundle web/DB/storage; fewer private-network, region, audit or recovery controls | Must verify encryption, access, backup/PITR, logs, incident terms | Suitable for early beta, uncertain at high scale | Platform coupling and migration cost | Candidate if Phase 10 review passes |
-| Self-managed Kubernetes/VMs | Maximum control in theory | Team owns every layer | Highest patching, IAM, backup and incident burden | Flexible but expensive | Infrastructure lock-in through operations | Reject for MVP |
+| Option                      | MVP cost/complexity                                                                      | Managed PostgreSQL/storage/queues                                                    | Security and recovery                                                     | Scaling                                           | Lock-in                                                             | Decision                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------- |
+| AWS-light managed           | Broadest primitives, mature IAM/KMS/RDS/object storage, many regions; more configuration | Strong; queue/cache can be added only when needed                                    | Mature private networking, backup/PITR and audit ecosystem                | Clear path from small service to larger workloads | Medium–high service-specific lock-in; portable interfaces reduce it | **Reference option, pending geography/cost** |
+| GCP-light managed           | Good managed containers/PostgreSQL/object storage and strong developer workflow          | Strong, with product-specific tradeoffs                                              | Strong IAM/KMS/logging; region/data-processing review needed              | Good autoscaling path                             | Medium                                                              | Candidate alternative                        |
+| Azure-light managed         | Good enterprise identity/network integration and PostgreSQL options                      | Strong for Microsoft-oriented teams                                                  | Strong policy/compliance tooling; higher learning overhead for small team | Good                                              | Medium–high                                                         | Candidate alternative                        |
+| Simpler managed platform    | Fastest setup and lower early operations                                                 | May bundle web/DB/storage; fewer private-network, region, audit or recovery controls | Must verify encryption, access, backup/PITR, logs, incident terms         | Suitable for early beta, uncertain at high scale  | Platform coupling and migration cost                                | Candidate if Phase 10 review passes          |
+| Self-managed Kubernetes/VMs | Maximum control in theory                                                                | Team owns every layer                                                                | Highest patching, IAM, backup and incident burden                         | Flexible but expensive                            | Infrastructure lock-in through operations                           | Reject for MVP                               |
 
 ## 3. Recommended MVP deployment shape
 
@@ -95,13 +95,13 @@ Start with PostgreSQL-backed jobs and no dedicated Redis. Add managed Redis or a
 
 ## 7. Deployment units and release flow
 
-| Unit | Scaling signal | Identity | Data access |
-| --- | --- | --- | --- |
-| Web | Requests/render latency | Web runtime | Public API only |
-| API | Request latency/error/CPU | API service identity | Domain data-access boundary |
-| Worker | Queue depth/attempts/latency | Job-scoped worker identity | Approved jobs and providers |
-| Migration runner | Migration status/lock | Short-lived migration identity | Schema changes only, approval-gated |
-| Recovery tooling | Restore status | Break-glass recovery role | Isolated backup/restore only |
+| Unit             | Scaling signal               | Identity                       | Data access                         |
+| ---------------- | ---------------------------- | ------------------------------ | ----------------------------------- |
+| Web              | Requests/render latency      | Web runtime                    | Public API only                     |
+| API              | Request latency/error/CPU    | API service identity           | Domain data-access boundary         |
+| Worker           | Queue depth/attempts/latency | Job-scoped worker identity     | Approved jobs and providers         |
+| Migration runner | Migration status/lock        | Short-lived migration identity | Schema changes only, approval-gated |
+| Recovery tooling | Restore status               | Break-glass recovery role      | Isolated backup/restore only        |
 
 Promote an immutable build and policy versions from CI to staging, then production after explicit approval. Database migrations follow the approved ordering and a forward-fix strategy.
 

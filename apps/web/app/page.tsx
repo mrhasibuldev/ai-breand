@@ -5,6 +5,7 @@
  *
  * Main application entry point.
  * Combines Sidebar and MainContent to create the full app layout.
+ * Includes 2050 Universe visual renderer.
  *
  * @component
  * @example
@@ -20,9 +21,13 @@ import ProfileMenu from './components/ProfileMenu';
 import Settings from './components/Settings';
 import LogoutConfirmDialog from './components/LogoutConfirmDialog';
 import MobileProfileScreen from './components/MobileProfileScreen';
+import DeveloperWorkspace from './components/DeveloperWorkspace';
 import { AuthProvider, useAuth } from './components/AuthContext';
+import { ConversationProvider } from './components/ConversationContext';
 import { getProfile, createProfile, updateProfile } from '../lib/backend-profile';
 import { loadAvatar } from '../lib/avatar-service';
+import RestorationLoadingScreen from './components/RestorationLoadingScreen';
+import { useConversationManager } from './components/useConversationManager';
 
 /**
  * Home Page Component
@@ -36,6 +41,7 @@ function HomeContent() {
   const [isProfileEditOpen, setIsProfileEditOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isDeveloperOpen, setIsDeveloperOpen] = useState(false);
   const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isMobileProfileOpen, setIsMobileProfileOpen] = useState(false);
@@ -49,7 +55,8 @@ function HomeContent() {
   const [localProfileName, setLocalProfileName] = useState('Guest');
   const [localProfileEmail, setLocalProfileEmail] = useState('');
   const [localProfilePhoto, setLocalProfilePhoto] = useState<string | null>(null);
-  const { user, isAuthenticated, initialized, signOut } = useAuth();
+  const { user, isAuthenticated, initialized, loading, signOut } = useAuth();
+  const conversationManager = useConversationManager();
 
   // Sync local profile state with props
   useEffect(() => {
@@ -58,42 +65,65 @@ function HomeContent() {
     setLocalProfilePhoto(profilePhoto);
   }, [profileName, profileEmail, profilePhoto]);
 
+  // Log activeNav changes for debugging
+  useEffect(() => {
+    console.log('[page.tsx] activeNav changed to:', activeNav);
+  }, [activeNav]);
+
   // Update profile when auth state changes
   useEffect(() => {
     if (isAuthenticated && user) {
       setProfileName(user.email?.split('@')[0] || 'User');
       setProfileEmail(user.email || '');
 
-      // Load profile from backend
-      getProfile().then((profile) => {
-        if (profile) {
-          setProfileName(profile.display_name || user.email?.split('@')[0] || 'User');
-          // Load avatar from backend (localStorage fallback removed)
-          loadAvatar(user.id).then((avatarUrl) => {
-            if (avatarUrl) {
-              setProfilePhoto(avatarUrl);
-            }
-          }).catch((error) => {
-            console.warn('[Profile] Failed to load avatar:', error);
-          });
-        }
-      }).catch((error) => {
-        console.error('[Profile] Failed to load profile:', error);
-      });
-    } else if (initialized) {
-      // Only reset to Guest if initialization is complete and not authenticated
+      // Load profile from backend (non-blocking, fall back to basic auth info)
+      getProfile()
+        .then((profile) => {
+          if (profile) {
+            setProfileName(profile.display_name || user.email?.split('@')[0] || 'User');
+            // Load avatar from backend (localStorage fallback removed)
+            loadAvatar(user.id)
+              .then((avatarUrl) => {
+                if (avatarUrl) {
+                  setProfilePhoto(avatarUrl);
+                }
+              })
+              .catch((error) => {
+                console.warn('[Profile] Failed to load avatar:', error);
+              });
+          }
+        })
+        .catch((error) => {
+          // Silently handle profile loading failure - app continues with basic auth info
+          // Don't log expected 401 errors for unauthenticated state
+          if (error instanceof Error && !error.message.includes('Unauthorized')) {
+            console.warn('[Profile] Failed to load profile, using basic auth info:', error);
+          }
+        });
+    } else if (initialized && !loading) {
+      // Only reset to Guest if initialization is complete, not loading, and not authenticated
+      // This prevents the Guest flash during session restoration
       setProfileName('Guest');
       setProfileEmail('');
       setProfilePhoto(null);
     }
-  }, [isAuthenticated, user, initialized]);
+  }, [isAuthenticated, user, initialized, loading]);
 
   /**
    * Handle navigation change
    * @param nav - Navigation item ID to activate
    */
   const handleNavChange = (nav: string) => {
+    console.log('[page.tsx] handleNavChange called with nav:', nav, 'current activeNav:', activeNav);
     setActiveNav(nav);
+    console.log('[page.tsx] setActiveNav called with:', nav);
+  };
+
+  /**
+   * Handle New Chat action
+   */
+  const handleNewChat = () => {
+    conversationManager.startNewChat();
   };
 
   /**
@@ -123,8 +153,14 @@ function HomeContent() {
 
       console.log('[Profile] Saved successfully');
     } catch (error) {
-      console.error('[Profile] Failed to save:', error);
-      throw error;
+      console.error('[Profile] Failed to save to backend, updating local state only:', error);
+      // Still update local state even if backend fails (fallback behavior)
+      setProfileName(name);
+      setProfileEmail(email);
+      setProfilePhoto(photoUrl);
+      setLocalProfileName(name);
+      setLocalProfileEmail(email);
+      setLocalProfilePhoto(photoUrl);
     }
   };
 
@@ -195,6 +231,14 @@ function HomeContent() {
   };
 
   /**
+   * Handle Developer click
+   */
+  const handleDeveloperClick = () => {
+    setIsMobileProfileOpen(false); // Close mobile profile when opening developer
+    setIsDeveloperOpen(true);
+  };
+
+  /**
    * Handle logout click (show confirmation)
    */
   const handleLogoutClick = () => {
@@ -248,119 +292,112 @@ function HomeContent() {
   };
 
   return (
-    <div className="app-container">
-      {/* Loading Overlay - only for authenticated users during session restoration */}
-      {!initialized && isAuthenticated && (
-        <div className="loading-overlay">
-          <div className="loading-spinner">
-            <div className="spinner"></div>
-            <p>Loading...</p>
-          </div>
-        </div>
-      )}
+    <ConversationProvider conversationManager={conversationManager}>
+      <div className="app-container">
+        {/* Show restoration loading skeleton during initialization, otherwise show actual app */}
+        {!initialized ? (
+          <RestorationLoadingScreen />
+        ) : (
+          <>
+            {/* Left Sidebar Navigation */}
+            <Sidebar
+              activeNav={activeNav}
+              onNavChange={handleNavChange}
+              profileName={profileName}
+              profileEmail={profileEmail}
+              profilePhoto={profilePhoto}
+              isAuthenticated={isAuthenticated}
+              onProfileClick={handleProfileClick}
+              profileCardRef={profileCardRef}
+              onNewChat={handleNewChat}
+            />
 
-      {/* Left Sidebar Navigation */}
-      <Sidebar
-        activeNav={activeNav}
-        onNavChange={handleNavChange}
-        profileName={profileName}
-        profileEmail={profileEmail}
-        profilePhoto={profilePhoto}
-        isAuthenticated={isAuthenticated}
-        onProfileClick={handleProfileClick}
-        profileCardRef={profileCardRef}
-      />
+            {/* Main Content Area */}
+            <MainContent
+              activeNav={activeNav}
+              onNavChange={handleNavChange}
+              profileName={profileName}
+              profileEmail={profileEmail}
+              profilePhoto={profilePhoto}
+              onProfileSave={handleProfileSave}
+              isAuthenticated={isAuthenticated}
+              onAuthRequired={() => setShowAuthModal(true)}
+              isProfileEditOpen={isProfileEditOpen}
+              onProfileEditClose={() => setIsProfileEditOpen(false)}
+              onProfileMenuRequest={handleProfileClick}
+            />
 
-      {/* Main Content Area */}
-      <MainContent
-        activeNav={activeNav}
-        onNavChange={handleNavChange}
-        profileName={profileName}
-        profileEmail={profileEmail}
-        profilePhoto={profilePhoto}
-        onProfileSave={handleProfileSave}
-        isAuthenticated={isAuthenticated}
-        onAuthRequired={() => setShowAuthModal(true)}
-        isProfileEditOpen={isProfileEditOpen}
-        onProfileEditClose={() => setIsProfileEditOpen(false)}
-        onProfileMenuRequest={handleProfileClick}
-      />
+            {/* Authentication Modal */}
+            <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
 
-      {/* Authentication Modal */}
-      <AuthModal
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-      />
+            {/* Profile Edit Dialog */}
+            {isProfileEditOpen && (
+              <ProfileEdit
+                initialName={localProfileName}
+                initialEmail={localProfileEmail}
+                initialPhotoUrl={localProfilePhoto}
+                onSave={handleProfileSave}
+                onClose={() => setIsProfileEditOpen(false)}
+              />
+            )}
 
-      {/* Profile Edit Dialog */}
-      {isProfileEditOpen && (
-        <ProfileEdit
-          initialName={localProfileName}
-          initialEmail={localProfileEmail}
-          initialPhotoUrl={localProfilePhoto}
-          onSave={handleProfileSave}
-          onClose={() => setIsProfileEditOpen(false)}
-        />
-      )}
+            {/* Profile Menu */}
+            {isProfileMenuOpen && (
+              <ProfileMenu
+                profileName={profileName}
+                profileEmail={profileEmail}
+                profilePhoto={profilePhoto}
+                isOpen={isProfileMenuOpen}
+                onClose={() => setIsProfileMenuOpen(false)}
+                onSettings={handleSettingsClick}
+                onDeveloper={handleDeveloperClick}
+                onLogout={handleLogoutClick}
+                position={profileMenuPosition}
+              />
+            )}
 
-      {/* Profile Menu */}
-      {isProfileMenuOpen && (
-        <ProfileMenu
-          profileName={profileName}
-          profileEmail={profileEmail}
-          profilePhoto={profilePhoto}
-          isOpen={isProfileMenuOpen}
-          onClose={() => setIsProfileMenuOpen(false)}
-          onSettings={handleSettingsClick}
-          onLogout={handleLogoutClick}
-          position={profileMenuPosition}
-        />
-      )}
+            {/* Settings Dialog */}
+            {isSettingsOpen && (
+              <Settings
+                profileName={profileName}
+                profileEmail={profileEmail}
+                profilePhoto={profilePhoto}
+                onClose={() => setIsSettingsOpen(false)}
+                onProfileEditRequest={handleProfileEditClick}
+                isMobile={window.innerWidth <= 768}
+              />
+            )}
 
-      {/* Settings Dialog */}
-      {isSettingsOpen && (
-        <Settings
-          profileName={profileName}
-          profileEmail={profileEmail}
-          profilePhoto={profilePhoto}
-          onClose={() => setIsSettingsOpen(false)}
-          onProfileEditRequest={handleProfileEditClick}
-          isMobile={window.innerWidth <= 768}
-        />
-      )}
+            {/* Developer Workspace */}
+            {isDeveloperOpen && (
+              <DeveloperWorkspace onClose={() => setIsDeveloperOpen(false)} isModal={true} />
+            )}
 
-      {/* Mobile Profile Screen */}
-      {isMobileProfileOpen && (
-        <MobileProfileScreen
-          profileName={profileName}
-          profileEmail={profileEmail}
-          profilePhoto={profilePhoto}
-          onBack={handleMobileProfileBack}
-          onSettings={handleSettingsClick}
-          onLogout={handleLogoutClick}
-          onEditProfile={handleProfileEditClick}
-        />
-      )}
+            {/* Mobile Profile Screen */}
+            {isMobileProfileOpen && (
+              <MobileProfileScreen
+                profileName={profileName}
+                profileEmail={profileEmail}
+                profilePhoto={profilePhoto}
+                onBack={handleMobileProfileBack}
+                onSettings={handleSettingsClick}
+                onDeveloper={handleDeveloperClick}
+                onLogout={handleLogoutClick}
+                onEditProfile={handleProfileEditClick}
+              />
+            )}
 
-      {/* Profile Edit Dialog - Available from both Settings and Mobile Profile */}
-      {isProfileEditOpen && (
-        <ProfileEdit
-          initialName={profileName}
-          initialEmail={profileEmail}
-          initialPhotoUrl={profilePhoto}
-          onSave={handleProfileSave}
-          onClose={() => setIsProfileEditOpen(false)}
-        />
-      )}
-
-      {/* Logout Confirmation Dialog */}
-      <LogoutConfirmDialog
-        isOpen={isLogoutConfirmOpen}
-        isLoggingOut={isLoggingOut}
-        onConfirm={handleLogoutConfirm}
-        onCancel={handleLogoutCancel}
-      />
-    </div>
+            {/* Logout Confirmation Dialog */}
+            <LogoutConfirmDialog
+              isOpen={isLogoutConfirmOpen}
+              isLoggingOut={isLoggingOut}
+              onConfirm={handleLogoutConfirm}
+              onCancel={handleLogoutCancel}
+            />
+          </>
+        )}
+      </div>
+    </ConversationProvider>
   );
 }
 

@@ -34,6 +34,7 @@ Phase 3 implementation successfully integrates memory retrieval into the Intelli
 **Status**: ✅ PASS
 
 **Evidence**:
+
 - MemoryService.retrieveMemories() calls MemoryRepository.listApproved() (memory-service.ts:47)
 - MemoryRepository queries: `WHERE account_id = $1 AND status = 'approved' AND deleted_at IS NULL` (memory-repository.ts:58)
 - Only approved (not candidate, rejected, revoked, or deleted) memories are retrieved
@@ -48,6 +49,7 @@ Phase 3 implementation successfully integrates memory retrieval into the Intelli
 **Status**: ✅ PASS
 
 **Evidence**:
+
 - MemoryRepository.find() includes `WHERE id = $1 AND account_id = $2 AND deleted_at IS NULL` (memory-repository.ts:43)
 - MemoryRepository.listApproved() includes `WHERE account_id = $1 AND status = 'approved' AND deleted_at IS NULL` (memory-repository.ts:58)
 - Database foreign key constraint: `CONSTRAINT memory_records_account_fk FOREIGN KEY (account_id) REFERENCES nexus.accounts (id) ON DELETE RESTRICT` (COMPLETE_SCHEMA.sql:207)
@@ -62,6 +64,7 @@ Phase 3 implementation successfully integrates memory retrieval into the Intelli
 **Status**: ✅ PASS
 
 **Evidence**:
+
 - MemoryService.retrieveMemories() checks: `if (accountId === 'guest') { return { accountId: 'guest', memories: [] }; }` (memory-service.ts:39-44)
 - Guest requests always receive empty memories
 - Guest mode bypasses database query entirely
@@ -75,6 +78,7 @@ Phase 3 implementation successfully integrates memory retrieval into the Intelli
 **Status**: ✅ PASS
 
 **Evidence**:
+
 - IntelligenceEngine sends memory in request payload: `memory: memoryContext.memories` (intelligence-engine.ts:88)
 - Python service receives memory: `memory = body_data.get('memory', [])` (main.py:506)
 - Python validates and formats memory (main.py:576-598)
@@ -94,6 +98,7 @@ Phase 3 implementation successfully integrates memory retrieval into the Intelli
 **File**: `packages/ai-core/tokenizer/tokenizer.py`
 
 **Key Findings**:
+
 1. **Word-level tokenizer**: Simple whitespace tokenization (line 83: `words = text.lower().split()`)
 2. **74-token vocabulary**: Production model uses very small vocabulary
 3. **UNK token handling**: Unknown words map to `<UNK>` token (line 107)
@@ -105,11 +110,13 @@ Phase 3 implementation successfully integrates memory retrieval into the Intelli
 **Memory Format**: `Memory (category): value` (main.py:593)
 
 **Example Memory Entry**:
+
 ```
 Memory (preference): I prefer waking up at 7 AM
 ```
 
 **Tokenization Result** (estimated):
+
 - "memory" → token ID (if in vocab) or UNK
 - "(" → UNK (not in vocab)
 - "preference" → UNK (likely not in 74-token vocab)
@@ -128,6 +135,7 @@ Memory (preference): I prefer waking up at 7 AM
 ### Model Compatibility
 
 **Model Architecture** (from main.py:303-310):
+
 - d_model: 256
 - n_layers: 6
 - n_heads: 8
@@ -136,6 +144,7 @@ Memory (preference): I prefer waking up at 7 AM
 - vocab_size: 74 (from checkpoint)
 
 **Impact on Memory**:
+
 1. **Severe UNK Problem**: 74-token vocabulary cannot represent natural language memory
 2. **Information Loss**: Category names, complex values become UNK
 3. **Poor Recall**: Model cannot use memory effectively when most tokens are UNK
@@ -144,6 +153,7 @@ Memory (preference): I prefer waking up at 7 AM
 **Finding**: The 74-token word-level vocabulary is a **severe limitation** for memory functionality. Memory is included in the prompt, but the model cannot meaningfully process it due to vocabulary constraints.
 
 **Recommendation**: This limitation must be addressed in Phase 6 (Model Gateway and Real Inference) by:
+
 1. Expanding vocabulary (e.g., to 2000+ tokens)
 2. Using subword/character-level tokenization
 3. Training model on larger vocabulary
@@ -156,6 +166,7 @@ Memory (preference): I prefer waking up at 7 AM
 **Status**: ⚠️ NOT VERIFIED (Environment Limitation)
 
 **Limitation**: Python ML service is not running in the current environment. Runtime testing requires:
+
 1. Python ML service to be started
 2. Database connection to be active
 3. Test data to be inserted into memory_records table
@@ -164,6 +175,7 @@ Memory (preference): I prefer waking up at 7 AM
 **Test Scenarios Documented** (for Phase 13 execution):
 
 ### Test A: Known Approved Memory Retrieval
+
 ```python
 # Setup: Insert approved memory for user
 memory = {
@@ -177,6 +189,7 @@ memory = {
 ```
 
 ### Test B: Memory Reaches Python Inference
+
 ```python
 # Send request with known memory
 # Check Python logs for: "Using X memory entries for context"
@@ -184,6 +197,7 @@ memory = {
 ```
 
 ### Test C: Model Uses Memory in Response
+
 ```python
 # Question: "What time do I prefer waking up?"
 # Expected: Response contains "7 AM" (if model capable)
@@ -191,6 +205,7 @@ memory = {
 ```
 
 ### Test D: Unrelated Memories Do Not Influence
+
 ```python
 # User A has memory about waking at 7 AM
 # User B asks about wake time
@@ -198,12 +213,14 @@ memory = {
 ```
 
 ### Test E: User Isolation
+
 ```python
 # Try to retrieve memory with wrong accountId
 # Expected: Empty result or error
 ```
 
 ### Test F: Guest Mode
+
 ```python
 # Guest user sends request
 # Expected: memoryCount = 0 in response
@@ -254,17 +271,17 @@ memory = {
 
 ## Test Results Summary
 
-| Test | Status | Evidence |
-|------|--------|----------|
-| Memory Retrieval | ✅ PASS | Database query verified (memory-repository.ts:58) |
-| User Isolation | ✅ PASS | SQL includes account_id filter (memory-repository.ts:58) |
-| Guest Mode | ✅ PASS | Explicit check returns empty (memory-service.ts:39) |
-| Python Integration | ✅ PASS | Memory sent in payload and included in prompt (main.py:506, 776) |
-| Tokenization Compatibility | ⚠️ FAIL | 74-token vocab causes severe UNK problem |
-| Model Can Use Memory | ⚠️ NOT VERIFIED | Requires runtime test; limited by vocab |
-| Unrelated Memories Don't Influence | ✅ PASS | Database isolation enforced |
-| Memory Consent Enforcement | ⚠️ NOT IMPLEMENTED | Consent check not called at runtime |
-| Runtime Memory Retrieval | ⚠️ NOT VERIFIED | Environment limitation |
+| Test                               | Status             | Evidence                                                         |
+| ---------------------------------- | ------------------ | ---------------------------------------------------------------- |
+| Memory Retrieval                   | ✅ PASS            | Database query verified (memory-repository.ts:58)                |
+| User Isolation                     | ✅ PASS            | SQL includes account_id filter (memory-repository.ts:58)         |
+| Guest Mode                         | ✅ PASS            | Explicit check returns empty (memory-service.ts:39)              |
+| Python Integration                 | ✅ PASS            | Memory sent in payload and included in prompt (main.py:506, 776) |
+| Tokenization Compatibility         | ⚠️ FAIL            | 74-token vocab causes severe UNK problem                         |
+| Model Can Use Memory               | ⚠️ NOT VERIFIED    | Requires runtime test; limited by vocab                          |
+| Unrelated Memories Don't Influence | ✅ PASS            | Database isolation enforced                                      |
+| Memory Consent Enforcement         | ⚠️ NOT IMPLEMENTED | Consent check not called at runtime                              |
+| Runtime Memory Retrieval           | ⚠️ NOT VERIFIED    | Environment limitation                                           |
 
 ---
 
@@ -315,6 +332,7 @@ memory = {
 **Overall Phase 3 Status**: ✅ PASS (with critical and incomplete limitations documented)
 
 **Classification**:
+
 - Memory Retrieval: ✅ IMPLEMENTED AND VERIFIED
 - User Isolation: ✅ IMPLEMENTED AND VERIFIED
 - Guest Mode: ✅ IMPLEMENTED AND VERIFIED
@@ -324,7 +342,7 @@ memory = {
 - Memory Consent Enforcement: ⚠️ NOT IMPLEMENTED (stub only)
 - Runtime Verification: ⚠️ NOT POSSIBLE (environment limitation)
 
-**Recommendation**: 
+**Recommendation**:
 **Do NOT proceed to Phase 4 until vocabulary limitation is acknowledged.** Phase 4 (Knowledge Engine) will face the same 74-token vocabulary limitation. Recommend addressing this in Phase 6 before further integration work.
 
 ---

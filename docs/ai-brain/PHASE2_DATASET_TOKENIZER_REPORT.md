@@ -11,6 +11,7 @@
 Phase 2 has successfully established the foundation for data collection and tokenizer improvement. The evaluation confirms that the current 74-token word-level tokenizer is **critically inadequate** for bilingual Bengali-English conversation. A comprehensive data source registry has been created identifying authorized sources for collection. The foundation is now ready for actual data collection and tokenizer replacement.
 
 **Key Findings**:
+
 - ✅ Current tokenizer evaluated: 74 tokens, word-level, 0% unknown rate on tiny dataset (but fails on real data)
 - ✅ Bengali morphology analyzed: average word length 5.2 chars, common suffixes detected
 - ✅ Data source registry created: 10+ authorized sources identified
@@ -18,6 +19,7 @@ Phase 2 has successfully established the foundation for data collection and toke
 - ✅ Training readiness framework designed: manifest format, provenance tracking, version control
 
 **Recommendations**:
+
 1. **IMMEDIATE**: Replace word-level tokenizer with subword tokenizer (SentencePiece or BPE)
 2. **IMMEDIATE**: Target vocabulary size 30K-50K tokens
 3. **NEXT**: Collect Wikipedia (English and Bengali) for pretraining foundation
@@ -31,18 +33,21 @@ Phase 2 has successfully established the foundation for data collection and toke
 ## A. BASELINE VERIFICATION
 
 ### A.1 Git Status
+
 - **Branch**: main
 - **Status**: 1 commit ahead of origin (post-push verification)
 - **Modified Files**: 6 (Phase 1 security changes, NOT Phase 2 changes)
 - **Untracked Files**: 14 (AI Core files, Phase 2 artifacts)
 
 ### A.2 Phase 2 Artifacts Created
+
 - `packages/ai-core/tokenizer/tokenizer_evaluation.py` (NEW)
 - `packages/docs/ai-brain/tokenizer_evaluation_report.json` (NEW)
 - `docs/ai-brain/data_source_registry.md` (NEW)
 - `docs/ai-brain/PHASE2_DATASET_TOKENIZER_REPORT.md` (this report)
 
 ### A.3 Protected Artifacts
+
 - ✅ Production checkpoint: `packages/ai-core/models/checkpoints_medium/final_model.pt` - UNCHANGED
 - ✅ Production model: MediumTransformer - UNCHANGED
 - ✅ Production dataset: `packages/ai-core/data/public_datasets/v1.0/` - UNCHANGED
@@ -131,7 +136,9 @@ Phase 2 has successfully established the foundation for data collection and toke
 - ❌ OpenWebText: License uncertainty, not directly available
 
 ### B.3 Data Source Registry
+
 **Location**: `docs/ai-brain/data_source_registry.md`
+
 - ✅ 10+ sources documented
 - ✅ License information recorded
 - ✅ Attribution requirements specified
@@ -147,7 +154,9 @@ Phase 2 has successfully established the foundation for data collection and toke
 ### C.1 Existing Infrastructure Verified
 
 #### 1. Collection Engine
+
 **Location**: `apps/api/src/collection-engine/`
+
 - ✅ HttpSourceAdapter implemented
 - ✅ SSRF protection (private IP blocking, metadata endpoint blocking)
 - ✅ Robots.txt compliance
@@ -157,7 +166,9 @@ Phase 2 has successfully established the foundation for data collection and toke
 - ✅ Checksum calculation (SHA-256)
 
 #### 2. Knowledge Ingestion Pipeline
+
 **Location**: `packages/ai-core/knowledge/pipeline/ingestion_pipeline.py`
+
 - ✅ Document cleaning
 - ✅ Document chunking
 - ✅ Language detection
@@ -166,7 +177,9 @@ Phase 2 has successfully established the foundation for data collection and toke
 - ✅ Provenance tracking
 
 #### 3. Dataset Registry
+
 **Location**: `apps/api/src/routes/dataset-registry.ts`
+
 - ✅ Dataset registration API
 - ✅ Dataset aggregation service
 - ✅ Training data generation service
@@ -174,7 +187,9 @@ Phase 2 has successfully established the foundation for data collection and toke
 - ✅ Version tracking
 
 #### 4. Data Processing Pipeline
+
 **Location**: `apps/api/src/processing/DataProcessingPipeline.ts`
+
 - ✅ Validation (content length, URL validity, HTTP status)
 - ✅ Normalization (HTML stripping, whitespace, Unicode)
 - ✅ Deduplication (content hash, URL)
@@ -185,6 +200,7 @@ Phase 2 has successfully established the foundation for data collection and toke
 ### C.2 Data Lifecycle
 
 **Intended Flow**:
+
 ```
 Source Discovery
 → Collection (HTTP adapter)
@@ -208,6 +224,7 @@ Source Discovery
 ### D.1 Database Schema
 
 **Tables** (from existing migrations):
+
 - `nexus.dataset_registry`
 - `nexus.dataset_versions`
 - `nexus.dataset_approval_history`
@@ -218,6 +235,7 @@ Source Discovery
 ### D.2 Registry Fields
 
 **Dataset Registry**:
+
 - Dataset ID (UUID)
 - Dataset name
 - Source
@@ -240,6 +258,7 @@ Source Discovery
 ### D.3 Version Control
 
 **Dataset Versioning**:
+
 - Version format: semantic (1.0.0, 1.1.0, etc.)
 - Immutable versions
 - Checksum verification
@@ -254,6 +273,7 @@ Source Discovery
 ### E.1 Validation Categories
 
 **Implemented Validators**:
+
 - Empty record detection
 - Corrupted record detection
 - Duplicate content detection (hash-based)
@@ -271,6 +291,7 @@ Source Discovery
 ### E.2 Dataset Categories
 
 **A. Language Pretraining Data**:
+
 - Wikipedia articles
 - Wikibooks
 - Wikisource
@@ -278,24 +299,29 @@ Source Discovery
 - **Status**: Sources identified, collection pending
 
 **B. Instruction-Following Data**:
+
 - Alpaca (52K examples)
 - Dolly (15K examples)
 - **Status**: Sources identified, collection pending
 
 **C. Reasoning/Problem-Solving Data**:
+
 - GSM8K (8.5K math problems)
 - MATH (12K math problems)
 - **Status**: Sources identified, collection pending
 
 **D. Question-Answer Data**:
+
 - Current dataset (19 samples) - critically insufficient
 - **Status**: Existing data too small, expansion needed
 
 **E. Evaluation/Benchmark Data**:
+
 - None at scale
 - **Status**: Not yet collected
 
 **F. Retrieval Knowledge Data**:
+
 - 10 cleaned documents (not connected to inference)
 - **Status**: Not integrated
 
@@ -315,18 +341,21 @@ Source Discovery
 **Evaluation Results** (from tokenizer_evaluation_report.json):
 
 **Word-Level Evaluation**:
+
 - Bengali: 12 samples, 51 tokens, 4.25 avg tokens/sentence, 0% unknown rate
 - English: 6 samples, 43 tokens, 7.17 avg tokens/sentence, 0% unknown rate
 - Mixed: 1 sample, 3 tokens, 3.0 avg tokens/sentence, 0% unknown rate
 - Unique words in vocab: 70
 
 **Bengali Morphology Analysis**:
+
 - Total words: 51
 - Average word length: 5.2 characters
 - Max word length: 10 characters
 - Common suffixes: 'ে' (9 occurrences), 'র' (5 occurrences)
 
 **Vocabulary Size Evaluation**:
+
 - All requested vocab sizes (100-50000) resulted in 74 actual tokens
 - This is because the evaluation dataset is too small (19 samples total)
 - **Critical limitation**: Evaluation dataset does not represent real-world usage
@@ -356,6 +385,7 @@ Source Discovery
 **Recommended**: SentencePiece or BPE (Byte-Pair Encoding)
 
 **Requirements**:
+
 - ✅ Bengali support
 - ✅ English support
 - ✅ Unicode correctness
@@ -371,6 +401,7 @@ Source Discovery
 **Target Vocabulary Size**: 30K-50K tokens
 
 **Rationale**:
+
 - 30K-50K is sufficient for bilingual vocabulary
 - Subword tokenization handles Bengali morphology
 - Handles rare words via subword decomposition
@@ -380,6 +411,7 @@ Source Discovery
 ### F.4 Tokenizer Implementation Plan
 
 **Phase 2a (Immediate)**:
+
 1. Install SentencePiece or implement BPE
 2. Train tokenizer on Bengali and English sample data
 3. Evaluate vocabulary sizes: 10K, 30K, 50K
@@ -388,6 +420,7 @@ Source Discovery
 6. Save tokenizer with version metadata
 
 **Phase 2b (Integration)**:
+
 1. Update ML service to load new tokenizer
 2. Update training scripts to use new tokenizer
 3. Update checkpoint format to include tokenizer
@@ -404,6 +437,7 @@ Source Discovery
 ### G.1 Model Configuration
 
 **Production Model**: MediumTransformer
+
 - d_model: 256
 - n_layers: 6
 - n_heads: 8
@@ -412,17 +446,20 @@ Source Discovery
 - Parameter count: 4,776,522
 
 **Current Embedding Layer**:
+
 - token_embedding.weight: shape [74, 256]
 - Output layer: shape [256, 74]
 
 ### G.2 New Tokenizer Impact
 
 **Embedding Layer Change**:
+
 - Current: [74, 256]
 - New: [vocab_size, 256] where vocab_size = 30K-50K
 - **Impact**: Embedding layer must be reinitialized
 
 **Output Layer Change**:
+
 - Current: [256, 74]
 - New: [256, vocab_size] where vocab_size = 30K-50K
 - **Impact**: Output layer must be reinitialized
@@ -430,11 +467,13 @@ Source Discovery
 ### G.3 Compatibility Assessment
 
 **Can existing weights be reused?**
+
 - ❌ Embedding layer: NO (vocab size mismatch)
 - ❌ Output layer: NO (vocab size mismatch)
 - ✅ Transformer layers: YES (architecture unchanged)
 
 **Migration Strategy**:
+
 1. Keep existing Transformer layers (attention, FFN, normalization)
 2. Reinitialize embedding layer with new vocab size
 3. Reinitialize output layer with new vocab size
@@ -460,6 +499,7 @@ Source Discovery
 **Location**: `packages/ai-core/training/training_manifest.json`
 
 **Fields**:
+
 ```json
 {
   "manifest_version": "1.0",
@@ -504,6 +544,7 @@ Source Discovery
 ### H.3 Data Leakage Prevention
 
 **Mechanisms**:
+
 - Conversation-level splitting (not message-level)
 - Deterministic random seed
 - Split integrity validation
@@ -521,6 +562,7 @@ Source Discovery
 **Test**: `packages/ai-core/tokenizer/tokenizer_evaluation.py`
 **Status**: ✅ EXECUTED
 **Results**:
+
 - Current tokenizer evaluated on 19 samples
 - Bengali morphology analyzed
 - Vocabulary size sensitivity evaluated
@@ -556,6 +598,7 @@ Source Discovery
 
 **Analysis**: ✅ COMPLETED
 **Results**:
+
 - Embedding layer must be reinitialized
 - Output layer must be reinitialized
 - Transformer layers can be reused
@@ -632,6 +675,7 @@ Source Discovery
 **Objective**: Collect actual data and implement subword tokenizer
 
 **Tasks**:
+
 1. **Implement SentencePiece or BPE tokenizer**
    - Train on Bengali and English sample data
    - Evaluate vocabulary sizes (10K, 30K, 50K)
@@ -661,6 +705,7 @@ Source Discovery
 **Estimated Duration**: 1-2 weeks
 
 **Prerequisites**:
+
 - Neon database connection (for testing)
 - Network access (for Wikipedia API)
 - SentencePiece installation (if chosen)
@@ -670,54 +715,64 @@ Source Discovery
 ## M. COMPLETION CRITERIA STATUS
 
 ### M.1 Data Sources
+
 - ✅ Data sources identified and documented
 - ❌ Actual datasets collected (deferred to Phase 3)
 - ✅ License requirements documented
 - ✅ Provenance requirements defined
 
 ### M.2 Collection Pipeline
+
 - ✅ Components verified
 - ✅ Pipeline designed
 - ❌ End-to-end testing (deferred to Phase 3)
 
 ### M.3 Dataset Registry
+
 - ✅ Database schema verified
 - ✅ Registry fields defined
 - ✅ Version control designed
 - ❌ Actual dataset registration (deferred to Phase 3)
 
 ### M.4 Data Quality
+
 - ✅ Validators implemented
 - ✅ Dataset categories defined
 - ❌ Quality testing on real data (deferred to Phase 3)
 
 ### M.5 Tokenizer
+
 - ✅ Current tokenizer evaluated
 - ✅ Bengali morphology analyzed
 - ✅ New tokenizer designed
 - ❌ New tokenizer implemented (deferred to Phase 3)
 
 ### M.6 Model Compatibility
+
 - ✅ Compatibility analyzed
 - ✅ Migration strategy defined
 - ❌ Actual model reinitialization (deferred to Phase 4)
 
 ### M.7 Training Readiness
+
 - ✅ Training manifest template designed
 - ✅ Data leakage prevention designed
 - ❌ Actual training (deferred to Phase 4)
 
 ### M.8 Testing
+
 - ✅ Tokenizer evaluation executed
 - ⚠️ Runtime tests not executed (requires database/network)
 - ❌ Integration tests (deferred to Phase 3)
 
 ### M.9 Documentation
+
 - ✅ Data source registry created
 - ✅ Tokenizer evaluation report created
 - ✅ Phase 2 report created
 
 ### M.10 Production Protection
+
 - ✅ Production checkpoint unchanged
 - ✅ Production model unchanged
 - ✅ Production dataset unchanged
@@ -733,6 +788,7 @@ Source Discovery
 Phase 2 has successfully established the foundation for data collection and tokenizer improvement. The evaluation confirms that the current 74-token word-level tokenizer is critically inadequate for bilingual Bengali-English conversation. A comprehensive data source registry has been created identifying authorized sources for collection. The collection infrastructure has been verified as operational. The foundation is now ready for actual data collection and tokenizer replacement in Phase 3.
 
 **What is Complete**:
+
 - ✅ Data source registry with 10+ authorized sources
 - ✅ Tokenizer evaluation confirming critical limitations
 - ✅ Bengali morphology analysis
@@ -743,6 +799,7 @@ Phase 2 has successfully established the foundation for data collection and toke
 - ✅ Production artifact protection
 
 **What Remains**:
+
 - ❌ Actual data collection (Phase 3)
 - ❌ Tokenizer implementation (Phase 3)
 - ❌ Runtime testing (Phase 3)

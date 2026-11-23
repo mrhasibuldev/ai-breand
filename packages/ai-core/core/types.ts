@@ -39,12 +39,7 @@ export interface ModelMetadata {
 
 /** Model type */
 export type ModelType =
-  | 'language'
-  | 'reasoning'
-  | 'classification'
-  | 'embedding'
-  | 'vision'
-  | 'image-generation';
+  'language' | 'reasoning' | 'classification' | 'embedding' | 'vision' | 'image-generation';
 
 /** Model capability */
 export type ModelCapability =
@@ -74,12 +69,7 @@ export interface HardwareRequirement {
 
 /** Model status */
 export type ModelStatus =
-  | 'planned'
-  | 'downloading'
-  | 'downloaded'
-  | 'testing'
-  | 'production'
-  | 'deprecated';
+  'planned' | 'downloading' | 'downloaded' | 'testing' | 'production' | 'deprecated';
 
 /**
  * AI Request
@@ -115,14 +105,7 @@ export interface AIRequest {
 
 /** AI operation type */
 export type AIOperation =
-  | 'chat'
-  | 'plan'
-  | 'reason'
-  | 'classify'
-  | 'embed'
-  | 'vision'
-  | 'image-generate'
-  | 'tool-call';
+  'chat' | 'plan' | 'reason' | 'classify' | 'embed' | 'vision' | 'image-generate' | 'tool-call';
 
 /** Context item */
 export interface ContextItem {
@@ -178,12 +161,7 @@ export interface AIResponse {
 }
 
 /** Finish reason */
-export type FinishReason =
-  | 'completed'
-  | 'length-limited'
-  | 'blocked'
-  | 'timeout'
-  | 'error';
+export type FinishReason = 'completed' | 'length-limited' | 'blocked' | 'timeout' | 'error';
 
 /** Safety decision */
 export interface SafetyDecision {

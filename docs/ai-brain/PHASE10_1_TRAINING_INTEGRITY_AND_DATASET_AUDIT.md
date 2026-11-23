@@ -13,6 +13,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 **Overall Verdict**: ✅ TECHNICALLY CORRECT (with one minor documentation discrepancy)
 
 **Key Findings**:
+
 - ✅ Dataset counts: VERIFIED (1,812 total, 1,449 train, 181 val, 182 test)
 - ✅ Language distribution: VERIFIED (737 Bengali, 997 English, 19 Mixed, 59 Unknown)
 - ✅ Model parameters: VERIFIED (2,468,928 matches calculation)
@@ -29,6 +30,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ## Audit Methodology
 
 **Approach**: Read-only forensic audit
+
 - Inspected actual dataset files
 - Recalculated language distribution
 - Independently computed parameter count
@@ -46,24 +48,29 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Files Verified
 
 **Datasets** (3):
+
 - `train.json` ✅ EXISTS (1,449 examples)
 - `val.json` ✅ EXISTS (181 examples)
 - `test.json` ✅ EXISTS (182 examples)
 
 **Scripts** (3):
+
 - `model_phase10.py` ✅ EXISTS
 - `train_phase10.py` ✅ EXISTS
 - `evaluate_phase10.py` ✅ EXISTS
 
 **Logs and Evaluations** (2):
+
 - `training_log.json` ✅ EXISTS
 - `evaluation_results.json` ✅ EXISTS
 
 **Manifests** (2):
+
 - `dataset_manifest.json` ✅ EXISTS
 - `phase10_manifest.json` ✅ EXISTS
 
 **Checkpoint** (1):
+
 - `best_model.pt` ✅ EXISTS (28.29 MB)
 
 **Verdict**: All required artifacts exist and are intact.
@@ -75,24 +82,26 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Count Verification
 
 **Reported vs Actual**:
-| Metric | Reported | Actual | Status |
-|--------|----------|--------|--------|
-| Total examples | 1,812 | 1,812 | ✅ MATCH |
-| Train | 1,449 | 1,449 | ✅ MATCH |
-| Validation | 181 | 181 | ✅ MATCH |
-| Test | 182 | 182 | ✅ MATCH |
+
+| Metric         | Reported | Actual | Status   |
+| -------------- | -------- | ------ | -------- |
+| Total examples | 1,812    | 1,812  | ✅ MATCH |
+| Train          | 1,449    | 1,449  | ✅ MATCH |
+| Validation     | 181      | 181    | ✅ MATCH |
+| Test           | 182      | 182    | ✅ MATCH |
 
 **Verdict**: Dataset counts are accurate.
 
 ### Language Distribution Verification
 
 **Reported vs Actual**:
-| Language | Reported | Actual | Status |
-|----------|----------|--------|--------|
-| Bengali | 737 | 737 | ✅ MATCH |
-| English | 1,022 | 997 | ⚠️ DIFFERENCE (25) |
-| Mixed | 19 | 19 | ✅ MATCH |
-| Unknown | 0 | 59 | ⚠️ NOT REPORTED |
+
+| Language | Reported | Actual | Status             |
+| -------- | -------- | ------ | ------------------ |
+| Bengali  | 737      | 737    | ✅ MATCH           |
+| English  | 1,022    | 997    | ⚠️ DIFFERENCE (25) |
+| Mixed    | 19       | 19     | ✅ MATCH           |
+| Unknown  | 0        | 59     | ⚠️ NOT REPORTED    |
 
 **Analysis**: The difference of 25 English examples is likely due to classification boundary cases (examples with very few characters). 59 examples classified as "unknown" (likely very short or numeric-only). This is a minor reporting discrepancy, not a data integrity issue.
 
@@ -101,6 +110,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Dataset Preparation Trace
 
 **From Manifest**:
+
 - Original corpus: 1,865 lines
 - After deduplication: 1,837 lines
 - After tokenization: 1,837 examples
@@ -117,6 +127,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Duplicate Check
 
 **Results**:
+
 - Train duplicates: 0
 - Validation duplicates: 0
 - Test duplicates: 0
@@ -126,6 +137,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Cross-Split Overlap
 
 **Results**:
+
 - Train-Val overlap: 0
 - Train-Test overlap: 0
 - Val-Test overlap: 0
@@ -146,6 +158,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Parameter Count Calculation
 
 **Independent Calculation**:
+
 - Token embedding: 1,024,000 (8,000 × 128)
 - Positional embedding: 16,384 (128 × 128)
 - Transformer encoder: 396,544
@@ -160,6 +173,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Architecture Components
 
 **Verified Components**:
+
 - ✅ Token embedding
 - ✅ Positional embedding
 - ✅ Multi-head attention (2 heads)
@@ -178,22 +192,23 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Configuration Verification
 
 **Reported vs Log**:
-| Parameter | Reported | Log | Status |
-|-----------|----------|-----|--------|
-| vocab_size | 8,000 | 8,000 | ✅ |
-| d_model | 128 | 128 | ✅ |
-| nhead | 2 | 2 | ✅ |
-| num_layers | 2 | 2 | ✅ |
-| dim_feedforward | 512 | 512 | ✅ |
-| dropout | 0.1 | 0.1 | ✅ |
-| max_len | 128 | 128 | ✅ |
-| batch_size | 4 | 4 | ✅ |
-| epochs | 3 | 3 | ✅ |
-| learning_rate | 0.0003 | 0.0003 | ✅ |
-| weight_decay | 0.01 | 0.01 | ✅ |
-| grad_clip | 1.0 | 1.0 | ✅ |
-| random_seed | 42 | 42 | ✅ |
-| device | CPU | CPU | ✅ |
+
+| Parameter       | Reported | Log    | Status |
+| --------------- | -------- | ------ | ------ |
+| vocab_size      | 8,000    | 8,000  | ✅     |
+| d_model         | 128      | 128    | ✅     |
+| nhead           | 2        | 2      | ✅     |
+| num_layers      | 2        | 2      | ✅     |
+| dim_feedforward | 512      | 512    | ✅     |
+| dropout         | 0.1      | 0.1    | ✅     |
+| max_len         | 128      | 128    | ✅     |
+| batch_size      | 4        | 4      | ✅     |
+| epochs          | 3        | 3      | ✅     |
+| learning_rate   | 0.0003   | 0.0003 | ✅     |
+| weight_decay    | 0.01     | 0.01   | ✅     |
+| grad_clip       | 1.0      | 1.0    | ✅     |
+| random_seed     | 42       | 42     | ✅     |
+| device          | CPU      | CPU    | ✅     |
 
 **Verdict**: Training configuration is accurately documented. ✅
 
@@ -209,6 +224,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Loss Values Verification
 
 **Log Values**:
+
 - Epoch 1: Train 7.7914, Val 7.3537
 - Epoch 2: Train 6.8466, Val 6.6871
 - Epoch 3: Train 6.0375, Val 6.0092
@@ -237,6 +253,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 
 **Value**: 474.42
 **Interpretation**: Fair model (100-500 range)
+
 - Not excellent (<10)
 - Not good (<100)
 - Not very poor (>1000)
@@ -250,6 +267,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Capability Assessment
 
 **Dataset Characteristics**:
+
 - Bengali: 737 examples (40.7%)
 - English: 997 examples (55.0%)
 - Mixed: 19 examples (1.0%)
@@ -293,14 +311,17 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Sample Outputs (from evaluation_results.json)
 
 **English**:
+
 - Prompt: "Hello" → "Hello =80 = = = = + = = = = = =."
 - Prompt: "I want to" → "I want to he the the The a the the a the the total the the She the"
 
 **Bengali**:
+
 - Prompt: "তুমি কেমন" → "তুমি কেমন ক্ষেত্রে কাজ পছন্দ করো? হ্যাঁ, আমি মজার পছন্দ করি। তুমি কী?"
 - Prompt: "আমি একটি" → "আমি একটি।।।।।।।।। প্রিয়।। সমান।।।"
 
 **Mixed**:
+
 - Prompt: "The weather" → "The weather points on un other 2 = = = = = = = = = ="
 - Prompt: "আজকের" → "আজকের years iss the902* the 2 = = = = = = ="
 
@@ -312,15 +333,15 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 
 ### Comparable Metrics
 
-| Metric | Phase 8 | Phase 10 | Comparison |
-|--------|---------|---------|------------|
-| Dataset size | 10,000 | 1,812 | Phase 8 larger |
-| Tokenizer | Phase 7 BPE 8K | Phase 9.2 BPE 8K | Different tokenizers |
-| Parameters | 1,081,984 | 2,468,928 | Phase 10 larger |
-| Context length | 64 | 128 | Phase 10 longer |
-| Train loss | 7.2225 | 6.0375 | Phase 10 lower |
-| Val loss | 6.5375 | 6.0092 | Phase 10 lower |
-| Epochs | 1 | 3 | Phase 10 more epochs |
+| Metric         | Phase 8        | Phase 10         | Comparison           |
+| -------------- | -------------- | ---------------- | -------------------- |
+| Dataset size   | 10,000         | 1,812            | Phase 8 larger       |
+| Tokenizer      | Phase 7 BPE 8K | Phase 9.2 BPE 8K | Different tokenizers |
+| Parameters     | 1,081,984      | 2,468,928        | Phase 10 larger      |
+| Context length | 64             | 128              | Phase 10 longer      |
+| Train loss     | 7.2225         | 6.0375           | Phase 10 lower       |
+| Val loss       | 6.5375         | 6.0092           | Phase 10 lower       |
+| Epochs         | 1              | 3                | Phase 10 more epochs |
 
 ### Valid Comparisons
 
@@ -341,6 +362,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 **Ahead of origin/main**: 1 commit (unchanged from before Phase 10)
 
 **Modified Files** (preserved):
+
 - apps/api/src/app.ts
 - apps/api/src/middleware/auth.ts
 - apps/api/src/routes/auth.ts
@@ -353,6 +375,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Production System Verification
 
 **Confirmed Unchanged**:
+
 - ✅ Production Chat
 - ✅ Production Brain
 - ✅ Production tokenizer (SimpleTokenizer)
@@ -420,6 +443,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Technical Correctness
 
 **Status**: ✅ VERIFIED
+
 - Dataset counts: Accurate
 - Model parameters: Accurate
 - Training configuration: Accurate
@@ -430,6 +454,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Reproducibility
 
 **Status**: ✅ VERIFIED
+
 - Random seed: 42 (applied)
 - Split: 80/10/10 (reproducible)
 - Configuration: Saved in checkpoint
@@ -439,6 +464,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Statistical Trustworthiness
 
 **Status**: ✅ TRUSTWORTHY
+
 - Loss decreases across epochs (expected)
 - Train and val loss similar (no overfitting)
 - Perplexity is mathematically correct
@@ -447,6 +473,7 @@ Phase 10.1 independently audited the Phase 10 experimental Transformer training 
 ### Production Isolation
 
 **Status**: ✅ VERIFIED
+
 - Production system completely untouched
 - All work isolated to phase10 directory
 - No modifications to production code
@@ -463,29 +490,29 @@ The Phase 10 experimental Transformer training is technically correct, reproduci
 
 ### Findings Summary
 
-| Finding | Status |
-|---------|--------|
-| Dataset counts | ✅ VERIFIED |
-| Language distribution | ⚠️ MINOR DISCREPANCY |
-| Model parameters | ✅ VERIFIED |
-| Training configuration | ✅ VERIFIED |
-| Loss values | ✅ VERIFIED |
-| Perplexity calculation | ✅ VERIFIED |
-| Checkpoint integrity | ✅ VERIFIED |
-| Data leakage | ✅ VERIFIED (none) |
-| Production isolation | ✅ VERIFIED |
-| Language-specific loss | ❌ NOT VERIFIABLE |
+| Finding                | Status               |
+| ---------------------- | -------------------- |
+| Dataset counts         | ✅ VERIFIED          |
+| Language distribution  | ⚠️ MINOR DISCREPANCY |
+| Model parameters       | ✅ VERIFIED          |
+| Training configuration | ✅ VERIFIED          |
+| Loss values            | ✅ VERIFIED          |
+| Perplexity calculation | ✅ VERIFIED          |
+| Checkpoint integrity   | ✅ VERIFIED          |
+| Data leakage           | ✅ VERIFIED (none)   |
+| Production isolation   | ✅ VERIFIED          |
+| Language-specific loss | ❌ NOT VERIFIABLE    |
 
 ### Audit Artifacts Created
 
 **Scripts** (3):
+
 1. `audit_dataset_phase10_1.py`
 2. `audit_architecture_phase10_1.py`
 3. `audit_perplexity_phase10_1.py`
 4. `audit_checkpoint_phase10_1.py`
 
-**Report** (1):
-5. `docs/ai-brain/PHASE10_1_TRAINING_INTEGRITY_AND_DATASET_AUDIT.md` (this file)
+**Report** (1): 5. `docs/ai-brain/PHASE10_1_TRAINING_INTEGRITY_AND_DATASET_AUDIT.md` (this file)
 
 ---
 

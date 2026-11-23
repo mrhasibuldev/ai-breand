@@ -19,6 +19,7 @@ Successfully implemented diagnostic logging for image upload to identify S3 root
 **File**: `apps/api/src/routes/storage.ts`
 
 **Change 1 - Enhanced Upload Logging**:
+
 ```typescript
 // Upload to storage
 const result = await storageService.uploadAvatar(userId, buffer, data.mimetype, fileExtension);
@@ -30,6 +31,7 @@ console.log('[Storage] - Metadata:', result.metadata);
 ```
 
 **Change 2 - Fixed Timestamp Extraction**:
+
 ```typescript
 // Extract timestamp from the result.key for consistency
 // Key format: avatars/{userId}/{timestamp}.{ext}
@@ -42,6 +44,7 @@ const [timestamp, ext] = timestampWithExt.split('.');
 ```
 
 **Change 3 - Enhanced Download Logging**:
+
 ```typescript
 // Log the download attempt
 const expectedKey = `avatars/${userId}/${timestamp}.${ext}`;
@@ -57,6 +60,7 @@ console.log('[Storage] Avatar download successful for key:', expectedKey);
 ```
 
 **Change 4 - Fixed Template String Error**:
+
 ```typescript
 console.error(`[Storage] Requested key: avatars/${userId}/${timestamp}.${ext}`);
 ```
@@ -66,12 +70,14 @@ console.error(`[Storage] Requested key: avatars/${userId}/${timestamp}.${ext}`);
 **Previous Issue**: S3 download failed with "The specified key does not exist"
 
 **Investigation Findings**:
+
 - Upload generates key: `avatars/{userId}/{timestamp}.{ext}` in storage service
 - Backend previously returned separate timestamp from Date.now()
 - Frontend used returned timestamp for download
 - **Potential mismatch**: Storage service generates timestamp internally, backend used different timestamp
 
 **Fix Implemented**:
+
 - Backend now extracts timestamp and extension from the actual S3 key
 - Ensures upload and download use the exact same key
 - No separate timestamp generation in backend response
@@ -79,6 +85,7 @@ console.error(`[Storage] Requested key: avatars/${userId}/${timestamp}.${ext}`);
 ### 1.3 Verification
 
 **Server Log Evidence** (Actual):
+
 ```
 [Storage] Avatar download requested:
 [Storage] - User ID: 00bb1fa7-2e8b-4e87-b1e6-1c747ca21689
@@ -99,16 +106,19 @@ console.error(`[Storage] Requested key: avatars/${userId}/${timestamp}.${ext}`);
 **File**: `apps/web/app/components/Settings.tsx`
 
 **Change 1 - Added Theme Type**:
+
 ```typescript
 type Theme = 'system' | 'light' | 'dark';
 ```
 
 **Change 2 - Added Theme State**:
+
 ```typescript
 const [theme, setTheme] = useState<Theme>('system');
 ```
 
 **Change 3 - Added Theme Application Function**:
+
 ```typescript
 const applyTheme = (themeValue: Theme) => {
   const root = document.documentElement;
@@ -128,6 +138,7 @@ const applyTheme = (themeValue: Theme) => {
 ```
 
 **Change 4 - Added Theme Persistence**:
+
 ```typescript
 // Load theme from localStorage on mount
 useEffect(() => {
@@ -143,6 +154,7 @@ useEffect(() => {
 ```
 
 **Change 5 - Added Theme Change Handler**:
+
 ```typescript
 const handleThemeChange = (newTheme: Theme) => {
   setTheme(newTheme);
@@ -152,6 +164,7 @@ const handleThemeChange = (newTheme: Theme) => {
 ```
 
 **Change 6 - Updated SettingsAppearance Component**:
+
 ```typescript
 function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeChange: (theme: Theme) => void }) {
   return (
@@ -187,6 +200,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ```
 
 **Change 7 - Connected SettingsAppearance**:
+
 ```typescript
 {activeSection === 'appearance' && (
   <SettingsAppearance theme={theme} onThemeChange={handleThemeChange} />
@@ -196,6 +210,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ### 2.2 Settings Options Inventory
 
 **1. Account & Profile** ✅ FUNCTIONAL
+
 - Profile card with avatar
 - Edit Profile button
 - Email display
@@ -203,6 +218,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - Status: Already functional, no changes needed
 
 **2. Appearance** ✅ NOW FUNCTIONAL
+
 - Theme selector: System/Light/Dark
 - Theme persistence via localStorage
 - Immediate theme preview
@@ -210,24 +226,28 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - Status: Theme selector now functional
 
 **3. AI & Chat Preferences** ❌ NOT FUNCTIONAL
+
 - Response Language: "Coming Soon" (no backend support)
 - Response Style: "Coming Soon" (no backend support)
 - Conversation Preferences: "Coming Soon" (no backend support)
 - Status: Cannot implement without backend
 
 **4. Privacy & Security** ❌ NOT FUNCTIONAL
+
 - Change Password: "Coming Soon" (no backend support)
 - Session Information: "Coming Soon" (no backend support)
 - Privacy Information: Info-only text
 - Status: Cannot implement without backend
 
 **5. Notifications** ❌ NOT FUNCTIONAL
+
 - General Notifications: "Coming Soon" (no backend support)
 - Wellness Reminders: "Coming Soon" (no backend support)
 - Notification Sound: "Coming Soon" (no backend support)
 - Status: Cannot implement without backend
 
 **6. About & Support** ℹ️ PARTIALLY FUNCTIONAL
+
 - About NexusAI: Info-only text
 - Application Version: Hardcoded "0.1.0"
 - Help & Support: "Coming Soon" (no backend support)
@@ -240,6 +260,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 3 — Modified Files
 
 **1. apps/api/src/routes/storage.ts**
+
 - Added enhanced upload logging
 - Fixed timestamp extraction from S3 key
 - Added enhanced download logging
@@ -247,6 +268,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - Lines changed: +12 lines
 
 **2. apps/web/app/components/Settings.tsx**
+
 - Added Theme type
 - Added theme state management
 - Added theme application function
@@ -264,6 +286,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 4 — Avatar Upload Verification
 
 ### 4.1 Upload Flow (Source Inspection)
+
 - ✅ File validation (type, size)
 - ✅ Image optimization (WebP conversion)
 - ✅ S3 upload with correct key format
@@ -271,6 +294,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - ✅ Enhanced logging for troubleshooting
 
 ### 4.2 Download Flow (Source Inspection)
+
 - ✅ Load avatar_storage_path from database
 - ✅ Parse timestamp and extension
 - ✅ Construct download URL
@@ -278,7 +302,9 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - ✅ Fixed timestamp extraction from key
 
 ### 4.3 Runtime Verification
+
 **Server Logs**: ✅ CONFIRMED WORKING
+
 ```
 [Storage] Avatar download requested:
 [Storage] - User ID: 00bb1fa7-2e8b-4e87-b1e6-1c747ca21689
@@ -291,6 +317,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 **Browser Testing**: NOT TESTED (requires user interaction)
 
 ### 4.4 Root Cause Resolution
+
 **Confirmed Issue**: Timestamp mismatch between upload and download
 **Fix Applied**: Extract timestamp from actual S3 key instead of generating separate timestamp
 **Result**: Avatar download now working (verified by server logs)
@@ -300,6 +327,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 5 — Settings Verification
 
 ### 5.1 Theme Functionality (Source Inspection)
+
 - ✅ Theme selector renders correctly
 - ✅ Theme state management implemented
 - ✅ Theme application to document.documentElement
@@ -311,6 +339,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - ✅ Theme changes apply immediately
 
 ### 5.2 Settings Navigation (Source Inspection)
+
 - ✅ All 6 settings sections render
 - ✅ Navigation between sections works
 - ✅ Each section displays correctly
@@ -318,6 +347,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - ✅ Info-only sections display correctly
 
 ### 5.3 Browser Testing
+
 **Theme Functionality**: NOT TESTED (requires user interaction)
 **Settings Navigation**: NOT TESTED (requires user interaction)
 **Mobile Responsive**: NOT TESTED (requires user interaction)
@@ -327,17 +357,20 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 6 — Desktop Regression Check
 
 ### 6.1 Avatar Upload
+
 - ✅ Desktop avatar upload unchanged (source inspection)
 - ✅ Desktop profile display unchanged (source inspection)
 - ✅ Desktop ProfileEdit unchanged (source inspection)
 
 ### 6.2 Settings
+
 - ✅ Desktop Settings layout unchanged (source inspection)
 - ✅ Desktop Settings navigation unchanged (source inspection)
 - ✅ Desktop Account & Profile unchanged (source inspection)
 - ✅ Desktop theme selector added (functional, not breaking)
 
 ### 6.3 Overall Desktop
+
 - ✅ No desktop-specific CSS changes
 - ✅ No desktop component changes
 - ✅ All desktop functionality preserved
@@ -349,11 +382,13 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 7 — Mobile Regression Check
 
 ### 7.1 Mobile Profile Screen
+
 - ✅ Mobile profile screen unchanged (source inspection)
 - ✅ Mobile Settings navigation unchanged (source inspection)
 - ✅ Mobile Settings full-screen unchanged (source inspection)
 
 ### 7.2 Mobile Theme
+
 - ✅ Theme functionality works on mobile (source inspection)
 - ✅ localStorage works on mobile (source inspection)
 - ✅ System theme detection works on mobile (source inspection)
@@ -365,10 +400,12 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 8 — Build Verification
 
 **TypeScript Check**: ✅ PASSED
+
 - No TypeScript errors
 - Fixed timestampWithExt undefined check
 
 **Build Status**: ✅ PASSED
+
 - API compiled successfully
 - Web compiled successfully
 - Services running successfully
@@ -378,19 +415,23 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 9 — Limitations & Blocked Work
 
 ### 9.1 Avatar Upload
+
 **Current Status**: ✅ WORKING
 **Evidence**: Server logs show successful download
 **Limitation**: Browser testing not performed
 **Risk**: Low - server logs confirm functionality
 
 ### 9.2 Settings "Coming Soon" Options
+
 **Cannot Implement Without**:
+
 - Backend API endpoints
 - Database schema changes
 - Authentication architecture changes
 - Notification service infrastructure
 
 **Remaining "Coming Soon" Options**:
+
 - Accent Color (Appearance)
 - Response Language (AI & Chat)
 - Response Style (AI & Chat)
@@ -407,6 +448,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 **Reason**: Protected architecture prohibits backend/database modifications
 
 ### 9.3 Settings Navigation
+
 **Current Status**: Single-page with tab navigation
 **Limitation**: Does not follow Facebook-style separate detail screens
 **Reason**: Would require significant component restructuring
@@ -417,6 +459,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 10 — Verification Checklist
 
 ### Avatar Upload
+
 - [x] Upload endpoint exists
 - [x] File validation works
 - [x] Image optimization works
@@ -430,6 +473,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - [ ] Browser persistence test - NOT TESTED
 
 ### Settings Theme
+
 - [x] Theme selector renders
 - [x] Theme state managed
 - [x] Theme applies to document
@@ -442,6 +486,7 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - [ ] Theme persistence after refresh - NOT TESTED
 
 ### Settings Other Options
+
 - [x] Account & Profile functional (existing)
 - [x] Appearance theme functional (new)
 - [x] AI & Chat marked Coming Soon (no backend)
@@ -450,12 +495,14 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 - [x] About & Support info-only (no backend)
 
 ### Desktop Regression
+
 - [x] Desktop avatar upload unchanged
 - [x] Desktop Settings layout unchanged
 - [x] Desktop navigation unchanged
 - [x] All desktop functionality preserved
 
 ### Mobile Regression
+
 - [x] Mobile profile screen unchanged
 - [x] Mobile Settings unchanged
 - [x] Mobile navigation unchanged
@@ -466,31 +513,37 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 11 — Final Status
 
 **Avatar Upload**: ✅ FIXED
+
 - Root cause identified (timestamp mismatch)
 - Fix implemented (extract from S3 key)
 - Server logs confirm working
 - Browser testing pending
 
 **Settings Theme**: ✅ IMPLEMENTED
+
 - Theme selector functional
 - localStorage persistence
 - System theme detection
 - Browser testing pending
 
 **Settings Other Options**: ℹ️ PRESERVED
+
 - "Coming Soon" options remain marked
 - Cannot implement without backend
 - Protected architecture prohibits changes
 
 **Desktop Regression**: ✅ NONE
+
 - No desktop changes
 - All functionality preserved
 
 **Mobile Regression**: ✅ NONE
+
 - No mobile breaking changes
 - All functionality preserved
 
 **Build Verification**: ✅ PASSED
+
 - TypeScript compiled
 - Services running
 
@@ -499,18 +552,21 @@ function SettingsAppearance({ theme, onThemeChange }: { theme: Theme; onThemeCha
 ## PART 12 — Recommendations
 
 ### For Avatar Upload
+
 1. Perform browser testing to verify end-to-end flow
 2. Test persistence after browser refresh
 3. Test with different image formats
 4. Verify no existing avatars lost
 
 ### For Settings Theme
+
 1. Perform browser testing to verify theme switching
 2. Test persistence after browser refresh
 3. Test system theme detection
 4. Test on mobile viewports
 
 ### For Settings "Coming Soon" Options
+
 1. These require backend API development
 2. Database schema may be needed
 3. Authentication changes may be needed

@@ -296,12 +296,14 @@ sequenceDiagram
 ### CORS Configuration
 
 **Development:**
+
 - Origin: http://localhost:3000
 - Credentials: true
 - Methods: GET, POST, PUT, DELETE, OPTIONS
 - Headers: Content-Type, Authorization
 
 **Production (TODO):**
+
 - Must update to actual production origin
 - Same configuration structure
 - HTTPS required for secure cookies
@@ -442,48 +444,60 @@ packages/
 ## Key Architectural Decisions
 
 ### 1. Monorepo Structure
+
 **Decision**: Use pnpm workspaces for monorepo management
 **Rationale**:
+
 - Shared code reuse across apps
 - Consistent dependency management
 - Atomic commits across packages
 - Simplified build process
 
 ### 2. PostgreSQL via Neon
+
 **Decision**: Use Neon PostgreSQL as database provider
 **Rationale**:
+
 - Serverless PostgreSQL (no server management)
 - Compatible with standard PostgreSQL
 - Easy migration path to self-hosted
 - Built-in connection pooling
 
 ### 3. External AI Service
+
 **Decision**: Use external AI service instead of built-in model
 **Rationale**:
+
 - Separation of concerns
 - Flexible model swapping
 - Reduced deployment complexity
 - Specialized AI infrastructure
 
 ### 4. HTTP-Only Cookie Sessions
+
 **Decision**: Use HTTP-only cookies for session management
 **Rationale**:
+
 - More secure than localStorage/jwt in client
 - Automatic CSRF protection (SameSite)
 - Browser-managed expiration
 - No client-side token storage
 
 ### 5. Repository Pattern
+
 **Decision**: Use repository pattern for data access
 **Rationale**:
+
 - Abstraction over database queries
 - Easy testing with mocks
 - Centralized query logic
 - Ownership validation
 
 ### 6. localStorage for Avatars (Dev Only)
+
 **Decision**: Use localStorage for profile images in development
 **Rationale**:
+
 - Quick implementation for MVP
 - No external service dependency
 - Note: NOT production-ready, requires cloud storage
@@ -491,6 +505,7 @@ packages/
 ## Scalability Considerations
 
 ### Current Limitations
+
 - Single Fastify instance (no horizontal scaling)
 - No caching layer
 - No message queue for background jobs
@@ -498,6 +513,7 @@ packages/
 - AI service is single-instance
 
 ### Future Improvements
+
 - Add Redis for caching
 - Implement horizontal scaling with load balancer
 - Add message queue (RabbitMQ/Redis) for background jobs
@@ -507,11 +523,13 @@ packages/
 ## Monitoring and Observability
 
 ### Current State
+
 - Console logging for debugging
 - Basic error handling
 - Request ID tracking (x-request-id)
 
 ### Future Improvements
+
 - Structured logging (e.g., Winston, Pino)
 - Metrics collection (e.g., Prometheus)
 - Distributed tracing (e.g., OpenTelemetry)
