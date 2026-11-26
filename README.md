@@ -28,13 +28,16 @@ _Own weights. Own code. Own data. No external AI APIs._
 - [10. Model Training Guide](#10-model-training-guide)
 - [11. Model Evaluation Guide](#11-model-evaluation-guide)
 - [12. Backup & Recovery](#12-backup--recovery)
-- [13. Development & Contributing](#13-development--contributing)
-- [14. Known Limitations](#14-known-limitations)
-- [15. Roadmap](#15-roadmap)
-- [16. Future Architecture Roadmap](#16-future-architecture-roadmap)
-- [17. Documentation Index](#17-documentation-index)
-- [18. License & Credits](#18-license--credits)
+- [13. Google Colab Training Package](#13-google-colab-training-package)
+- [14. NexusAI Search Engine](#14-nexusai-search-engine)
+- [15. Development & Contributing](#15-development--contributing)
+- [16. Known Limitations](#16-known-limitations)
+- [17. Roadmap](#17-roadmap)
+- [18. Future Architecture Roadmap](#18-future-architecture-roadmap)
+- [19. Documentation Index](#19-documentation-index)
+- [20. License & Credits](#20-license--credits)
 - [বাংলা briefly — Project Overview](#বাংলায়-সংক্ষিপ্ত-পরিচিতি)
+- [বাংলা সম্পূর্ণ — প্রকল্প পরিচিতি](#বাংলায়-সম্পূর্ণ-প্রকল্প-পরিচিতি)
 
 ---
 
@@ -437,7 +440,280 @@ See `packages/ai-core/training_bundle/NexusAI_AllInOne_Package/README.md` for de
 
 ---
 
-## 14. Development & Contributing
+## 14. NexusAI Search Engine
+
+### 🌐 Independent Self-Developed Search Engine
+
+NexusAI Search is a genuinely independent search engine that operates entirely on its own infrastructure. It does not rely on any external search APIs, third-party search providers, or paid search services.
+
+### 🔒 Strict Policy Compliance
+
+**STRICTLY PROHIBITED:**
+- ❌ Google Search API
+- ❌ Bing Search API
+- ❌ Brave Search API
+- ❌ SerpAPI
+- ❌ Any third-party search API or paid search provider
+- ❌ External AI models or AI APIs
+- ❌ Third-party hosted search infrastructure
+- ❌ Paid search subscriptions or metered search services
+
+**REQUIRED SELF-DEVELOPED COMPONENTS:**
+- ✅ NexusAI Web Crawler
+- ✅ NexusAI HTML Content Extraction Engine
+- ✅ NexusAI Document Processing Engine
+- ✅ NexusAI Search Index
+- ✅ NexusAI Search Database
+- ✅ NexusAI Query Processing Engine
+- ✅ NexusAI Ranking Algorithm
+- ✅ NexusAI Knowledge Retrieval Engine
+- ✅ NexusAI Search Intelligence
+- ✅ NexusAI Search Interface
+
+### 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    U[User Query] --> QPE[Query Processing Engine]
+    QPE --> QAE[Query Analysis Engine]
+    QAE --> AI[NexusAI Model<br/>Query Understanding]
+    AI --> QS[Query Semantics]
+    QS --> SI[Search Index<br/>Inverted Index + BM25]
+    SI --> RE[Ranking Engine<br/>TF-IDF + Freshness]
+    RE --> KR[Knowledge Retrieval]
+    KR --> SRI[Search Response Interface]
+    SRI --> U
+    
+    WC[Web Crawler<br/>robots.txt + Rate Limits] --> HE[HTML Extractor]
+    HE --> DP[Document Processor]
+    DP --> SI
+    DP --> DB[Search Database<br/>SQLite]
+    
+    subgraph "Independent Components"
+        QPE
+        QAE
+        AI
+        SI
+        RE
+        KR
+        WC
+        HE
+        DP
+        DB
+    end
+    
+    style U fill:#e1f5ff
+    style SRI fill:#90ee90
+    style WC fill:#fff4e6
+    style HE fill:#fff4e6
+    style DP fill:#fff4e6
+    style DB fill:#ffd1dc
+```
+
+### 📦 Component Details
+
+#### 1. NexusAI Web Crawler
+- **Location:** `packages/ai-core/search/crawler/crawler.py`
+- **Features:**
+  - Robots.txt parser and compliance
+  - Rate limiting per domain
+  - User-agent management
+  - Respect of website terms
+  - Privacy-aware crawling
+  - Crawl depth control
+  - URL deduplication
+  - Retry logic with exponential backoff
+- **Protocol:** HTTP/HTTPS only, standard web protocols
+
+#### 2. HTML Content Extraction Engine
+- **Location:** `packages/ai-core/search/extractor/extractor.py`
+- **Features:**
+  - HTML parsing with BeautifulSoup
+  - Script/style removal
+  - Navigation cleanup
+  - Boilerplate removal
+  - Text normalization
+  - Metadata extraction (title, description, keywords)
+  - Link extraction
+
+#### 3. Document Processing Engine
+- **Location:** `packages/ai-core/search/processor/processor.py`
+- **Features:**
+  - Text tokenization
+  - Language detection (Bengali, English, Banglish)
+  - Sentence segmentation
+  - Chunking with overlap
+  - Duplicate detection
+  - Content quality scoring
+  - Text normalization
+- **Technology:** NLTK (local libraries only, no external AI APIs)
+
+#### 4. Search Index
+- **Location:** `packages/ai-core/search/indexer/indexer.py`
+- **Features:**
+  - Inverted index (word → document mapping)
+  - BM25 scoring for relevance ranking
+  - TF-IDF calculation
+  - Position-based scoring
+  - Freshness-based ranking
+  - Persistent storage
+
+#### 5. Search Database
+- **Location:** `packages/ai-core/search/database/database.py`
+- **Technology:** SQLite (local, no external database required)
+- **Schema:**
+  - `documents`: id, url, title, content, crawl_date, checksum
+  - `chunks`: id, document_id, content, position
+  - `inverted_index`: term, document_id, frequency, position
+  - `metadata`: key, value
+
+#### 6. Query Processing Engine
+- **Location:** `packages/ai-core/search/query/processor.py`
+- **Features:**
+  - Query tokenization
+  - Stop word removal (English + Bengali)
+  - Query expansion with synonyms
+  - Boolean operator detection (AND, OR, NOT)
+  - Phrase query detection
+  - Language detection
+
+#### 7. Ranking Algorithm
+- **Location:** `packages/ai-core/search/ranking/ranking.py`
+- **Components:**
+  - TF-IDF: Term frequency-inverse document frequency
+  - BM25: Okapi BM25 scoring
+  - Freshness bonus: More recent documents score higher
+  - Position weighting: Earlier matches score higher
+  - Combined scoring with configurable weights
+
+#### 8. Main Search Engine
+- **Location:** `packages/ai-core/search/engine.py`
+- **Integration:** All components unified into `NexusAISearch` class
+- **Methods:**
+  - `crawl_and_index()`: Crawl websites and index content
+  - `search()`: Search for documents matching query
+  - `get_stats()`: Get search engine statistics
+
+### 🔧 Technology Stack
+
+| Component | Technology | Notes |
+|-----------|-----------|-------|
+| Crawler | Python + requests + urllib.robotparser | Standard HTTP library |
+| HTML Extractor | BeautifulSoup / lxml | Local HTML parsing |
+| Document Processor | NLTK | Local NLP libraries |
+| Search Index | Custom Python + SQLite | Self-developed |
+| Database | SQLite | Local, no external DB |
+| Query Engine | Python string processing | Self-developed |
+| Ranking | TF-IDF, BM25 (custom) | Self-developed algorithms |
+| AI Integration | NexusAI Core-01 | Own model |
+
+### 📁 File Structure
+
+```
+packages/ai-core/search/
+├── __init__.py
+├── engine.py                 # Main search engine integration
+├── crawler/
+│   ├── __init__.py
+│   └── crawler.py            # Web crawler with robots.txt
+├── extractor/
+│   ├── __init__.py
+│   └── extractor.py          # HTML content extraction
+├── processor/
+│   ├── __init__.py
+│   └── processor.py          # Document processing
+├── database/
+│   ├── __init__.py
+│   └── database.py           # SQLite database
+├── indexer/
+│   ├── __init__.py
+│   └── indexer.py            # Inverted index with BM25
+├── query/
+│   ├── __init__.py
+│   └── processor.py          # Query processing
+├── ranking/
+│   ├── __init__.py
+│   └── ranking.py            # Ranking algorithm
+├── tests/
+│   └── test_search.py        # Test suite
+└── requirements.txt           # Dependencies
+```
+
+### 🧪 Testing
+
+Run the search engine test:
+
+```bash
+cd packages/ai-core
+python search/tests/test_search.py
+```
+
+**Test Coverage:**
+- ✅ HTML extraction
+- ✅ Document processing
+- ✅ Query processing
+- ✅ Ranking algorithm
+- ✅ Search integration
+
+### 📊 Usage Example
+
+```python
+from search.engine import NexusAISearch
+
+# Initialize search engine
+search = NexusAISearch(db_path="nexusai_search.db")
+
+# Crawl and index websites
+search.crawl_and_index(
+    seed_urls=["https://example.com"],
+    max_pages=100
+)
+
+# Search for documents
+results = search.search("NexusAI search engine", top_k=10)
+
+# Display results
+for result in results:
+    print(f"Title: {result['title']}")
+    print(f"URL: {result['url']}")
+    print(f"Snippet: {result['snippet']}")
+    print(f"Score: {result['score']:.4f}")
+    print()
+
+# Get statistics
+stats = search.get_stats()
+print(f"Documents: {stats['database']['documents']}")
+print(f"Chunks: {stats['database']['chunks']}")
+print(f"Unique terms: {stats['database']['unique_terms']}")
+
+# Close database
+search.close()
+```
+
+### 🔒 Privacy and Ethics
+
+- **No tracking:** No user query logging for advertising
+- **No third-party:** No external search provider access
+- **Respect robots.txt:** Crawler respects website policies
+- **Rate limiting:** Respects server load
+- **Source attribution:** All answers cite sources
+- **Transparency:** Clear indication of indexed coverage
+
+### ⚠️ Limitations and Honest Reporting
+
+- **Coverage:** Progressive indexing, not complete internet coverage
+- **Freshness:** Index update frequency depends on crawl schedule
+- **Crawl Rate:** Conservative to respect server resources
+- **Quality:** Answer quality depends on NexusAI model training
+- **Language:** Best for Bengali, English, Banglish — other languages via basic tokenization
+
+### 📖 Full Documentation
+
+See `docs/architecture/NEXUSAI_SEARCH_ARCHITECTURE.md` for complete architecture details, design philosophy, and future enhancements.
+
+---
+
+## 15. Development & Contributing
 
 - **Structure:** `apps/{web,api,worker}` (TS), `packages/*` (shared cores), `packages/ai-core/` (models, data, ml-service, evaluation, tests), `docs/` (architecture, audits, notebooks).
 - **Conventions:** TypeScript strict; Python 3.11+; tests are standalone runnable scripts (`test_*.py` print PASS/FAIL); commits use conventional prefixes (`feat|fix|docs`).
@@ -447,7 +723,7 @@ See `packages/ai-core/training_bundle/NexusAI_AllInOne_Package/README.md` for de
 
 ---
 
-## 14. Known Limitations
+## 16. Known Limitations
 
 _Verified 2026-11-18 — do not read this as marketing._
 
@@ -466,7 +742,7 @@ _Verified 2026-11-18 — do not read this as marketing._
 
 ---
 
-## 15. Roadmap
+## 17. Roadmap
 
 - [x] Four-core registry, router, strict loading, neural-only mode
 - [x] Stage-1/2 forensic audit + three defect repairs (F2/F3/Q4)
@@ -706,7 +982,7 @@ Microphone → Audio Input → ASR → Text → NexusAI Conversation Engine
 
 ---
 
-## 16. Documentation Index
+## 19. Documentation Index
 
 - `docs/architecture/audits/NEXUSAI_FOUR_CORE_COMPLETE_FORENSIC_AUDIT.md`
 - `docs/architecture/audits/NEXUSAI_STAGE1_FOUR_CORE_GENERATION_VERIFICATION.md`
@@ -742,7 +1018,7 @@ Microphone → Audio Input → ASR → Text → NexusAI Conversation Engine
 
 ---
 
-## 18. License & Credits
+## 20. License & Credits
 
 No `LICENSE` file exists in the repository — **no license is currently declared**; all rights remain with the project owner pending an explicit license decision. All architecture diagrams in this README were created for the NexusAI project. Third-party components (PyTorch, FastAPI, Next.js, SentencePiece, etc.) remain under their respective licenses.
 
@@ -762,7 +1038,7 @@ No `LICENSE` file exists in the repository — **no license is currently declare
 
 ---
 
-## 19. Current Verified Engineering Status (2026-11-22)
+## 21. Current Verified Engineering Status (2026-11-22)
 
 Latest forensic verification — details in [`docs/architecture/audits/NEXUSAI_FINAL_COMPREHENSIVE_ENGINEERING_REPORT.md`](docs/architecture/audits/NEXUSAI_FINAL_COMPREHENSIVE_ENGINEERING_REPORT.md).
 
