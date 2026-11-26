@@ -345,7 +345,99 @@ python packages/ai-core/tests/four_core/test_generation_repairs.py
 
 ---
 
-## 13. Development & Contributing
+## 13. Google Colab Training Package
+
+### 📦 All-In-One Training Package
+
+A complete, pre-extracted training package for autonomous NexusAI training on Google Colab T4 GPU.
+
+```mermaid
+flowchart TD
+    A[Local: NexusAI_AllInOne_Package.zip] --> B[Upload to Google Drive]
+    B --> C[Extract in Drive]
+    C --> D[Upload Notebook to Colab]
+    D --> E[Set T4 GPU]
+    E --> F[Run Training Cell]
+    F --> G[Auto: Mount Drive]
+    G --> H[Auto: Detect GPU & VRAM]
+    H --> I[Auto: Select Architecture]
+    I --> J[Auto: Verify Files]
+    J --> K[Auto: Launch Training]
+    K --> L[Monitor Progress]
+    L --> M[Final Report]
+    M --> N[Download Checkpoint]
+    style A fill:#e1f5ff
+    style B fill:#fff4e6
+    style C fill:#fff4e6
+    style D fill:#fff4e6
+    style E fill:#fff4e6
+    style F fill:#90ee90
+    style G fill:#a5d6a7
+    style H fill:#a5d6a7
+    style I fill:#a5d6a7
+    style J fill:#a5d6a7
+    style K fill:#d1c4e9
+    style L fill:#f8d7da
+    style M fill:#ffd1dc
+    style N fill:#ce93d8
+```
+
+### 📁 Package Location
+
+**Local:**
+```
+C:\Users\Nusaiba\Desktop\Ai Breand\packages\ai-core\training_bundle\NexusAI_AllInOne_Package.zip
+```
+
+**Size:** 141MB
+
+### 📦 Package Contents (Pre-Extracted)
+
+- Training scripts (with max_steps bug fix)
+- Datasets (60K training documents)
+- Tokenizer (BPE 8K)
+- Baseline checkpoint
+- Autonomous training notebook
+- Complete README guide
+
+**No nested ZIPs — everything is ready to run.**
+
+### 🚀 Quick Start (4 Steps)
+
+1. **Upload to Drive** → `MyDrive/` → Upload ZIP → Extract
+2. **Upload to Colab** → Upload notebook from extracted folder
+3. **Set GPU** → Runtime → T4 GPU → Save → Restart
+4. **Run** → First cell → Authorize Drive → Training auto-starts
+
+### 📊 Expected Training Time
+
+| Architecture | Params | Steps | Time (T4 GPU) |
+|---|---|---|---|
+| Core-01 | 8.97M | 5000 | 45-90 min |
+| Core-01-Small | 13.5M | 5000 | 60-120 min |
+
+### 📋 Training Workflow
+
+1. **Auto-Detection:** GPU type, VRAM, CUDA, PyTorch
+2. **Auto-Selection:** Largest architecture that fits (Core-01 or Core-01-Small)
+3. **Auto-Verification:** max_steps fix, training files, checkpoint resume
+4. **Auto-Execution:** Training launch with proper configuration
+5. **Auto-Recovery:** Resume from last checkpoint if interrupted
+6. **Auto-Save:** Checkpoints every 500 steps to Drive
+
+### 📁 Output Location (Drive)
+
+```
+MyDrive/NexusAI/Training/nexusai_auto_*/checkpoints/checkpoint_final.pt
+```
+
+### 📖 Full Documentation
+
+See `packages/ai-core/training_bundle/NexusAI_AllInOne_Package/README.md` for detailed step-by-step instructions, troubleshooting, and expected outputs.
+
+---
+
+## 14. Development & Contributing
 
 - **Structure:** `apps/{web,api,worker}` (TS), `packages/*` (shared cores), `packages/ai-core/` (models, data, ml-service, evaluation, tests), `docs/` (architecture, audits, notebooks).
 - **Conventions:** TypeScript strict; Python 3.11+; tests are standalone runnable scripts (`test_*.py` print PASS/FAIL); commits use conventional prefixes (`feat|fix|docs`).
