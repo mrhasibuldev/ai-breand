@@ -16,6 +16,7 @@ interface ChatRequest {
   message: string;
   conversationId?: string;
   context?: any[];
+  modelId?: string; // Optional model selection for testing
 }
 
 interface ChatResponse {
@@ -37,7 +38,7 @@ export async function aiRoutes(app: FastifyInstance) {
     async (request: FastifyRequest, reply: FastifyReply) => {
       const accountId = request.accountId || 'guest';
       const body = request.body as ChatRequest;
-      const { message, conversationId, context } = body;
+      const { message, conversationId, context, modelId } = body;
 
       if (!message) {
         return reply.status(400).send({ error: 'Message is required' });
@@ -64,6 +65,7 @@ export async function aiRoutes(app: FastifyInstance) {
           accountId,
           safetyMode,
           context: requestContext,
+          modelId, // Pass model selection to ML service
         };
 
         // Call IntelligenceEngine
@@ -86,6 +88,7 @@ export async function aiRoutes(app: FastifyInstance) {
           modelUsed: response.modelUsed ?? null,
           neuralRan: response.neuralRan ?? null,
           contextInfo: response.contextInfo,
+          executionRecord: response.executionRecord ?? null, // Pass execution record for transparency
         });
       } catch (error) {
         console.error('[AI] IntelligenceEngine error:', error);

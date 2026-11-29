@@ -24,24 +24,37 @@ import { VoiceSessionManager, type VoiceSessionState } from './VoiceSessionManag
 import { VoiceSessionOverlay } from './VoiceSessionOverlay';
 
 /**
- * Compact provenance label for assistant messages.
- * Only claims "neural" when the ML service explicitly reported NEURAL_MODEL.
+ * Enhanced provenance label with execution transparency
  */
-function provenanceLabel(source: string, modelUsed?: string | null): string {
+function provenanceLabel(source: string, modelUsed?: string | null, verificationStatus?: string | null, searchUsed?: boolean): string {
+  const parts: string[] = [];
+  
   switch (source) {
     case 'NEURAL_MODEL':
-      return modelUsed && modelUsed !== 'none(tool)' ? `Neural · ${modelUsed}` : 'Neural Model';
+      parts.push(modelUsed && modelUsed !== 'none(tool)' ? `Neural: ${modelUsed}` : 'Neural Model');
+      break;
     case 'DETERMINISTIC_HANDLER':
-      return 'Deterministic';
+      parts.push('Deterministic');
+      break;
     case 'TOOL':
-      return 'Deterministic tool';
+      parts.push('Tool');
+      break;
     case 'FALLBACK':
-      return 'Fallback';
-    case 'TEMPLATE':
-      return 'Template';
+      parts.push('Fallback');
+      break;
     default:
-      return 'Unknown source';
+      parts.push('Unknown');
   }
+  
+  if (verificationStatus && verificationStatus !== 'VERIFIED') {
+    parts.push(`(${verificationStatus})`);
+  }
+  
+  if (searchUsed) {
+    parts.push('Search-assisted');
+  }
+  
+  return parts.join(' · ');
 }
 
 /**
@@ -71,6 +84,31 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
   // Voice session state
   const [voiceSessionState, setVoiceSessionState] = useState<VoiceSessionState>('IDLE');
   const [voiceSessionError, setVoiceSessionError] = useState<string>('');
+
+  // Model selector state
+  const [selectedModel, setSelectedModel] = useState<string>('auto');
+  const [availableModels, setAvailableModels] = useState<Array<{id: string, name: string, params: number}>>([]);
+
+  // Fetch available models from ML service
+  useEffect(() => {
+    const fetchModels = async () => {
+      try {
+        const response = await fetch('http://localhost:8000/model/list');
+        if (response.ok) {
+          const data = await response.json();
+          const modelList = data.models.map((m: any) => ({
+            id: m.name?.toLowerCase().replace(/\s+/g, '-') || m.name,
+            name: m.name,
+            params: m.expected_params || 0
+          }));
+          setAvailableModels(modelList);
+        }
+      } catch (error) {
+        console.error('[ChatInterface] Failed to fetch models:', error);
+      }
+    };
+    fetchModels();
+  }, []);
 
   // Voice session manager
   const voiceSession = VoiceSessionManager({
@@ -252,6 +290,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
           message: userMessage,
           conversationId: 'guest',
           context: conversationHistory, // Send conversation history for context awareness
+          modelId: selectedModel !== 'auto' ? selectedModel : undefined, // Pass model selection for testing
         }),
       });
 
@@ -282,6 +321,8 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
         timestamp: new Date(),
         responseSource: data.responseSource ?? data.response_source ?? null,
         modelUsed: data.modelUsed ?? data.model_used ?? null,
+        verificationStatus: data.executionRecord?.verification_status ?? null,
+        searchUsed: data.executionRecord?.search_used ?? false,
       };
 
       setGuestConversations((prev) => {
@@ -426,6 +467,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
           message: userMessage,
           conversationId,
           context: conversationHistory,
+          modelId: selectedModel !== 'auto' ? selectedModel : undefined, // Pass model selection for testing
         }),
       });
 
@@ -459,6 +501,8 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
         timestamp: new Date(),
         responseSource: data.responseSource ?? data.response_source ?? null,
         modelUsed: data.modelUsed ?? data.model_used ?? null,
+        verificationStatus: data.executionRecord?.verification_status ?? null,
+        searchUsed: data.executionRecord?.search_used ?? false,
       };
 
       await addMessage(conversationId, aiMessage);
@@ -614,6 +658,33 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
 
   return (
     <div className="chat-container">
+      {/* Model Selector (Test Mode) */}
+      <div className="model-selector-bar" style={{ padding: '8px 16px', borderBottom: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px' }}>
+        <span style={{ color: 'var(--text-secondary)' }}>Model:</span>
+        <select
+          value={selectedModel}
+          onChange={(e) => setSelectedModel(e.target.value)}
+          style={{
+            padding: '4px 8px',
+            borderRadius: '4px',
+            border: '1px solid var(--border-color)',
+            background: 'var(--bg-secondary)',
+            color: 'var(--text-primary)',
+            fontSize: '13px'
+          }}
+        >
+          <option value="auto">Auto (Default)</option>
+          {availableModels.map(model => (
+            <option key={model.id} value={model.id}>
+              {model.name} ({model.params >= 1e6 ? `${(model.params / 1e6).toFixed(1)}M` : `${model.params}`})
+            </option>
+          ))}
+        </select>
+        {selectedModel !== 'auto' && (
+          <span style={{ color: 'var(--accent-primary)', fontSize: '12px' }}>Test Mode</span>
+        )}
+      </div>
+
       {/* Voice Session Overlay */}
       <VoiceSessionOverlay
         state={voiceSessionState}
@@ -695,7 +766,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
                 <div className="message-text">{message.content}</div>
                 {message.role === 'assistant' && !message.isError && message.responseSource && (
                   <div className="message-provenance">
-                    {provenanceLabel(message.responseSource, message.modelUsed)}
+                    {provenanceLabel(message.responseSource, message.modelUsed, message.verificationStatus, message.searchUsed)}
                   </div>
                 )}
               </div>

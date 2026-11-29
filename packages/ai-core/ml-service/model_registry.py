@@ -17,6 +17,25 @@ for p in (AI_CORE, os.path.join(AI_CORE, "models")):
 
 # ---------------------------------------------------------------- registry --
 MODEL_DEFS = {
+    "nexus-core-01-34m": {
+        "name": "Core-01-34M",
+        "architecture": "core01_decoder_only_transformer",
+        "arch_version": "1.0.0",
+        "checkpoint": os.path.join(MODELS_ROOT, "checkpoints_core01_34m/checkpoint_maxsteps_34M.pt"),
+        "checkpoint_sha256": "80fd3655165246fbd86d333845dce97f9f7722d1300976143f91ef66353178da",
+        "expected_params": 34543424,
+        "config": {"d_model":384,"n_layers":16,"n_heads":12,"d_ff":1536,"max_len":512,"vocab_size":8000},
+        "tokenizer": TOKENIZER_8K,
+        "tokenizer_type": "sentencepiece_bpe",
+        "vocab_size": 8000,
+        "max_len": 512,
+        "languages": ["en","bn","banglish","mixed"],
+        "ram_mb_est": 900,
+        "status": "candidate_primary",
+        "training_run": "nexusai_24M_correct_20261126_1738 (5000 steps, 34.54M params, pretrained)",
+        "known_limits": "pretraining-only; requires SFT for conversational capabilities",
+        "loader": "core01",
+    },
     "nexus-core-01": {
         "name": "Core-01",
         "architecture": "core01_decoder_only_transformer",
@@ -31,7 +50,7 @@ MODEL_DEFS = {
         "max_len": 512,
         "languages": ["en","bn","banglish","mixed"],   # tokenizer-verified; capability limited pre-Run4
         "ram_mb_est": 420,
-        "status": "candidate_primary",
+        "status": "fallback",
         "training_run": "core01_run3 (step 1341, 3 epochs, english_first 7.43M tok)",
         "known_limits": "undertrained; weak reasoning/Bengali until Run4",
         "loader": "core01",
@@ -186,6 +205,14 @@ class ModelRegistry:
                 from nexusai_core_01.config.model_config import NexusAICore01Config
                 from core01.inference import create_inference_engine
                 cfg=NexusAICore01Config()
+                # Use config from MODEL_DEFS if available
+                if "config" in m and m["config"]:
+                    cfg.d_model = m["config"].get("d_model", cfg.d_model)
+                    cfg.n_layers = m["config"].get("n_layers", cfg.n_layers)
+                    cfg.n_heads = m["config"].get("n_heads", cfg.n_heads)
+                    cfg.d_ff = m["config"].get("d_ff", cfg.d_ff)
+                    cfg.vocab_size = m["config"].get("vocab_size", cfg.vocab_size)
+                    cfg.max_len = m["config"].get("max_len", cfg.max_len)
                 eng=create_inference_engine(cfg, m["checkpoint"], device)
                 m["engine"]={"kind":"core01","engine":eng,"load_s":round(time.time()-t0,2)}
             elif m["loader"]=="nexus_sft":

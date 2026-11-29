@@ -17,6 +17,7 @@ export type ModelRequest = {
   readonly accountId: string;
   readonly safetyMode: SafetyMode;
   readonly context: readonly unknown[];
+  readonly modelId?: string; // Optional model selection for testing
 };
 
 export type ModelResponse = {
@@ -34,6 +35,7 @@ export type ModelResponse = {
     tokenCount: number;
     memoryCount: number;
   };
+  readonly executionRecord?: any | null; // Execution record for transparency
 };
 
 export interface IntelligenceEngine {
@@ -106,6 +108,7 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
         history: conversationContext.messages, // Add conversation history
         memory: memoryContext.memories, // Add memory (Phase 3)
         user_id: accountId,
+        model_id: request.modelId, // Pass model selection for testing
       });
 
       const response = await fetch(`${aiServiceUrl}/orchestrate`, {
@@ -158,6 +161,7 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
           tokenCount: this.estimateTokens(conversationContext.messages),
           memoryCount: memoryContext.memories.length,
         },
+        executionRecord: data.execution_record ?? null, // Pass execution record for transparency
       };
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {

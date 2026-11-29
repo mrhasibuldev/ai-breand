@@ -12,6 +12,8 @@ export interface ConversationMessage {
   isError?: boolean;
   responseSource?: string | null;
   modelUsed?: string | null;
+  verificationStatus?: string | null;
+  searchUsed?: boolean;
 }
 
 export interface Conversation {

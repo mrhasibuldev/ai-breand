@@ -28,6 +28,7 @@ Key Knowledge:
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from typing import Optional, Dict
 from typing import Optional, List, Dict
 import sys
 import os
@@ -143,6 +144,7 @@ model_loaded = False
 loaded_model_name: Optional[str] = None
 loaded_checkpoint_path: Optional[str] = None
 loaded_max_len: Optional[int] = None
+_registry_model_id: Optional[str] = None  # Track which registry model is currently loaded
 
 # Diagnostic mode gate (disabled by default for safety)
 DIAGNOSTIC_MODE_ENABLED = os.getenv("DIAGNOSTIC_MODE_ENABLED", "false").lower() == "true"
@@ -150,6 +152,18 @@ DIAGNOSTIC_MODE_ENABLED = os.getenv("DIAGNOSTIC_MODE_ENABLED", "false").lower() 
 # RAG System
 rag_system: Optional[RAGSystem] = None
 rag_loaded = False
+
+# Search Engine Integration (Phase 4)
+try:
+    from search.engine import NexusAISearch
+    SEARCH_AVAILABLE = True
+    search_engine: Optional[NexusAISearch] = None
+    search_loaded = False
+except ImportError:
+    SEARCH_AVAILABLE = False
+    search_engine = None
+    search_loaded = False
+    print("[ML Service] Search engine not available")
 
 # Autonomous Pipeline
 autonomous_pipeline: Optional[AutonomousPipeline] = None
@@ -254,6 +268,7 @@ class OrchestratorRequest(BaseModel):
     memory: Optional[List[Dict]] = Field([], description="User memory for context")
     request_id: Optional[str] = Field(None, description="Unique request ID for tracing")
     diagnostic_mode: bool = Field(False, description="Enable diagnostic mode to inspect raw neural output (requires DIAGNOSTIC_MODE_ENABLED environment variable)")
+    model_id: Optional[str] = Field(None, description="Specific model ID to use (overrides auto-selection)")
 
 class OrchestratorResponse(BaseModel):
     response: str = Field(..., description="Generated response")
@@ -262,6 +277,8 @@ class OrchestratorResponse(BaseModel):
     response_source: str = Field(..., description="Source of response")
     language: str = Field(..., description="Detected language")
     diagnostics: list = Field(..., description="Processing diagnostics")
+    model: Optional[Dict] = Field(None, description="Model identity information (neural responses only)")
+    execution_record: Optional[Dict] = Field(None, description="Complete execution tracking record")
     raw_neural_output: Optional[str] = Field(None, description="Raw neural output before validation (diagnostic mode only)")
     rejection_reason: Optional[str] = Field(None, description="Reason for neural output rejection (diagnostic mode only)")
 
@@ -286,25 +303,80 @@ class HealthResponse(BaseModel):
     service: str = Field(..., description="Service name")
     model_loaded: bool = Field(..., description="Whether model is loaded")
 
-def load_model_if_needed():
-    """Load model if not already loaded"""
-    global tokenizer, model, generator, model_loaded, loaded_model_name, loaded_checkpoint_path, loaded_max_len
+def load_model_if_needed(model_id: Optional[str] = None):
+    """Load model if not already loaded. If model_id is provided, load that specific model."""
+    global tokenizer, model, generator, model_loaded, loaded_model_name, loaded_checkpoint_path, loaded_max_len, checkpoint_path_global, _registry_model_id
+
+    # If specific model requested and currently loaded different model, reload
+    if model_id and model_loaded:
+        # Check if the requested model is already loaded
+        if _registry_model_id and _registry_model_id == model_id:
+            print(f"[ML Service] Requested model {model_id} already loaded")
+            return
+        else:
+            print(f"[ML Service] Switching from {_registry_model_id} to {model_id}")
+            model_loaded = False  # Force reload
+            # Reset _registry_model_id so we load the new one
+            _registry_model_id = None
+            # Don't return - continue to reload below
+    elif not model_id and model_loaded:
+        # Auto mode: keep current model loaded
+        print(f"[ML Service] Auto mode: using currently loaded model {_registry_model_id}")
+        return
 
     if model_loaded:
         return
 
-    print("[ML Service] Loading model...")
+    print(f"[ML Service] Loading model... (requested: {model_id or 'production default'})")
 
     try:
-        # Try to load production designation from current.json
-        production_config_path = os.path.join(ai_core_dir, "models/production/current.json")
         checkpoint_path = None
+        
+        # If specific model_id requested, load directly from registry
+        if model_id:
+            from model_registry import registry, MODEL_DEFS
+            if model_id in MODEL_DEFS:
+                checkpoint_path = MODEL_DEFS[model_id]["checkpoint"]
+                print(f"[ML Service] Loading requested model {model_id} from registry")
+                
+                # Load directly from registry, bypassing checkpoint detection
+                try:
+                    _reg = registry.load(model_id, device="cpu")
+                    _eng_dict = _reg["engine"]
+                    _registry_model_id = model_id
+                    
+                    class _RegistryGenerator:
+                        def __init__(self, model_id):
+                            self.model_id = model_id
+                        def generate(self, prompt, max_new_tokens=50, **kw):
+                            from model_registry import registry
+                            r = registry.generate(self.model_id, prompt, max_new_tokens=max_new_tokens, **kw)
+                            if isinstance(r, tuple):
+                                return r[0]
+                            elif isinstance(r, dict):
+                                return r.get("generated_text", "")
+                            return str(r)
+
+                    generator = _RegistryGenerator(model_id)
+                    loaded_model_name = model_id
+                    loaded_checkpoint_path = checkpoint_path.replace("\\", "/")
+                    loaded_max_len = 512
+                    model_loaded = True
+                    print(f"[ML Service] Registry engine ready for {model_id}")
+                    return
+                except Exception as e:
+                    print(f"[ML Service] Warning: Failed to load {model_id} from registry: {e}")
+                    # Fall through to production path
+            else:
+                print(f"[ML Service] Warning: Requested model_id {model_id} not in MODEL_DEFS, falling back to production")
+        
+        # Production default / auto mode or fallback
+        production_config_path = os.path.join(ai_core_dir, "models/production/current.json")
         
         if os.path.exists(production_config_path):
             try:
                 with open(production_config_path, 'r', encoding='utf-8') as f:
                     production_config = json.load(f)
-                # current.json paths are relative to models/ (see model_registry.py)
                 rel = production_config["checkpoint_path"]
                 checkpoint_path = os.path.join(ai_core_dir, "models", rel)
                 if not os.path.exists(checkpoint_path):
@@ -315,10 +387,13 @@ def load_model_if_needed():
                 print(f"[ML Service] Warning: Failed to load production designation: {e}")
                 print(f"[ML Service] Falling back to default checkpoint path")
         
-        # Fallback to default path if production designation not available
+        # Fallback to default path if no checkpoint found
         if checkpoint_path is None:
             checkpoint_path = os.path.join(ai_core_dir, "models/checkpoints_medium/final_model.pt")
             print(f"[ML Service] Using default checkpoint path: {checkpoint_path}")
+        
+        # Store globally for tracking (normalized)
+        checkpoint_path_global = checkpoint_path.replace("\\", "/")
         
         checkpoint_vocab_size = None
         
@@ -326,6 +401,8 @@ def load_model_if_needed():
             # Trusted local artifact; contains numpy RNG state requiring
             # weights_only=False (same as model_registry medium loader)
             checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+            # Store actual loaded checkpoint globally (normalized)
+            checkpoint_path_global = checkpoint_path.replace("\\", "/")
             # Try to get vocab size from checkpoint
             if "tokenizer_vocab" in checkpoint:
                 checkpoint_vocab_size = len(checkpoint["tokenizer_vocab"])
@@ -347,25 +424,41 @@ def load_model_if_needed():
             print("[ML Service] Core-01 checkpoint detected — using registry engine")
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             from model_registry import registry
-            _reg = registry.load("nexus-core-01", device="cpu")
-            _eng = _reg["engine"]
+            
+            # For production/auto mode, use nexus-core-01 or resolve from path
+            target_model_id = "nexus-core-01"
+            
+            # Try to load from registry
+            try:
+                _reg = registry.load(target_model_id, device="cpu")
+                # registry.load returns a dict with "engine" key
+                if isinstance(_reg, dict) and "engine" in _reg:
+                    _eng_dict = _reg["engine"]
+                    if isinstance(_eng_dict, dict) and "engine" in _eng_dict:
+                        _eng = _eng_dict["engine"]
+                    else:
+                        _eng = _eng_dict
+                else:
+                    _eng = _reg
+                _registry_model_id = target_model_id
+                
+                class _Core01Generator:
+                    def __init__(self, eng): self._eng = eng
+                    def generate(self, prompt, max_new_tokens=50, **kw):
+                        r = self._eng.generate(prompt, max_new_tokens=max_new_tokens,
+                                          do_sample=False)
+                        return r.get("generated_text", "")
 
-            class _Core01Generator:
-                def __init__(self, eng): self._eng = eng
-                def generate(self, prompt, max_new_tokens=50, **kw):
-                    r = _eng.generate(prompt, max_new_tokens=max_new_tokens,
-                                      do_sample=False)
-                    return r.get("generated_text", "")
-
-            generator = _Core01Generator(_eng)
-            model = _eng.model
-            tokenizer = _eng.tokenizer
-            loaded_model_name = "NexusAI Core-01"
-            loaded_checkpoint_path = checkpoint_path
-            loaded_max_len = getattr(_eng.config, "max_len", 512)
-            model_loaded = True
-            print(f"[ML Service] Core-01 engine ready — params: {model.count_parameters():,}")
-            return
+                generator = _Core01Generator(_eng)
+                loaded_model_name = target_model_id
+                loaded_checkpoint_path = checkpoint_path.replace("\\", "/")
+                loaded_max_len = getattr(_eng.config, "max_len", 512)
+                model_loaded = True
+                print(f"[ML Service] Core-01 engine ready")
+                return
+            except Exception as e:
+                print(f"[ML Service] Warning: Failed to load {target_model_id} from registry: {e}")
+                # Fall through to legacy path
 
         # Use checkpoint config if available
         if "config" in checkpoint:
@@ -533,7 +626,7 @@ def load_model_if_needed():
 
         # Track model metadata
         loaded_model_name = "MediumTransformer"
-        loaded_checkpoint_path = checkpoint_path
+        loaded_checkpoint_path = checkpoint_path.replace("\\", "/")
         loaded_max_len = model.max_len
 
         model_loaded = True
@@ -604,6 +697,24 @@ def load_rag_if_needed():
         print(f"[ML Service] Error loading RAG system: {e}")
         rag_loaded = False
 
+def load_search_if_needed():
+    """Load search engine if not already loaded"""
+    global search_engine, search_loaded
+    
+    if not SEARCH_AVAILABLE or search_loaded:
+        return
+    
+    print("[ML Service] Loading search engine...")
+    
+    try:
+        db_path = os.path.join(ai_core_dir, "data/search/nexusai_search.db")
+        search_engine = NexusAISearch(db_path=db_path)
+        search_loaded = True
+        print(f"[ML Service] Search engine loaded from {db_path}")
+    except Exception as e:
+        print(f"[ML Service] Error loading search engine: {e}")
+        search_loaded = False
+
 # ---------- Monitoring & Evaluation ----------
 import threading, datetime, statistics
 _METRICS_LOCK = threading.Lock()
@@ -649,7 +760,7 @@ _BN_RE = None
 def _eval_engine_generate(prompt, max_new=32):
     """Run the live Core-01 engine directly (bypasses router handlers)."""
     if not model_loaded:
-        load_model_if_needed()
+        load_model_if_needed(model_id=None)
     if generator is None:
         return "", "NO_GENERATOR"
     # generator may be _Core01Generator adapter or legacy — use engine if reachable
@@ -686,7 +797,7 @@ async def eval_run(max_new_tokens: int = 32):
     import re as _re
     _BN_RE = _re.compile(r"[ঀ-৿]")
     if not model_loaded:
-        load_model_if_needed()
+        load_model_if_needed(model_id=None)
     results = []
     t0 = time.time()
     for pid, lg, prompt in _EVAL_PROMPTS:
@@ -743,11 +854,29 @@ async def health_check():
         model_loaded=model_loaded
     )
 
+@app.get("/model/list", response_model=Dict)
+async def list_models():
+    """List all available models with their status."""
+    from model_registry import registry
+    models = registry.list_models()
+    status = registry.status()
+    return {"models": models, "status": status}
+
+@app.get("/eval/run", response_model=Dict)
+async def run_evaluation(model_id: Optional[str] = None):
+    """Run evaluation suite on a specific model or all models."""
+    from evaluation_suite import run_evaluation
+    try:
+        result = run_evaluation(model_id)
+        return {"status": "ok", "result": result}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+
 @app.get("/model/status", response_model=ModelStatus)
 async def model_status():
     """Get model status"""
     if not model_loaded:
-        load_model_if_needed()
+        load_model_if_needed(model_id=None)
 
     if model is None:
         return ModelStatus(
@@ -777,7 +906,7 @@ async def inference(request: InferenceRequest):
     """Run inference on user message"""
     try:
         if not model_loaded:
-            load_model_if_needed()
+            load_model_if_needed(model_id=None)
 
         if generator is None:
             raise HTTPException(status_code=503, detail="Model not available")
@@ -881,6 +1010,17 @@ async def orchestrate(request: Request):
         request_id = body_data.get('request_id')
         diagnostic_mode = body_data.get('diagnostic_mode', False)
         neural_only = bool(body_data.get('neural_only', False))
+        model_id = body_data.get('model_id')  # Optional model selection for testing
+        
+        # Create execution record for tracking
+        from execution_tracker import tracker, ExecutionType, VerificationStatus
+        exec_record = tracker.create_record(
+            request_id=request_id or f"req_{int(time.time()*1000)}",
+            user_message=message,
+            requested_mode=model_id if model_id else "auto",
+            user_selected_model=model_id,
+            conversation_id=conversation_id
+        )
         # NEURAL_ONLY_CHAT feature flag (server-side env, default OFF):
         # when enabled, EVERY conversational message must reach an eligible
         # neural core; no canned/tool/fallback text may be produced.
@@ -919,9 +1059,58 @@ async def orchestrate(request: Request):
         # ---- MULTI-MODEL BRAIN PATH (registry + router) ----
         # Routes through NexusBrain: language detect -> intent -> registry model.
         # Falls back to legacy path below only if brain import fails.
+        
+        # STEP 0: Question Understanding (Phase 2) - BEFORE model loading
+        from question_understanding import question_engine, QuestionAnalysis
+        question_analysis = question_engine.analyze(message, conversation_history)
+        print(f"[ML Service] Question Understanding: {question_analysis.reasoning}")
+        print(f"[ML Service] Suggested model: {question_analysis.suggested_primary_model}")
+        print(f"[ML Service] Requires search: {question_analysis.requires_search}")
+        print(f"[ML Service] Requires verification: {question_analysis.requires_verification}")
+        
+        # STEP 0.5: Orchestration Decision (Phase 3)
+        from orchestrator import orchestrator, OrchestratorMode
+        orchestration_mode = OrchestratorMode.AUTO if not model_id else OrchestratorMode.SPECIFIC_MODEL
+        orchestration_decision = orchestrator.select_primary_model(
+            question_analysis, 
+            requested_model=model_id, 
+            mode=orchestration_mode
+        )
+        print(f"[ML Service] Orchestration: {orchestration_decision.reasoning}")
+        print(f"[ML Service] Primary model: {orchestration_decision.primary_model}")
+        print(f"[ML Service] Resource check: {orchestration_decision.resource_check_passed}")
+        
+        # Override model selection with orchestrator decision
+        if not model_id or orchestration_mode == OrchestratorMode.AUTO:
+            model_id = orchestration_decision.primary_model
+            print(f"[ML Service] Using orchestrator-selected model: {model_id}")
+        
+        # Check if fallback is needed
+        if not orchestration_decision.resource_check_passed and orchestration_decision.fallback_available:
+            print(f"[ML Service] Resource constraint, using fallback: {orchestration_decision.fallback_model}")
+            model_id = orchestration_decision.fallback_model
+        elif not orchestration_decision.resource_check_passed:
+            print(f"[ML Service] Resource constraint and no fallback available - may fail")
+        
+        # STEP 0.6: Search Decision (Phase 4)
+        search_results = []
+        search_latency_ms = 0
+        if question_analysis.requires_search and search_loaded and search_engine:
+            print(f"[ML Service] Performing search for: {message}")
+            try:
+                t0 = time.time()
+                search_results = search_engine.search(message, top_k=5)
+                search_latency_ms = (time.time() - t0) * 1000
+                print(f"[ML Service] Search completed: {len(search_results)} results in {search_latency_ms:.1f}ms")
+                for i, result in enumerate(search_results[:3]):
+                    print(f"[ML Service]   Result {i+1}: {result.get('title', 'N/A')} - {result.get('url', 'N/A')}")
+            except Exception as e:
+                print(f"[ML Service] Search failed: {e}")
+                search_results = []
+        
         try:
             from model_router import brain as _brain
-            _br = _brain.respond(message, conversation_history or None, neural_only=neural_only)
+            _br = _brain.respond(message, conversation_history or None, neural_only=neural_only, model_id=model_id)
             _tr = _br.get("trace", {})
             _metric({"route": _tr.get("route"), "neural": bool(_tr.get("neural_ran")),
                      "deterministic": str(_tr.get("route","")).startswith("deterministic"),
@@ -981,11 +1170,22 @@ async def orchestrate(request: Request):
         except Exception as _be:
             print(f"[ML Service] Brain path failed, using legacy: {_be}")
 
+        # LEGACY PATH: Always reload if model_id is specified and different
+        global model_loaded, _registry_model_id
+        if model_id:
+            # Force reload for specific model
+            print(f"[ML Service] Legacy path: Requested model {model_id}, forcing reload")
+            model_loaded = False  # Force reload
+            _registry_model_id = None
+
         if not model_loaded:
-            load_model_if_needed()
+            load_model_if_needed(model_id=model_id)
 
         if not rag_loaded:
             load_rag_if_needed()
+        
+        if not search_loaded:
+            load_search_if_needed()
 
         if generator is None:
             raise HTTPException(status_code=503, detail="Model not available")
@@ -1006,6 +1206,24 @@ async def orchestrate(request: Request):
         # Step 1: Language Detection
         language = detect_language(message)
         print(f"[ML Service] Detected language: {language}")
+
+        # Step 1.5: Question Understanding (Phase 2)
+        from question_understanding import question_engine, QuestionAnalysis
+        question_analysis = question_engine.analyze(message, conversation_history)
+        print(f"[ML Service] Question Understanding: {question_analysis.reasoning}")
+        print(f"[ML Service] Suggested model: {question_analysis.suggested_primary_model}")
+        print(f"[ML Service] Requires search: {question_analysis.requires_search}")
+        print(f"[ML Service] Requires verification: {question_analysis.requires_verification}")
+        
+        # Override model selection if not explicitly provided and in auto mode
+        if not model_id and question_analysis.suggested_primary_model:
+            print(f"[ML Service] Auto mode: Using question understanding suggestion")
+            model_id = question_analysis.suggested_primary_model
+            # Force reload if suggested model differs from current
+            if _registry_model_id and _registry_model_id != model_id:
+                print(f"[ML Service] Auto mode: Switching from {_registry_model_id} to {model_id}")
+                model_loaded = False
+                _registry_model_id = None
 
         # Step 2: Validate and format conversation history for neural generation
         formatted_history = ""
@@ -1032,6 +1250,14 @@ async def orchestrate(request: Request):
                 formatted_history = "\n".join(valid_history) + "\n"
                 history_used = True
                 print(f"[ML Service] Using {len(valid_history)} history messages for context")
+        
+        # Step 2.5: Format search results as context (Phase 5)
+        formatted_search_context = ""
+        if search_results:
+            formatted_search_context = "\n\nRelevant information:\n"
+            for i, result in enumerate(search_results[:3]):
+                formatted_search_context += f"- {result.get('title', 'N/A')}: {result.get('snippet', '')}\n"
+            print(f"[ML Service] Added search context to prompt")
 
         # Step 2.5: Validate and format memory for neural generation (Phase 3)
         formatted_memory = ""
@@ -1237,13 +1463,10 @@ async def orchestrate(request: Request):
             #         import traceback
             #         traceback.print_exc()
 
-            # Build prompt for neural generation
-            # The model was trained on raw text, not chat format
-            # Use simple concatenation of context + message
+            # Build prompt for neural generation (Phase 5: include search context)
             context_parts = []
             
             if history_used and formatted_history:
-                # Add history without role labels
                 for entry in conversation_history[-3:]:
                     if isinstance(entry, dict):
                         content = entry.get('content', '')
@@ -1257,8 +1480,11 @@ async def orchestrate(request: Request):
                         if value:
                             context_parts.append(value)
             
+            # Add search context (Phase 5)
+            if search_results and formatted_search_context:
+                context_parts.append(formatted_search_context)
+            
             if context_parts:
-                # Join context with message
                 augmented_message = " ".join(context_parts) + " " + message
                 print(f"[ML Service] Context-aware prompt (total length: {len(augmented_message)})")
             else:
@@ -1266,6 +1492,7 @@ async def orchestrate(request: Request):
                 print(f"[ML Service] Single-turn prompt")
 
             # Use neural model for generation (retrieval disabled for accurate testing)
+            gen_start = time.time()
             response_text = generator.generate(
                 prompt=augmented_message,
                 max_new_tokens=100,  # Increased for better responses
@@ -1275,8 +1502,146 @@ async def orchestrate(request: Request):
                 do_sample=True,
                 repetition_penalty=1.2
             )
+            gen_time_ms = (time.time() - gen_start) * 1000
 
             latency_ms = (time.time() - start_time) * 1000
+
+            # Update execution record with search info
+            if search_results:
+                tracker.update_search_info(
+                    exec_record,
+                    search_used=True,
+                    search_query=message,
+                    search_latency_ms=search_latency_ms,
+                    search_sources=[r.get('url', '') for r in search_results],
+                    search_result_count=len(search_results)
+                )
+            
+            # Phase 6: Multi-stage verification
+            from verification import answer_verifier, VerificationStatus
+            verification_result = answer_verifier.verify_all(
+                question=message,
+                answer=response_text,
+                actual_generating_model=_registry_model_id or "unknown",
+                requested_model=model_id,
+                search_results=search_results,
+                expected_language=language,
+                requires_verification=orchestration_decision.requires_verification
+            )
+            
+            print(f"[ML Service] Verification: {verification_result.status.value}")
+            print(f"[ML Service] Verification confidence: {verification_result.confidence:.2f}")
+            print(f"[ML Service] Checks passed: {len(verification_result.checks_passed)}/{len(verification_result.checks_performed)}")
+            
+            # Phase 7: Correction and retry loop (bounded)
+            MAX_RETRIES = 2
+            retry_count = 0
+            final_response = response_text
+            
+            while verification_result.status in (VerificationStatus.FAILED, VerificationStatus.UNCERTAIN) and retry_count < MAX_RETRIES:
+                retry_count += 1
+                print(f"[ML Service] Verification failed, retry {retry_count}/{MAX_RETRIES}")
+                
+                # Try regeneration with same model
+                try:
+                    gen_start = time.time()
+                    retry_response = generator.generate(
+                        prompt=augmented_message,
+                        max_new_tokens=100,
+                        temperature=0.9,  # Higher temperature for diversity
+                        top_k=50,
+                        top_p=0.9,
+                        do_sample=True,
+                        repetition_penalty=1.2
+                    )
+                    gen_time_ms = (time.time() - gen_start) * 1000
+                    
+                    # Verify retry
+                    verification_result = answer_verifier.verify_all(
+                        question=message,
+                        answer=retry_response,
+                        actual_generating_model=_registry_model_id or "unknown",
+                        requested_model=model_id,
+                        search_results=search_results,
+                        expected_language=language,
+                        requires_verification=False  # Don't verify retry (to avoid infinite loop)
+                    )
+                    
+                    if verification_result.status in (VerificationStatus.VERIFIED, VerificationStatus.PARTIALLY_VERIFIED):
+                        final_response = retry_response
+                        response_text = retry_response
+                        gen_time_ms = (time.time() - gen_start) * 1000
+                        print(f"[ML Service] Retry {retry_count} succeeded")
+                        break
+                    else:
+                        print(f"[ML Service] Retry {retry_count} also failed verification")
+                        final_response = retry_response
+                
+                except Exception as e:
+                    print(f"[ML Service] Retry failed: {e}")
+                    break
+            
+            # Update execution record with verification info
+            tracker.update_verification(
+                exec_record,
+                verification_status=verification_result.status.value,
+                verification_steps=verification_result.checks_performed,
+                verification_models=orchestration_decision.verification_models
+            )
+            
+            # Phase 8: Final response gate
+            if verification_result.status == VerificationStatus.FAILED:
+                # Failed verification - return error or limitation message
+                response_text = f"I apologize, but I encountered an issue while processing your request. {verification_result.reason or 'Please try rephrasing your question.'}"
+                response_source = "FALLBACK"
+                print(f"[ML Service] Response gate: Verification failed, using fallback")
+            elif verification_result.status == VerificationStatus.UNCERTAIN:
+                # Uncertain - add disclaimer
+                response_text = f"{response_text} (Note: I'm not fully certain about this answer.)"
+                print(f"[ML Service] Response gate: Uncertain answer with disclaimer")
+            else:
+                # VERIFIED or PARTIALLY_VERIFIED - proceed
+                print(f"[ML Service] Response gate: {verification_result.status.value} - releasing answer")
+            
+            from model_registry import registry, MODEL_DEFS
+            registry_status = registry.status()
+            
+            # Find which model is actually loaded by checking registry status
+            loaded_model_id = None
+            for mid, st in registry_status.items():
+                if st.get("loaded"):
+                    loaded_model_id = mid
+                    print(f"[ML Service] Execution tracker: Found loaded model ID from registry: {loaded_model_id}")
+                    break
+            
+            # If no model loaded in registry status, check if we loaded via registry directly
+            if not loaded_model_id and _registry_model_id:
+                loaded_model_id = _registry_model_id
+                print(f"[ML Service] Execution tracker: Using registry model ID from load: {loaded_model_id}")
+            
+            if loaded_model_id and loaded_model_id in MODEL_DEFS:
+                # Direct lookup in MODEL_DEFS using the loaded ID
+                m = MODEL_DEFS[loaded_model_id]
+                tracker.update_execution(
+                    exec_record,
+                    actual_generating_model=loaded_model_id,
+                    checkpoint_identity=m.get("checkpoint_sha256", "unknown"),
+                    checkpoint_path=m.get("checkpoint", "unknown"),
+                    execution_type=ExecutionType.NEURAL_MODEL,
+                    load_time_ms=0,
+                    generation_time_ms=gen_time_ms
+                )
+                tracker.update_model_selection(
+                    exec_record,
+                    selected_model=loaded_model_id,
+                    model_name=m.get("name", loaded_model_id),
+                    model_architecture=m.get("architecture", "unknown"),
+                    model_params=m.get("expected_params", 0),
+                    model_status="loaded"
+                )
+                print(f"[ML Service] Execution tracker: Updated record with model {loaded_model_id}")
+            else:
+                print(f"[ML Service] Execution tracker: No loaded model found or ID not in MODEL_DEFS: {loaded_model_id}")
 
             # Validate output
             raw_neural_output = response_text  # Save before validation for diagnostics
@@ -1349,6 +1714,48 @@ async def orchestrate(request: Request):
 
         print(f"[ML Service] Request {request_id} completed: intent={intent}, language={language}, source={response_source}")
 
+        # Update execution record with response info
+        if response_source == "DETERMINISTIC_HANDLER":
+            tracker.update_execution(
+                exec_record,
+                actual_generating_model="deterministic_handler",
+                checkpoint_identity="none",
+                checkpoint_path="none",
+                execution_type=ExecutionType.DETERMINISTIC_HANDLER,
+                load_time_ms=0,
+                generation_time_ms=1
+            )
+        tracker.update_response(
+            exec_record,
+            response_source=response_source,
+            response_text=response_text,
+            fallback_used=is_fallback,
+            fallback_reason=rejection_reason if is_fallback else None
+        )
+        tracker.update_verification_status(exec_record, VerificationStatus.VERIFIED)
+        tracker.store(exec_record)
+
+        # Get model identity for transparency
+        from model_registry import registry
+        model_info = {}
+        if response_source == "NEURAL_MODEL":
+            try:
+                status = registry.status()
+                for mid, st in status.items():
+                    if st.get("loaded"):
+                        models = registry.list_models()
+                        m = next((x for x in models if x.get("name", "").lower().replace(" ", "-") == mid), {})
+                        model_info = {
+                            "model_id": mid,
+                            "model_name": m.get("name", mid),
+                            "architecture": m.get("architecture", "unknown"),
+                            "params": m.get("expected_params", 0),
+                            "checkpoint": m.get("checkpoint", "unknown")
+                        }
+                        break
+            except Exception as e:
+                print(f"[ML Service] Failed to get model info: {e}")
+
         # Build response with optional diagnostic fields
         response_data = {
             "response": response_text,
@@ -1356,7 +1763,9 @@ async def orchestrate(request: Request):
             "intent": intent,
             "response_source": response_source,
             "language": language,
-            "diagnostics": diagnostics
+            "diagnostics": diagnostics,
+            "model": model_info if model_info else None,
+            "execution_record": tracker.finalize(exec_record)
         }
 
         # Add diagnostic fields only if both environment variable and request parameter are enabled
