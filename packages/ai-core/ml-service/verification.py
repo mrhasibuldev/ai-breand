@@ -75,6 +75,31 @@ class AnswerVerifier:
         if len(question.split()) > 3 and len(answer.split()) < 3:
             return False, "Answer too short for question"
         
+        # Check for semantic relevance - detect completely unrelated answers
+        question_lower = question.lower()
+        answer_lower = answer.lower()
+        
+        print(f"[Verification] Question: {question_lower}")
+        print(f"[Verification] Answer: {answer_lower}")
+        
+        # Keywords for science questions (e.g., "why is the sky blue")
+        science_keywords = ['sky', 'blue', 'light', 'color', 'atmosphere', 'rayleigh', 'scattering']
+        recipe_keywords = ['boil', 'cook', 'recipe', 'ingredient', 'step', 'bake', 'fry', 'mix']
+        
+        # If question is about science/phenomena but answer is about cooking
+        if any(kw in question_lower for kw in science_keywords):
+            print(f"[Verification] Question has science keywords")
+            if any(kw in answer_lower for kw in recipe_keywords):
+                print(f"[Verification] Answer has recipe keywords - FAIL")
+                return False, "Answer appears to be cooking recipe for science question"
+        
+        # Keywords for math questions
+        math_keywords = ['calculate', 'what is', 'plus', 'minus', 'times', 'divided', '=', '+', '-', '*', '/']
+        if any(kw in question_lower for kw in math_keywords):
+            # Math questions should not get step-by-step recipe answers
+            if any(kw in answer_lower for kw in recipe_keywords):
+                return False, "Answer appears to be recipe for math question"
+        
         return True, "Answer appears relevant"
     
     def verify_factual_against_search(
@@ -98,6 +123,8 @@ class AnswerVerifier:
             matches = re.findall(pattern, question)
             math_matches.extend(matches)
         
+        print(f"[Verification] Math matches in question: {math_matches}")
+        
         if not math_matches:
             return True, "No mathematical expressions found"
         
@@ -108,11 +135,27 @@ class AnswerVerifier:
                 expr_clean = expr.replace('x', '*').replace('×', '*')
                 result = eval(expr_clean)
                 
+                print(f"[Verification] Math expression: {expr} = {result}")
+                print(f"[Verification] Answer: {answer}")
+                print(f"[Verification] Result in answer: {str(result) in answer}")
+                
                 # Check if answer contains the result
                 if str(result) not in answer:
                     return False, f"Math verification failed: {expr} = {result} not in answer"
-            except:
-                continue
+                
+                # Additional check: extract numbers from answer and verify the main result is prominent
+                # Extract all numbers from answer
+                answer_numbers = re.findall(r'\b\d+(?:\.\d+)?\b', answer)
+                print(f"[Verification] Numbers in answer: {answer_numbers}")
+                if answer_numbers:
+                    # Convert to float for comparison
+                    answer_nums_float = [float(n) for n in answer_numbers]
+                    # Check if the correct result is one of the first 2 numbers (primary answer)
+                    if result not in answer_nums_float[:2]:
+                        return False, f"Math verification failed: correct result {result} not prominent in answer"
+                
+            except Exception as e:
+                return False, f"Math verification error: {e}"
         
         return True, "Mathematical expressions verified"
     
@@ -170,7 +213,9 @@ class AnswerVerifier:
             result.checks_passed.append(relevance_reason)
         else:
             result.checks_failed.append(relevance_reason)
-            result.status = VerificationStatus.PARTIALLY_VERIFIED
+            result.status = VerificationStatus.FAILED
+            result.reason = relevance_reason
+            return result  # Relevance failure is critical
         
         # Check 3: Factual (if search available)
         if search_results:
@@ -189,7 +234,9 @@ class AnswerVerifier:
             result.checks_passed.append(math_reason)
         else:
             result.checks_failed.append(math_reason)
-            result.status = VerificationStatus.UNCERTAIN
+            result.status = VerificationStatus.FAILED
+            result.reason = math_reason
+            return result  # Math failure is critical
         
         # Check 5: Language and quality
         quality_ok, quality_reason = self.verify_language_and_quality(question, answer, expected_language)
@@ -206,10 +253,10 @@ class AnswerVerifier:
         total_count = len(result.checks_performed)
         result.confidence = passed_count / total_count if total_count > 0 else 0.0
         
-        # Final status determination
-        if result.status == VerificationStatus.FAILED:
-            result.status = VerificationStatus.FAILED
-        elif result.confidence >= 0.8:
+        # Final status determination - stricter logic
+        # If any critical check failed, we already returned FAILED above
+        # If we reach here, all critical checks passed
+        if result.confidence >= 0.8:
             result.status = VerificationStatus.VERIFIED
         elif result.confidence >= 0.5:
             result.status = VerificationStatus.PARTIALLY_VERIFIED

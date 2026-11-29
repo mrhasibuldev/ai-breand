@@ -707,7 +707,19 @@ def load_search_if_needed():
     print("[ML Service] Loading search engine...")
     
     try:
-        db_path = os.path.join(ai_core_dir, "data/search/nexusai_search.db")
+        # Use absolute path to ensure database is found
+        db_path = os.path.abspath(os.path.join(ai_core_dir, "data/search/nexusai_search.db"))
+        print(f"[ML Service] Search database path: {db_path}")
+        
+        # Check if database exists
+        if not os.path.exists(db_path):
+            print(f"[ML Service] Search database not found at {db_path}")
+            print(f"[ML Service] Creating database directory...")
+            os.makedirs(os.path.dirname(db_path), exist_ok=True)
+            print(f"[ML Service] Run init_search_db.py to populate the database")
+            search_loaded = False
+            return
+        
         search_engine = NexusAISearch(db_path=db_path)
         search_loaded = True
         print(f"[ML Service] Search engine loaded from {db_path}")
@@ -934,7 +946,7 @@ async def inference(request: InferenceRequest):
         # Multi-model brain path
         try:
             from model_router import brain as _brain2
-            _r2 = _brain2.respond(request.message)
+            _r2 = _brain2.respond(request.message, model_id=getattr(request, 'model_id', None))
             _t2 = _r2.get("trace", {})
             _metric({"route": _t2.get("route"), "neural": bool(_t2.get("neural_ran")),
                      "deterministic": _t2.get("route","").startswith("deterministic"),

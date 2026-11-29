@@ -43,27 +43,31 @@ class ModelOrchestrator:
     """Autonomous model selection and orchestration"""
     
     def __init__(self):
-        # Resource limits
+        # Resource limits - 8GB RAM system
         self.available_ram_mb = psutil.virtual_memory().available // (1024 * 1024)
-        self.max_allowed_models = 1  # Start with single model (8GB RAM limit)
+        self.total_ram_mb = psutil.virtual_memory().total // (1024 * 1024)
+        self.max_allowed_models = 1  # Single model at a time (8GB RAM limit)
         
-        # Model RAM estimates from registry
+        # Model RAM estimates from registry (more conservative)
         self.model_ram_estimates = {
-            "nexus-core-01-34m": 900,
-            "nexus-core-01": 420,
-            "nexus-medium": 60,
-            "nexus-core-02": 900,
-            "nexus-core-03": 420,
-            "nexus-core-04": 1400,
+            "nexus-core-01-34m": 1200,  # Increased estimate
+            "nexus-core-01": 500,      # Increased estimate
+            "nexus-medium": 100,       # Increased estimate
+            "nexus-core-02": 1100,     # Increased estimate
+            "nexus-core-03": 500,      # Increased estimate
+            "nexus-core-04": 1600,     # Increased estimate
         }
+        
+        # Minimum RAM buffer for system + other services
+        self.system_buffer_mb = 2500  # 2.5GB for OS + API + Web
     
     def check_resource_availability(self, model_ids: List[str]) -> Tuple[bool, int, str]:
         """Check if sufficient RAM is available for requested models"""
         total_ram_mb = sum(self.model_ram_estimates.get(mid, 500) for mid in model_ids)
         available_mb = psutil.virtual_memory().available // (1024 * 1024)
         
-        # Leave 2GB buffer for system
-        required_with_buffer = total_ram_mb + 2048
+        # Leave larger buffer for system + services
+        required_with_buffer = total_ram_mb + self.system_buffer_mb
         
         if required_with_buffer > available_mb:
             return False, available_mb, f"Insufficient RAM: need {required_with_buffer}MB, have {available_mb}MB"
@@ -140,10 +144,18 @@ class ModelOrchestrator:
         # Check resource availability for primary model at minimum
         resource_ok, available_mb, resource_reason = self.check_resource_availability([primary_model])
         
-        # Fallback to lighter model if needed
+        # For SPECIFIC_MODEL mode, always attempt to load the requested model
+        # but provide clear error feedback if it fails
+        if mode == OrchestratorMode.SPECIFIC_MODEL and not resource_ok:
+            # Still return the requested model, but mark resource check as failed
+            # The legacy path will handle the actual load attempt
+            print(f"[Orchestrator] WARNING: Requested model {primary_model} may exceed available RAM")
+            print(f"[Orchestrator] {resource_reason}")
+        
+        # Fallback to lighter model only in AUTO mode
         fallback_available = False
         fallback_model = None
-        if not resource_ok:
+        if not resource_ok and mode == OrchestratorMode.AUTO:
             # Try to find a lighter model
             fallback_candidates = ["nexus-core-01", "nexus-medium"]
             for candidate in fallback_candidates:
@@ -152,6 +164,7 @@ class ModelOrchestrator:
                     if ok:
                         fallback_available = True
                         fallback_model = candidate
+                        reasoning = f"Resource constraint, using fallback: {fallback_model} ({resource_reason})"
                         break
         
         return OrchestrationDecision(

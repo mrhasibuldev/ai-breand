@@ -225,15 +225,17 @@ class NexusBrain:
         if "<unk>" in t or "<0x" in t: return True
         return False
 
-    def respond(self, message: str, conversation_history=None, neural_only=False):
+    def respond(self, message: str, conversation_history=None, neural_only=False, model_id=None):
         """Full pipeline. Returns dict with response + full provenance.
-        neural_only=True bypasses ALL deterministic handlers (test mode only)."""
+        neural_only=True bypasses ALL deterministic handlers (test mode only).
+        model_id: explicit model selection for testing."""
         t0=time.time()
         dl=detect_language_v2(message); lang=dl["lang"]
         intent=classify_intent_v2(message, lang)
         trace={"language":lang,"lang_conf":dl["confidence"],"lang_reason":dl["reason"],
                "intent":intent,"model_used":None,"route":None,"tool":None,
-               "neural_ran":False,"fallback":False,"neural_only":bool(neural_only)}
+               "neural_ran":False,"fallback":False,"neural_only":bool(neural_only),
+               "requested_model":model_id}
 
         if neural_only:
             # NEURAL-ONLY mode (NEURAL_ONLY_CHAT): every message reaches an
@@ -245,9 +247,16 @@ class NexusBrain:
                 if ctx: prompt=ctx+" "+message
             trace["neural_only"]=True
             attempts=[]
-            # ordered candidates: intent specialist first, then core-01
-            spec=self.NEURAL_ONLY_SPECIALISTS.get(intent)
-            candidates=[c for c in (spec,self.PRIMARY) if c in self.NEURAL_ONLY_ELIGIBLE]
+            
+            # If explicit model_id is provided, use it
+            if model_id:
+                candidates = [model_id]
+                trace["explicit_model_selection"] = True
+            else:
+                # ordered candidates: intent specialist first, then core-01
+                spec=self.NEURAL_ONLY_SPECIALISTS.get(intent)
+                candidates=[c for c in (spec,self.PRIMARY) if c in self.NEURAL_ONLY_ELIGIBLE]
+            
             seen=set(); candidates=[c for c in candidates if not (c in seen or seen.add(c))]
             for mid in candidates:
                 try:
