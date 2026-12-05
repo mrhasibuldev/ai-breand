@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+      .table-title { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #fff; }
+      .column { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+      .pk { font-family: Arial, sans-serif; font-size: 9px; fill: #e91e63; font-weight: bold; }
+      .fk { font-family: Arial, sans-serif; font-size: 9px; fill: #ff9800; font-weight: bold; }
+      .relation { stroke: #666; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="900" fill="#f8f9fa" />
+
+  <!-- Title -->
+  <text x="700" y="30" text-anchor="middle" class="title">NexusAI Database Entity Relationship Diagram</text>
+  <text x="700" y="55" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">Logical Model | 46 Tables Designed & Migrated</text>
+
+  <!-- USERS Table -->
+  <rect x="50" y="80" width="180" height="120" fill="#4a90e2" stroke="#2196f3" rx="5" />
+  <text x="140" y="100" text-anchor="middle" class="table-title">USERS</text>
+  <rect x="50" y="110" width="180" height="90" fill="#fff" stroke="#2196f3" rx="3" />
+  <text x="60" y="125" class="pk">PK</text>
+  <text x="85" y="125" class="column">uuid</text>
+  <text x="60" y="140" class="column">email</text>
+  <text x="60" y="155" class="column">password_hash</text>
+  <text x="60" y="170" class="column">created_at</text>
+  <text x="60" y="185" class="column">updated_at</text>
+
+  <!-- CONVERSATIONS Table -->
+  <rect x="300" y="80" width="180" height="120" fill="#9c27b0" stroke="#7b1fa2" rx="5" />
+  <text x="390" y="100" text-anchor="middle" class="table-title">CONVERSATIONS</text>
+  <rect x="300" y="110" width="180" height="90" fill="#fff" stroke="#7b1fa2" rx="3" />
+  <text x="310" y="125" class="pk">PK</text>
+  <text x="335" y="125" class="column">uuid</text>
+  <text x="310" y="140" class="fk">FK</text>
+  <text x="335" y="140" class="column">user_id</text>
+  <text x="310" y="155" class="column">title</text>
+  <text x="310" y="170" class="column">created_at</text>
+  <text x="310" y="185" class="column">updated_at</text>
+
+  <!-- MESSAGES Table -->
+  <rect x="550" y="80" width="180" height="130" fill="#ff9800" stroke="#f57c00" rx="5" />
+  <text x="640" y="100" text-anchor="middle" class="table-title">MESSAGES</text>
+  <rect x="550" y="110" width="180" height="100" fill="#fff" stroke="#f57c00" rx="3" />
+  <text x="560" y="125" class="pk">PK</text>
+  <text x="585" y="125" class="column">uuid</text>
+  <text x="560" y="140" class="fk">FK</text>
+  <text x="585" y="140" class="column">conversation_id</text>
+  <text x="560" y="155" class="fk">FK</text>
+  <text x="585" y="155" class="column">user_id</text>
+  <text x="560" y="170" class="column">role</text>
+  <text x="560" y="185" class="column">content</text>
+  <text x="560" y="200" class="column">model_used</text>
+
+  <!-- MODEL_REGISTRY Table -->
+  <rect x="800" y="80" width="180" height="120" fill="#4caf50" stroke="#388e3c" rx="5" />
+  <text x="890" y="100" text-anchor="middle" class="table-title">MODEL_REGISTRY</text>
+  <rect x="800" y="110" width="180" height="90" fill="#fff" stroke="#388e3c" rx="3" />
+  <text x="810" y="125" class="pk">PK</text>
+  <text x="835" y="125" class="column">id</text>
+  <text x="810" y="140" class="column">model_name</text>
+  <text x="810" y="155" class="column">model_type</text>
+  <text x="810" y="170" class="column">specialization</text>
+  <text x="810" y="185" class="column">status</text>
+
+  <!-- MEMORY Tables -->
+  <rect x="50" y="250" width="160" height="100" fill="#e91e63" stroke="#c2185b" rx="5" />
+  <text x="130" y="270" text-anchor="middle" class="table-title">USER_MEMORY</text>
+  <rect x="50" y="280" width="160" height="70" fill="#fff" stroke="#c2185b" rx="3" />
+  <text x="60" y="295" class="pk">PK</text>
+  <text x="80" y="295" class="column">uuid</text>
+  <text x="60" y="310" class="fk">FK</text>
+  <text x="80" y="310" class="column">user_id</text>
+  <text x="60" y="325" class="column">memory_type</text>
+  <text x="60" y="340" class="column">content</text>
+
+  <rect x="230" y="250" width="160" height="100" fill="#e91e63" stroke="#c2185b" rx="5" />
+  <text x="310" y="270" text-anchor="middle" class="table-title">SHORT_TERM_MEMORY</text>
+  <rect x="230" y="280" width="160" height="70" fill="#fff" stroke="#c2185b" rx="3" />
+  <text x="240" y="295" class="pk">PK</text>
+  <text x="260" y="295" class="column">id</text>
+  <text x="240" y="310" class="fk">FK</text>
+  <text x="260" y="310" class="column">conversation_id</text>
+  <text x="240" y="325" class="column">context</text>
+  <text x="240" y="340" class="column">tokens</text>
+
+  <rect x="410" y="250" width="160" height="100" fill="#e91e63" stroke="#c2185b" rx="5" />
+  <text x="490" y="270" text-anchor="middle" class="table-title">LONG_TERM_MEMORY</text>
+  <rect x="410" y="280" width="160" height="70" fill="#fff" stroke="#c2185b" rx="3" />
+  <text x="420" y="295" class="pk">PK</text>
+  <text x="440" y="295" class="column">id</text>
+  <text x="420" y="310" class="fk">FK</text>
+  <text x="440" y="310" class="column">user_id</text>
+  <text x="420" y="325" class="column">knowledge</text>
+  <text x="420" y="340" class="column">embeddings</text>
+
+  <!-- KNOWLEDGE Tables -->
+  <rect x="600" y="250" width="160" height="100" fill="#00bcd4" stroke="#0097a7" rx="5" />
+  <text x="680" y="270" text-anchor="middle" class="table-title">KNOWLEDGE</text>
+  <rect x="600" y="280" width="160" height="70" fill="#fff" stroke="#0097a7" rx="3" />
+  <text x="610" y="295" class="pk">PK</text>
+  <text x="630" y="295" class="column">uuid</text>
+  <text x="610" y="310" class="column">entity_type</text>
+  <text x="610" y="325" class="column">entity_name</text>
+  <text x="610" y="340" class="column">attributes</text>
+
+  <rect x="780" y="250" width="160" height="100" fill="#00bcd4" stroke="#0097a7" rx="5" />
+  <text x="860" y="270" text-anchor="middle" class="table-title">KNOWLEDGE_RELATIONS</text>
+  <rect x="780" y="280" width="160" height="70" fill="#fff" stroke="#0097a7" rx="3" />
+  <text x="790" y="295" class="pk">PK</text>
+  <text x="810" y="295" class="column">id</text>
+  <text x="790" y="310" class="fk">FK</text>
+  <text x="810" y="310" class="column">knowledge_id</text>
+  <text x="790" y="325" class="column">relation_type</text>
+  <text x="790" y="340" class="column">target_id</text>
+
+  <!-- AGENT Tables -->
+  <rect x="50" y="400" width="160" height="100" fill="#673ab7" stroke="#512da8" rx="5" />
+  <text x="130" y="420" text-anchor="middle" class="table-title">AGENT_REGISTRY</text>
+  <rect x="50" y="430" width="160" height="70" fill="#fff" stroke="#512da8" rx="3" />
+  <text x="60" y="445" class="pk">PK</text>
+  <text x="80" y="445" class="column">id</text>
+  <text x="60" y="460" class="column">agent_name</text>
+  <text x="60" y="475" class="column">agent_type</text>
+  <text x="60" y="490" class="column">capabilities</text>
+
+  <rect x="230" y="400" width="160" height="100" fill="#673ab7" stroke="#512da8" rx="5" />
+  <text x="310" y="420" text-anchor="middle" class="table-title">AGENT_RUNS</text>
+  <rect x="230" y="430" width="160" height="70" fill="#fff" stroke="#512da8" rx="3" />
+  <text x="240" y="445" class="pk">PK</text>
+  <text x="260" y="445" class="column">id</text>
+  <text x="240" y="460" class="fk">FK</text>
+  <text x="260" y="460" class="column">agent_id</text>
+  <text x="240" y="475" class="fk">FK</text>
+  <text x="260" y="475" class="column">user_id</text>
+  <text x="240" y="490" class="column">status</text>
+
+  <rect x="410" y="400" width="160" height="100" fill="#673ab7" stroke="#512da8" rx="5" />
+  <text x="490" y="420" text-anchor="middle" class="table-title">SKILL_REGISTRY</text>
+  <rect x="410" y="430" width="160" height="70" fill="#fff" stroke="#512da8" rx="3" />
+  <text x="420" y="445" class="pk">PK</text>
+  <text x="440" y="445" class="column">id</text>
+  <text x="420" y="460" class="column">skill_name</text>
+  <text x="420" y="475" class="column">skill_type</text>
+  <text x="420" y="490" class="column">permissions</text>
+
+  <!-- AUDIT Tables -->
+  <rect x="600" y="400" width="160" height="100" fill="#607d8b" stroke="#455a64" rx="5" />
+  <text x="680" y="420" text-anchor="middle" class="table-title">AUDIT_LOG</text>
+  <rect x="600" y="430" width="160" height="70" fill="#fff" stroke="#455a64" rx="3" />
+  <text x="610" y="445" class="pk">PK</text>
+  <text x="630" y="445" class="column">uuid</text>
+  <text x="610" y="460" class="column">event_type</text>
+  <text x="610" y="475" class="fk">FK</text>
+  <text x="630" y="475" class="column">user_id</text>
+  <text x="610" y="490" class="column">action</text>
+
+  <!-- TASKS Table -->
+  <rect x="800" y="400" width="160" height="100" fill="#ff5722" stroke="#e64a19" rx="5" />
+  <text x="880" y="420" text-anchor="middle" class="table-title">TASKS</text>
+  <rect x="800" y="430" width="160" height="70" fill="#fff" stroke="#e64a19" rx="3" />
+  <text x="810" y="445" class="pk">PK</text>
+  <text x="830" y="445" class="column">id</text>
+  <text x="810" y="460" class="fk">FK</text>
+  <text x="830" y="460" class="column">user_id</text>
+  <text x="810" y="475" class="column">task_type</text>
+  <text x="810" y="490" class="column">status</text>
+
+  <!-- Relationship Lines -->
+  <line x1="230" y1="140" x2="300" y2="140" class="relation" />
+  <line x1="480" y1="140" x2="550" y2="140" class="relation" />
+  <line x1="140" y1="200" x2="130" y2="250" class="relation" />
+  <line x1="390" y1="200" x2="310" y2="250" class="relation" />
+  <line x1="640" y1="210" x2="310" y2="250" class="relation" />
+  <line x1="680" y1="350" x2="860" y2="250" class="relation" />
+  <line x1="130" y1="350" x2="130" y2="400" class="relation" />
+  <line x1="310" y1="350" x2="310" y2="400" class="relation" />
+  <line x1="140" y1="200" x2="310" y2="400" class="relation" />
+
+  <!-- Legend -->
+  <rect x="1000" y="80" width="350" height="150" fill="#fff" stroke="#ddd" rx="5" />
+  <text x="1175" y="105" text-anchor="middle" class="table-title" fill="#333">Legend</text>
+  <rect x="1020" y="120" width="20" height="15" fill="#e91e63" />
+  <text x="1050" y="132" class="column">Memory Tables</text>
+  <rect x="1020" y="140" width="20" height="15" fill="#00bcd4" />
+  <text x="1050" y="152" class="column">Knowledge Tables</text>
+  <rect x="1020" y="160" width="20" height="15" fill="#673ab7" />
+  <text x="1050" y="172" class="column">Agent Tables</text>
+  <rect x="1020" y="180" width="20" height="15" fill="#607d8b" />
+  <text x="1050" y="192" class="column">Audit Tables</text>
+  <text x="1020" y="215" class="pk">PK = Primary Key</text>
+  <text x="1020" y="230" class="fk">FK = Foreign Key</text>
+
+  <!-- Note -->
+  <text x="700" y="850" text-anchor="middle" font-family="Arial" font-size="11" fill="#666">Note: This is a logical ERD based on repository migrations. Live database verification requires Neon console access.</text>
+</svg>

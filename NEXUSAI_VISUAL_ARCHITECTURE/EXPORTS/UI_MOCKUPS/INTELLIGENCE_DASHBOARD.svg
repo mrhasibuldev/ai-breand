@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+      .label { font-family: Arial, sans-serif; font-size: 12px; fill: #555; }
+      .text { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
+      .section { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #333; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#f5f5f5" />
+
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" class="title">NexusAI - Intelligence Dashboard</text>
+
+  <!-- Main Window -->
+  <rect x="50" y="60" width="1100" height="700" fill="#fff" stroke="#ddd" stroke-width="2" rx="5" />
+
+  <!-- Sidebar -->
+  <rect x="60" y="80" width="200" height="660" fill="#f8f9fa" stroke="#e0e0e0" rx="3" />
+  <text x="160" y="105" text-anchor="middle" class="label" font-weight="bold">Dashboard</text>
+
+  <!-- Sidebar Items -->
+  <rect x="75" y="120" width="170" height="35" fill="#e3f2fd" stroke="#2196f3" rx="3" />
+  <text x="90" y="142" class="text" font-weight="bold">Overview</text>
+
+  <rect x="75" y="165" width="170" height="35" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="187" class="text">Central Brain</text>
+
+  <rect x="75" y="210" width="170" height="35" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="232" class="text">Models</text>
+
+  <rect x="75" y="255" width="170" height="35" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="277" class="text">Memory</text>
+
+  <rect x="75" y="300" width="170" height="35" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="322" class="text">Agents</text>
+
+  <rect x="75" y="345" width="170" height="35" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="367" class="text">System</text>
+
+  <!-- Main Content Area -->
+  <rect x="280" y="80" width="850" height="660" fill="#fff" stroke="#e0e0e0" rx="3" />
+
+  <!-- Central Brain Overview -->
+  <text x="300" y="110" class="section">Central Brain Status</text>
+
+  <rect x="300" y="130" width="260" height="100" fill="#f3e5f5" stroke="#9c27b0" rx="5" />
+  <text x="320" y="155" class="label" font-weight="bold">Layer A: Control</text>
+  <text x="320" y="175" class="label">5/5 modules active</text>
+  <text x="320" y="190" class="label">Model Routing: ACTIVE</text>
+  <text x="320" y="205" class="label">Coordination: ACTIVE</text>
+  <rect x="320" y="215" width="80" height="15" fill="#4caf50" rx="3" />
+  <text x="360" y="226" text-anchor="middle" class="label" fill="#fff" font-size="9">100%</text>
+
+  <rect x="580" y="130" width="260" height="100" fill="#e1bee7" stroke="#7b1fa2" rx="5" />
+  <text x="600" y="155" class="label" font-weight="bold">Layer B: Cognitive</text>
+  <text x="600" y="175" class="label">12/12 modules available</text>
+  <text x="600" y="190" class="label">Reasoning: ACTIVE</text>
+  <text x="600" y="205" class="label">Memory: ACTIVE</text>
+  <rect x="600" y="215" width="80" height="15" fill="#ff9800" rx="3" />
+  <text x="640" y="226" text-anchor="middle" class="label" fill="#fff" font-size="9">5.9%</text>
+
+  <rect x="860" y="130" width="260" height="100" fill="#e8f5e9" stroke="#4caf50" rx="5" />
+  <text x="880" y="155" class="label" font-weight="bold">Task Queue</text>
+  <text x="880" y="175" class="label">Active: 3</text>
+  <text x="880" y="190" class="label">Queued: 12</text>
+  <text x="880" y="205" class="label">Completed: 156</text>
+  <rect x="880" y="215" width="80" height="15" fill="#2196f3" rx="3" />
+  <text x="920" y="226" text-anchor="middle" class="label" fill="#fff" font-size="9">Normal</text>
+
+  <!-- Model Collaboration -->
+  <text x="300" y="260" class="section">Model Collaboration</text>
+
+  <rect x="300" y="280" width="820" height="120" fill="#f8f9fa" stroke="#e0e0e0" rx="5" />
+  <text x="320" y="305" class="label" font-weight="bold">Active Collaboration</text>
+  
+  <rect x="320" y="320" width="120" height="40" fill="#e3f2fd" stroke="#2196f3" rx="3" />
+  <text x="380" y="345" text-anchor="middle" class="label">Core-02</text>
+  
+  <text x="450" y="345" class="label">→</text>
+  
+  <rect x="470" y="320" width="120" height="40" fill="#f3e5f5" stroke="#9c27b0" rx="3" />
+  <text x="530" y="345" text-anchor="middle" class="label">Core-03</text>
+  
+  <text x="600" y="345" class="label">→</text>
+  
+  <rect x="620" y="320" width="120" height="40" fill="#fff3e0" stroke="#ff9800" rx="3" />
+  <text x="680" y="345" text-anchor="middle" class="label">Core-04</text>
+  
+  <text x="750" y="345" class="label">→</text>
+  
+  <rect x="770" y="320" width="120" height="40" fill="#e8f5e9" stroke="#4caf50" rx="3" />
+  <text x="830" y="345" text-anchor="middle" class="label">Aggregation</text>
+  
+  <text x="320" y="380" class="label" font-size="10">Task: Complex multi-domain query | Status: In Progress | Time: 2.3s</text>
+
+  <!-- Memory Activity -->
+  <text x="300" y="430" class="section">Memory & Knowledge Activity</text>
+
+  <rect x="300" y="450" width="400" height="100" fill="#e0f2f1" stroke="#009688" rx="5" />
+  <text x="320" y="475" class="label" font-weight="bold">Memory Usage</text>
+  <text x="320" y="495" class="label">Working: 2.3 MB | Short-Term: 15.7 MB</text>
+  <text x="320" y="510" class="label">Long-Term: 45.2 MB | Knowledge: 128.5 MB</text>
+  <text x="320" y="530" class="label" font-size="10">Total: 191.7 MB / 500 MB (38%)</text>
+  <rect x="320" y="535" width="300" height="10" fill="#e0e0e0" rx="2" />
+  <rect x="320" y="535" width="115" height="10" fill="#009688" rx="2" />
+
+  <rect x="720" y="450" width="400" height="100" fill="#e8eaf6" stroke="#3f51b5" rx="5" />
+  <text x="740" y="475" class="label" font-weight="bold">Knowledge Graph</text>
+  <text x="740" y="495" class="label">Entities: 12,345 | Relations: 45,678</text>
+  <text x="740" y="510" class="label">Last Update: 5 min ago</text>
+  <text x="740" y="530" class="label" font-size="10">Status: Syncing with repository</text>
+  <rect x="740" y="535" width="80" height="15" fill="#4caf50" rx="3" />
+  <text x="780" y="546" text-anchor="middle" class="label" fill="#fff" font-size="9">Active</text>
+
+  <!-- Agent Activity -->
+  <text x="300" y="580" class="section">Agent Activity</text>
+
+  <rect x="300" y="600" width="260" height="80" fill="#fce4ec" stroke="#e91e63" rx="5" />
+  <text x="320" y="625" class="label" font-weight="bold">Active Agents</text>
+  <text x="320" y="645" class="label">Research: 1</text>
+  <text x="320" y="660" class="label">Coding: 2</text>
+  <text x="320" y="675" class="label">Planning: 0</text>
+
+  <rect x="580" y="600" width="260" height="80" fill="#e8eaf6" stroke="#3f51b5" rx="5" />
+  <text x="600" y="625" class="label" font-weight="bold">Skill Usage</text>
+  <text x="600" y="645" class="label">Web Scraping: 5</text>
+  <text x="600" y="660" class="label">Code Gen: 12</text>
+  <text x="600" y="675" class="label">Data Analysis: 3</text>
+
+  <rect x="860" y="600" width="260" height="80" fill="#fff3e0" stroke="#ff9800" rx="5" />
+  <text x="880" y="625" class="label" font-weight="bold">Human Approvals</text>
+  <text x="880" y="645" class="label">Pending: 2</text>
+  <text x="880" y="660" class="label">Approved: 45</text>
+  <text x="880" y="675" class="label">Denied: 3</text>
+
+  <!-- System Observability -->
+  <text x="300" y="710" class="section">System Observability</text>
+  <rect x="300" y="730" width="820" height="30" fill="#f8f9fa" stroke="#e0e0e0" rx="3" />
+  <text x="320" y="750" class="label">Uptime: 99.9% | CPU: 45% | Memory: 62% | API Latency: 120ms | Errors: 0 | Last Incident: 7 days ago</text>
+</svg>

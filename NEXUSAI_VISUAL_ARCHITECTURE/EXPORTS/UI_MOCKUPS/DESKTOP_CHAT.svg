@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+      .label { font-family: Arial, sans-serif; font-size: 12px; fill: #555; }
+      .text { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
+      .button { font-family: Arial, sans-serif; font-size: 11px; fill: #fff; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#f5f5f5" />
+
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" class="title">NexusAI - Desktop Chat Interface</text>
+
+  <!-- Main Window -->
+  <rect x="50" y="60" width="1100" height="700" fill="#fff" stroke="#ddd" stroke-width="2" rx="5" />
+
+  <!-- Sidebar -->
+  <rect x="60" y="80" width="250" height="660" fill="#f8f9fa" stroke="#e0e0e0" rx="3" />
+  <text x="185" y="105" text-anchor="middle" class="label" font-weight="bold">Conversations</text>
+
+  <!-- Conversation Items -->
+  <rect x="75" y="120" width="220" height="50" fill="#e3f2fd" stroke="#2196f3" rx="3" />
+  <text x="90" y="140" class="text" font-weight="bold">Current Conversation</text>
+  <text x="90" y="155" class="label" font-size="10">Model: Core-02 | Auto Language</text>
+
+  <rect x="75" y="180" width="220" height="40" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="195" class="text">Project Planning</text>
+  <text x="90" y="210" class="label" font-size="10">Yesterday</text>
+
+  <rect x="75" y="230" width="220" height="40" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="245" class="text">Code Review</text>
+  <text x="90" y="260" class="label" font-size="10">2 days ago</text>
+
+  <rect x="75" y="280" width="220" height="40" fill="#fff" stroke="#e0e0e0" rx="3" />
+  <text x="90" y="295" class="text">Research Notes</text>
+  <text x="90" y="310" class="label" font-size="10">Last week</text>
+
+  <!-- New Chat Button -->
+  <rect x="75" y="680" width="220" height="40" fill="#4caf50" stroke="#388e3c" rx="3" />
+  <text x="185" y="705" text-anchor="middle" class="button">+ New Conversation</text>
+
+  <!-- Main Chat Area -->
+  <rect x="330" y="80" width="790" height="540" fill="#fff" stroke="#e0e0e0" rx="3" />
+
+  <!-- Header -->
+  <rect x="330" y="80" width="790" height="50" fill="#f8f9fa" stroke="#e0e0e0" rx="3" />
+  <text x="350" y="110" class="label" font-weight="bold">Current Conversation</text>
+  <text x="1000" y="110" class="label">Model: Core-02 | Lang: Auto</text>
+
+  <!-- User Message -->
+  <rect x="350" y="150" width="400" height="60" fill="#e3f2fd" stroke="#2196f3" rx="5" />
+  <text x="360" y="170" class="text" font-weight="bold">You</text>
+  <text x="360" y="185" class="text">আমি কিভাবে একটি প্রজেক্ট প্ল্যান করতে পারি?</text>
+  <text x="360" y="200" class="label" font-size="10">2:30 PM</text>
+
+  <!-- AI Response -->
+  <rect x="550" y="220" width="400" height="100" fill="#f3e5f5" stroke="#9c27b0" rx="5" />
+  <text x="560" y="240" class="text" font-weight="bold">NexusAI</text>
+  <text x="560" y="255" class="text">প্রজেক্ট প্ল্যানিং এর জন্য নিচের ধাপগুলি অনুসরণ করুন:</text>
+  <text x="560" y="270" class="text">1. লক্ষ্য নির্ধারণ করুন</text>
+  <text x="560" y="285" class="text">2. টাস্ক ডিকম্পোজ করুন</text>
+  <text x="560" y="300" class="text">3. টাইমলাইন সেট করুন</text>
+  <text x="560" y="315" class="label" font-size="10">2:31 PM | Core-02 | Confidence: 0.92</text>
+
+  <!-- User Message 2 -->
+  <rect x="350" y="330" width="350" height="50" fill="#e3f2fd" stroke="#2196f3" rx="5" />
+  <text x="360" y="350" class="text" font-weight="bold">You</text>
+  <text x="360" y="365" class="text">ধন্যবাদ! আরও বিস্তারিত বলুন।</text>
+  <text x="360" y="380" class="label" font-size="10">2:32 PM</text>
+
+  <!-- AI Response 2 -->
+  <rect x="550" y="390" width="400" height="80" fill="#f3e5f5" stroke="#9c27b0" rx="5" />
+  <text x="560" y="410" class="text" font-weight="bold">NexusAI</text>
+  <text x="560" y="425" class="text">বিস্তারিত প্ল্যানিং এর জন্য:</text>
+  <text x="560" y="440" class="text">- প্রতিটি টাস্কের জন্য রিসোর্স চিহ্নিত করুন</text>
+  <text x="560" y="455" class="text">- ডিপেনডেন্সি ম্যাপ করুন</text>
+  <text x="560" y="470" class="label" font-size="10">2:33 PM | Core-02 | Confidence: 0.89</text>
+
+  <!-- Input Area -->
+  <rect x="330" y="630" width="790" height="110" fill="#f8f9fa" stroke="#e0e0e0" rx="3" />
+
+  <!-- Model Selector -->
+  <rect x="350" y="645" width="150" height="30" fill="#fff" stroke="#ddd" rx="3" />
+  <text x="365" y="665" class="label">Model: Core-02 ▼</text>
+
+  <!-- Language Selector -->
+  <rect x="510" y="645" width="120" height="30" fill="#fff" stroke="#ddd" rx="3" />
+  <text x="525" y="665" class="label">Language: Auto ▼</text>
+
+  <!-- Attachment Button -->
+  <rect x="350" y="685" width="40" height="30" fill="#fff" stroke="#ddd" rx="3" />
+  <text x="370" y="705" text-anchor="middle" class="label">📎</text>
+
+  <!-- Input Field -->
+  <rect x="400" y="685" width="500" height="30" fill="#fff" stroke="#ddd" rx="3" />
+  <text x="410" y="705" class="label" fill="#999">Type your message...</text>
+
+  <!-- Send Button -->
+  <rect x="910" y="685" width="80" height="30" fill="#4caf50" stroke="#388e3c" rx="3" />
+  <text x="950" y="705" text-anchor="middle" class="button">Send</text>
+
+  <!-- Status Bar -->
+  <rect x="330" y="730" width="790" height="30" fill="#f8f9fa" stroke="#e0e0e0" rx="3" />
+  <text x="350" y="750" class="label" font-size="10">Status: Connected | Memory: Active | Agents: Available</text>
+  <text x="1000" y="750" class="label" font-size="10">v0.1.0</text>
+</svg>

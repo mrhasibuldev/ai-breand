@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #333; }
+      .label { font-family: Arial, sans-serif; font-size: 12px; fill: #555; }
+      .text { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#1a1a2e" />
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title" fill="#fff">NexusAI Orbit - Voice Interface</text>
+
+  <!-- Main Circle (Voice Visualizer) -->
+  <circle cx="400" cy="300" r="150" fill="#16213e" stroke="#4a90e2" stroke-width="3" />
+  <circle cx="400" cy="300" r="120" fill="#0f3460" stroke="#4a90e2" stroke-width="2" />
+  <circle cx="400" cy="300" r="90" fill="#533483" stroke="#9c27b0" stroke-width="2" />
+  <circle cx="400" cy="300" r="60" fill="#e94560" stroke="#ff6b6b" stroke-width="2" />
+
+  <!-- Audio Waves (Listening State) -->
+  <ellipse cx="400" cy="300" rx="80" ry="30" fill="none" stroke="#4a90e2" stroke-width="2" opacity="0.6" />
+  <ellipse cx="400" cy="300" rx="100" ry="40" fill="none" stroke="#4a90e2" stroke-width="2" opacity="0.4" />
+  <ellipse cx="400" cy="300" rx="120" ry="50" fill="none" stroke="#4a90e2" stroke-width="2" opacity="0.2" />
+
+  <!-- Status Text -->
+  <text x="400" y="290" text-anchor="middle" class="label" fill="#fff" font-size="16">Listening...</text>
+  <text x="400" y="310" text-anchor="middle" class="label" fill="#aaa">Tap to speak</text>
+
+  <!-- Control Buttons -->
+  <rect x="200" y="500" width="100" height="50" fill="#e94560" stroke="#ff6b6b" rx="10" />
+  <text x="250" y="530" text-anchor="middle" class="label" fill="#fff" font-weight="bold">🎤 Speak</text>
+
+  <rect x="350" y="500" width="100" height="50" fill="#4a90e2" stroke="#2196f3" rx="10" />
+  <text x="400" y="530" text-anchor="middle" class="label" fill="#fff" font-weight="bold">⏸️ Pause</text>
+
+  <rect x="500" y="500" width="100" height="50" fill="#533483" stroke="#9c27b0" rx="10" />
+  <text x="550" y="530" text-anchor="middle" class="label" fill="#fff" font-weight="bold">🏠 Home</text>
+
+  <!-- Model Info -->
+  <rect x="50" y="80" width="200" height="80" fill="#16213e" stroke="#4a90e2" rx="5" />
+  <text x="70" y="105" class="label" fill="#fff" font-weight="bold">Active Model</text>
+  <text x="70" y="125" class="label" fill="#4a90e2">Core-02</text>
+  <text x="70" y="145" class="label" fill="#aaa">Language: Auto</text>
+
+  <!-- Conversation Context -->
+  <rect x="550" y="80" width="200" height="80" fill="#16213e" stroke="#9c27b0" rx="5" />
+  <text x="570" y="105" class="label" fill="#fff" font-weight="bold">Context</text>
+  <text x="570" y="125" class="label" fill="#9c27b0">Project Planning</text>
+  <text x="570" y="145" class="label" fill="#aaa">Duration: 5 min</text>
+
+  <!-- Top Navigation -->
+  <rect x="50" y="50" width="700" height="40" fill="#0f3460" stroke="#4a90e2" rx="5" />
+  <text x="80" y="75" class="label" fill="#fff">💬 Chat</text>
+  <text x="200" y="75" class="label" fill="#4a90e2" font-weight="bold">🎙️ Orbit</text>
+  <text x="320" y="75" class="label" fill="#fff">⚙️ Settings</text>
+  <text x="440" y="75" class="label" fill="#fff">📊 Model Lab</text>
+  <text x="560" y="75" class="label" fill="#fff">🧠 Brain</text>
+  <text x="680" y="75" class="label" fill="#fff">👤 Profile</text>
+</svg>
