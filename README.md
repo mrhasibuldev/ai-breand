@@ -410,3 +410,63 @@ NexusAI is an independent native AI Brain, not a chatbot or external AI API wrap
 **Last Updated:** 2026-12-06  
 **Documentation Version:** 1.0  
 **Status:** Architecture Complete | Foundation Stable | Implementation In Progress
+
+---
+
+## License
+
+**License:** Apache License 2.0  
+**Original Creator:** HASIBUL ONLY  
+**Original Project:** NexusAI  
+**Repository:** https://github.com/mrhasibuldev/ai-breand
+
+### Attribution Requirement
+
+Any derivative work that includes NexusAI-originated material must preserve original attribution.
+
+**Suggested attribution:**
+"Based on NexusAI — Original Creator: HASIBUL ONLY."
+
+See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for attribution details.
+
+See [NEXUSAI_LICENSE_AND_ATTRIBUTION.md](NEXUSAI_LICENSE_AND_ATTRIBUTION.md) for complete license and attribution guide.
+
+---
+
+## Contributing
+
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+---
+
+## Documentation Index
+
+### Core Documentation
+- [NEXUSAI_COMPLETE_SOURCE_CODE_AUDIT.md](NEXUSAI_COMPLETE_SOURCE_CODE_AUDIT.md) - Complete source code audit
+- [NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md](NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md) - Current project status
+- [NEXUSAI_MODEL_CATALOG.md](NEXUSAI_MODEL_CATALOG.md) - Complete model catalog
+- [NEXUSAI_IMPLEMENTATION_VS_DESIGN_RECONCILIATION.md](NEXUSAI_IMPLEMENTATION_VS_DESIGN_RECONCILIATION.md) - Implementation vs design
+
+### Handoff Documentation
+- [NEXUSAI_DEVELOPER_HANDBOOK.md](NEXUSAI_DEVELOPER_HANDBOOK.md) - Developer onboarding guide
+- [NEXUSAI_AI_AGENT_HANDBOOK.md](NEXUSAI_AI_AGENT_HANDBOOK.md) - AI agent guide
+- [NEXUSAI_LICENSE_AND_ATTRIBUTION.md](NEXUSAI_LICENSE_AND_ATTRIBUTION.md) - License and attribution
+
+### Visual Architecture
+- [NEXUSAI_VISUAL_ARCHITECTURE/](NEXUSAI_VISUAL_ARCHITECTURE/) - Complete visual architecture package
+  - [EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg) - Master architecture
+  - [EXPORTS/DATABASE_ERD.svg](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/DATABASE_ERD.svg) - Database ERD
+  - [EXPORTS/UI_MOCKUPS/](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/UI_MOCKUPS/) - UI mockups
+
+### Historical Documentation
+- [docs/](docs/) - Complete historical documentation
+- [NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md](NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md) - Canonical architecture
+- [NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md](NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md) - Central Brain
+- [NEXUSAI_FINAL_MEMORY_TAXONOMY.md](NEXUSAI_FINAL_MEMORY_TAXONOMY.md) - Memory taxonomy
+
+---
+
+**Last Updated:** 2026-12-06  
+**Documentation Version:** 2.0  
+**Status:** Open-Source Ready | Developer Handoff Complete
+
