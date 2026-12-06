@@ -47,7 +47,7 @@ export async function buildApp(
 
   // Register CORS for frontend credentials
   await app.register(cors, {
-    origin: config.webOrigin || 'http://localhost:3000',
+    origin: true, // Allow all origins in development
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
@@ -187,6 +187,8 @@ export async function buildApp(
     if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false;
     // Exclude health endpoints
     if (url.startsWith('/health/')) return false;
+    // Exclude API key routes for now (use session-based auth)
+    if (url.startsWith('/api/v1/keys')) return false;
     return true;
   };
 
@@ -305,6 +307,8 @@ export async function buildApp(
       const { collectionRoutes } = await import('./routes/collection.js');
       const { trainingRoutes } = await import('./routes/training.js');
       const { developerRoutes } = await import('./routes/developer.js');
+      const { apiKeyRoutes } = await import('./routes/api-keys.js');
+      const { publicApiRoutes } = await import('./routes/public-api.js');
       authRoutes(app);
       profileRoutes(app);
       conversationRoutes(app);
@@ -318,6 +322,8 @@ export async function buildApp(
       collectionRoutes(app);
       trainingRoutes(app);
       developerRoutes(app);
+      apiKeyRoutes(app);
+      publicApiRoutes(app);
       console.log('[API] Database-backed auth routes registered');
     } catch (error) {
       console.log('[API] Database-backed routes not available:', error);

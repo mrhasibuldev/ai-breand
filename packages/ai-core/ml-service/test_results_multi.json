@@ -1,0 +1,52 @@
+[
+  {
+    "question": "তুমি কেমন আছো?",
+    "language": "bn",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-01",
+    "route": "neural:nexus-core-01",
+    "detected_language": "bengali"
+  },
+  {
+    "question": "বাংলাদেশের রাজধানী কী?",
+    "language": "bn",
+    "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-01",
+    "route": "neural:nexus-core-01",
+    "detected_language": "bengali"
+  },
+  {
+    "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+    "language": "bn",
+    "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-medium",
+    "route": "neural:nexus-medium",
+    "detected_language": "bengali"
+  },
+  {
+    "question": "Tumi ki korte paro?",
+    "language": "banglish",
+    "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-01",
+    "route": "neural:nexus-core-01",
+    "detected_language": "banglish"
+  },
+  {
+    "question": "Ami tomar sathe kotha bolte chai",
+    "language": "banglish",
+    "response": ". Basket was a daughtermed to his mappenver the first hundrawns, which were released in the Romanishala?",
+    "source": "NEURAL_MODEL",
+    "neural_ran": true,
+    "model_used": "nexus-core-01",
+    "route": "neural:nexus-core-01",
+    "detected_language": "banglish"
+  }
+]

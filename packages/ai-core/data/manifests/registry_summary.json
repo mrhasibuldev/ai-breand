@@ -1,0 +1,10 @@
+{
+  "registry_version": "1.0",
+  "built_at": "2026-11-23T01:47:11.154182+00:00",
+  "data_root": "packages/ai-core/data",
+  "files_registered": 196,
+  "total_bytes": 2888352310,
+  "duplicate_hash_groups": 192,
+  "elapsed_seconds": 64.3,
+  "license_note": "All licenses UNVERIFIED until per-source verification; unknown-license data must not be treated as approved for commercial training."
+}

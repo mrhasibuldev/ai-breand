@@ -1,0 +1,521 @@
+[
+  {
+    "test": "18_model_registry_integrity",
+    "success": true,
+    "total_models": 6,
+    "operational_models": 6,
+    "architecture_ready_models": 0,
+    "disabled_models": 0,
+    "error": null
+  },
+  {
+    "test": "model_loading",
+    "model_id": "nexus-core-01-34m",
+    "success": true,
+    "error": null,
+    "load_time_s": 5.685648679733276,
+    "parameter_count": 34543424
+  },
+  {
+    "test": "token_by_token_generation",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "Hello, how are you?",
+    "success": true,
+    "output": "Response: In order to get a good room with your favorite team. First of the best basketball player in English: 1. The Los Angeles is",
+    "token_count": 25,
+    "generation_time_s": 2.8374969959259033,
+    "tokens_per_second": 8.81058201502774,
+    "error": null
+  },
+  {
+    "test": "genuine_neural_provenance",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "What is AI?",
+    "success": true,
+    "has_provenance": true,
+    "checkpoint_sha256": "80fd3655165246fbd86d333845dce97f9f7722d1300976143f91ef66353178da",
+    "tokenizer_sha256": "2fcc6a87c9ded27d1f8ad6c2dc0ff747ca4dc52db68ffde9a6e229b2cd3d8052",
+    "neural_generation_executed": true,
+    "error": null
+  },
+  {
+    "test": "no_fallback_execution",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "Test prompt",
+    "success": true,
+    "fallback_detected": false,
+    "tool_used": false,
+    "external_api_used": false,
+    "error": null
+  },
+  {
+    "test": "repetition_behavior",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "Tell me something",
+    "success": true,
+    "output": "to have cats. If a small wheel has not always started with the other hand contains sparkling, you can also be made in your round and then we want to use",
+    "repetition_score": 0.032258064516129004,
+    "has_excessive_repetition": false,
+    "error": null
+  },
+  {
+    "test": "bengali_generation",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "তুমি কে?",
+    "success": false,
+    "output": "",
+    "contains_bengali": false,
+    "error": null
+  },
+  {
+    "test": "english_generation",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "What is artificial intelligence?",
+    "success": true,
+    "output": "Response: In general compounders of the data and transfer system that can be",
+    "contains_english": true,
+    "error": null
+  },
+  {
+    "test": "banglish_generation",
+    "model_id": "nexus-core-01-34m",
+    "prompt": "tumi kemon acho?",
+    "success": false,
+    "output": "Assistant: Touch sailbo or likel eker jupit",
+    "contains_banglish_markers": false,
+    "error": "name 're' is not defined"
+  },
+  {
+    "test": "model_failure_handling",
+    "model_id": "nexus-core-01-34m",
+    "success": true,
+    "handles_missing_model": true,
+    "handles_corrupted_checkpoint": false,
+    "error": null
+  },
+  {
+    "test": "central_brain_routing",
+    "model_id": "nexus-core-01-34m",
+    "success": true,
+    "brain_accessible": true,
+    "routing_works": true,
+    "error": null
+  },
+  {
+    "test": "checkpoint_and_training_readiness",
+    "model_id": "nexus-core-01-34m",
+    "success": true,
+    "checkpoint_exists": true,
+    "checkpoint_valid": true,
+    "training_ready": true,
+    "error": null
+  },
+  {
+    "test": "model_loading",
+    "model_id": "nexus-core-01",
+    "success": true,
+    "error": null,
+    "load_time_s": 0.9233977794647217,
+    "parameter_count": 8842560
+  },
+  {
+    "test": "token_by_token_generation",
+    "model_id": "nexus-core-01",
+    "prompt": "Hello, how are you?",
+    "success": true,
+    "output": "Karent. She cann't have been able to be a total of 20+40 = <<20/4=100>>100 turtles each",
+    "token_count": 16,
+    "generation_time_s": 0.7420384883880615,
+    "tokens_per_second": 21.562223860863305,
+    "error": null
+  },
+  {
+    "test": "genuine_neural_provenance",
+    "model_id": "nexus-core-01",
+    "prompt": "What is AI?",
+    "success": true,
+    "has_provenance": true,
+    "checkpoint_sha256": "ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830",
+    "tokenizer_sha256": "2fcc6a87c9ded27d1f8ad6c2dc0ff747ca4dc52db68ffde9a6e229b2cd3d8052",
+    "neural_generation_executed": true,
+    "error": null
+  },
+  {
+    "test": "no_fallback_execution",
+    "model_id": "nexus-core-01",
+    "prompt": "Test prompt",
+    "success": true,
+    "fallback_detected": false,
+    "tool_used": false,
+    "external_api_used": false,
+    "error": null
+  },
+  {
+    "test": "repetition_behavior",
+    "model_id": "nexus-core-01",
+    "prompt": "Tell me something",
+    "success": true,
+    "output": ": Huna, Turn, Alaska, Dholina, Millief, Sixon, Portugal, Beatoci Rock and Lou",
+    "repetition_score": 0.0,
+    "has_excessive_repetition": false,
+    "error": null
+  },
+  {
+    "test": "bengali_generation",
+    "model_id": "nexus-core-01",
+    "prompt": "তুমি কে?",
+    "success": false,
+    "output": "The pressure of the ratio, which instrument is one of the labit.",
+    "contains_bengali": false,
+    "error": null
+  },
+  {
+    "test": "english_generation",
+    "model_id": "nexus-core-01",
+    "prompt": "What is artificial intelligence?",
+    "success": true,
+    "output": "Aleball in the worldworld, the signal. It is a good idea that",
+    "contains_english": true,
+    "error": null
+  },
+  {
+    "test": "banglish_generation",
+    "model_id": "nexus-core-01",
+    "prompt": "tumi kemon acho?",
+    "success": false,
+    "output": "The shop, the length of the tastes is no part of its biking",
+    "contains_banglish_markers": false,
+    "error": "name 're' is not defined"
+  },
+  {
+    "test": "model_failure_handling",
+    "model_id": "nexus-core-01",
+    "success": true,
+    "handles_missing_model": true,
+    "handles_corrupted_checkpoint": false,
+    "error": null
+  },
+  {
+    "test": "central_brain_routing",
+    "model_id": "nexus-core-01",
+    "success": true,
+    "brain_accessible": true,
+    "routing_works": true,
+    "error": null
+  },
+  {
+    "test": "checkpoint_and_training_readiness",
+    "model_id": "nexus-core-01",
+    "success": true,
+    "checkpoint_exists": true,
+    "checkpoint_valid": true,
+    "training_ready": true,
+    "error": null
+  },
+  {
+    "test": "model_loading",
+    "model_id": "nexus-core-03",
+    "success": true,
+    "error": null,
+    "load_time_s": 0.8147196769714355,
+    "parameter_count": 8842560
+  },
+  {
+    "test": "token_by_token_generation",
+    "model_id": "nexus-core-03",
+    "prompt": "Hello, how are you?",
+    "success": true,
+    "output": "29.",
+    "token_count": 1,
+    "generation_time_s": 0.1727137565612793,
+    "tokens_per_second": 5.789926754590607,
+    "error": null
+  },
+  {
+    "test": "genuine_neural_provenance",
+    "model_id": "nexus-core-03",
+    "prompt": "What is AI?",
+    "success": true,
+    "has_provenance": true,
+    "checkpoint_sha256": "1ff83fb9ecd93944969c4086c206e2647c844c182c420b857e2f12b558d5e956",
+    "tokenizer_sha256": "2fcc6a87c9ded27d1f8ad6c2dc0ff747ca4dc52db68ffde9a6e229b2cd3d8052",
+    "neural_generation_executed": true,
+    "error": null
+  },
+  {
+    "test": "no_fallback_execution",
+    "model_id": "nexus-core-03",
+    "prompt": "Test prompt",
+    "success": true,
+    "fallback_detected": false,
+    "tool_used": false,
+    "external_api_used": false,
+    "error": null
+  },
+  {
+    "test": "repetition_behavior",
+    "model_id": "nexus-core-03",
+    "prompt": "Tell me something",
+    "success": true,
+    "output": "23ant: 23.",
+    "repetition_score": 0.0,
+    "has_excessive_repetition": false,
+    "error": null
+  },
+  {
+    "test": "bengali_generation",
+    "model_id": "nexus-core-03",
+    "prompt": "তুমি কে?",
+    "success": false,
+    "output": "10.",
+    "contains_bengali": false,
+    "error": null
+  },
+  {
+    "test": "english_generation",
+    "model_id": "nexus-core-03",
+    "prompt": "What is artificial intelligence?",
+    "success": false,
+    "output": "15.",
+    "contains_english": false,
+    "error": null
+  },
+  {
+    "test": "banglish_generation",
+    "model_id": "nexus-core-03",
+    "prompt": "tumi kemon acho?",
+    "success": false,
+    "output": "2/8.",
+    "contains_banglish_markers": false,
+    "error": "name 're' is not defined"
+  },
+  {
+    "test": "model_failure_handling",
+    "model_id": "nexus-core-03",
+    "success": true,
+    "handles_missing_model": true,
+    "handles_corrupted_checkpoint": false,
+    "error": null
+  },
+  {
+    "test": "central_brain_routing",
+    "model_id": "nexus-core-03",
+    "success": true,
+    "brain_accessible": true,
+    "routing_works": true,
+    "error": null
+  },
+  {
+    "test": "checkpoint_and_training_readiness",
+    "model_id": "nexus-core-03",
+    "success": true,
+    "checkpoint_exists": true,
+    "checkpoint_valid": true,
+    "training_ready": true,
+    "error": null
+  },
+  {
+    "test": "model_loading",
+    "model_id": "nexus-core-04",
+    "success": true,
+    "error": null,
+    "load_time_s": 2.6218059062957764,
+    "parameter_count": 33419072
+  },
+  {
+    "test": "token_by_token_generation",
+    "model_id": "nexus-core-04",
+    "prompt": "Hello, how are you?",
+    "success": true,
+    "output": "আগ্নেয়গিরি হলো এমন একটি খোত যা বই ও গড় আবহাওয়া।",
+    "token_count": 10,
+    "generation_time_s": 1.8041102886199951,
+    "tokens_per_second": 5.542898382143382,
+    "error": "'charmap' codec can't encode characters in position 19-29: character maps to <undefined>"
+  },
+  {
+    "test": "genuine_neural_provenance",
+    "model_id": "nexus-core-04",
+    "prompt": "What is AI?",
+    "success": true,
+    "has_provenance": true,
+    "checkpoint_sha256": "e46383195d328b9105950939f66b0c36c6363f5b6bc5247c210efa99b5d17c48",
+    "tokenizer_sha256": "2fcc6a87c9ded27d1f8ad6c2dc0ff747ca4dc52db68ffde9a6e229b2cd3d8052",
+    "neural_generation_executed": true,
+    "error": null
+  },
+  {
+    "test": "no_fallback_execution",
+    "model_id": "nexus-core-04",
+    "prompt": "Test prompt",
+    "success": true,
+    "fallback_detected": false,
+    "tool_used": false,
+    "external_api_used": false,
+    "error": null
+  },
+  {
+    "test": "repetition_behavior",
+    "model_id": "nexus-core-04",
+    "prompt": "Tell me something",
+    "success": true,
+    "output": "The ocean covers most of Earth's surface and regulates the global climate নিয়ন্ত্রণ করে।",
+    "repetition_score": 0.0,
+    "has_excessive_repetition": false,
+    "error": null
+  },
+  {
+    "test": "bengali_generation",
+    "model_id": "nexus-core-04",
+    "prompt": "তুমি কে?",
+    "success": true,
+    "output": "স্কুল হলো এমন একটি জায়গাভাবিক পানির স্রোত যা",
+    "contains_bengali": true,
+    "error": "'charmap' codec can't encode characters in position 26-30: character maps to <undefined>"
+  },
+  {
+    "test": "english_generation",
+    "model_id": "nexus-core-04",
+    "prompt": "What is artificial intelligence?",
+    "success": true,
+    "output": "Artificial intelligence is the simulation of human int",
+    "contains_english": true,
+    "error": null
+  },
+  {
+    "test": "banglish_generation",
+    "model_id": "nexus-core-04",
+    "prompt": "tumi kemon acho?",
+    "success": false,
+    "output": "সেতু হলো একটি বড় প্রাকৃতিক উচ্চতা, সাধারণত টেকটোনিক",
+    "contains_banglish_markers": false,
+    "error": "name 're' is not defined"
+  },
+  {
+    "test": "model_failure_handling",
+    "model_id": "nexus-core-04",
+    "success": true,
+    "handles_missing_model": true,
+    "handles_corrupted_checkpoint": false,
+    "error": null
+  },
+  {
+    "test": "central_brain_routing",
+    "model_id": "nexus-core-04",
+    "success": true,
+    "brain_accessible": true,
+    "routing_works": true,
+    "error": null
+  },
+  {
+    "test": "checkpoint_and_training_readiness",
+    "model_id": "nexus-core-04",
+    "success": true,
+    "checkpoint_exists": true,
+    "checkpoint_valid": true,
+    "training_ready": true,
+    "error": null
+  },
+  {
+    "test": "model_loading",
+    "model_id": "nexus-medium",
+    "success": true,
+    "error": null,
+    "load_time_s": 0.34276509284973145,
+    "parameter_count": 2452544
+  },
+  {
+    "test": "token_by_token_generation",
+    "model_id": "nexus-medium",
+    "prompt": "Hello, how are you?",
+    "success": true,
+    "output": "৮ সমান ৫।",
+    "token_count": 3,
+    "generation_time_s": 0.06951069831848145,
+    "tokens_per_second": 43.15882407416935,
+    "error": "'charmap' codec can't encode character '\\u09ee' in position 19: character maps to <undefined>"
+  },
+  {
+    "test": "genuine_neural_provenance",
+    "model_id": "nexus-medium",
+    "prompt": "What is AI?",
+    "success": true,
+    "has_provenance": true,
+    "checkpoint_sha256": "4f592af9846b89652eb7",
+    "tokenizer_sha256": "2fcc6a87c9ded27d1f8ad6c2dc0ff747ca4dc52db68ffde9a6e229b2cd3d8052",
+    "neural_generation_executed": true,
+    "error": null
+  },
+  {
+    "test": "no_fallback_execution",
+    "model_id": "nexus-medium",
+    "prompt": "Test prompt",
+    "success": true,
+    "fallback_detected": false,
+    "tool_used": false,
+    "external_api_used": false,
+    "error": null
+  },
+  {
+    "test": "repetition_behavior",
+    "model_id": "nexus-medium",
+    "prompt": "Tell me something",
+    "success": true,
+    "output": "F 3 = $<<1a, and how many money of the 2019. On go by team.",
+    "repetition_score": 0.0,
+    "has_excessive_repetition": false,
+    "error": null
+  },
+  {
+    "test": "bengali_generation",
+    "model_id": "nexus-medium",
+    "prompt": "তুমি কে?",
+    "success": true,
+    "output": "আমি ৮ বায়ু নিয়ে ইতিহাস বাংলাদেশের আমি রাজাদের ডিজিটাল খনিজ ম অনুসরণ করতে নতুন যায় এবং দেশে পারো?",
+    "contains_bengali": true,
+    "error": "'charmap' codec can't encode characters in position 26-28: character maps to <undefined>"
+  },
+  {
+    "test": "english_generation",
+    "model_id": "nexus-medium",
+    "prompt": "What is artificial intelligence?",
+    "success": false,
+    "output": "",
+    "contains_english": false,
+    "error": null
+  },
+  {
+    "test": "banglish_generation",
+    "model_id": "nexus-medium",
+    "prompt": "tumi kemon acho?",
+    "success": false,
+    "output": "",
+    "contains_banglish_markers": false,
+    "error": "name 're' is not defined"
+  },
+  {
+    "test": "model_failure_handling",
+    "model_id": "nexus-medium",
+    "success": true,
+    "handles_missing_model": true,
+    "handles_corrupted_checkpoint": false,
+    "error": null
+  },
+  {
+    "test": "central_brain_routing",
+    "model_id": "nexus-medium",
+    "success": true,
+    "brain_accessible": true,
+    "routing_works": true,
+    "error": null
+  },
+  {
+    "test": "checkpoint_and_training_readiness",
+    "model_id": "nexus-medium",
+    "success": true,
+    "checkpoint_exists": true,
+    "checkpoint_valid": true,
+    "training_ready": true,
+    "error": null
+  }
+]

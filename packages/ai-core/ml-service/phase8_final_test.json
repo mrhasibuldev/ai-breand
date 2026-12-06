@@ -1,0 +1,29 @@
+[
+  {
+    "question": "Hello, how are you?",
+    "expected": "should fail language mismatch",
+    "response": "",
+    "source": "GENERATION_ERROR",
+    "error_code": "GENERATION_ERROR",
+    "rejection_reason": "language_mismatch",
+    "raw_output": "আগ্নেয়গিরি হলো এমন একটি খোত যা বই ও গড় আবহাওয়া।"
+  },
+  {
+    "question": "What is artificial intelligence?",
+    "expected": "should succeed",
+    "response": "Artificial intelligence is the simulation of human intelligence by machines, esp",
+    "source": "NEURAL_MODEL",
+    "error_code": null,
+    "rejection_reason": null,
+    "raw_output": "Artificial intelligence is the simulation of human"
+  },
+  {
+    "question": "Explain how a Transformer works.",
+    "expected": "should fail low relevance",
+    "response": "",
+    "source": "GENERATION_ERROR",
+    "error_code": "GENERATION_ERROR",
+    "rejection_reason": "low_relevance",
+    "raw_output": "dog is a coloration of land, a region over many ye"
+  }
+]

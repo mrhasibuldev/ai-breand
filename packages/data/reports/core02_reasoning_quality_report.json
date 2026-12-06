@@ -1,0 +1,27 @@
+{
+  "dataset": "core02_reasoning",
+  "total_records": 5291,
+  "train_records": 4232,
+  "val_records": 529,
+  "test_records": 530,
+  "duplicate_rate": 0.01682101682101682,
+  "numeric_rate": 0.000189000189000189,
+  "language_distribution": {
+    "bn": 5291
+  },
+  "category_distribution": {
+    "qa": 5103,
+    "explain": 188
+  },
+  "dominance_rate": 0.000567000567000567,
+  "provenance_completeness": 1.0,
+  "quality_gates": {
+    "duplicate_rate_low": true,
+    "numeric_rate_low": true,
+    "language_diverse": false,
+    "category_diverse": false,
+    "dominance_rate_low": true,
+    "provenance_complete": true
+  },
+  "overall_status": "FAIL"
+}

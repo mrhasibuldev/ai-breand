@@ -1,0 +1,14 @@
+{
+  "dataset": "GSM8K",
+  "source": "openai/gsm8k",
+  "license": "MIT",
+  "download_date": "2026-11-30",
+  "splits": {
+    "train": 7473,
+    "test": 1319
+  },
+  "checksums": {
+    "train": "53f53b818fa0b98ba78e3a8dec68c36e31895cba8c02b0c2572ebdf6533eed24",
+    "test": "53f53b818fa0b98ba78e3a8dec68c36e31895cba8c02b0c2572ebdf6533eed24"
+  }
+}

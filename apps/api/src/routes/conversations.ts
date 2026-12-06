@@ -30,23 +30,28 @@ export async function conversationRoutes(app: FastifyInstance) {
         return reply.status(401).send({ error: 'Unauthorized' });
       }
 
-      const conversations = await conversationRepo.listWithStats(accountId);
-      // Preserve the existing snake_case contract + additive stats fields.
-      return reply.send(
-        conversations.map((c) => ({
-          id: c.id,
-          account_id: c.accountId,
-          status: c.status,
-          title: c.title ?? null,
-          started_at: c.startedAt,
-          ended_at: c.endedAt ?? null,
-          deleted_at: c.deletedAt ?? null,
-          is_pinned: c.isPinned ?? false,
-          message_count: c.messageCount,
-          last_message_preview: c.lastMessagePreview ?? null,
-          last_activity_at: c.lastActivityAt,
-        })),
-      );
+      await db.setAuthenticatedAccount(accountId);
+      try {
+        const conversations = await conversationRepo.listWithStats(accountId);
+        // Preserve the existing snake_case contract + additive stats fields.
+        return reply.send(
+          conversations.map((c) => ({
+            id: c.id,
+            account_id: c.accountId,
+            status: c.status,
+            title: c.title ?? null,
+            started_at: c.startedAt,
+            ended_at: c.endedAt ?? null,
+            deleted_at: c.deletedAt ?? null,
+            is_pinned: c.isPinned ?? false,
+            message_count: c.messageCount,
+            last_message_preview: c.lastMessagePreview ?? null,
+            last_activity_at: c.lastActivityAt,
+          })),
+        );
+      } finally {
+        await db.clearAuthenticatedAccount();
+      }
     },
   );
 
@@ -62,28 +67,33 @@ export async function conversationRoutes(app: FastifyInstance) {
         return reply.status(401).send({ error: 'Unauthorized' });
       }
 
-      const conversation = await conversationRepo.findById(accountId, id);
+      await db.setAuthenticatedAccount(accountId);
+      try {
+        const conversation = await conversationRepo.findById(accountId, id);
 
-      if (!conversation) {
-        return reply.status(404).send({ error: 'Conversation not found' });
+        if (!conversation) {
+          return reply.status(404).send({ error: 'Conversation not found' });
+        }
+
+        const messages = await messageRepo.listByConversationId(id);
+
+        // Map conversation to snake_case for API response consistency
+        return reply.send({
+          conversation: {
+            id: conversation.id,
+            account_id: conversation.accountId,
+            status: conversation.status,
+            title: conversation.title ?? null,
+            started_at: conversation.startedAt,
+            ended_at: conversation.endedAt ?? null,
+            deleted_at: conversation.deletedAt ?? null,
+            is_pinned: conversation.isPinned ?? false,
+          },
+          messages,
+        });
+      } finally {
+        await db.clearAuthenticatedAccount();
       }
-
-      const messages = await messageRepo.listByConversationId(id);
-
-      // Map conversation to snake_case for API response consistency
-      return reply.send({
-        conversation: {
-          id: conversation.id,
-          account_id: conversation.accountId,
-          status: conversation.status,
-          title: conversation.title ?? null,
-          started_at: conversation.startedAt,
-          ended_at: conversation.endedAt ?? null,
-          deleted_at: conversation.deletedAt ?? null,
-          is_pinned: conversation.isPinned ?? false,
-        },
-        messages,
-      });
     },
   );
 
@@ -99,22 +109,28 @@ export async function conversationRoutes(app: FastifyInstance) {
       }
 
       const body = request.body as any;
-      const conversation = await conversationRepo.create({
-        accountId,
-        title: body.title,
-      });
 
-      // Map to snake_case for API response consistency
-      return reply.status(201).send({
-        id: conversation.id,
-        account_id: conversation.accountId,
-        status: conversation.status,
-        title: conversation.title ?? null,
-        started_at: conversation.startedAt,
-        ended_at: conversation.endedAt ?? null,
-        deleted_at: conversation.deletedAt ?? null,
-        is_pinned: conversation.isPinned ?? false,
-      });
+      await db.setAuthenticatedAccount(accountId);
+      try {
+        const conversation = await conversationRepo.create({
+          accountId,
+          title: body.title,
+        });
+
+        // Map to snake_case for API response consistency
+        return reply.status(201).send({
+          id: conversation.id,
+          account_id: conversation.accountId,
+          status: conversation.status,
+          title: conversation.title ?? null,
+          started_at: conversation.startedAt,
+          ended_at: conversation.endedAt ?? null,
+          deleted_at: conversation.deletedAt ?? null,
+          is_pinned: conversation.isPinned ?? false,
+        });
+      } finally {
+        await db.clearAuthenticatedAccount();
+      }
     },
   );
 
@@ -135,22 +151,27 @@ export async function conversationRoutes(app: FastifyInstance) {
         return reply.status(400).send({ error: 'Title is required' });
       }
 
-      const conversation = await conversationRepo.updateTitle(accountId, id, body.title.trim());
+      await db.setAuthenticatedAccount(accountId);
+      try {
+        const conversation = await conversationRepo.updateTitle(accountId, id, body.title.trim());
 
-      if (!conversation) {
-        return reply.status(404).send({ error: 'Conversation not found' });
+        if (!conversation) {
+          return reply.status(404).send({ error: 'Conversation not found' });
+        }
+
+        return reply.send({
+          id: conversation.id,
+          account_id: conversation.accountId,
+          status: conversation.status,
+          title: conversation.title ?? null,
+          started_at: conversation.startedAt,
+          ended_at: conversation.endedAt ?? null,
+          deleted_at: conversation.deletedAt ?? null,
+          is_pinned: conversation.isPinned ?? false,
+        });
+      } finally {
+        await db.clearAuthenticatedAccount();
       }
-
-      return reply.send({
-        id: conversation.id,
-        account_id: conversation.accountId,
-        status: conversation.status,
-        title: conversation.title ?? null,
-        started_at: conversation.startedAt,
-        ended_at: conversation.endedAt ?? null,
-        deleted_at: conversation.deletedAt ?? null,
-        is_pinned: conversation.isPinned ?? false,
-      });
     },
   );
 
@@ -166,20 +187,25 @@ export async function conversationRoutes(app: FastifyInstance) {
         return reply.status(401).send({ error: 'Unauthorized' });
       }
 
-      // Verify conversation ownership
-      const conversation = await conversationRepo.findById(accountId, id);
-      if (!conversation) {
-        return reply.status(404).send({ error: 'Conversation not found' });
+      await db.setAuthenticatedAccount(accountId);
+      try {
+        // Verify conversation ownership
+        const conversation = await conversationRepo.findById(accountId, id);
+        if (!conversation) {
+          return reply.status(404).send({ error: 'Conversation not found' });
+        }
+
+        const body = request.body as any;
+        const message = await messageRepo.create({
+          conversationId: id,
+          senderRole: body.senderRole,
+          content: body.content,
+        });
+
+        return reply.status(201).send(message);
+      } finally {
+        await db.clearAuthenticatedAccount();
       }
-
-      const body = request.body as any;
-      const message = await messageRepo.create({
-        conversationId: id,
-        senderRole: body.senderRole,
-        content: body.content,
-      });
-
-      return reply.status(201).send(message);
     },
   );
 
@@ -195,13 +221,18 @@ export async function conversationRoutes(app: FastifyInstance) {
         return reply.status(401).send({ error: 'Unauthorized' });
       }
 
-      const deleted = await conversationRepo.delete(accountId, id);
+      await db.setAuthenticatedAccount(accountId);
+      try {
+        const deleted = await conversationRepo.delete(accountId, id);
 
-      if (!deleted) {
-        return reply.status(404).send({ error: 'Conversation not found' });
+        if (!deleted) {
+          return reply.status(404).send({ error: 'Conversation not found' });
+        }
+
+        return reply.status(204).send();
+      } finally {
+        await db.clearAuthenticatedAccount();
       }
-
-      return reply.status(204).send();
     },
   );
 

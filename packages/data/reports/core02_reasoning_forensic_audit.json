@@ -1,0 +1,52 @@
+{
+  "dataset": "core02_reasoning",
+  "train_count": 4232,
+  "val_count": 529,
+  "test_count": 530,
+  "total_count": 5291,
+  "train_checksum": "f4f1884e1805d8d537ac63d38f30888510b5b07e547058ec4974e66932af9414",
+  "val_checksum": "af4e8ecff929eda330cefc725475578deebf0fbdbf2f9d13d652dc09cbcabac2",
+  "test_checksum": "137882838a6fbfcd8573c9e2b6d50691e214ed90d7db14af11fe436224598470",
+  "unique_qa_pairs": 5291,
+  "duplicate_qa_pairs": 0,
+  "unique_questions": 5267,
+  "duplicate_questions": 24,
+  "unique_responses": 5202,
+  "duplicate_responses": 89,
+  "response_length_min": 4,
+  "response_length_max": 2244,
+  "response_length_avg": 187.3054243054243,
+  "language_distribution": {
+    "bn": 5291
+  },
+  "category_distribution": {
+    "qa": 5103,
+    "explain": 188
+  },
+  "source_distribution": {
+    "lumatic-ai/BongChat-v1-253k": 5291
+  },
+  "provenance_completeness": 1.0,
+  "top_responses": [
+    [
+      "ভাষার মডেল হিসেবে আমি অলিভ নামে পরিচিত এবং ওড়িয়া জেন এআই-এর গবেষকদের কাছ থেকে প্রশিক্ষণ নিয়েছি।",
+      3
+    ],
+    [
+      "আমি অলিভ নামের একটি ভাষার মডেল এবং ওড়িয়া জেনারেল এআই গবেষকদের দ্বারা প্রশিক্ষিত হয়েছি।",
+      3
+    ],
+    [
+      "জিলিগান গ্যালাম্পিয়াগোস দ্বীপপুঞ্জে নয়, বরং কিছু অজানা দ্বীপে ছিল। উত্তর হল, না।",
+      2
+    ],
+    [
+      "ক্ষমতার পৃথকীকরণ কোনও পাওয়ার কোম্পানি নয়, এটি একটি রাষ্ট্রবিজ্ঞানের শব্দ।\nচূড়ান্ত উত্তরঃ না।",
+      2
+    ],
+    [
+      "যদিও একটি ব্যান্ড মঞ্চে রয়েছে, তাদের ট্যালেন্ট শোতে থাকার কোনও উল্লেখ নেই। এর উত্তর হল, এটা বলা সম্",
+      2
+    ]
+  ]
+}

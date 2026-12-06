@@ -1,0 +1,257 @@
+{
+  "nexus-core-04": {
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "What is artificial intelligence?",
+        "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Explain how a Transformer works.",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Why is the sky blue?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ],
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "সেতু হলো এমন একটি জায়গা যা বই ও নির্মিত হয়।",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "সেতু হলো এমন একটি বড় এলাকা যা গাছপালা দিয়ে ঘনভাবে পুনর জন্য পশুপালন করা হয়।",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে সংক্ষেপে বলো।",
+        "response": "DNA হলো অণু যা জীবদম হলো একটি সারি যা sunlight ধরে।",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "পানি কেন ফুটে?",
+        "response": "জলচতাল হলো এমন একটি জায়গা যা বই ও অন্যান্য পড়ার উপকরণ।",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "সেতু হলো এমন একটি জায়গাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "নবায়নযোগ্য শক্তি এমন উৎস থেকে আসে যা স্বাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Bangladesh er rajdhani ki?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ]
+  },
+  "nexus-core-01": {
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "What is artificial intelligence?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Explain how a Transformer works.",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Why is the sky blue?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ],
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে সংক্ষেপে বলো।",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "পানি কেন ফুটে?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "Rolki, who are also known as the most important in Moon. The Visonald's greatest of the Partensemost former island and the first major couple. If you want to find the first person can be considered to",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "In 2004, the first album, when Cams is an American company that it has a new company that are based online.",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Bangladesh er rajdhani ki?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ]
+  },
+  "nexus-core-03": {
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "What is artificial intelligence?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Explain how a Transformer works.",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Why is the sky blue?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ],
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে সংক্ষেপে বলো।",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "পানি কেন ফুটে?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      },
+      {
+        "question": "Bangladesh er rajdhani ki?",
+        "response": "",
+        "source": "NEURAL_MODEL",
+        "error": null,
+        "raw_neural_output": "N/A"
+      }
+    ]
+  }
+}

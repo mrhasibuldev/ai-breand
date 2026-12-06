@@ -679,6 +679,14 @@ body {
     display: none;
   }
 
+  .main-content {
+    overflow: visible; /* Allow mobile nav to be visible */
+    height: 100vh;
+    height: 100dvh; /* Use dynamic viewport height on mobile */
+    width: 100%;
+    max-width: 100%;
+  }
+
   .greeting-title {
     font-size: 32px;
   }
@@ -689,25 +697,73 @@ body {
 
   .content-area {
     padding: 24px;
-    padding-bottom: 100px;
+    padding-bottom: 120px; /* Increased to accommodate mobile nav */
+    max-height: calc(100vh - 80px); /* Prevent content from pushing nav off-screen */
+    overflow-y: auto;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* Prevent horizontal scroll */
   }
 
   .input-actions {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
   }
 
   .action-pills {
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .send-button {
     width: 100%;
   }
 
+  /* Chat Container Mobile Fixes */
+  .chat-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .chat-messages {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .chat-empty {
+    padding: 24px 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chat-empty-hint {
+    font-size: 12px;
+    padding: 0 8px;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .chat-message {
+    max-width: 95%;
+  }
+
+  .chat-input-area {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    padding-bottom: 90px; /* Space for mobile nav and safe area */
+    position: relative;
+    z-index: 10;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
   /* Mobile Bottom Navigation */
   .mobile-nav {
-    display: flex;
+    display: flex !important;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -719,6 +775,10 @@ body {
     gap: 8px;
     align-items: center;
     justify-content: space-between;
+    height: auto; /* Auto height to fit content */
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .mobile-nav-items {
@@ -2047,14 +2107,237 @@ body {
   transform: translateY(0);
 }
 
+/* ========================================
+   File Attachments Styles
+   ======================================== */
+
+.file-attachments {
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.file-attachment-item:hover {
+  border-color: var(--accent-primary);
+}
+
+.file-attachment-thumbnail,
+.file-attachment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.file-attachment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.file-attachment-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.file-attachment-size {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.file-attachment-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.file-attachment-remove:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   Plus Menu Styles
+   ======================================== */
+
+.plus-menu-container {
+  position: relative;
+}
+
+.plus-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  width: 36px;
+  height: 36px;
+}
+
+.plus-button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.plus-button:active {
+  transform: scale(0.95);
+}
+
+.plus-button[aria-expanded="true"] {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+}
+
+.plus-menu-popup {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  max-height: 500px;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  animation: fadeInUp 0.2s ease-out;
+}
+
+.plus-menu-section {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.plus-menu-section:last-child {
+  border-bottom: none;
+}
+
+.plus-menu-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.plus-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.plus-menu-item:hover {
+  background: var(--bg-hover);
+}
+
+.plus-menu-item svg {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.plus-menu-model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plus-menu-model-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  gap: 8px;
+}
+
+.plus-menu-model-item:hover {
+  background: var(--bg-hover);
+}
+
+.plus-menu-model-item.selected {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.plus-menu-model-name {
+  font-weight: 500;
+  font-size: 14px;
+  flex: 1;
+}
+
+.plus-menu-model-check {
+  flex-shrink: 0;
+}
+
 /* Mobile Chat Adjustments */
 @media (max-width: 768px) {
+  .main-content {
+    height: 100vh;
+    height: 100dvh; /* Use dynamic viewport height on mobile */
+  }
+
+  .content-area.chat-mode {
+    height: 100%;
+    overflow: hidden;
+  }
+
   .chat-container {
     max-width: 100%;
+    height: 100%;
   }
 
   .chat-messages {
     padding: 16px;
+    padding-bottom: 80px; /* Add space for mobile nav */
+    flex: 1;
+    overflow-y: auto;
   }
 
   .chat-message {
@@ -2063,7 +2346,43 @@ body {
 
   .chat-input-area {
     padding: 16px;
-    padding-bottom: 90px;
+    padding-bottom: 90px; /* Space for mobile nav and safe area */
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Plus Menu Mobile Adjustments */
+  .plus-menu-popup {
+    position: fixed;
+    bottom: 100px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-height: 60vh;
+  }
+
+  /* Ensure mobile nav has higher z-index than any overlays */
+  .mobile-nav {
+    z-index: 2000;
+  }
+}
+
+/* Extra small mobile devices (360px and below) */
+@media (max-width: 360px) {
+  .mobile-nav {
+    padding: 8px 16px; /* Reduce padding for small screens */
+  }
+
+  .mobile-nav-item {
+    padding: 6px 12px; /* Reduce item padding */
+  }
+
+  .mobile-nav-item span {
+    font-size: 10px; /* Smaller font */
+  }
+
+  .mobile-nav-profile {
+    padding: 6px 10px; /* Reduce profile button padding */
   }
 }
 

@@ -1,0 +1,374 @@
+{
+  "nexus-core-01": {
+    "bengali": [
+      {
+        "prompt": "\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09cb\u09a5\u09be\u09af\u09bc?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-17: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u0986\u09ae\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u09a2\u09be\u0995\u09be\u09af\u09bc \u09af\u09be\u09ac?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-10: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u0986\u099c\u0995\u09c7\u09b0 \u0986\u09ac\u09b9\u09be\u0993\u09af\u09bc\u09be \u0995\u09c7\u09ae\u09a8?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-12: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u09a4\u09c1\u09ae\u09bf \u0995\u09c0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u0995\u09b0?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-11: character maps to <undefined>",
+        "neural": false
+      }
+    ],
+    "english": [
+      {
+        "prompt": "What is the capital of Bangladesh?",
+        "response": "The city is a number of n\u00e9bol: [ria] (or), and a computer scr) in a mouth. It is the satestin copulation by the Battle of K",
+        "neural": true
+      },
+      {
+        "prompt": "How do I get to Dhaka?",
+        "response": "",
+        "neural": true
+      },
+      {
+        "prompt": "What is the weather today?",
+        "response": "If there are some tips, how many people are all of them in each personally. The total number of students who have now in a percentage: 80 students * 30 = <<100*10=300>>300 cards because 40 students left to find the same amount of money",
+        "neural": true
+      },
+      {
+        "prompt": "What are you studying?",
+        "response": "Fallery is a burnitter. Begin, the routhever, the branches that in this passage provided and their parents are some of the lengthletic growlsequent in the P",
+        "neural": true
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Bangladesher rajdhani kothay?",
+        "response": "The pitch is a long-known former-foemoles in the United States. When this, it was used to be tonneys, and lifting orders on it sension of the mount",
+        "neural": true
+      },
+      {
+        "prompt": "Ami kivabe Dhakay jabo?",
+        "response": "The Hu is located in San Francisco Bay Aza Island, and is a maporean of Kongalandrazilos in India.",
+        "neural": true
+      },
+      {
+        "prompt": "Ajker weather kemon?",
+        "response": "You cannot have a frame, society of food for a way to be able to run on the time. The same distance it will be able to get a ratiods, which are in the sandoman",
+        "neural": true
+      },
+      {
+        "prompt": "Tumi ki porashona koro?",
+        "response": "Shirre is an American argarpanistante or signification of faced and hike other cultures are via. Paisonicymetes, mammals are a b",
+        "neural": true
+      }
+    ],
+    "math": [
+      {
+        "prompt": "5 + 3 = ?",
+        "response": "Thus, he sunt is 10 + 50 - 20 + 30 = <<50+5=20>>20",
+        "neural": true
+      },
+      {
+        "prompt": "12 * 4 = ?",
+        "response": "Then find the total number of tells: 3 + 10 + 18 + 4 + 5 = <<5+6=14>>14 #### 2",
+        "neural": true
+      },
+      {
+        "prompt": "100 / 5 = ?",
+        "response": "So he needs to buy a total of 3 = <<5/2=5>>55>>33. #### 4",
+        "neural": true
+      },
+      {
+        "prompt": "What is 15% of 200?",
+        "response": "",
+        "neural": true
+      }
+    ],
+    "reasoning": [
+      {
+        "prompt": "If I have 3 apples and eat 1, how many do I have?",
+        "response": "Kellylter has 20 apples, what is the total amount of cookies. How much money does she have left to buy?",
+        "neural": true
+      },
+      {
+        "prompt": "Which is larger: 1000 or 999?",
+        "response": "In total, the fraper's 5th centers. The first season was 210.",
+        "neural": true
+      },
+      {
+        "prompt": "What comes after Tuesday?",
+        "response": "There are 2 * 6 = <<2*1=3>>3 days. They each of the total number of pages, so there are 3 x + 4 = <<4+2=5>>5 apples. The cost is 50 - 1 = <<100/2=10>>10 marbles in their birthday party. ####",
+        "neural": true
+      }
+    ],
+    "conversation": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "",
+        "neural": true
+      },
+      {
+        "prompt": "Tell me about yourself.",
+        "response": "Az is a list of the following as well as one sound to make sure you can be safely? There are many ways to see how many mice do so it takes them in your harget, and what I should I have",
+        "neural": true
+      },
+      {
+        "prompt": "What can you do?",
+        "response": "",
+        "neural": true
+      }
+    ]
+  },
+  "nexus-core-02": {
+    "bengali": [
+      {
+        "prompt": "\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09cb\u09a5\u09be\u09af\u09bc?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-17: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u0986\u09ae\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u09a2\u09be\u0995\u09be\u09af\u09bc \u09af\u09be\u09ac?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-10: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u0986\u099c\u0995\u09c7\u09b0 \u0986\u09ac\u09b9\u09be\u0993\u09af\u09bc\u09be \u0995\u09c7\u09ae\u09a8?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-12: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u09a4\u09c1\u09ae\u09bf \u0995\u09c0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u0995\u09b0?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-11: character maps to <undefined>",
+        "neural": false
+      }
+    ],
+    "english": [
+      {
+        "prompt": "What is the capital of Bangladesh?",
+        "response": "1. Boil water.",
+        "neural": true
+      },
+      {
+        "prompt": "How do I get to Dhaka?",
+        "response": "1. Boil water. 2. Add tea leaves. 3. Pour hot water. 4. Wait and strain.",
+        "neural": true
+      },
+      {
+        "prompt": "What is the weather today?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      },
+      {
+        "prompt": "What are you studying?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Bangladesher rajdhani kothay?",
+        "response": "No, 2. Add tea leaves.",
+        "neural": true
+      },
+      {
+        "prompt": "Ami kivabe Dhakay jabo?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 14-17: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Ajker weather kemon?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      },
+      {
+        "prompt": "Tumi ki porashona koro?",
+        "response": "No, 2. Add tea leaves.",
+        "neural": true
+      }
+    ],
+    "math": [
+      {
+        "prompt": "5 + 3 = ?",
+        "response": "1. Boil water.",
+        "neural": true
+      },
+      {
+        "prompt": "12 * 4 = ?",
+        "response": "No, 1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      },
+      {
+        "prompt": "100 / 5 = ?",
+        "response": "1. Boil water.",
+        "neural": true
+      },
+      {
+        "prompt": "What is 15% of 200?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      }
+    ],
+    "reasoning": [
+      {
+        "prompt": "If I have 3 apples and eat 1, how many do I have?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 14-17: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Which is larger: 1000 or 999?",
+        "response": "1. Boil water.",
+        "neural": true
+      },
+      {
+        "prompt": "What comes after Tuesday?",
+        "response": "1. Boil water.",
+        "neural": true
+      }
+    ],
+    "conversation": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      },
+      {
+        "prompt": "Tell me about yourself.",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "neural": true
+      },
+      {
+        "prompt": "What can you do?",
+        "response": "1. Boil water. 2. Add tea leaves costs less.",
+        "neural": true
+      }
+    ]
+  },
+  "nexus-core-04": {
+    "bengali": [
+      {
+        "prompt": "\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09cb\u09a5\u09be\u09af\u09bc?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-17: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u0986\u09ae\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u09a2\u09be\u0995\u09be\u09af\u09bc \u09af\u09be\u09ac?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-10: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u0986\u099c\u0995\u09c7\u09b0 \u0986\u09ac\u09b9\u09be\u0993\u09af\u09bc\u09be \u0995\u09c7\u09ae\u09a8?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-12: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "\u09a4\u09c1\u09ae\u09bf \u0995\u09c0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u0995\u09b0?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 8-11: character maps to <undefined>",
+        "neural": false
+      }
+    ],
+    "english": [
+      {
+        "prompt": "What is the capital of Bangladesh?",
+        "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+        "neural": true
+      },
+      {
+        "prompt": "How do I get to Dhaka?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 22-24: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "What is the weather today?",
+        "response": "A dry region that carries genetic instructions in plants that captures sunlight for photosynt.",
+        "neural": true
+      },
+      {
+        "prompt": "What are you studying?",
+        "response": "A dry region that carries genetic instructions in plants that captures sunlight for photosynthesis.",
+        "neural": true
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Bangladesher rajdhani kothay?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-20: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Ami kivabe Dhakay jabo?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-16: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Ajker weather kemon?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-20: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Tumi ki porashona koro?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-18: character maps to <undefined>",
+        "neural": false
+      }
+    ],
+    "math": [
+      {
+        "prompt": "5 + 3 = ?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-13: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "12 * 4 = ?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-15: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "100 / 5 = ?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 14-16: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "What is 15% of 200?",
+        "response": "Gravity is the force that carries genetic instructions in living organisms.",
+        "neural": true
+      }
+    ],
+    "reasoning": [
+      {
+        "prompt": "If I have 3 apples and eat 1, how many do I have?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-16: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Which is larger: 1000 or 999?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-13: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "What comes after Tuesday?",
+        "response": "A train is a connected series of vehicles that runs on rails to transport passengers or goods.",
+        "neural": true
+      }
+    ],
+    "conversation": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "ERROR: 'charmap' codec can't encode characters in position 10-20: character maps to <undefined>",
+        "neural": false
+      },
+      {
+        "prompt": "Tell me about yourself.",
+        "response": "A train is a connected series of vehicles that runs on rails to transport passengers or goods.",
+        "neural": true
+      },
+      {
+        "prompt": "What can you do?",
+        "response": "A desert is a dry region that capt have live data and other vegetation of a dry region over many years.",
+        "neural": true
+      }
+    ]
+  }
+}

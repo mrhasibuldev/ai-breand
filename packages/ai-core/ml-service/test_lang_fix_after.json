@@ -1,0 +1,23 @@
+[
+  {
+    "question": "What is the weather like?",
+    "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+    "source": "FALLBACK",
+    "language": "english",
+    "detected_language": "english"
+  },
+  {
+    "question": "Tell me about quantum physics",
+    "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+    "source": "FALLBACK",
+    "language": "english",
+    "detected_language": "english"
+  },
+  {
+    "question": "Explain the meaning of life",
+    "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+    "source": "FALLBACK",
+    "language": "english",
+    "detected_language": "english"
+  }
+]

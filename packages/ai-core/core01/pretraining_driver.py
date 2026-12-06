@@ -343,10 +343,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             )
             print(f"epoch {epoch + 1} checkpoint -> {path}", flush=True)
 
-        # Zero-step guard: if the epoch loop ran but no optimizer step
-        # executed (e.g. epochs <= current_epoch), this is NOT training.
-        # Save a non-final forensic checkpoint and fail — never mark
-        # PRETRAINING_COMPLETED on zero work.
+            # Check max_steps after each epoch
+            if args.max_steps and engine.current_step >= args.max_steps:
+                print(f"max_steps={args.max_steps} reached at end of epoch {epoch + 1}")
+                break
+
+        # Zero-step guard
         if engine.current_step == steps_at_start:
             engine.save_checkpoint(
                 epoch=engine.current_epoch,
@@ -361,8 +363,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 f"Check --epochs vs checkpoint epoch; refusing to mark "
                 f"PRETRAINING_COMPLETED.")
 
-        # All configured epochs completed successfully -> final checkpoint
-        # marked PRETRAINING_COMPLETED (SFT gate will accept it).
+        # All configured epochs completed
         path = engine.save_checkpoint(
             epoch=args.epochs, train_loss=state["last_train_loss"],
             val_loss=state["last_val_loss"],
@@ -371,14 +372,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"pretraining objective complete -> {path} "
               f"(status=PRETRAINING_COMPLETED)", flush=True)
     except _MaxStepsReached:
-        # --max-steps IS the explicitly configured objective when set, so
-        # reaching it counts as successful completion.
         print(f"max_steps={args.max_steps} reached; saving final checkpoint",
               flush=True)
         engine.save_checkpoint(
             epoch=engine.current_epoch,
             train_loss=state["last_train_loss"],
-            val_loss=state["last_val_loss"],
+            val_loss=state["last_val_loss},
             filename="checkpoint_maxsteps.pt", finalize=True
         )
     except KeyboardInterrupt:

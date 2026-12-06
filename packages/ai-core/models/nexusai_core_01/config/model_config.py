@@ -43,13 +43,13 @@ class NexusAICore01Config:
     architecture_type: str = "Independent Transformer Language Model"
     model_status: ModelStatus = ModelStatus.UNTRAINED
     
-    # Architecture Configuration
+    # Architecture Configuration (8.97M PARAMETERS — MATCHING LOCAL CHECKPOINT)
     vocab_size: int = 8000  # Compatible with existing 8K BPE tokenizer
     d_model: int = 256  # Embedding dimension
     n_layers: int = 6  # Number of Transformer layers
     n_heads: int = 8  # Number of attention heads
     d_ff: int = 1024  # Feed-forward dimension
-    max_len: int = 512  # Context length (4x legacy model)
+    max_len: int = 512  # Context length
     dropout: float = 0.1
     
     # Positional Encoding Strategy

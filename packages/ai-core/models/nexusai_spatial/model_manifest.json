@@ -1,0 +1,55 @@
+{
+  "model_id": "nexusai-spatial",
+  "name": "NexusAI Spatial and 3D Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "3D understanding",
+    "Spatial reasoning",
+    "3D object generation",
+    "World representation",
+    "Scene construction",
+    "Spatial interaction"
+  ],
+  "architecture_type": "point_cloud_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 384,
+      "n_layers": 12,
+      "n_heads": 12,
+      "point_cloud_size": 2048,
+      "vocab_size": 16000,
+      "params_estimated": 24000000
+    },
+    "production": {
+      "d_model": 512,
+      "n_layers": 20,
+      "n_heads": 16,
+      "point_cloud_size": 4096,
+      "vocab_size": 32000,
+      "params_estimated": 64000000
+    },
+    "future_expansion": {
+      "d_model": 768,
+      "n_layers": 32,
+      "n_heads": 16,
+      "point_cloud_size": 8192,
+      "vocab_size": 64000,
+      "params_estimated": 128000000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 2000,
+    "ram_mb_prod": 4000,
+    "ram_mb_future": 8000,
+    "gpu_required": true,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "pointcloud_tokenizer",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

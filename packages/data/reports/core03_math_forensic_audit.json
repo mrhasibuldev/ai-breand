@@ -1,0 +1,51 @@
+{
+  "dataset": "core03_math",
+  "train_count": 5978,
+  "val_count": 747,
+  "test_count": 748,
+  "total_count": 7473,
+  "train_checksum": "4b03bfa8b8f3eb2127ca246a61bd5a78b5e76f4d2d4a7f80e082a6467f5e8ea1",
+  "val_checksum": "9ecba9b7c655fb71d5bcffa222206f044f8b66efc61d771c65390fd0f08c5247",
+  "test_checksum": "530413f1683dcda200757725347c00dca84616e1ec91c878601d7bedd428224b",
+  "unique_qa_pairs": 7473,
+  "duplicate_qa_pairs": 0,
+  "unique_questions": 7473,
+  "duplicate_questions": 0,
+  "unique_responses": 7473,
+  "duplicate_responses": 0,
+  "response_length_min": 50,
+  "response_length_max": 1228,
+  "response_length_avg": 287.4953833801686,
+  "language_distribution": {
+    "en": 7473
+  },
+  "category_distribution": {
+    "math": 7473
+  },
+  "source_distribution": {
+    "openai/gsm8k": 7473
+  },
+  "provenance_completeness": 1.0,
+  "top_responses": [
+    [
+      "Week 1 + Week 2 = 35 + 35 = <<35+35=70>>70 hours\nWeek 3 + Week 4 = 48 + 48 = <<48+48=96>>96 hours\nSu",
+      1
+    ],
+    [
+      "Each bag of oranges weighs 24 pounds / 12 = <<24/12=2>>2 pounds.\n8 bags of oranges would weigh 8 * 2",
+      1
+    ],
+    [
+      "Of the males with stripes, 40% are babies because 100 - 60 = <<100-60=40>>40\nThere are 10 males with",
+      1
+    ],
+    [
+      "The cubs need 140 pounds a week because 4 x 35 = <<4*35=140>>140\nThe family needs 350 pounds a week ",
+      1
+    ],
+    [
+      "28 x 2/7 = <<28*2/7=8>>8 students were absent last Monday.\nSo, 28 - 8 = <<28-8=20>>20 students were ",
+      1
+    ]
+  ]
+}

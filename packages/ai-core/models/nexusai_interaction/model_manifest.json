@@ -1,0 +1,58 @@
+{
+  "model_id": "nexusai-interaction",
+  "name": "NexusAI Human Interaction",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali", "banglish"],
+  "responsibilities": [
+    "Conversational tone adaptation",
+    "Understanding contextual emotional cues",
+    "Appropriate communication style",
+    "Empathetic language",
+    "Natural dialogue",
+    "User communication preferences"
+  ],
+  "architecture_type": "decoder_only_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 8,
+      "d_ff": 1024,
+      "max_len": 512,
+      "vocab_size": 8000,
+      "params_estimated": 8842560
+    },
+    "production": {
+      "d_model": 384,
+      "n_layers": 8,
+      "n_heads": 12,
+      "d_ff": 1536,
+      "max_len": 1024,
+      "vocab_size": 16000,
+      "params_estimated": 20347712
+    },
+    "future_expansion": {
+      "d_model": 512,
+      "n_layers": 12,
+      "n_heads": 8,
+      "d_ff": 2048,
+      "max_len": 2048,
+      "vocab_size": 32000,
+      "params_estimated": 67108864
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 420,
+    "ram_mb_prod": 900,
+    "ram_mb_future": 1400,
+    "gpu_required": false,
+    "parallel_compatible": true
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "sp_bpe_8k",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

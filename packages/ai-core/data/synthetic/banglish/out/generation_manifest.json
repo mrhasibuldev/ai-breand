@@ -1,0 +1,24 @@
+{
+  "generator": "generate_banglish",
+  "version": "1.0.0",
+  "seed": 42,
+  "rule_version": "bn_latin_v1",
+  "generated_at": "2026-11-23T01:28:04.655679+00:00",
+  "output_file": "banglish_sft_test.jsonl",
+  "records": 64,
+  "bytes": 45968,
+  "by_lang": {
+    "bn": 15,
+    "en": 15,
+    "banglish": 19,
+    "mixed": 15
+  },
+  "by_category": {
+    "greeting": 24,
+    "introduction": 12,
+    "everyday": 24,
+    "multi_turn": 4
+  },
+  "synthetic": true,
+  "note": "Template+rule based synthetic data; NOT human conversation quality."
+}

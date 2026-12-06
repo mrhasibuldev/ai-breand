@@ -32,6 +32,7 @@ import PinnedPage from './PinnedPage';
 import ProfileEdit from './ProfileEdit';
 import { useConversationContext } from './ConversationContext';
 import DeveloperWorkspace from './DeveloperWorkspace';
+import ModelLab from '../model-lab/page';
 
 /**
  * Action pill configuration for input field
@@ -230,6 +231,27 @@ export default function MainContent({
             onClose={onProfileEditClose || (() => {})}
           />
         )}
+      </main>
+    );
+  }
+
+  /**
+   * Render Model Lab page
+   */
+  if (activeNav === 'model-lab') {
+    return (
+      <main className="main-content">
+        <div className="content-area">
+          <ModelLab />
+        </div>
+        {/* Mobile Navigation */}
+        <MobileNavigation
+          activeNav={activeNav}
+          onNavChange={onNavChange}
+          profileName={localProfileName}
+          profilePhoto={localProfilePhoto}
+          onProfileClick={handleProfileClick}
+        />
       </main>
     );
   }

@@ -1,0 +1,23 @@
+[
+  {
+    "requested_model": "nexus-core-04",
+    "actual_model": "nexus-core-04",
+    "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+    "source": "NEURAL_MODEL",
+    "route": "neural:nexus-core-04"
+  },
+  {
+    "requested_model": "nexus-core-01",
+    "actual_model": "nexus-core-04",
+    "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+    "source": "NEURAL_MODEL",
+    "route": "neural:nexus-core-04"
+  },
+  {
+    "requested_model": "nexus-medium",
+    "actual_model": "nexus-core-04",
+    "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+    "source": "NEURAL_MODEL",
+    "route": "neural:nexus-core-04"
+  }
+]

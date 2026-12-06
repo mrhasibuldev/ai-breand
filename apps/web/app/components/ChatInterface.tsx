@@ -110,16 +110,6 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
     fetchModels();
   }, []);
 
-  // Voice session manager
-  const voiceSession = VoiceSessionManager({
-    onStateChange: setVoiceSessionState,
-    onError: (error) => setVoiceSessionError(error.message),
-    onTranscript: (text) => {
-      console.log('[ChatInterface] Voice transcript:', text);
-      void submitMessage(text);
-    },
-  });
-
   // Auth and conversation manager
   const { isAuthenticated } = useAuth();
   const conversationManager = useConversationContext();
@@ -136,6 +126,19 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
   } = conversationManager;
   const previousActiveConversationIdRef = useRef<string | null | undefined>(undefined);
 
+  // Forward declaration to avoid Temporal Dead Zone
+  let submitMessage: (message: string, options?: { forceNewConversation?: boolean }) => Promise<void> = async () => {};
+
+  // Voice session manager
+  const voiceSession = VoiceSessionManager({
+    onStateChange: setVoiceSessionState,
+    onError: (error) => setVoiceSessionError(error.message),
+    onTranscript: (text) => {
+      console.log('[ChatInterface] Voice transcript:', text);
+      void submitMessage(text);
+    },
+  });
+
   // Handle initial message from homepage navigation
   useEffect(() => {
     if (!initialMessage?.trim() || pendingMessageProcessed.current) return;
@@ -145,7 +148,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
     console.log('[ChatInterface] isAuthenticated:', isAuthenticated);
     setPendingMessage(null);
     void submitMessage(initialMessage, { forceNewConversation: true });
-  });
+  }, [initialMessage, isAuthenticated]);
 
   // Get active conversation (guest if not authenticated)
   const activeConversation = useMemo(() => {
@@ -579,7 +582,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
    * Submit an explicit message through the existing guest/auth pipelines.
    * Homepage submissions pass forceNewConversation so they never reuse an old chat.
    */
-  const submitMessage = async (
+  submitMessage = useCallback(async (
     message: string,
     options: { forceNewConversation?: boolean } = {},
   ) => {
@@ -644,7 +647,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
       submissionInFlightRef.current = false;
       setIsTyping(false);
     }
-  };
+  }, [isAuthenticated, activeConversationId, createConversation, handleGuestMessage, handleSendMessage]);
 
   /**
    * Cancel active request

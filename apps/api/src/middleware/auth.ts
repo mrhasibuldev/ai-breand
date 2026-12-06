@@ -41,18 +41,12 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
   try {
     await ensureDbConnected();
 
-    // Efficient lookup: use session_id if available, otherwise fallback to old method
+    // Use SECURITY DEFINER function to bypass RLS for session lookup
     let session = null;
 
     if (sessionId) {
-      // Direct lookup by session_id (efficient)
       const sessionResult = await db.query(
-        `SELECT s.id, s.account_id, s.session_token_hash, a.status
-         FROM nexus.auth_sessions s
-         JOIN nexus.accounts a ON s.account_id = a.id
-         WHERE s.id = $1
-         AND s.revoked_at IS NULL
-         AND s.expires_at > NOW()`,
+        `SELECT * FROM nexus.get_session_for_auth($1)`,
         [sessionId],
       );
 
@@ -66,33 +60,6 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
         const isValid = await verifySessionToken(sessionToken, sessionRow.session_token_hash);
         if (isValid) {
           session = sessionRow;
-        }
-      }
-    }
-
-    // Fallback: retrieve all active sessions (for backward compatibility)
-    if (!session) {
-      const sessionsResult = await db.query(
-        `SELECT s.id, s.account_id, s.session_token_hash, a.status
-         FROM nexus.auth_sessions s
-         JOIN nexus.accounts a ON s.account_id = a.id
-         WHERE s.revoked_at IS NULL
-         AND s.expires_at > NOW()
-         ORDER BY s.created_at DESC
-         LIMIT 100`,
-      );
-
-      for (const sessionRow of sessionsResult.rows) {
-        const row = sessionRow as {
-          id: string;
-          account_id: string;
-          session_token_hash: string;
-          status: string;
-        };
-        const isValid = await verifySessionToken(sessionToken, row.session_token_hash);
-        if (isValid) {
-          session = row;
-          break;
         }
       }
     }
@@ -139,17 +106,10 @@ export async function optionalAuthMiddleware(request: FastifyRequest, reply: Fas
   try {
     await ensureDbConnected();
 
-    // Efficient lookup: use session_id if available
-    let session = null;
-
+    // Use SECURITY DEFINER function to bypass RLS for session lookup
     if (sessionId) {
       const sessionResult = await db.query(
-        `SELECT s.id, s.account_id, s.session_token_hash, a.status
-         FROM nexus.auth_sessions s
-         JOIN nexus.accounts a ON s.account_id = a.id
-         WHERE s.id = $1
-         AND s.revoked_at IS NULL
-         AND s.expires_at > NOW()`,
+        `SELECT * FROM nexus.get_session_for_auth($1)`,
         [sessionId],
       );
 
@@ -165,31 +125,6 @@ export async function optionalAuthMiddleware(request: FastifyRequest, reply: Fas
           request.accountId = sessionRow.account_id;
           return;
         }
-      }
-    }
-
-    // Fallback for backward compatibility
-    const sessionsResult = await db.query(
-      `SELECT s.id, s.account_id, s.session_token_hash, a.status
-       FROM nexus.auth_sessions s
-       JOIN nexus.accounts a ON s.account_id = a.id
-       WHERE s.revoked_at IS NULL
-       AND s.expires_at > NOW()
-       ORDER BY s.created_at DESC
-       LIMIT 100`,
-    );
-
-    for (const sessionRow of sessionsResult.rows) {
-      const row = sessionRow as {
-        id: string;
-        account_id: string;
-        session_token_hash: string;
-        status: string;
-      };
-      const isValid = await verifySessionToken(sessionToken, row.session_token_hash);
-      if (isValid && row.status === 'active') {
-        request.accountId = row.account_id;
-        break;
       }
     }
   } catch (error) {

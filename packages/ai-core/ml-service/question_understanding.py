@@ -117,7 +117,7 @@ class QuestionUnderstandingEngine:
         self.bengali_capability = ['করতে', 'পার', 'সক্ষম', 'সাহায্য', 'কী করতে পারো', 'কী করতে পারে']
         self.bengali_thanks = ['ধন্যবাদ', 'থ্যাংক', 'শুকরিয়া']
         self.bengali_help = ['সাহায্য', 'হেল্প', 'সাহায্য চাই', 'হেল্প চাই']
-        self.bengali_casual = ['কেমন', 'কী খবর', 'কেমন চলছে', 'কী অবস্থা']
+        self.bengali_casual = ['কেমন', 'কী খবর', 'কেমন চলছে', 'কী অবস্থা', 'কেমন আছ', 'কেমন আছো', 'কেমন আছেন']
         
         # English patterns
         self.english_greetings = ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening']
@@ -203,28 +203,57 @@ class QuestionUnderstandingEngine:
         """Detect language and whether it's mixed"""
         if not text:
             return Language.UNKNOWN, False
-        
+
         text_lower = text.lower()
         has_bengali = bool(self.bengali_chars.search(text))
         has_english = bool(re.search(r'[a-zA-Z]', text))
-        
-        if has_bengali and has_english:
-            return Language.MIXED, True
-        elif has_bengali:
+
+        # Bengali detection - more lenient for short queries
+        if has_bengali:
+            # If there's any Bengali script, classify as Bengali (even short queries)
+            if has_english:
+                return Language.MIXED, True
             return Language.BENGALI, False
-        elif has_english:
+
+        if has_english:
             # Check for Banglish (Bengali written in English)
-            banglish_indicators = ['ki', 'kemon', 'tumi', 'ami', 'thnx', 'pls', 'kor', 'koro']
+            banglish_indicators = ['ki', 'kemon', 'tumi', 'ami', 'thnx', 'pls', 'kor', 'koro', 'kivabe', 'tomar', 'apni']
             if any(ind in text_lower for ind in banglish_indicators):
                 return Language.BANGLISH, False
             return Language.ENGLISH, False
         else:
             return Language.UNKNOWN, False
+
+    def detect_language_v2(self, text: str) -> Tuple[Language, bool]:
+        """Primary detection using model_router's detection (more robust)"""
+        try:
+            from model_router import detect_language_v2 as router_detect
+            result = router_detect(text)
+            print(f"[QuestionUnderstanding] Router detection result: {result}")
+            print(f"[QuestionUnderstanding] Text: {repr(text)}")
+            lang_map = {
+                "bengali": Language.BENGALI,
+                "english": Language.ENGLISH,
+                "banglish": Language.BANGLISH,
+                "mixed": Language.MIXED,
+                "unknown": Language.UNKNOWN
+            }
+            detected_lang = result.get("lang", "unknown")
+
+            # If router says unknown but we have Bengali script, override
+            if detected_lang == "unknown" and self.bengali_chars.search(text):
+                print(f"[QuestionUnderstanding] Overriding unknown to Bengali (script detected)")
+                return Language.BENGALI, False
+
+            return lang_map.get(detected_lang, Language.UNKNOWN), detected_lang == "mixed"
+        except Exception as e:
+            print(f"[QuestionUnderstanding] Router detection failed: {e}, using fallback")
+            return self.detect_language(text)
     
     def detect_intent(self, text: str, language: Language) -> Intent:
         """Detect user intent"""
         text_lower = text.lower()
-        
+
         # Bengali patterns
         if language in (Language.BENGALI, Language.MIXED):
             if any(word in text for word in self.bengali_greetings):
@@ -240,6 +269,9 @@ class QuestionUnderstandingEngine:
             elif any(word in text for word in self.bengali_help):
                 return Intent.HELP_REQUEST
             elif any(word in text for word in self.bengali_casual):
+                return Intent.CASUAL_CHECKIN
+            # Additional check for "কেমন আছ" variations
+            if re.search(r'কেমন\s*আছ', text):
                 return Intent.CASUAL_CHECKIN
         
         # English patterns
@@ -342,14 +374,14 @@ class QuestionUnderstandingEngine:
             analysis.requires_verification = True
             analysis.verification_type = "mathematical"
             analysis.suggested_verification_models = []
-        
+
         # Reasoning questions: prefer Core-02 (reasoning specialist)
         elif analysis.category == QuestionCategory.REASONING:
             analysis.suggested_primary_model = "nexus-core-02"
             analysis.requires_verification = True
             analysis.verification_type = "reasoning"
             analysis.suggested_verification_models = ["nexus-core-03"]  # Cross-check with math model if applicable
-        
+
         # Current information: prefer Core-04 (knowledge specialist) with search
         elif analysis.category == QuestionCategory.CURRENT_EVENTS:
             analysis.suggested_primary_model = "nexus-core-04"
@@ -357,18 +389,23 @@ class QuestionUnderstandingEngine:
             analysis.requires_verification = True
             analysis.verification_type = "factual"
             analysis.suggested_verification_models = ["nexus-core-02"]
-        
+
         # Factual questions: prefer Core-04 (knowledge specialist)
         elif analysis.category == QuestionCategory.FACTUAL:
             analysis.suggested_primary_model = "nexus-core-04"
             analysis.requires_verification = True
             analysis.verification_type = "factual"
-        
+
         # Simple greetings/identity: any model is fine, use Core-01
         elif analysis.category in (QuestionCategory.GREETING, QuestionCategory.IDENTITY, QuestionCategory.CAPABILITY):
             analysis.suggested_primary_model = "nexus-core-01"
             analysis.requires_verification = False
-        
+
+        # Bengali casual check-in: prefer Core-02 (better Bengali training)
+        elif analysis.category == QuestionCategory.OTHER and analysis.language in (Language.BENGALI, Language.MIXED):
+            analysis.suggested_primary_model = "nexus-core-02"
+            analysis.requires_verification = False
+
         # Default: use Core-01
         else:
             analysis.suggested_primary_model = "nexus-core-01"
@@ -380,9 +417,9 @@ class QuestionUnderstandingEngine:
             language=Language.UNKNOWN,
             confidence=0.0
         )
-        
-        # Language detection
-        language, is_mixed = self.detect_language(question)
+
+        # Language detection - use more robust v2 detection
+        language, is_mixed = self.detect_language_v2(question)
         analysis.language = language
         analysis.is_mixed = is_mixed
         

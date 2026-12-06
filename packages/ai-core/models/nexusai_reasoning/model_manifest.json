@@ -1,0 +1,62 @@
+{
+  "model_id": "nexusai-reasoning",
+  "name": "NexusAI Reasoning Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "mapping_from_existing": "nexus-core-02",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Logical reasoning",
+    "Multi-step problem solving",
+    "Complex analysis",
+    "Hypothesis evaluation",
+    "Evidence comparison",
+    "Contradiction detection",
+    "Structured decision support",
+    "Uncertainty estimation"
+  ],
+  "architecture_type": "decoder_only_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 384,
+      "n_layers": 8,
+      "n_heads": 12,
+      "d_ff": 1536,
+      "max_len": 512,
+      "vocab_size": 8000,
+      "params_estimated": 20347712
+    },
+    "production": {
+      "d_model": 768,
+      "n_layers": 16,
+      "n_heads": 12,
+      "d_ff": 3072,
+      "max_len": 2048,
+      "vocab_size": 32000,
+      "params_estimated": 134217728
+    },
+    "future_expansion": {
+      "d_model": 1024,
+      "n_layers": 32,
+      "n_heads": 16,
+      "d_ff": 4096,
+      "max_len": 4096,
+      "vocab_size": 64000,
+      "params_estimated": 536870912
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 900,
+    "ram_mb_prod": 2800,
+    "ram_mb_future": 6400,
+    "gpu_required": false,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "sp_bpe_8k",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY",
+  "known_issue": "Existing nexus-core-02 has template leakage, requires retraining with clean dataset"
+}

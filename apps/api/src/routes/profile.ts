@@ -28,13 +28,23 @@ export async function profileRoutes(app: FastifyInstance) {
         return reply.status(401).send({ error: 'Unauthorized' });
       }
 
-      const profile = await profileRepo.findByAccountId(accountId);
+      try {
+        await db.setAuthenticatedAccount(accountId);
+        const profile = await profileRepo.findByAccountId(accountId);
+        await db.clearAuthenticatedAccount();
 
-      if (!profile) {
-        return reply.status(404).send({ error: 'Profile not found' });
+        if (!profile) {
+          return reply.status(404).send({ error: 'Profile not found' });
+        }
+
+        return reply.send(profile);
+      } catch (error) {
+        console.error('[Profile] Error fetching profile:', error);
+        try {
+          await db.clearAuthenticatedAccount();
+        } catch {}
+        throw error;
       }
-
-      return reply.send(profile);
     },
   );
 
@@ -50,15 +60,26 @@ export async function profileRoutes(app: FastifyInstance) {
       }
 
       const body = request.body as any;
-      const profile = await profileRepo.create({
-        accountId,
-        displayName: body.displayName,
-        ageBand: body.ageBand,
-        locale: body.locale,
-        timezone: body.timezone,
-      });
 
-      return reply.status(201).send(profile);
+      try {
+        await db.setAuthenticatedAccount(accountId);
+        const profile = await profileRepo.create({
+          accountId,
+          displayName: body.displayName,
+          ageBand: body.ageBand,
+          locale: body.locale,
+          timezone: body.timezone,
+        });
+        await db.clearAuthenticatedAccount();
+
+        return reply.status(201).send(profile);
+      } catch (error) {
+        console.error('[Profile] Error creating profile:', error);
+        try {
+          await db.clearAuthenticatedAccount();
+        } catch {}
+        throw error;
+      }
     },
   );
 
@@ -74,18 +95,29 @@ export async function profileRoutes(app: FastifyInstance) {
       }
 
       const body = request.body as any;
-      const profile = await profileRepo.update(accountId, {
-        displayName: body.displayName,
-        ageBand: body.ageBand,
-        locale: body.locale,
-        timezone: body.timezone,
-      });
 
-      if (!profile) {
-        return reply.status(404).send({ error: 'Profile not found' });
+      try {
+        await db.setAuthenticatedAccount(accountId);
+        const profile = await profileRepo.update(accountId, {
+          displayName: body.displayName,
+          ageBand: body.ageBand,
+          locale: body.locale,
+          timezone: body.timezone,
+        });
+        await db.clearAuthenticatedAccount();
+
+        if (!profile) {
+          return reply.status(404).send({ error: 'Profile not found' });
+        }
+
+        return reply.send(profile);
+      } catch (error) {
+        console.error('[Profile] Error updating profile:', error);
+        try {
+          await db.clearAuthenticatedAccount();
+        } catch {}
+        throw error;
       }
-
-      return reply.send(profile);
     },
   );
 }

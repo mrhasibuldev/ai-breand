@@ -1,0 +1,23 @@
+[
+  {
+    "question": "What is the weather like?",
+    "expected_lang": "en",
+    "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+    "source": "FALLBACK",
+    "detected_language": "english"
+  },
+  {
+    "question": "তুমি কেমন আছো?",
+    "expected_lang": "bn",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার presently পর্যাপ্ত সক্ষমতা নেই। আমি শিখছি — অনুগ্রহ করে অন্যভাবে জিজ্ঞাসা করুন।",
+    "source": "FALLBACK",
+    "detected_language": "bengali"
+  },
+  {
+    "question": "Tumi ki korte paro?",
+    "expected_lang": "banglish",
+    "response": "Sorry vai, ei proshner thik uttor dite ami ekhon paryapto noy — ami ekhono shikhchi. Onno bhabe jiggesh koro.",
+    "source": "FALLBACK",
+    "detected_language": "banglish"
+  }
+]

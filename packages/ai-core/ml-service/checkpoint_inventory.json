@@ -1,0 +1,38 @@
+{
+  "models/checkpoints_core01_run3": {
+    "file": "checkpoint_final.pt",
+    "size_mb": 101.83,
+    "sha256": "ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830",
+    "status": "FOUND"
+  },
+  "models/checkpoints_core01_34m": {
+    "file": "checkpoint_maxsteps_34M.pt",
+    "size_mb": 396.4,
+    "sha256": "80fd3655165246fbd86d333845dce97f9f7722d1300976143f91ef66353178da",
+    "status": "FOUND"
+  },
+  "models/checkpoints_core02_sft_v2": {
+    "file": "checkpoint_final.pt",
+    "size_mb": 78.42,
+    "sha256": "906d6024511f3e8ab48f36d077be391e2eae47573fa4ba29ba8e550c690cbb18",
+    "status": "FOUND"
+  },
+  "models/checkpoints_core03_sft_v2": {
+    "file": "checkpoint_final.pt",
+    "size_mb": 34.27,
+    "sha256": "1ff83fb9ecd93944969c4086c206e2647c844c182c420b857e2f12b558d5e956",
+    "status": "FOUND"
+  },
+  "models/checkpoints_core04_sft_v3": {
+    "file": "checkpoint_final.pt",
+    "size_mb": 128.53,
+    "sha256": "e46383195d328b9105950939f66b0c36c6363f5b6bc5247c210efa99b5d17c48",
+    "status": "FOUND"
+  },
+  "models/checkpoints_medium": {
+    "file": "best_model.pt",
+    "size_mb": 28.17,
+    "sha256": "b9c2dd94b27af4ec5fb60a1262e4f1d087085663c7ec1c9c31ea5ea0c47738fc",
+    "status": "FOUND"
+  }
+}

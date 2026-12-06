@@ -1,0 +1,60 @@
+{
+  "model_id": "nexusai-bn",
+  "name": "NexusAI Bengali Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "mapping_from_existing": "nexus-core-04",
+  "primary_language": "bengali",
+  "secondary_languages": ["english", "banglish"],
+  "responsibilities": [
+    "Natural Bengali conversation",
+    "Bengali language understanding",
+    "Bengali writing",
+    "Bengali reasoning",
+    "Bengali instruction following",
+    "Bengali contextual understanding",
+    "Banglish understanding"
+  ],
+  "architecture_type": "decoder_only_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 8,
+      "d_ff": 1024,
+      "max_len": 512,
+      "vocab_size": 8000,
+      "params_estimated": 8842560
+    },
+    "production": {
+      "d_model": 512,
+      "n_layers": 12,
+      "n_heads": 8,
+      "d_ff": 2048,
+      "max_len": 2048,
+      "vocab_size": 32000,
+      "params_estimated": 67108864
+    },
+    "future_expansion": {
+      "d_model": 768,
+      "n_layers": 24,
+      "n_heads": 12,
+      "d_ff": 3072,
+      "max_len": 4096,
+      "vocab_size": 64000,
+      "params_estimated": 241172480
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 420,
+    "ram_mb_prod": 1400,
+    "ram_mb_future": 3200,
+    "gpu_required": false,
+    "parallel_compatible": true
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "sp_bpe_8k",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

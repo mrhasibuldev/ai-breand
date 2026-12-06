@@ -1,0 +1,159 @@
+{
+  "core02": {
+    "dataset": "core02_reasoning",
+    "train_count": 4232,
+    "val_count": 529,
+    "test_count": 530,
+    "total_count": 5291,
+    "train_checksum": "f4f1884e1805d8d537ac63d38f30888510b5b07e547058ec4974e66932af9414",
+    "val_checksum": "af4e8ecff929eda330cefc725475578deebf0fbdbf2f9d13d652dc09cbcabac2",
+    "test_checksum": "137882838a6fbfcd8573c9e2b6d50691e214ed90d7db14af11fe436224598470",
+    "unique_qa_pairs": 5291,
+    "duplicate_qa_pairs": 0,
+    "unique_questions": 5267,
+    "duplicate_questions": 24,
+    "unique_responses": 5202,
+    "duplicate_responses": 89,
+    "response_length_min": 4,
+    "response_length_max": 2244,
+    "response_length_avg": 187.3054243054243,
+    "language_distribution": {
+      "bn": 5291
+    },
+    "category_distribution": {
+      "qa": 5103,
+      "explain": 188
+    },
+    "source_distribution": {
+      "lumatic-ai/BongChat-v1-253k": 5291
+    },
+    "provenance_completeness": 1.0,
+    "top_responses": [
+      [
+        "ভাষার মডেল হিসেবে আমি অলিভ নামে পরিচিত এবং ওড়িয়া জেন এআই-এর গবেষকদের কাছ থেকে প্রশিক্ষণ নিয়েছি।",
+        3
+      ],
+      [
+        "আমি অলিভ নামের একটি ভাষার মডেল এবং ওড়িয়া জেনারেল এআই গবেষকদের দ্বারা প্রশিক্ষিত হয়েছি।",
+        3
+      ],
+      [
+        "জিলিগান গ্যালাম্পিয়াগোস দ্বীপপুঞ্জে নয়, বরং কিছু অজানা দ্বীপে ছিল। উত্তর হল, না।",
+        2
+      ],
+      [
+        "ক্ষমতার পৃথকীকরণ কোনও পাওয়ার কোম্পানি নয়, এটি একটি রাষ্ট্রবিজ্ঞানের শব্দ।\nচূড়ান্ত উত্তরঃ না।",
+        2
+      ],
+      [
+        "যদিও একটি ব্যান্ড মঞ্চে রয়েছে, তাদের ট্যালেন্ট শোতে থাকার কোনও উল্লেখ নেই। এর উত্তর হল, এটা বলা সম্",
+        2
+      ]
+    ]
+  },
+  "core03": {
+    "dataset": "core03_math",
+    "train_count": 5978,
+    "val_count": 747,
+    "test_count": 748,
+    "total_count": 7473,
+    "train_checksum": "4b03bfa8b8f3eb2127ca246a61bd5a78b5e76f4d2d4a7f80e082a6467f5e8ea1",
+    "val_checksum": "9ecba9b7c655fb71d5bcffa222206f044f8b66efc61d771c65390fd0f08c5247",
+    "test_checksum": "530413f1683dcda200757725347c00dca84616e1ec91c878601d7bedd428224b",
+    "unique_qa_pairs": 7473,
+    "duplicate_qa_pairs": 0,
+    "unique_questions": 7473,
+    "duplicate_questions": 0,
+    "unique_responses": 7473,
+    "duplicate_responses": 0,
+    "response_length_min": 50,
+    "response_length_max": 1228,
+    "response_length_avg": 287.4953833801686,
+    "language_distribution": {
+      "en": 7473
+    },
+    "category_distribution": {
+      "math": 7473
+    },
+    "source_distribution": {
+      "openai/gsm8k": 7473
+    },
+    "provenance_completeness": 1.0,
+    "top_responses": [
+      [
+        "Week 1 + Week 2 = 35 + 35 = <<35+35=70>>70 hours\nWeek 3 + Week 4 = 48 + 48 = <<48+48=96>>96 hours\nSu",
+        1
+      ],
+      [
+        "Each bag of oranges weighs 24 pounds / 12 = <<24/12=2>>2 pounds.\n8 bags of oranges would weigh 8 * 2",
+        1
+      ],
+      [
+        "Of the males with stripes, 40% are babies because 100 - 60 = <<100-60=40>>40\nThere are 10 males with",
+        1
+      ],
+      [
+        "The cubs need 140 pounds a week because 4 x 35 = <<4*35=140>>140\nThe family needs 350 pounds a week ",
+        1
+      ],
+      [
+        "28 x 2/7 = <<28*2/7=8>>8 students were absent last Monday.\nSo, 28 - 8 = <<28-8=20>>20 students were ",
+        1
+      ]
+    ]
+  },
+  "core04": {
+    "dataset": "core04_knowledge",
+    "train_count": 8000,
+    "val_count": 1000,
+    "test_count": 1000,
+    "total_count": 10000,
+    "train_checksum": "265327abcda4b767330d8617248fc500111c4c990e8b8a97f457d9710b9617ff",
+    "val_checksum": "dbbc5acb0dab30d544010e719a0a834e158c4f5b9eecfb0ff8adaa6d9040cf78",
+    "test_checksum": "9a71b47169a99f566aed6a50f31922ca85e89bbf9d47a95cf7027ff6f4e6a83e",
+    "unique_qa_pairs": 10000,
+    "duplicate_qa_pairs": 0,
+    "unique_questions": 9976,
+    "duplicate_questions": 24,
+    "unique_responses": 9819,
+    "duplicate_responses": 181,
+    "response_length_min": 1,
+    "response_length_max": 5519,
+    "response_length_avg": 281.4197,
+    "language_distribution": {
+      "bn": 10000
+    },
+    "category_distribution": {
+      "qa": 5103,
+      "chat": 4548,
+      "generation": 161,
+      "explain": 188
+    },
+    "source_distribution": {
+      "lumatic-ai/BongChat-v1-253k": 10000
+    },
+    "provenance_completeness": 1.0,
+    "top_responses": [
+      [
+        "পজিটিভ",
+        5
+      ],
+      [
+        "ভাষার মডেল হিসেবে আমি অলিভ নামে পরিচিত এবং ওড়িয়া জেন এআই-এর গবেষকদের কাছ থেকে প্রশিক্ষণ নিয়েছি।",
+        5
+      ],
+      [
+        "মতামত",
+        5
+      ],
+      [
+        "আমি অলিভ নামের একটি ভাষার মডেল এবং ওড়িয়া জেনারেল এআই গবেষকদের দ্বারা প্রশিক্ষিত হয়েছি।",
+        4
+      ],
+      [
+        "নেতিবাচক",
+        4
+      ]
+    ]
+  }
+}

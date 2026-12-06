@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-11-29T11:57:28.914080",
+  "checkpoint_path": "C:\\Users\\Nusaiba\\Desktop\\Ai Breand\\packages\\ai-core\\models/checkpoints_core01_run3/checkpoint_final.pt",
+  "checkpoint_sha256": "ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830",
+  "config": {
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "vocab_size": 8000,
+    "max_len": 512,
+    "parameters": 8842560
+  },
+  "weight_integrity": true,
+  "forward_pass_results": [
+    {
+      "lang": "bengali",
+      "text": "তোমার নাম কী?",
+      "status": "PASS",
+      "latency_ms": 161.70668601989746
+    },
+    {
+      "lang": "english",
+      "text": "What is artificial intelligence?",
+      "status": "PASS",
+      "latency_ms": 18.069744110107422
+    },
+    {
+      "lang": "banglish",
+      "text": "Tumi ki Bangla bujhte paro?",
+      "status": "PASS",
+      "latency_ms": 13.036489486694336
+    },
+    {
+      "lang": "mixed",
+      "text": "আমি NexusAI তৈরি করছি. What is a neural network?",
+      "status": "PASS",
+      "latency_ms": 18.059492111206055
+    }
+  ],
+  "generation_results": [
+    {
+      "lang": "bengali",
+      "prompt": "তোমার নাম কী?",
+      "status": "FAIL",
+      "reason": "'NexusAITokenizer' object has no attribute 'max_len'"
+    },
+    {
+      "lang": "bengali",
+      "prompt": "বাংলাদেশের রাজধানীর নাম কী?",
+      "status": "FAIL",
+      "reason": "'NexusAITokenizer' object has no attribute 'max_len'"
+    },
+    {
+      "lang": "english",
+      "prompt": "What is your name?",
+      "status": "FAIL",
+      "reason": "'NexusAITokenizer' object has no attribute 'max_len'"
+    },
+    {
+      "lang": "banglish",
+      "prompt": "Tumi ki korte paro?",
+      "status": "FAIL",
+      "reason": "'NexusAITokenizer' object has no attribute 'max_len'"
+    },
+    {
+      "lang": "mixed",
+      "prompt": "আমি NexusAI তৈরি করছি. What is a neural network?",
+      "status": "FAIL",
+      "reason": "'NexusAITokenizer' object has no attribute 'max_len'"
+    }
+  ],
+  "forward_pass_summary": {
+    "passed": 4,
+    "total": 4
+  },
+  "generation_summary": {
+    "successful": 0,
+    "total": 5
+  }
+}

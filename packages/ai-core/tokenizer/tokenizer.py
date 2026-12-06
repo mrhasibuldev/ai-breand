@@ -175,3 +175,20 @@ class SimpleTokenizer:
         self.is_built = data["is_built"]
 
         print(f"Tokenizer loaded from {path}")
+
+
+# Export NexusAITokenizer from core01 for compatibility
+# This provides the expected import path used by tests and other code
+try:
+    import sys
+    import os
+    ai_core_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    core01_dir = os.path.join(ai_core_dir, "core01")
+    if core01_dir not in sys.path:
+        sys.path.insert(0, core01_dir)
+    from tokenizer_interface import NexusAITokenizer
+except Exception as e:
+    # If import fails, NexusAITokenizer will not be available
+    # This is expected if dependencies are not installed
+    print(f"Warning: Could not import NexusAITokenizer from core01: {e}")
+    NexusAITokenizer = None

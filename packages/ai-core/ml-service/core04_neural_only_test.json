@@ -1,0 +1,47 @@
+[
+  {
+    "question": "Hello, how are you?",
+    "response": "",
+    "source": "NEURAL_MODEL",
+    "raw_neural_output": "আগ্নেয়গিরি হলো এমন একটি খোত যা বই ও গড় আবহাওয়া।",
+    "rejection_reason": null,
+    "error": null,
+    "error_detail": null
+  },
+  {
+    "question": "What is artificial intelligence?",
+    "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+    "source": "NEURAL_MODEL",
+    "raw_neural_output": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+    "rejection_reason": null,
+    "error": null,
+    "error_detail": null
+  },
+  {
+    "question": "Explain how a Transformer works.",
+    "response": "",
+    "source": "NEURAL_MODEL",
+    "raw_neural_output": "dog is a coloration of land, a region over many years.",
+    "rejection_reason": null,
+    "error": null,
+    "error_detail": null
+  },
+  {
+    "question": "Why is the sky blue?",
+    "response": "",
+    "source": "NEURAL_MODEL",
+    "raw_neural_output": "DNA হলো অণু যা জীবদেহে genetic নির্দেশনা বহন করে।",
+    "rejection_reason": null,
+    "error": null,
+    "error_detail": null
+  },
+  {
+    "question": "Tell me something interesting about science.",
+    "response": "",
+    "source": "NEURAL_MODEL",
+    "raw_neural_output": "DNA is the green pigment in plants that captures sunlight for photosynthesis-এর করে।",
+    "rejection_reason": null,
+    "error": null,
+    "error_detail": null
+  }
+]

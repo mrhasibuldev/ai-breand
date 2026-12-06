@@ -1,0 +1,15 @@
+{
+  "gsm8k_train_count": 7473,
+  "gsm8k_test_count": 1319,
+  "train_test_overlap": 1319,
+  "train_test_leakage": 1319,
+  "core03_train_count": 5978,
+  "core03_val_count": 747,
+  "core03_test_count": 748,
+  "train_ratio": 0.7999464739729694,
+  "val_ratio": 0.09995985547972702,
+  "test_ratio": 0.10009367054730363,
+  "step_notation_verified": true,
+  "answer_notation_verified": true,
+  "overall_status": "FAIL"
+}

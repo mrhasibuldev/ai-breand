@@ -1,0 +1,23 @@
+[
+  {
+    "question": "What is the weather like?",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "language": "english",
+    "detected_language": "english"
+  },
+  {
+    "question": "Tell me about quantum physics",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "language": "english",
+    "detected_language": "english"
+  },
+  {
+    "question": "Explain the meaning of life",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "language": "english",
+    "detected_language": "english"
+  }
+]

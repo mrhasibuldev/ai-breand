@@ -26,6 +26,7 @@ import {
   ChevronDown,
   Pin,
   Plus,
+  Cpu,
 } from 'lucide-react';
 
 /**
@@ -69,6 +70,7 @@ interface SidebarProps {
  */
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', icon: Home },
+  { id: 'model-lab', label: 'Model Lab', icon: Cpu },
   { id: 'explore', label: 'Explore', icon: Compass },
   { id: 'library', label: 'Library', icon: Library },
   { id: 'history', label: 'History', icon: Clock },

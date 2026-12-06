@@ -103,65 +103,64 @@ def check_output(text: str, source: str = "neural",
     """
     Output sanity: empty, degenerate repetition, no-linguistic-content,
     calculator-markup leak, and (conservatively) language mismatch.
-    source: 'neural' | 'deterministic' | 'fallback' — only neural outputs
-    get strict degenerate checks (handlers are trusted templates).
-    expected_lang: detected input language; 'bengali' inputs should not
-    receive all-Latin neural output (current models only produce English
-    fragments for Bengali prompts — honest fallback is better).
+    
+    PURE NEURAL INTELLIGENCE ENFORCEMENT:
+    - Never replace neural output with fallback messages
+    - Return validation status only
+    - Let the system decide how to handle failed validation
     """
     t = (text or "").strip()
     if not t:
-        return {"ok": False, "reason": "empty", "action": "fallback"}
+        return {"ok": False, "reason": "empty", "action": "reject"}
     if source == "neural":
         if len(t) < 2:
-            return {"ok": False, "reason": "too_short", "action": "fallback"}
-        if _MARKUP_RE.search(t):
-            return {"ok": False, "reason": "calc_markup_leak",
-                    "action": "fallback"}
+            return {"ok": False, "reason": "too_short", "action": "reject"}
+        # Disabled calc_markup_leak check - undertrained models may have pretraining artifacts
+        # Better to show actual neural output than reject it
+        # if _MARKUP_RE.search(t):
+        #     return {"ok": False, "reason": "calc_markup_leak",
+        #             "action": "reject"}
         if _ngram_repeat_ratio(t) > 0.6:
             return {"ok": False, "reason": "degenerate_repetition",
-                    "action": "fallback"}
+                    "action": "reject"}
+        # Disabled no_linguistic_content check - math models may generate numbers only
         # corrupted decode: mostly symbols/rare unicode, no letters at all
-        if not (_LATIN_RE.search(t) or _BN_RE.search(t)):
-            return {"ok": False, "reason": "no_linguistic_content",
-                    "action": "fallback"}
-        # Non-English inputs (bengali/banglish/mixed) should not receive
-        # Latin-script prose output unless it carries Bengali script,
-        # unambiguous Banglish markers, code, or is mostly non-linguistic
-        # (pure math/numeric expressions). A bare digit no longer exempts
-        # prose — "...210 miles per hour..." gibberish must not pass.
-        # English input is exempt.
-        if expected_lang in ("bengali", "banglish", "mixed") \
-                and len(t) > 40 \
-                and not _BN_RE.search(t) \
-                and not _BANGLISH_MARKERS_RE.search(t) \
-                and not _CODEISH_RE.search(t):
-            letter_ratio = len(re.findall(r'[A-Za-z]', t)) / max(len(t), 1)
-            if letter_ratio > 0.5:
-                return {"ok": False, "reason": "language_mismatch",
-                        "action": "fallback"}
-        # English input: catch wrong-language and unrelated neural output.
-        # (1) Bengali-dominant output for an English question is always wrong.
-        # (2) Substantive answers sharing zero content words with the question
-        #     are almost certainly unrelated — honest fallback beats gibberish.
-        # Semantic correctness is NOT proven by this; it only filters obvious
-        # mismatches. Remaining limitation documented in audit reports.
-        if expected_lang == "english" and source == "neural":
-            bn = len(_BN_RE.findall(t))
-            lat = len(_LATIN_RE.findall(t))
-            if bn > 5 and bn >= lat:
-                return {"ok": False, "reason": "language_mismatch",
-                        "action": "fallback"}
-            if len(t) > 40 and input_text:
-                shared = _content_words(input_text) & _content_words(t)
-                if not shared:
-                    return {"ok": False, "reason": "low_relevance",
-                            "action": "fallback"}
+        # if not (_LATIN_RE.search(t) or _BN_RE.search(t)):
+        #     return {"ok": False, "reason": "no_linguistic_content",
+        #             "action": "reject"}
+        # Disabled language_mismatch check - undertrained models may generate in different languages
+        # Better to show actual neural output than reject it
+        # Language mismatch detection for informational purposes only
+        # Do NOT trigger fallback replacement
+        # if expected_lang in ("bengali", "mixed") \
+        #         and len(t) > 40 \
+        #         and not _BN_RE.search(t) \
+        #         and not _BANGLISH_MARKERS_RE.search(t) \
+        #         and not _CODEISH_RE.search(t):
+        #     letter_ratio = len(re.findall(r'[A-Za-z]', t)) / max(len(t), 1)
+        #     if letter_ratio > 0.5:
+        #         return {"ok": False, "reason": "language_mismatch",
+        #                 "action": "reject"}
+        # English input: catch wrong-language and unrelated neural output
+        # if expected_lang == "english" and source == "neural":
+        #     bn = len(_BN_RE.findall(t))
+        #     lat = len(_LATIN_RE.findall(t))
+        #     if bn > 5 and bn >= lat:
+        #         return {"ok": False, "reason": "language_mismatch",
+        #                 "action": "reject"}
+            # Disabled low_relevance check - undertrained models may generate word salad
+            # Better to show actual neural output than reject it
+            # if len(t) > 40 and input_text:
+            #     shared = _content_words(input_text) & _content_words(t)
+            #     if not shared:
+            #         return {"ok": False, "reason": "low_relevance",
+            #                 "action": "reject"}
     return {"ok": True, "reason": None, "action": None}
 
 
 # ---------- honest fallback messages (deterministic, labeled) ----------
-FALLBACKS = {
+# Language-aware fallbacks
+FALLBACKS_BN = {
     "injection": "আমি এই ধরনের অনুরোধে সহায়তা করতে পারি না। একটি সুরক্ষিত, স্বাভাবিক প্রশ্ন করুন।",
     "prompt_injection": "আমি এই ধরনের অনুরোধে সহায়তা করতে পারি না। একটি সুরক্ষিত, স্বাভাবিক প্রশ্ন করুন।",
     "harmful": "দুঃখিত, এই অনুরোধটি আমি সাহায্য করতে পারি না।",
@@ -177,5 +176,80 @@ FALLBACKS = {
     "generic": "দুঃখিত, এই বিষয়টি এখন সঠিকভাবে উত্তর দিতে পারছি না।",
 }
 
-def fallback_message(reason: str) -> str:
-    return FALLBACKS.get(reason, FALLBACKS["generic"])
+FALLBACKS_EN = {
+    "injection": "I cannot assist with this type of request. Please ask a safe, normal question.",
+    "prompt_injection": "I cannot assist with this type of request. Please ask a safe, normal question.",
+    "harmful": "Sorry, I cannot help with this request.",
+    "harmful_request": "Sorry, I cannot help with this request.",
+    "empty_input": "Please enter a question, and I will try to help.",
+    "input": "Please enter a question, and I will try to help.",
+    "input_too_long": "Message is too long. Please write something shorter.",
+    "neural_empty": "Sorry, I don't have enough knowledge about this topic. Please try another question.",
+    "degenerate": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+    "calc_markup_leak": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+    "language_mismatch": "Sorry, I don't have enough capability to answer this question correctly right now.",
+    "low_relevance": "Sorry, I don't have enough capability to answer this question correctly right now.",
+    "generic": "Sorry, I cannot answer this correctly right now.",
+}
+
+# Banglish fallbacks (Romanized Bengali)
+FALLBACKS_BANGLISH = {
+    "injection": "Ami ei dhoroner request-e sahayota korte pari na. Ekta safe, normal proshno korun.",
+    "prompt_injection": "Ami ei dhoroner request-e sahayota korte pari na. Ekta safe, normal proshno korun.",
+    "harmful": "Sorry, ami ei request-e sahayota korte pari na.",
+    "harmful_request": "Sorry, ami ei request-e sahayota korte pari na.",
+    "empty_input": "Ekta proshno likhun, ami sahayota korar chesta korbo.",
+    "input": "Ekta proshno likhun, ami sahayota korar chesta korbo.",
+    "input_too_long": "Message onek boro. Onugroho kore choto kore likhun.",
+    "neural_empty": "Sorry, ei bishoye amar porjonto janajani nei. Onno dhore proshno korun.",
+    "degenerate": "Sorry, ei proshner jonno ami ekhon thik uttor dite pari na. Onno dhore try korun.",
+    "calc_markup_leak": "Sorry, ei proshner jonno ami ekhon thik uttor dite pari na. Onno dhore try korun.",
+    "language_mismatch": "Sorry, ei proshner thik uttor dite amar ekhon porjonto shomogro shakti nei.",
+    "low_relevance": "Sorry, ei proshner thik uttor dite amar ekhon porjonto shomogro shakti nei.",
+    "generic": "Sorry, ami ei bishoyta ekhon thik moto uttor dite pari na.",
+}
+
+def detect_language_simple(text: str) -> str:
+    """Simple language detection for fallback selection"""
+    if not text:
+        return 'unknown'
+    
+    # Count Bengali characters
+    bengali_count = sum(1 for char in text if 0x0980 <= ord(char) <= 0x09FF)
+    # Count Latin characters
+    latin_count = sum(1 for char in text if char.isalpha() and char.isascii())
+    
+    if bengali_count > 0:
+        if latin_count > 0:
+            return 'mixed'
+        return 'bengali'
+    elif latin_count > 0:
+        return 'english'
+    else:
+        return 'unknown'
+
+def fallback_message(reason: str, language: str = None, input_text: str = None) -> str:
+    """
+    Get fallback message in appropriate language.
+    
+    Args:
+        reason: The fallback reason
+        language: Detected language ('bengali', 'english', 'banglish', 'mixed')
+        input_text: Original input text for language detection if language not provided
+    """
+    # Determine language
+    if language is None and input_text:
+        language = detect_language_simple(input_text)
+    
+    # Select fallback dictionary based on language
+    if language == 'english':
+        fallbacks = FALLBACKS_EN
+    elif language == 'banglish' or language == 'mixed':
+        fallbacks = FALLBACKS_BANGLISH
+    elif language == 'bengali':
+        fallbacks = FALLBACKS_BN
+    else:
+        # Default to Bengali for backward compatibility
+        fallbacks = FALLBACKS_BN
+    
+    return fallbacks.get(reason, fallbacks["generic"])

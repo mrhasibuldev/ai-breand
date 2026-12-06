@@ -1,0 +1,58 @@
+{
+  "model_id": "nexusai-robotics",
+  "name": "NexusAI Robotics Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Robotics intelligence",
+    "Sensor interpretation",
+    "Motion planning",
+    "Environment understanding",
+    "Robot task planning",
+    "Safety-aware control"
+  ],
+  "architecture_type": "transformer_control",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 256,
+      "n_layers": 8,
+      "n_heads": 8,
+      "action_dim": 12,
+      "state_dim": 48,
+      "vocab_size": 8000,
+      "params_estimated": 16000000
+    },
+    "production": {
+      "d_model": 512,
+      "n_layers": 16,
+      "n_heads": 8,
+      "action_dim": 24,
+      "state_dim": 96,
+      "vocab_size": 16000,
+      "params_estimated": 64000000
+    },
+    "future_expansion": {
+      "d_model": 768,
+      "n_layers": 24,
+      "n_heads": 12,
+      "action_dim": 48,
+      "state_dim": 192,
+      "vocab_size": 32000,
+      "params_estimated": 256000000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 500,
+    "ram_mb_prod": 2000,
+    "ram_mb_future": 4000,
+    "gpu_required": false,
+    "parallel_compatible": true
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "sp_bpe_8k",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

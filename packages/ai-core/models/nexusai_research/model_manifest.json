@@ -1,0 +1,59 @@
+{
+  "model_id": "nexusai-research",
+  "name": "NexusAI Research Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Scientific research",
+    "Knowledge retrieval",
+    "Source evaluation",
+    "Information verification",
+    "Research summaries",
+    "Evidence comparison",
+    "Knowledge organization"
+  ],
+  "architecture_type": "decoder_only_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 512,
+      "n_layers": 12,
+      "n_heads": 8,
+      "d_ff": 2048,
+      "max_len": 2048,
+      "vocab_size": 32000,
+      "params_estimated": 67108864
+    },
+    "production": {
+      "d_model": 768,
+      "n_layers": 24,
+      "n_heads": 12,
+      "d_ff": 3072,
+      "max_len": 4096,
+      "vocab_size": 64000,
+      "params_estimated": 241172480
+    },
+    "future_expansion": {
+      "d_model": 1024,
+      "n_layers": 32,
+      "n_heads": 16,
+      "d_ff": 4096,
+      "max_len": 8192,
+      "vocab_size": 128000,
+      "params_estimated": 536870912
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 1400,
+    "ram_mb_prod": 3200,
+    "ram_mb_future": 6400,
+    "gpu_required": false,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "sp_bpe_32k",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

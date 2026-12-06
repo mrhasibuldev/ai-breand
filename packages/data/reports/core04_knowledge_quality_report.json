@@ -1,0 +1,29 @@
+{
+  "dataset": "core04_knowledge",
+  "total_records": 10000,
+  "train_records": 8000,
+  "val_records": 1000,
+  "test_records": 1000,
+  "duplicate_rate": 0.0181,
+  "numeric_rate": 0.0013,
+  "language_distribution": {
+    "bn": 10000
+  },
+  "category_distribution": {
+    "qa": 5103,
+    "chat": 4548,
+    "generation": 161,
+    "explain": 188
+  },
+  "dominance_rate": 0.0005,
+  "provenance_completeness": 1.0,
+  "quality_gates": {
+    "duplicate_rate_low": true,
+    "numeric_rate_low": true,
+    "language_diverse": false,
+    "category_diverse": true,
+    "dominance_rate_low": true,
+    "provenance_complete": true
+  },
+  "overall_status": "FAIL"
+}

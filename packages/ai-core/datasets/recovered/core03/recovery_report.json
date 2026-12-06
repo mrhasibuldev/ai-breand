@@ -1,0 +1,20 @@
+{
+  "original_records": 1576,
+  "expanded_records": 1626,
+  "original_numeric_rate": 0.6472,
+  "expanded_numeric_rate": 0.6273062730627307,
+  "added_explanation_examples": 50,
+  "language_distribution": {
+    "en": 1153,
+    "bn": 290,
+    "banglish": 183
+  },
+  "category_distribution": {
+    "algebra": 135,
+    "arith": 990,
+    "wordprob": 176,
+    "percent": 175,
+    "fraction": 100,
+    "arith_explain": 50
+  }
+}

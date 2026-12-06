@@ -1,0 +1,60 @@
+{
+  "model_id": "nexusai-creative",
+  "name": "NexusAI Creative Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Creative thinking",
+    "Idea generation",
+    "Brainstorming",
+    "Story development",
+    "Creative problem solving",
+    "Design concepts",
+    "Innovative solutions",
+    "Multiple alternative proposals"
+  ],
+  "architecture_type": "decoder_only_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 384,
+      "n_layers": 8,
+      "n_heads": 12,
+      "d_ff": 1536,
+      "max_len": 1024,
+      "vocab_size": 16000,
+      "params_estimated": 40602320
+    },
+    "production": {
+      "d_model": 512,
+      "n_layers": 16,
+      "n_heads": 8,
+      "d_ff": 2048,
+      "max_len": 2048,
+      "vocab_size": 32000,
+      "params_estimated": 84934656
+    },
+    "future_expansion": {
+      "d_model": 768,
+      "n_layers": 32,
+      "n_heads": 16,
+      "d_ff": 3072,
+      "max_len": 4096,
+      "vocab_size": 64000,
+      "params_estimated": 322122547
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 900,
+    "ram_mb_prod": 2800,
+    "ram_mb_future": 6400,
+    "gpu_required": false,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "sp_bpe_16k",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

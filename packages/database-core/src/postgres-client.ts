@@ -78,4 +78,16 @@ export class PostgresClient implements DatabaseClient, TransactionManager {
       this.pool = null;
     }
   }
+
+  async setAuthenticatedAccount(accountId: string): Promise<void> {
+    if (!this.pool) throw new Error('Database not connected');
+    await this.pool.query('BEGIN');
+    await this.pool.query('SELECT nexus.set_authenticated_account($1)', [accountId]);
+  }
+
+  async clearAuthenticatedAccount(): Promise<void> {
+    if (!this.pool) throw new Error('Database not connected');
+    await this.pool.query('SELECT nexus.clear_authenticated_account()');
+    await this.pool.query('COMMIT');
+  }
 }

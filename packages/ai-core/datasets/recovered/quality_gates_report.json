@@ -1,0 +1,210 @@
+{
+  "Core-02 (Original)": {
+    "dataset": "Core-02 (Original)",
+    "total_records": 2386,
+    "total_responses": 2386,
+    "unique_responses": 250,
+    "duplicate_rate": 0.8952221290863369,
+    "numeric_rate": 0.0,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.08382229673093043,
+    "language_balance": 0.0012573344509639564,
+    "category_balance": 0.003352891869237217,
+    "language_distribution": {
+      "en": 1667,
+      "bn": 467,
+      "banglish": 252
+    },
+    "category_distribution": {
+      "uncertainty": 86,
+      "constraint": 117,
+      "ordering": 863,
+      "multistep": 129,
+      "comparison": 171,
+      "deduction": 770,
+      "contradiction": 100,
+      "planning": 150
+    },
+    "quality_gates": {
+      "duplicate_rate_low": false,
+      "numeric_rate_low": true,
+      "empty_rate_low": true,
+      "dominance_rate_low": false,
+      "language_diverse": true,
+      "category_diverse": true
+    },
+    "overall_status": "FAIL"
+  },
+  "Core-03 (Original)": {
+    "dataset": "Core-03 (Original)",
+    "total_records": 1576,
+    "total_responses": 1576,
+    "unique_responses": 462,
+    "duplicate_rate": 0.7068527918781726,
+    "numeric_rate": 0.6472081218274112,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.025380710659898477,
+    "language_balance": 0.0019035532994923859,
+    "category_balance": 0.0031725888324873096,
+    "language_distribution": {
+      "en": 1123,
+      "bn": 270,
+      "banglish": 183
+    },
+    "category_distribution": {
+      "algebra": 135,
+      "arith": 990,
+      "wordprob": 176,
+      "percent": 175,
+      "fraction": 100
+    },
+    "quality_gates": {
+      "duplicate_rate_low": false,
+      "numeric_rate_low": false,
+      "empty_rate_low": true,
+      "dominance_rate_low": true,
+      "language_diverse": true,
+      "category_diverse": true
+    },
+    "overall_status": "FAIL"
+  },
+  "Core-04 (Original)": {
+    "dataset": "Core-04 (Original)",
+    "total_records": 256,
+    "total_responses": 256,
+    "unique_responses": 70,
+    "duplicate_rate": 0.7265625,
+    "numeric_rate": 0.0,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.01953125,
+    "language_balance": 0.0078125,
+    "category_balance": 0.01953125,
+    "language_distribution": {
+      "bn": 111,
+      "en": 145
+    },
+    "category_distribution": {
+      "explain": 81,
+      "qa": 159,
+      "summarize": 4,
+      "uncertainty": 2,
+      "classify": 10
+    },
+    "quality_gates": {
+      "duplicate_rate_low": false,
+      "numeric_rate_low": true,
+      "empty_rate_low": true,
+      "dominance_rate_low": true,
+      "language_diverse": true,
+      "category_diverse": true
+    },
+    "overall_status": "FAIL"
+  },
+  "Core-02 (Recovered)": {
+    "dataset": "Core-02 (Recovered)",
+    "total_records": 3000,
+    "total_responses": 3000,
+    "unique_responses": 267,
+    "duplicate_rate": 0.911,
+    "numeric_rate": 0.0,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.06666666666666667,
+    "language_balance": 0.001,
+    "category_balance": 0.004,
+    "language_distribution": {
+      "en": 2029,
+      "bn": 683,
+      "banglish": 288
+    },
+    "category_distribution": {
+      "uncertainty": 86,
+      "constraint": 117,
+      "ordering": 863,
+      "multistep": 129,
+      "comparison": 171,
+      "deduction": 770,
+      "contradiction": 100,
+      "planning": 150,
+      "reasoning": 218,
+      "knowledge": 180,
+      "conversational": 108,
+      "math": 108
+    },
+    "quality_gates": {
+      "duplicate_rate_low": false,
+      "numeric_rate_low": true,
+      "empty_rate_low": true,
+      "dominance_rate_low": false,
+      "language_diverse": true,
+      "category_diverse": true
+    },
+    "overall_status": "FAIL"
+  },
+  "Core-03 (Recovered)": {
+    "dataset": "Core-03 (Recovered)",
+    "total_records": 1626,
+    "total_responses": 1626,
+    "unique_responses": 467,
+    "duplicate_rate": 0.7127921279212792,
+    "numeric_rate": 0.6273062730627307,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.024600246002460024,
+    "language_balance": 0.0018450184501845018,
+    "category_balance": 0.0036900369003690036,
+    "language_distribution": {
+      "en": 1153,
+      "bn": 290,
+      "banglish": 183
+    },
+    "category_distribution": {
+      "algebra": 135,
+      "arith": 990,
+      "wordprob": 176,
+      "percent": 175,
+      "fraction": 100,
+      "arith_explain": 50
+    },
+    "quality_gates": {
+      "duplicate_rate_low": false,
+      "numeric_rate_low": false,
+      "empty_rate_low": true,
+      "dominance_rate_low": true,
+      "language_diverse": true,
+      "category_diverse": true
+    },
+    "overall_status": "FAIL"
+  },
+  "Core-04 (Recovered)": {
+    "dataset": "Core-04 (Recovered)",
+    "total_records": 1000,
+    "total_responses": 1000,
+    "unique_responses": 78,
+    "duplicate_rate": 0.922,
+    "numeric_rate": 0.0,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.093,
+    "language_balance": 0.002,
+    "category_balance": 0.006,
+    "language_distribution": {
+      "bn": 390,
+      "en": 610
+    },
+    "category_distribution": {
+      "explain": 81,
+      "qa": 159,
+      "summarize": 4,
+      "uncertainty": 2,
+      "classify": 10,
+      "knowledge": 744
+    },
+    "quality_gates": {
+      "duplicate_rate_low": false,
+      "numeric_rate_low": true,
+      "empty_rate_low": true,
+      "dominance_rate_low": false,
+      "language_diverse": true,
+      "category_diverse": true
+    },
+    "overall_status": "FAIL"
+  }
+}

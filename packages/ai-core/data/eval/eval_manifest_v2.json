@@ -1,0 +1,14 @@
+{
+  "eval_set": "conversational_eval_v2",
+  "version": "2.0",
+  "records": 38,
+  "split": "held_out_never_train",
+  "supersedes": "conversational_eval_v1",
+  "categories": {
+    "bn": 10,
+    "en": 10,
+    "banglish": 10,
+    "mixed": 8
+  },
+  "created_by": "autonomous_phase_eval_expand"
+}

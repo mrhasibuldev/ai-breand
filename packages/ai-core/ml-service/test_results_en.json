@@ -1,0 +1,47 @@
+[
+  {
+    "question": "What is artificial intelligence?",
+    "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+    "source": "NEURAL_MODEL",
+    "neural_ran": true,
+    "model_used": "nexus-core-04",
+    "route": "neural:nexus-core-04",
+    "language": "english"
+  },
+  {
+    "question": "Tell me about machine learning",
+    "response": "is a great way for a child.",
+    "source": "NEURAL_MODEL",
+    "neural_ran": true,
+    "model_used": "nexus-core-01",
+    "route": "neural:nexus-core-01",
+    "language": "english"
+  },
+  {
+    "question": "What is the weather like?",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-04",
+    "route": "neural:nexus-core-04",
+    "language": "english"
+  },
+  {
+    "question": "Hello, how are you?",
+    "response": "Hello! I'm NexusAI. How can I help you today?",
+    "source": "DETERMINISTIC_HANDLER",
+    "neural_ran": false,
+    "model_used": null,
+    "route": "deterministic:greeting",
+    "language": "english"
+  },
+  {
+    "question": "What can you do?",
+    "response": "I can chat, answer questions, and help with tasks — but I'm still early in training, so some answers may be limited or imperfect.",
+    "source": "DETERMINISTIC_HANDLER",
+    "neural_ran": false,
+    "model_used": null,
+    "route": "registry:capability_metadata",
+    "language": "english"
+  }
+]

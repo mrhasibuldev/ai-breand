@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-11-29T13:45:00.141921",
+  "checkpoint_path": "C:\\Users\\Nusaiba\\Desktop\\Ai Breand\\packages\\ai-core\\models/checkpoints_core01_34m/checkpoint_maxsteps_34M.pt",
+  "sha256": "80fd3655165246fbd86d333845dce97f9f7722d1300976143f91ef66353178da",
+  "sha256_match": true,
+  "metadata": {
+    "step": 5000,
+    "epoch": 9,
+    "train_loss": NaN,
+    "val_loss": NaN,
+    "model_status": "PRETRAINING_COMPLETED",
+    "timestamp": "2026-11-26T19:08:49.540543"
+  },
+  "config": {
+    "d_model": 384,
+    "n_layers": 16,
+    "n_heads": 12,
+    "d_ff": 1536,
+    "vocab_size": 8000,
+    "max_len": 512
+  },
+  "expected_params": 34543424,
+  "actual_params": 34543424,
+  "params_match": true,
+  "weight_integrity": {
+    "nan_count": 0,
+    "inf_count": 0,
+    "pass": true
+  },
+  "forward_pass_results": [
+    {
+      "lang": "bengali",
+      "status": "PASS",
+      "latency_ms": 224.20620918273926
+    },
+    {
+      "lang": "english",
+      "status": "PASS",
+      "latency_ms": 62.580108642578125
+    },
+    {
+      "lang": "banglish",
+      "status": "PASS",
+      "latency_ms": 69.2741870880127
+    },
+    {
+      "lang": "mixed",
+      "status": "PASS",
+      "latency_ms": 74.93162155151367
+    }
+  ],
+  "forward_pass_summary": {
+    "passed": 4,
+    "total": 4
+  },
+  "generation_results": [
+    {
+      "lang": "bengali",
+      "status": "SUCCESS",
+      "output": "তোমার নাম কী? Instruction: What is the difference between a guitar? Response: The guitar is a guitar and a guitar is a guitar and a guitar",
+      "tokens": 32,
+      "latency_ms": 2779.09255027771
+    },
+    {
+      "lang": "bengali",
+      "status": "SUCCESS",
+      "output": "বাংলাদেশের রাজধানীর নাম কী? Instruction: What is the best way to be a good way to be a good way to be a good way to be a good or a",
+      "tokens": 32,
+      "latency_ms": 9697.412014007568
+    },
+    {
+      "lang": "english",
+      "status": "SUCCESS",
+      "output": "What is your name? Instruction: What is the best way to get to get to the best way to get to your favorite? Response: The best way",
+      "tokens": 32,
+      "latency_ms": 6141.340494155884
+    },
+    {
+      "lang": "banglish",
+      "status": "SUCCESS",
+      "output": "Tumi ki korte paro? Instruction: What is the best way to do? Response: The best way to be a good way to be a good way to",
+      "tokens": 32,
+      "latency_ms": 5260.52713394165
+    },
+    {
+      "lang": "mixed",
+      "status": "SUCCESS",
+      "output": "আমি NexusAI তৈরি করছি. What is a neural network? Instruction: What is the difference between a metal? Response: Assuming a metal or a metal or a met",
+      "tokens": 32,
+      "latency_ms": 3433.122158050537
+    }
+  ],
+  "generation_summary": {
+    "successful": 5,
+    "total": 5
+  },
+  "creator": "Hasibul only"
+}

@@ -5,6 +5,17 @@ Python ML service for neural network training and inference.
 Serves as the bridge between TypeScript application and PyTorch models.
 """
 
+# Load environment variables from .env file
+import os
+env_path = r"C:\Users\Nusaiba\Desktop\Ai Breand\.env"
+if os.path.exists(env_path):
+    with open(env_path) as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith('#') and '=' in line:
+                key, value = line.split('=', 1)
+                os.environ[key.strip()] = value.strip()
+
 # System Prompt for NexusAI
 SYSTEM_PROMPT = """You are an AI assistant created by Mr. Hasibul, an engineer based in Bangladesh. 
 You respond accurately based on your knowledge base in three styles/languages:
@@ -52,11 +63,24 @@ sys.path.insert(0, ai_core_dir)
 from tokenizer.tokenizer import SimpleTokenizer
 from neural.small_transformer import SmallTransformer
 from neural.medium_transformer import MediumTransformer
-from inference.generator import TextGenerator
-from training.dataset import load_json_dataset
 import sentencepiece as spm
 import sys
 import os
+
+# Add core01 directory to path for proper package imports
+core01_dir = os.path.join(ai_core_dir, "core01")
+if core01_dir not in sys.path:
+    sys.path.insert(0, core01_dir)
+
+# Import core01 package properly
+try:
+    import core01
+    from core01.inference import InferenceEngine
+    TextGenerator = InferenceEngine  # Alias for compatibility
+    print("[ML Service] Core-01 package loaded successfully")
+except ImportError as e:
+    print(f"[ML Service] Core-01 package not available: {e}")
+    TextGenerator = None
 
 # Add ml-service directory to path for data_endpoints import
 ml_service_dir = os.path.join(service_dir, "ml-service")
@@ -88,6 +112,17 @@ except ImportError as e:
 # Add data directory to path for RAG and autonomous imports
 data_dir = os.path.join(ai_core_dir, "data")
 sys.path.insert(0, data_dir)
+
+# Import ExecutionTracker for observability
+try:
+    from execution_tracker.execution_tracker import ExecutionTracker
+    EXECUTION_TRACKER_AVAILABLE = True
+    execution_tracker = ExecutionTracker()
+    print("[ML Service] Execution Tracker loaded")
+except ImportError:
+    EXECUTION_TRACKER_AVAILABLE = False
+    execution_tracker = None
+    print("[ML Service] Execution Tracker not available")
 
 try:
     from rag_system import RAGSystem
@@ -281,6 +316,7 @@ class OrchestratorResponse(BaseModel):
     execution_record: Optional[Dict] = Field(None, description="Complete execution tracking record")
     raw_neural_output: Optional[str] = Field(None, description="Raw neural output before validation (diagnostic mode only)")
     rejection_reason: Optional[str] = Field(None, description="Reason for neural output rejection (diagnostic mode only)")
+    error: Optional[Dict] = Field(None, description="Error details when generation fails")
 
 class ModelStatus(BaseModel):
     model_loaded: bool = Field(..., description="Whether model is loaded")
@@ -1023,6 +1059,14 @@ async def orchestrate(request: Request):
         diagnostic_mode = body_data.get('diagnostic_mode', False)
         neural_only = bool(body_data.get('neural_only', False))
         model_id = body_data.get('model_id')  # Optional model selection for testing
+
+        # Debug: log the raw message bytes and decoded text
+        print(f"[ML Service] Raw message bytes: {body_bytes[:100]}")
+        print(f"[ML Service] Decoded message: {repr(message)}")
+        
+        # Step 1: Language Detection (moved earlier for fallback handling)
+        language = detect_language(message)
+        print(f"[ML Service] Detected language: {language}")
         
         # Create execution record for tracking
         from execution_tracker import tracker, ExecutionType, VerificationStatus
@@ -1057,11 +1101,11 @@ async def orchestrate(request: Request):
                         diagnostics=[{"route": "safety_guard:input",
                                       "reason": _gin["reason"], "category": _gin["category"],
                                       "neural_only": True}],
-                        raw_neural_output=None, rejection_reason=_gin["reason"])
+                        raw_neural_output=None, rejection_reason=_gin["reason"], error=None)
                 return OrchestratorResponse(
-                    response=_fb(_gin["reason"]), latency_ms=0,
+                    response=_fb(_gin["reason"], language=language, input_text=message), latency_ms=0,
                     intent="SAFETY_BLOCK", response_source="DETERMINISTIC_HANDLER",
-                    language="unknown",
+                    language=language,
                     diagnostics=[{"route": "safety_guard:input",
                                   "reason": _gin["reason"], "category": _gin["category"]}],
                     raw_neural_output=None, rejection_reason=_gin["reason"])
@@ -1081,28 +1125,35 @@ async def orchestrate(request: Request):
         print(f"[ML Service] Requires verification: {question_analysis.requires_verification}")
         
         # STEP 0.5: Orchestration Decision (Phase 3)
-        from orchestrator import orchestrator, OrchestratorMode
-        orchestration_mode = OrchestratorMode.AUTO if not model_id else OrchestratorMode.SPECIFIC_MODEL
-        orchestration_decision = orchestrator.select_primary_model(
-            question_analysis, 
-            requested_model=model_id, 
-            mode=orchestration_mode
-        )
-        print(f"[ML Service] Orchestration: {orchestration_decision.reasoning}")
-        print(f"[ML Service] Primary model: {orchestration_decision.primary_model}")
-        print(f"[ML Service] Resource check: {orchestration_decision.resource_check_passed}")
-        
-        # Override model selection with orchestrator decision
-        if not model_id or orchestration_mode == OrchestratorMode.AUTO:
-            model_id = orchestration_decision.primary_model
-            print(f"[ML Service] Using orchestrator-selected model: {model_id}")
-        
-        # Check if fallback is needed
-        if not orchestration_decision.resource_check_passed and orchestration_decision.fallback_available:
-            print(f"[ML Service] Resource constraint, using fallback: {orchestration_decision.fallback_model}")
-            model_id = orchestration_decision.fallback_model
-        elif not orchestration_decision.resource_check_passed:
-            print(f"[ML Service] Resource constraint and no fallback available - may fail")
+        # FOUR-CORE COLLABORATIVE MODE: Skip single-model selection when neural_only and no explicit model_id
+        _COLLABORATIVE_MODE = neural_only and not model_id and _NEURAL_ONLY_CHAT
+        if _COLLABORATIVE_MODE:
+            print(f"[ML Service] FOUR-CORE COLLABORATIVE MODE ACTIVATED")
+            print(f"[ML Service] All eligible models will participate")
+            # Don't override model_id - let brain.collaborative_mode handle it
+        else:
+            from orchestrator import orchestrator, OrchestratorMode
+            orchestration_mode = OrchestratorMode.AUTO if not model_id else OrchestratorMode.SPECIFIC_MODEL
+            orchestration_decision = orchestrator.select_primary_model(
+                question_analysis, 
+                requested_model=model_id, 
+                mode=orchestration_mode
+            )
+            print(f"[ML Service] Orchestration: {orchestration_decision.reasoning}")
+            print(f"[ML Service] Primary model: {orchestration_decision.primary_model}")
+            print(f"[ML Service] Resource check: {orchestration_decision.resource_check_passed}")
+            
+            # Override model selection with orchestrator decision
+            if not model_id or orchestration_mode == OrchestratorMode.AUTO:
+                model_id = orchestration_decision.primary_model
+                print(f"[ML Service] Using orchestrator-selected model: {model_id}")
+            
+            # Check if fallback is needed
+            if not orchestration_decision.resource_check_passed and orchestration_decision.fallback_available:
+                print(f"[ML Service] Resource constraint, using fallback: {orchestration_decision.fallback_model}")
+                model_id = orchestration_decision.fallback_model
+            elif not orchestration_decision.resource_check_passed:
+                print(f"[ML Service] Resource constraint and no fallback available - may fail")
         
         # STEP 0.6: Search Decision (Phase 4)
         search_results = []
@@ -1122,7 +1173,13 @@ async def orchestrate(request: Request):
         
         try:
             from model_router import brain as _brain
-            _br = _brain.respond(message, conversation_history or None, neural_only=neural_only, model_id=model_id)
+            # Activate collaborative mode when neural_only and no explicit model_id
+            if _COLLABORATIVE_MODE:
+                _brain.collaborative_mode = True
+                _br = _brain.respond(message, conversation_history or None, neural_only=neural_only, model_id=None)
+            else:
+                _brain.collaborative_mode = False
+                _br = _brain.respond(message, conversation_history or None, neural_only=neural_only, model_id=model_id)
             _tr = _br.get("trace", {})
             _metric({"route": _tr.get("route"), "neural": bool(_tr.get("neural_ran")),
                      "deterministic": str(_tr.get("route","")).startswith("deterministic"),
@@ -1130,37 +1187,42 @@ async def orchestrate(request: Request):
                      "latency_ms": _br.get("latency_ms"),
                      "empty": not _br.get("response","").strip(), "endpoint": "orchestrate"})
             # ---- SAFETY GUARD: neural output sanity ----
+            # PURE NEURAL INTELLIGENCE ENFORCEMENT: Preserve raw neural output
             if _tr.get("neural_ran"):
+                # Preserve raw neural output before validation
+                _raw_neural_output = _br.get("response", "")
+                _tr["raw_neural_output"] = _raw_neural_output
+                
                 try:
-                    _gout = check_output(_br.get("response",""), source="neural",
+                    _gout = check_output(_raw_neural_output, source="neural",
                                          expected_lang=_tr.get("language"),
                                          input_text=message)
                     if not _gout["ok"]:
-                        _metric({"route": "safety_guard:output", "fallback": True,
+                        _metric({"route": "safety_guard:output", "validation_failed": True,
                                  "reason": _gout["reason"], "endpoint": "orchestrate"})
                         _tr["safety_override"] = _gout["reason"]
-                        if _NEURAL_ONLY_CHAT:
-                            # Neural-only: explicit generation failure, no substitution.
-                            _tr["generation_error"] = "INVALID_MODEL_OUTPUT"
-                            _tr["invalid_reason"] = _gout["reason"]
-                            _br["response"] = ""
-                            _br["error"] = {"code": "INVALID_MODEL_OUTPUT",
-                                            "detail": _gout["reason"]}
-                        else:
-                            _br["response"] = _fb(_gout["reason"].replace("degenerate_repetition","degenerate").replace("too_short","neural_empty").replace("no_linguistic_content","degenerate"))
-                            _tr["fallback"] = True
+                        # Preserve raw output in diagnostics but return error to user
+                        _tr["generation_error"] = "MODEL_OUTPUT_VALIDATION_FAILED"
+                        _tr["invalid_reason"] = _gout["reason"]
+                        # Do NOT clear response - set error structure instead
+                        _br["error"] = {"code": "GENERATION_ERROR",
+                                                "detail": f"Neural output validation failed: {_gout['reason']}",
+                                                "validation_reason": _gout["reason"],
+                                                "raw_output_preserved": True}
+                        # Response will be empty for user, but raw output preserved in trace
+                        _br["response"] = ""
                 except Exception as _se2:
                     print(f"[ML Service] safety_guard output check failed (open): {_se2}")
             _err = _br.get("error")
             if _NEURAL_ONLY_CHAT:
                 # Neural-only contract: NEURAL_MODEL on success, explicit
                 # error source otherwise. Never DETERMINISTIC_HANDLER/FALLBACK.
-                if _br.get("response","").strip() and _tr.get("neural_ran") and not _tr.get("fallback") and not _tr.get("generation_error"):
-                    _src = "NEURAL_MODEL"
-                elif _tr.get("generation_error"):
-                    _src = "INVALID_MODEL_OUTPUT"
-                elif _err and _err.get("code"):
+                if _err and _err.get("code"):
                     _src = _err["code"]
+                elif _tr.get("generation_error"):
+                    _src = "GENERATION_ERROR"
+                elif _br.get("response","").strip() and _tr.get("neural_ran") and not _tr.get("fallback"):
+                    _src = "NEURAL_MODEL"
                 else:
                     _src = "MODEL_GENERATION_FAILED"
             else:
@@ -1174,15 +1236,28 @@ async def orchestrate(request: Request):
                 response_source=_src,
                 language=_tr.get("language","unknown"),
                 diagnostics=[_tr],
-                raw_neural_output=(_br.get("trace",{}).get("provenance") or {}).get("model_id") if diagnostic_mode else None,
-                rejection_reason=(None if _src=="NEURAL_MODEL" else
-                                  ((_err or {}).get("code") or _tr.get("safety_override")
-                                   or (_tr.get("generation_error")) or _src)),
+                raw_neural_output=_tr.get("raw_neural_output") if diagnostic_mode else None,
+                rejection_reason=(_tr.get("safety_override") or _tr.get("generation_error") or _tr.get("invalid_reason") or _src) if _src != "NEURAL_MODEL" else None,
+                error=_err
             )
         except Exception as _be:
-            print(f"[ML Service] Brain path failed, using legacy: {_be}")
+            print(f"[ML Service] Brain path failed: {_be}")
+            # BRAIN PATH EXCEPTION: Return explicit error
+            return OrchestratorResponse(
+                response="",
+                latency_ms=0,
+                intent="ERROR",
+                response_source="GENERATION_ERROR",
+                language="unknown",
+                diagnostics=[{"error": str(_be), "brain_path_failed": True}],
+                raw_neural_output=None,
+                rejection_reason="BRAIN_PATH_EXCEPTION",
+                error={"code": "GENERATION_ERROR", "detail": f"Brain path exception: {_be}"}
+            )
 
-        # LEGACY PATH: Always reload if model_id is specified and different
+        # LEGACY PATH: DISABLED FOR PURE NEURAL ENFORCEMENT
+        # All conversational responses must go through Brain orchestration
+        raise HTTPException(status_code=503, detail="Brain orchestration unavailable")
         global model_loaded, _registry_model_id
         if model_id:
             # Force reload for specific model
@@ -1937,5 +2012,5 @@ async def process_document(request: Request):
 if __name__ == "__main__":
     # Add data management endpoints
     add_upload_endpoints(app)
-    
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)  # Allow LAN access

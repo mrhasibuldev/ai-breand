@@ -13,9 +13,10 @@
  */
 
 import { useState } from 'react';
-import { User, Palette, Bot, Shield, Bell, Info, ChevronRight, X, Camera } from 'lucide-react';
+import { User, Palette, Bot, Shield, Bell, Info, ChevronRight, X, Camera, Cpu } from 'lucide-react';
 import MobileSettingsDetailScreen from './MobileSettingsDetailScreen';
 import { useTheme } from './ThemeProvider';
+import ModelTestingCenter from './ModelTestingCenter';
 
 interface SettingsProps {
   /** Profile name */
@@ -32,7 +33,7 @@ interface SettingsProps {
   isMobile?: boolean;
 }
 
-type SettingsSection = 'account' | 'appearance' | 'ai' | 'privacy' | 'notifications' | 'about';
+type SettingsSection = 'account' | 'appearance' | 'ai' | 'model-testing' | 'privacy' | 'notifications' | 'about';
 
 export type { SettingsSection };
 
@@ -62,6 +63,7 @@ export default function Settings({
     { id: 'account' as SettingsSection, label: 'Account & Profile', icon: User },
     { id: 'appearance' as SettingsSection, label: 'Appearance', icon: Palette },
     { id: 'ai' as SettingsSection, label: 'AI & Chat Preferences', icon: Bot },
+    { id: 'model-testing' as SettingsSection, label: 'Model Testing Center', icon: Cpu },
     { id: 'privacy' as SettingsSection, label: 'Privacy & Security', icon: Shield },
     { id: 'notifications' as SettingsSection, label: 'Notifications', icon: Bell },
     { id: 'about' as SettingsSection, label: 'About & Support', icon: Info },
@@ -122,6 +124,7 @@ export default function Settings({
               )}
               {activeSection === 'appearance' && <SettingsAppearance />}
               {activeSection === 'ai' && <SettingsAIPreferences />}
+              {activeSection === 'model-testing' && <ModelTestingCenter />}
               {activeSection === 'privacy' && <SettingsPrivacySecurity />}
               {activeSection === 'notifications' && <SettingsNotifications />}
               {activeSection === 'about' && <SettingsAbout />}
@@ -142,6 +145,7 @@ export default function Settings({
             )}
             {activeSection === 'appearance' && <SettingsAppearance />}
             {activeSection === 'ai' && <SettingsAIPreferences />}
+            {activeSection === 'model-testing' && <ModelTestingCenter />}
             {activeSection === 'privacy' && <SettingsPrivacySecurity />}
             {activeSection === 'notifications' && <SettingsNotifications />}
             {activeSection === 'about' && <SettingsAbout />}

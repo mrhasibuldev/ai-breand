@@ -67,7 +67,8 @@ export async function signUp(email: string, password: string): Promise<AuthRespo
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Registration failed');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Registration failed';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -88,7 +89,8 @@ export async function signIn(email: string, password: string): Promise<AuthRespo
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Login failed');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Login failed';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -105,7 +107,8 @@ export async function signOut(): Promise<void> {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Logout failed');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Logout failed';
+    throw new Error(errorMessage);
   }
 }
 

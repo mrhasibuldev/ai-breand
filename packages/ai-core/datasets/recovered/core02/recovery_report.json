@@ -1,0 +1,26 @@
+{
+  "original_records": 3000,
+  "expanded_records": 3000,
+  "original_duplicate_rate": 0.8952,
+  "expanded_duplicate_rate": 0.911,
+  "added_diverse_examples": 0,
+  "language_distribution": {
+    "en": 2029,
+    "bn": 683,
+    "banglish": 288
+  },
+  "category_distribution": {
+    "uncertainty": 86,
+    "constraint": 117,
+    "ordering": 863,
+    "multistep": 129,
+    "comparison": 171,
+    "deduction": 770,
+    "contradiction": 100,
+    "planning": 150,
+    "reasoning": 218,
+    "knowledge": 180,
+    "conversational": 108,
+    "math": 108
+  }
+}

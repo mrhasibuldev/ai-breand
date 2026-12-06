@@ -1,0 +1,617 @@
+erDiagram
+  nexus {
+    accounts {
+      id uuid PK 
+      auth_issuer character varying  
+      auth_subject character varying  
+      email_normalized character varying  
+      status text  
+      email_verified_at timestamp with time zone  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+      purge_after timestamp with time zone  NULL
+      password_hash character varying  NULL
+    }
+    agent_executions {
+      id uuid PK 
+      agent_id character varying  
+      account_id uuid  
+      execution_id character varying  
+      task_description text  
+      input_data jsonb  NULL
+      output_data jsonb  NULL
+      status text  
+      started_at timestamp with time zone  NULL
+      completed_at timestamp with time zone  NULL
+      error_message text  NULL
+      execution_time_ms integer  NULL
+      step_count integer  NULL
+      steps_completed integer  NULL
+      created_at timestamp with time zone  
+    }
+    agent_registry {
+      id uuid PK 
+      agent_id character varying  
+      agent_name character varying  
+      agent_type character varying  
+      description text  NULL
+      capabilities jsonb  NULL
+      model_dependencies jsonb  NULL
+      tool_dependencies jsonb  NULL
+      requires_permission boolean  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      metadata jsonb  NULL
+    }
+    agent_tasks {
+      id uuid PK 
+      agent_execution_id uuid  
+      step_number integer  
+      description text  
+      capability_required character varying  NULL
+      model_id character varying  NULL
+      tool_id character varying  NULL
+      input_data jsonb  NULL
+      output_data jsonb  NULL
+      status text  
+      started_at timestamp with time zone  NULL
+      completed_at timestamp with time zone  NULL
+      error_message text  NULL
+      depends_on ARRAY  NULL
+      created_at timestamp with time zone  
+    }
+    audit_logs {
+      id uuid PK 
+      account_id uuid  NULL
+      action_type character varying  
+      resource_type character varying  
+      resource_id uuid  NULL
+      changes jsonb  NULL
+      ip_address character varying  NULL
+      user_agent text  NULL
+      created_at timestamp with time zone  
+    }
+    auth_sessions {
+      id uuid PK 
+      account_id uuid  
+      session_token_hash character varying  
+      created_at timestamp with time zone  
+      expires_at timestamp with time zone  
+      last_seen_at timestamp with time zone  
+      revoked_at timestamp with time zone  NULL
+      status text  
+    }
+    collection_jobs {
+      id uuid PK 
+      source_id uuid  NULL
+      job_type text  
+      status text  
+      started_at timestamp with time zone  NULL
+      completed_at timestamp with time zone  NULL
+      documents_collected integer  
+      documents_failed integer  
+      documents_skipped integer  
+      bytes_downloaded bigint  
+      error_message text  NULL
+      metadata jsonb  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+    }
+    consent_records {
+      id uuid PK 
+      account_id uuid  
+      consent_type text  
+      policy_version character varying  
+      decision text  
+      captured_at timestamp with time zone  
+      revoked_at timestamp with time zone  NULL
+      capture_source character varying  
+    }
+    conversation_share_tokens {
+      id uuid PK 
+      conversation_id uuid  
+      account_id uuid  
+      token_hash text  
+      created_at timestamp with time zone  
+      expires_at timestamp with time zone  NULL
+      access_count integer  
+      max_access integer  NULL
+      revoked_at timestamp with time zone  NULL
+    }
+    conversations {
+      id uuid PK 
+      account_id uuid  
+      status text  
+      title character varying  NULL
+      started_at timestamp with time zone  
+      ended_at timestamp with time zone  NULL
+      deleted_at timestamp with time zone  NULL
+      is_pinned boolean  
+    }
+    dataset_approval_history {
+      id uuid PK 
+      dataset_id uuid  
+      reviewer_id uuid  NULL
+      previous_status text  NULL
+      new_status text  
+      reason text  NULL
+      created_at timestamp with time zone  
+    }
+    dataset_registry {
+      id uuid PK 
+      account_id uuid  
+      dataset_name character varying  
+      description text  NULL
+      category character varying  NULL
+      storage_key character varying  
+      file_size_bytes bigint  
+      sha256_checksum character varying  
+      mime_type character varying  
+      version character varying  
+      source character varying  NULL
+      provenance text  NULL
+      license character varying  NULL
+      privacy_status text  
+      validation_status text  
+      approval_status text  
+      training_eligible boolean  
+      ingestion_run_id uuid  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    dataset_versions {
+      id uuid PK 
+      dataset_id uuid  
+      version character varying  
+      storage_key character varying  
+      file_size_bytes bigint  
+      sha256_checksum character varying  
+      is_active boolean  
+      created_at timestamp with time zone  
+    }
+    document_chunks {
+      id uuid PK 
+      document_id uuid  
+      chunk_index integer  
+      content text  
+      content_hash text  
+      token_count integer  NULL
+      char_count integer  NULL
+      section_title text  NULL
+      section_hierarchy ARRAY  NULL
+      position_in_document numeric  
+      metadata jsonb  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+    }
+    document_metadata {
+      document_id uuid  
+      metadata jsonb  
+      updated_at timestamp with time zone  
+    }
+    documents {
+      id uuid PK 
+      source_id uuid  NULL
+      content_hash text  
+      title text  NULL
+      content text  
+      language text  
+      trust_level text  
+      quality_score numeric  
+      information_lifetime text  
+      word_count integer  NULL
+      char_count integer  NULL
+      author text  NULL
+      publish_date date  NULL
+      status text  
+      version integer  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    episodic_memory {
+      id uuid PK 
+      account_id uuid  
+      episode_id character varying  
+      event_type character varying  
+      event_data jsonb  
+      timestamp timestamp with time zone  
+      importance numeric  NULL
+      associated_conversation_id uuid  NULL
+    }
+    evaluation_benchmarks {
+      id uuid PK 
+      benchmark_id character varying  
+      benchmark_name character varying  
+      benchmark_category character varying  
+      description text  NULL
+      evaluation_type character varying  
+      test_dataset character varying  NULL
+      metrics jsonb  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+    }
+    evaluation_results {
+      id uuid PK 
+      benchmark_id character varying  
+      model_id character varying  
+      model_version character varying  NULL
+      metrics jsonb  
+      overall_score numeric  NULL
+      passed boolean  NULL
+      evaluation_time_ms integer  NULL
+      evaluated_at timestamp with time zone  
+      metadata jsonb  NULL
+    }
+    feedback_records {
+      id uuid PK 
+      account_id uuid  
+      feedback_type character varying  
+      context_type character varying  NULL
+      context_id uuid  NULL
+      rating integer  NULL
+      feedback_text text  NULL
+      metadata jsonb  NULL
+      created_at timestamp with time zone  
+    }
+    g_media {
+      id uuid PK 
+      account_id uuid  
+      media_type text  
+      title character varying  NULL
+      description text  NULL
+      storage_path character varying  
+      file_name character varying  NULL
+      mime_type character varying  
+      file_size_bytes bigint  
+      width integer  NULL
+      height integer  NULL
+      duration_seconds numeric  NULL
+      thumbnail_path character varying  NULL
+      metadata jsonb  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    inference_provenance {
+      id uuid PK 
+      request_id character varying  
+      model_id character varying  
+      checkpoint_sha256 character varying  NULL
+      tokenizer_id character varying  NULL
+      input_text_hash character varying  NULL
+      output_text_hash character varying  NULL
+      input_tokens integer  NULL
+      output_tokens integer  NULL
+      generation_parameters jsonb  NULL
+      timestamp timestamp with time zone  
+      latency_ms numeric  NULL
+      device character varying  NULL
+      memory_peak_mb numeric  NULL
+      metadata jsonb  NULL
+    }
+    ingestion_runs {
+      id uuid PK 
+      run_type text  
+      source text  NULL
+      documents_inserted integer  
+      documents_skipped integer  
+      documents_updated integer  
+      documents_failed integer  
+      chunks_created integer  
+      started_at timestamp with time zone  
+      completed_at timestamp with time zone  NULL
+      status text  
+      error_message text  NULL
+      metadata jsonb  NULL
+    }
+    knowledge_gaps {
+      id uuid PK 
+      query text  
+      failure_type text  
+      retrieval_results jsonb  NULL
+      confidence numeric  NULL
+      detected_at timestamp with time zone  
+      resolved_at timestamp with time zone  NULL
+      resolution_notes text  NULL
+    }
+    knowledge_sources {
+      id uuid PK 
+      source_type text  
+      source_url text  NULL
+      source_name text  NULL
+      license text  NULL
+      copyright_notice text  NULL
+      metadata jsonb  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      source_category text  NULL
+      description text  NULL
+      collection_method text  NULL
+      api_config_ref text  NULL
+      robots_txt_policy text  NULL
+      tos_status text  NULL
+      language text  NULL
+      trust_level text  NULL
+      last_successful_collection timestamp with time zone  NULL
+      next_scheduled_collection timestamp with time zone  NULL
+      collection_frequency text  NULL
+    }
+    learning_records {
+      id uuid PK 
+      account_id uuid  NULL
+      learning_type character varying  
+      source_type character varying  NULL
+      source_id uuid  NULL
+      learning_data jsonb  
+      confidence numeric  NULL
+      applied_at timestamp with time zone  NULL
+      created_at timestamp with time zone  
+    }
+    library_items {
+      id uuid PK 
+      account_id uuid  
+      item_type text  
+      title character varying  
+      description text  NULL
+      content text  NULL
+      storage_reference character varying  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    memory_records {
+      id uuid PK 
+      account_id uuid  
+      consent_record_id uuid  NULL
+      source_message_id uuid  NULL
+      category text  
+      purpose text  
+      value text  
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    messages {
+      id uuid PK 
+      conversation_id uuid  
+      sequence_no integer  
+      sender_role text  
+      content text  
+      content_status text  
+      created_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    model_capabilities {
+      id uuid PK 
+      model_id uuid  
+      capability_type character varying  
+      capability_name character varying  
+      proficiency_level character varying  NULL
+      evidence text  NULL
+      benchmark_score numeric  NULL
+      benchmark_name character varying  NULL
+      evaluated_at timestamp with time zone  NULL
+      created_at timestamp with time zone  
+    }
+    model_registry {
+      id uuid PK 
+      model_id character varying  
+      model_name character varying  
+      model_type character varying  
+      architecture character varying  NULL
+      parameter_count bigint  NULL
+      checkpoint_path character varying  
+      tokenizer_path character varying  NULL
+      vocab_size integer  NULL
+      context_length integer  NULL
+      status text  
+      registered_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      metadata jsonb  NULL
+    }
+    model_versions {
+      id uuid PK 
+      model_id uuid  
+      version character varying  
+      version_number integer  
+      checkpoint_path character varying  
+      checkpoint_hash character varying  NULL
+      training_config jsonb  NULL
+      training_dataset character varying  NULL
+      training_start timestamp with time zone  NULL
+      training_end timestamp with time zone  NULL
+      is_primary boolean  NULL
+      status text  
+      created_at timestamp with time zone  
+      promoted_at timestamp with time zone  NULL
+      retired_at timestamp with time zone  NULL
+      metadata jsonb  NULL
+    }
+    multimodal_assets {
+      id uuid PK 
+      account_id uuid  
+      asset_type character varying  
+      asset_category character varying  NULL
+      storage_provider character varying  
+      storage_key character varying  
+      file_size_bytes bigint  NULL
+      mime_type character varying  NULL
+      width integer  NULL
+      height integer  NULL
+      duration_seconds numeric  NULL
+      metadata jsonb  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+    }
+    notification_preferences {
+      id uuid PK 
+      account_id uuid  
+      email_enabled boolean  
+      push_enabled boolean  
+      timezone character varying  NULL
+      updated_at timestamp with time zone  
+    }
+    schema_migrations {
+      id text PK 
+      applied_at timestamp with time zone  
+    }
+    semantic_memory {
+      id uuid PK 
+      account_id uuid  
+      concept character varying  
+      concept_type character varying  
+      attributes jsonb  NULL
+      relationships jsonb  NULL
+      confidence numeric  NULL
+      source_type character varying  NULL
+      source_id uuid  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+    }
+    skill_executions {
+      id uuid PK 
+      skill_id character varying  
+      account_id uuid  NULL
+      execution_id character varying  
+      input_data jsonb  NULL
+      output_data jsonb  NULL
+      status text  
+      started_at timestamp with time zone  NULL
+      completed_at timestamp with time zone  NULL
+      error_message text  NULL
+      execution_time_ms integer  NULL
+      retry_count integer  NULL
+      created_at timestamp with time zone  
+    }
+    skill_registry {
+      id uuid PK 
+      skill_id character varying  
+      skill_name character varying  
+      skill_category character varying  
+      description text  NULL
+      input_schema jsonb  NULL
+      output_schema jsonb  NULL
+      model_requirements jsonb  NULL
+      dependencies jsonb  NULL
+      permissions jsonb  NULL
+      execution_handler character varying  NULL
+      timeout_ms integer  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      version character varying  NULL
+    }
+    tool_approvals {
+      id uuid PK 
+      tool_id character varying  
+      account_id uuid  
+      agent_execution_id uuid  NULL
+      request_id character varying  
+      approval_status text  
+      requested_at timestamp with time zone  
+      approved_at timestamp with time zone  NULL
+      approved_by uuid  NULL
+      reason text  NULL
+    }
+    tool_permissions {
+      id uuid PK 
+      tool_id character varying  
+      tool_name character varying  
+      tool_category character varying  
+      description text  NULL
+      risk_level character varying  
+      approval_required boolean  NULL
+      allowed_roles jsonb  NULL
+      allowed_agents jsonb  NULL
+      constraints jsonb  NULL
+      status text  
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+    }
+    training_runs {
+      id uuid PK 
+      dataset_id uuid  
+      dataset_version character varying  
+      model_config jsonb  
+      training_config jsonb  
+      metrics jsonb  NULL
+      checkpoint_path character varying  NULL
+      status text  
+      started_at timestamp with time zone  NULL
+      completed_at timestamp with time zone  NULL
+      error_message text  NULL
+      created_at timestamp with time zone  
+    }
+    user_profiles {
+      id uuid PK 
+      account_id uuid  
+      display_name character varying  NULL
+      age_band character varying  NULL
+      locale character varying  NULL
+      timezone character varying  NULL
+      created_at timestamp with time zone  
+      updated_at timestamp with time zone  
+      deleted_at timestamp with time zone  NULL
+      avatar_storage_path character varying  NULL
+    }
+    working_memory {
+      id uuid PK 
+      account_id uuid  
+      session_id character varying  
+      memory_key character varying  
+      memory_value jsonb  
+      ttl_seconds integer  NULL
+      created_at timestamp with time zone  
+      expires_at timestamp with time zone  NULL
+    }
+  }
+  agent_executions ||--o| accounts : "account_id"
+  agent_tasks ||--o| agent_executions : "agent_execution_id"
+  audit_logs ||--o| accounts : "account_id"
+  auth_sessions ||--o| accounts : "account_id"
+  collection_jobs ||--o| knowledge_sources : "source_id"
+  consent_records ||--o| accounts : "account_id"
+  conversation_share_tokens ||--o| accounts : "account_id"
+  conversation_share_tokens ||--o| conversations : "conversation_id"
+  dataset_approval_history ||--o| dataset_registry : "dataset_id"
+  dataset_approval_history ||--o| accounts : "reviewer_id"
+  dataset_registry ||--o| accounts : "account_id"
+  dataset_registry ||--o| ingestion_runs : "ingestion_run_id"
+  dataset_versions ||--o| dataset_registry : "dataset_id"
+  document_chunks ||--o| documents : "document_id"
+  document_chunks ||--o| documents : "document_id"
+  document_metadata ||--o| documents : "document_id"
+  documents ||--o| knowledge_sources : "source_id"
+  episodic_memory ||--o| accounts : "account_id"
+  episodic_memory ||--o| conversations : "associated_conversation_id"
+  evaluation_results ||--o| evaluation_benchmarks : "benchmark_id"
+  feedback_records ||--o| accounts : "account_id"
+  g_media ||--o| accounts : "account_id"
+  learning_records ||--o| accounts : "account_id"
+  library_items ||--o| accounts : "account_id"
+  memory_records ||--o| accounts : "account_id"
+  memory_records ||--o| consent_records : "consent_record_id"
+  memory_records ||--o| messages : "source_message_id"
+  messages ||--o| conversations : "conversation_id"
+  model_capabilities ||--o| model_registry : "model_id"
+  model_versions ||--o| model_registry : "model_id"
+  multimodal_assets ||--o| accounts : "account_id"
+  notification_preferences ||--o| accounts : "account_id"
+  semantic_memory ||--o| accounts : "account_id"
+  skill_executions ||--o| accounts : "account_id"
+  tool_approvals ||--o| accounts : "account_id"
+  tool_approvals ||--o| agent_executions : "agent_execution_id"
+  tool_approvals ||--o| accounts : "approved_by"
+  training_runs ||--o| dataset_registry : "dataset_id"
+  user_profiles ||--o| accounts : "account_id"
+  working_memory ||--o| accounts : "account_id"

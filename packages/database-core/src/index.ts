@@ -20,6 +20,8 @@ export interface DatabaseClient extends TransactionManager {
   connect(): Promise<void>;
   healthCheck(): Promise<{ readonly ready: boolean; readonly error?: string }>;
   close(): Promise<void>;
+  setAuthenticatedAccount(accountId: string): Promise<void>;
+  clearAuthenticatedAccount(): Promise<void>;
 }
 
 export interface Repository<Entity, Id> {
@@ -49,6 +51,14 @@ export class UnconfiguredDatabaseClient implements DatabaseClient {
   }
 
   async close(): Promise<void> {}
+
+  async setAuthenticatedAccount(): Promise<void> {
+    throw new Error('Database adapter is not configured');
+  }
+
+  async clearAuthenticatedAccount(): Promise<void> {
+    throw new Error('Database adapter is not configured');
+  }
 }
 
 /**

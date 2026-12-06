@@ -1,0 +1,22 @@
+{
+  "nexus-core-01": {
+    "passed": false,
+    "error": "'bool' object is not subscriptable"
+  },
+  "nexus-core-02": {
+    "passed": false,
+    "error": "'bool' object is not subscriptable"
+  },
+  "nexus-core-03": {
+    "passed": false,
+    "error": "'bool' object is not subscriptable"
+  },
+  "nexus-core-04": {
+    "passed": false,
+    "error": "'bool' object is not subscriptable"
+  },
+  "nexus-medium": {
+    "passed": false,
+    "error": "'bool' object is not subscriptable"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "builder_name": "parquet",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "bong_chat-v1-253k",
+  "dataset_size": 286962935,
+  "description": "",
+  "download_size": 106463023,
+  "features": {
+    "instruction": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "output": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 393425958,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 286962935,
+      "num_examples": 252622,
+      "dataset_name": "bong_chat-v1-253k"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model_id": "nexusai-video",
+  "name": "NexusAI Video Generation",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Text-to-video",
+    "Image-to-video",
+    "Video generation",
+    "Motion generation",
+    "Scene consistency",
+    "Video editing",
+    "Temporal consistency"
+  ],
+  "architecture_type": "video_diffusion",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 320,
+      "n_layers": 12,
+      "attention_heads": 10,
+      "frames": 16,
+      "resolution": "256x256",
+      "params_estimated": 240000000
+    },
+    "production": {
+      "d_model": 640,
+      "n_layers": 20,
+      "attention_heads": 16,
+      "frames": 32,
+      "resolution": "512x512",
+      "params_estimated": 1720000000
+    },
+    "future_expansion": {
+      "d_model": 960,
+      "n_layers": 32,
+      "attention_heads": 20,
+      "frames": 64,
+      "resolution": "768x768",
+      "params_estimated": 4800000000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 8000,
+    "ram_mb_prod": 16000,
+    "ram_mb_future": 32000,
+    "gpu_required": true,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "video_tokenizer",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

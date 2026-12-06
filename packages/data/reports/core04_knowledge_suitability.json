@@ -1,0 +1,12 @@
+{
+  "total_records": 10000,
+  "empty_questions": 0,
+  "empty_responses": 0,
+  "malformed": 0,
+  "relevant": 6920,
+  "irrelevant": 3080,
+  "bengali_ratio": 0.6249121087507724,
+  "english_count": 0,
+  "template_dominance": 0.0221,
+  "overall_status": "PASS"
+}

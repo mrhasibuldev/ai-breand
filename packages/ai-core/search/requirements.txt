@@ -1,0 +1,17 @@
+# NexusAI Search Engine Dependencies
+# No external search APIs — standard libraries only
+
+# HTTP requests for crawler
+requests>=2.31.0
+
+# HTML parsing
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# NLP (local libraries only, no external AI APIs)
+nltk>=3.8.0
+
+# Database (SQLite is built-in, no package needed)
+
+# Optional: spaCy for advanced NLP (local only)
+# spacy>=3.7.0

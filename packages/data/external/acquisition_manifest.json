@@ -1,0 +1,11 @@
+{
+  "acquisition_date": "2026-11-30",
+  "datasets": {
+    "gsm8k": true,
+    "bongchat": true,
+    "sangraha": false
+  },
+  "excluded": [
+    "dolly-databricks-15k (CC-BY-SA-3.0 - share-alike)"
+  ]
+}

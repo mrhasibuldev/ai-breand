@@ -1,0 +1,48 @@
+{
+  "model_id": "nexusai-agent",
+  "name": "NexusAI Agent Intelligence",
+  "version": "1.0.0",
+  "status": "SOFTWARE_FRAMEWORK",
+  "type": "agent_framework",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Autonomous task planning",
+    "Multi-step execution",
+    "Tool orchestration",
+    "Task delegation",
+    "Progress monitoring",
+    "Error recovery",
+    "Result verification"
+  ],
+  "architecture_type": "software_orchestrator",
+  "capacity_profiles": {
+    "development": {
+      "max_concurrent_tasks": 3,
+      "max_tools_per_task": 5,
+      "memory_mb": 200
+    },
+    "production": {
+      "max_concurrent_tasks": 10,
+      "max_tools_per_task": 20,
+      "memory_mb": 500
+    },
+    "future_expansion": {
+      "max_concurrent_tasks": 50,
+      "max_tools_per_task": 100,
+      "memory_mb": 2000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 200,
+    "ram_mb_prod": 500,
+    "ram_mb_future": 2000,
+    "gpu_required": false,
+    "parallel_compatible": true
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": null,
+  "evaluation_status": "SOFTWARE_ONLY",
+  "production_status": "ARCHITECTURE_PREPARED"
+}

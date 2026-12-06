@@ -1,0 +1,62 @@
+{
+  "model_id": "nexusai-vision",
+  "name": "NexusAI Vision Intelligence",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Image understanding",
+    "Object recognition",
+    "Scene understanding",
+    "Image question answering",
+    "Chart analysis",
+    "Diagram interpretation",
+    "Document image understanding"
+  ],
+  "architecture_type": "vision_transformer",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 384,
+      "n_layers": 12,
+      "n_heads": 12,
+      "d_ff": 1536,
+      "image_size": 224,
+      "patch_size": 16,
+      "vocab_size": 32000,
+      "params_estimated": 86000000
+    },
+    "production": {
+      "d_model": 768,
+      "n_layers": 24,
+      "n_heads": 16,
+      "d_ff": 3072,
+      "image_size": 384,
+      "patch_size": 16,
+      "vocab_size": 64000,
+      "params_estimated": 344000000
+    },
+    "future_expansion": {
+      "d_model": 1024,
+      "n_layers": 32,
+      "n_heads": 16,
+      "d_ff": 4096,
+      "image_size": 448,
+      "patch_size": 14,
+      "vocab_size": 128000,
+      "params_estimated": 688000000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 2800,
+    "ram_mb_prod": 6400,
+    "ram_mb_future": 12800,
+    "gpu_required": true,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "vision_tokenizer",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

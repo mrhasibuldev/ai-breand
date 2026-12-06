@@ -61,15 +61,16 @@ export async function authRoutes(app: FastifyInstance) {
       // Hash password
       const passwordHash = await hashPassword(password);
 
-      // Create account
+      // Create account using SECURITY DEFINER function
       const accountResult = await db.query(
-        `INSERT INTO nexus.accounts (auth_issuer, auth_subject, email_normalized, password_hash)
-         VALUES ($1, $2, $3, $4)
-         RETURNING id, email_normalized`,
+        `SELECT * FROM nexus.create_account($1, $2, $3, $4)`,
         ['self-managed', email, email.toLowerCase(), passwordHash],
       );
 
-      const account = accountResult.rows[0] as { id: string; email_normalized: string };
+      const account = accountResult.rows[0] as { create_account: string };
+      const accountId = account.create_account;
+
+      console.log('[Auth] Account created:', accountId);
 
       // Create session
       const sessionToken = generateSessionToken();
@@ -80,8 +81,10 @@ export async function authRoutes(app: FastifyInstance) {
         `INSERT INTO nexus.auth_sessions (account_id, session_token_hash, expires_at)
          VALUES ($1, $2, $3)
          RETURNING id`,
-        [account.id, sessionTokenHash, expiresAt],
+        [accountId, sessionTokenHash, expiresAt],
       );
+
+      console.log('[Auth] Session created:', sessionResult.rows[0].id);
 
       // Set HTTP-only cookie with session token
       reply.setCookie('nexus_session', sessionToken, {
@@ -103,13 +106,15 @@ export async function authRoutes(app: FastifyInstance) {
       });
 
       return reply.status(201).send({
-        account_id: account.id,
-        email: account.email_normalized,
+        account_id: accountId,
+        email: email.toLowerCase(),
         authenticated: true,
       });
     } catch (error) {
       console.error('[Auth] Registration error:', error);
-      return reply.status(500).send({ error: 'Registration failed' });
+      const err = error as any;
+      console.error('[Auth] Error details:', err.message, err.code, err.detail);
+      return reply.status(500).send({ error: 'Registration failed', details: err.message });
     }
   });
 
@@ -127,13 +132,14 @@ export async function authRoutes(app: FastifyInstance) {
     }
 
     try {
-      // Find account by email
+      // Find account by email using SECURITY DEFINER function
       const accountResult = await db.query(
-        `SELECT id, email_normalized, password_hash, status
-         FROM nexus.accounts
-         WHERE email_normalized = $1 AND deleted_at IS NULL`,
+        `SELECT * FROM nexus.get_account_for_login($1)`,
         [email.toLowerCase()],
       );
+
+      console.log('[Auth] Login attempt for:', email.toLowerCase());
+      console.log('[Auth] Account found:', accountResult.rows.length > 0);
 
       if (accountResult.rows.length === 0) {
         return reply.status(401).send({ error: 'Invalid email or password' });
@@ -145,6 +151,9 @@ export async function authRoutes(app: FastifyInstance) {
         password_hash: string | null;
         status: string;
       };
+
+      console.log('[Auth] Account status:', account.status);
+      console.log('[Auth] Password hash present:', !!account.password_hash);
 
       // Check account status
       if (account.status !== 'active') {
@@ -158,7 +167,10 @@ export async function authRoutes(app: FastifyInstance) {
           .send({ error: 'Account uses Supabase Auth, not self-managed auth' });
       }
 
+      console.log('[Auth] Attempting password verification');
       const passwordValid = await verifyPassword(password, account.password_hash);
+      console.log('[Auth] Password valid:', passwordValid);
+      
       if (!passwordValid) {
         return reply.status(401).send({ error: 'Invalid email or password' });
       }
@@ -309,19 +321,16 @@ export async function authRoutes(app: FastifyInstance) {
     }
 
     try {
-      // Efficient lookup: use session_id if available
+      // Use SECURITY DEFINER function to bypass RLS for session lookup
       let matchedSession = null;
 
       if (sessionId) {
         const sessionResult = await db.query(
-          `SELECT s.id, s.account_id, s.session_token_hash, s.expires_at, s.revoked_at, a.email_normalized, a.status
-           FROM nexus.auth_sessions s
-           JOIN nexus.accounts a ON s.account_id = a.id
-           WHERE s.id = $1
-           AND s.revoked_at IS NULL
-           AND s.expires_at > NOW()`,
+          `SELECT * FROM nexus.get_session_for_auth($1)`,
           [sessionId],
         );
+
+        console.log('[Auth] Session query result:', sessionResult.rows.length);
 
         if (sessionResult.rows.length > 0) {
           const sessionRow = sessionResult.rows[0] as {
@@ -334,6 +343,7 @@ export async function authRoutes(app: FastifyInstance) {
             status: string;
           };
           const isValid = await verifySessionToken(sessionToken, sessionRow.session_token_hash);
+          console.log('[Auth] Session valid:', isValid);
           if (isValid) {
             matchedSession = sessionRow;
           }

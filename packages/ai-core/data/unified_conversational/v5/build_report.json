@@ -1,0 +1,11 @@
+{
+  "version": "v5",
+  "derived_from": "v4",
+  "dedup": "normalized_content_sha",
+  "label_fixes": {},
+  "stats": {
+    "train_kept": 1103,
+    "validation_kept": 60,
+    "test_kept": 60
+  }
+}

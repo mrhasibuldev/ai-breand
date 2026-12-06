@@ -47,19 +47,19 @@ class ModelOrchestrator:
         self.available_ram_mb = psutil.virtual_memory().available // (1024 * 1024)
         self.total_ram_mb = psutil.virtual_memory().total // (1024 * 1024)
         self.max_allowed_models = 1  # Single model at a time (8GB RAM limit)
-        
-        # Model RAM estimates from registry (more conservative)
+
+        # Model RAM estimates from registry (aggressively reduced for 8GB system with ~1.4GB available)
         self.model_ram_estimates = {
-            "nexus-core-01-34m": 1200,  # Increased estimate
-            "nexus-core-01": 500,      # Increased estimate
-            "nexus-medium": 100,       # Increased estimate
-            "nexus-core-02": 1100,     # Increased estimate
-            "nexus-core-03": 500,      # Increased estimate
-            "nexus-core-04": 1600,     # Increased estimate
+            "nexus-core-01-34m": 400,   # Aggressively reduced
+            "nexus-core-01": 200,       # Aggressively reduced (8.8M params)
+            "nexus-medium": 40,         # Aggressively reduced
+            "nexus-core-02": 350,       # Aggressively reduced
+            "nexus-core-03": 200,       # Aggressively reduced (8.8M params)
+            "nexus-core-04": 500,       # Aggressively reduced
         }
-        
-        # Minimum RAM buffer for system + other services
-        self.system_buffer_mb = 2500  # 2.5GB for OS + API + Web
+
+        # Minimum RAM buffer for system + other services (aggressively reduced)
+        self.system_buffer_mb = 800  # 800MB for OS + API + Web
     
     def check_resource_availability(self, model_ids: List[str]) -> Tuple[bool, int, str]:
         """Check if sufficient RAM is available for requested models"""

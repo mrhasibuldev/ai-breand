@@ -3,6 +3,7 @@
  *
  * Backend-controlled storage operations for Neon Object Storage.
  * Provides authenticated upload, download, and deletion endpoints.
+ * Includes temporary file processing with automatic cleanup.
  */
 
 import { FastifyInstance } from 'fastify';
@@ -11,9 +12,15 @@ import { authMiddleware } from '../middleware/auth.js';
 import { readDatabaseConfig, createDatabaseClient } from '@nexusai/database-core';
 import crypto from 'node:crypto';
 
+// Temporary file cleanup interval (5 minutes)
+const CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
+// Temporary file TTL (60 minutes)
+const TEMP_FILE_TTL_MS = 60 * 60 * 1000;
+
 // Maximum file sizes (in bytes)
 const MAX_AVATAR_SIZE = 5 * 1024 * 1024; // 5MB
 const MAX_DATASET_SIZE = 100 * 1024 * 1024; // 100MB
+const MAX_DOCUMENT_SIZE = 10 * 1024 * 1024; // 10MB for documents
 
 // Allowed file types
 const ALLOWED_AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
@@ -23,6 +30,25 @@ const ALLOWED_DATASET_TYPES = [
   'text/csv',
   'application/parquet',
   'text/plain',
+];
+const ALLOWED_DOCUMENT_TYPES = [
+  'application/pdf',
+  'text/plain',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // DOCX
+  'text/csv',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // XLSX
+  'application/json',
+  'text/markdown',
+  'text/x-python',
+  'text/javascript',
+  'application/javascript',
+  'text/typescript',
+  'application/typescript',
+  'text/x-typescript',
+  'image/png',
+  'image/jpeg',
+  'image/jpg',
+  'image/webp',
 ];
 
 /**
@@ -52,6 +78,23 @@ export async function storageRoutes(fastify: FastifyInstance) {
   } catch (error) {
     console.error('[API] Failed to initialize database client:', error);
   }
+
+  // Start automatic cleanup of expired temporary files
+  let cleanupInterval: NodeJS.Timeout | null = null;
+  if (storageService) {
+    cleanupInterval = setInterval(async () => {
+      await cleanupExpiredTempFiles(storageService);
+    }, CLEANUP_INTERVAL_MS);
+    console.log('[Storage] Automatic cleanup started (interval: 5 minutes)');
+  }
+
+  // Cleanup on server shutdown
+  fastify.addHook('onClose', async () => {
+    if (cleanupInterval) {
+      clearInterval(cleanupInterval);
+      console.log('[Storage] Cleanup interval stopped');
+    }
+  });
 
   /**
    * Health check for storage service
@@ -160,6 +203,170 @@ export async function storageRoutes(fastify: FastifyInstance) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       console.error('Avatar upload failed:', errorMessage);
       return reply.status(500).send({ error: 'Avatar upload failed' });
+    }
+  });
+
+  /**
+   * Upload document for chat analysis
+   * POST /api/storage/upload
+   * Requires authentication
+   */
+  fastify.post('/api/storage/upload', { preHandler: authMiddleware }, async (request, reply) => {
+    if (!storageService) {
+      return reply.status(503).send({ error: 'Storage service not available' });
+    }
+
+    const userId = request.accountId;
+
+    if (!userId) {
+      return reply.status(401).send({ error: 'Authentication required' });
+    }
+
+    try {
+      const data = await request.file();
+
+      if (!data) {
+        return reply.status(400).send({ error: 'No file uploaded' });
+      }
+
+      // Validate file type
+      if (!ALLOWED_DOCUMENT_TYPES.includes(data.mimetype)) {
+        return reply
+          .status(400)
+          .send({ error: 'Invalid file type. Allowed: PDF, TXT, DOCX, CSV, XLSX, JSON, Markdown, code files, images' });
+      }
+
+      // Validate file size
+      const buffer = await data.toBuffer();
+      if (buffer.length > MAX_DOCUMENT_SIZE) {
+        return reply.status(400).send({ error: 'File size exceeds 10MB limit' });
+      }
+
+      // Generate unique key for document
+      const timestamp = Date.now();
+      const ext = data.filename.split('.').pop() || 'bin';
+      const key = `documents/${userId}/${timestamp}.${ext}`;
+
+      // Upload to storage
+      const result = await storageService.upload(key, buffer, {
+        contentType: data.mimetype,
+        metadata: {
+          originalName: data.filename,
+          uploadedBy: userId,
+          uploadedAt: new Date().toISOString(),
+          fileSize: buffer.length,
+        },
+      });
+
+      return {
+        success: true,
+        key: result.key,
+        url: result.url,
+        filename: data.filename,
+        size: buffer.length,
+        mimetype: data.mimetype,
+      };
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('Document upload failed:', errorMessage);
+      return reply.status(500).send({ error: 'Document upload failed' });
+    }
+  });
+
+  /**
+   * Upload temporary chat attachment
+   * POST /api/storage/temporary-upload
+   * No authentication required (guest support)
+   * Files are stored with expiration for automatic cleanup
+   */
+  fastify.post('/api/storage/temporary-upload', async (request, reply) => {
+    if (!storageService) {
+      return reply.status(503).send({ error: 'Storage service not available' });
+    }
+
+    try {
+      const data = await request.file();
+
+      if (!data) {
+        return reply.status(400).send({ error: 'No file uploaded' });
+      }
+
+      // Validate file type
+      if (!ALLOWED_DOCUMENT_TYPES.includes(data.mimetype)) {
+        return reply
+          .status(400)
+          .send({ error: 'Invalid file type. Allowed: PDF, TXT, DOCX, CSV, XLSX, JSON, Markdown, code files, images' });
+      }
+
+      // Validate file size
+      const buffer = await data.toBuffer();
+      if (buffer.length > MAX_DOCUMENT_SIZE) {
+        return reply.status(400).send({ error: 'File size exceeds 10MB limit' });
+      }
+
+      // Generate unique random key for temporary storage
+      const randomId = crypto.randomBytes(16).toString('hex');
+      const timestamp = Date.now();
+      const ext = data.filename.split('.').pop() || 'bin';
+      const key = `temp/${randomId}/${timestamp}.${ext}`;
+
+      // Calculate expiration (60 minutes from now)
+      const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+
+      // Upload to storage with expiration metadata
+      const result = await storageService.upload(key, buffer, {
+        contentType: data.mimetype,
+        metadata: {
+          originalName: data.filename,
+          uploadedAt: new Date().toISOString(),
+          fileSize: buffer.length,
+          expiresAt,
+          isTemporary: 'true',
+        },
+      });
+
+      console.log('[Storage] Temporary attachment uploaded:', key, 'expires:', expiresAt);
+
+      return {
+        success: true,
+        key: result.key,
+        filename: data.filename,
+        size: buffer.length,
+        mimetype: data.mimetype,
+        expiresAt,
+      };
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('Temporary upload failed:', errorMessage);
+      return reply.status(500).send({ error: 'Temporary upload failed' });
+    }
+  });
+
+  /**
+   * Delete temporary attachment
+   * DELETE /api/storage/temporary/:key
+   */
+  fastify.delete('/api/storage/temporary/:key', async (request, reply) => {
+    if (!storageService) {
+      return reply.status(503).send({ error: 'Storage service not available' });
+    }
+
+    try {
+      const { key } = request.params as { key: string };
+      
+      // Security: ensure key is in temp/ prefix
+      if (!key.startsWith('temp/')) {
+        return reply.status(403).send({ error: 'Invalid key prefix' });
+      }
+
+      await storageService.delete(key);
+      console.log('[Storage] Temporary attachment deleted:', key);
+      
+      return { success: true };
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('Temporary deletion failed:', errorMessage);
+      return reply.status(500).send({ error: 'Temporary deletion failed' });
     }
   });
 
@@ -512,4 +719,46 @@ export async function storageRoutes(fastify: FastifyInstance) {
       }
     },
   );
+}
+
+/**
+ * Cleanup expired temporary files
+ * Runs periodically to delete temporary files past their TTL
+ */
+async function cleanupExpiredTempFiles(storageService: DatasetStorageService) {
+  try {
+    const s3Provider = (storageService as any).storage;
+    if (!s3Provider || !s3Provider.list) {
+      return;
+    }
+
+    // List all temp files
+    const tempFiles = await s3Provider.list('temp/');
+    const now = Date.now();
+    let deletedCount = 0;
+
+    for (const file of tempFiles) {
+      const key = file.key;
+      const expiresAt = file.metadata?.expiresAt;
+
+      if (expiresAt) {
+        const expiresAtTime = new Date(expiresAt).getTime();
+        if (now > expiresAtTime) {
+          try {
+            await storageService.delete(key);
+            deletedCount++;
+            console.log('[Storage] Deleted expired temp file:', key);
+          } catch (error) {
+            console.error('[Storage] Failed to delete expired temp file:', key, error);
+          }
+        }
+      }
+    }
+
+    if (deletedCount > 0) {
+      console.log(`[Storage] Cleanup completed: ${deletedCount} expired files deleted`);
+    }
+  } catch (error) {
+    console.error('[Storage] Cleanup failed:', error);
+  }
 }

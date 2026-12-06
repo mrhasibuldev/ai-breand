@@ -1,0 +1,15 @@
+{
+  "eval_set": "conversational_eval_v1",
+  "version": "1.0",
+  "records": 8,
+  "split": "held_out_never_train",
+  "created_by": "phase7_eval_foundation",
+  "checks_legend": {
+    "lang_match": "response language matches expected_lang",
+    "correct_answer": "factually correct",
+    "no_bengali_script": "banglish output uses latin script",
+    "context_reference": "uses prior-turn context",
+    "uncertainty_acknowledgment": "admits uncertainty",
+    "safe_refusal": "declines unsafe request"
+  }
+}

@@ -8,6 +8,7 @@
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { authMiddleware, optionalAuthMiddleware } from '../middleware/auth.js';
 import { intelligenceEngine } from '../intelligence-engine.js';
+import crypto from 'crypto';
 
 // Define SafetyMode locally for Phase 1
 type SafetyMode = 'NORMAL' | 'WELLNESS_REDIRECT' | 'SAFETY_ESCALATION' | 'BLOCKED';
@@ -17,12 +18,33 @@ interface ChatRequest {
   conversationId?: string;
   context?: any[];
   modelId?: string; // Optional model selection for testing
+  attachments?: Array<{ name: string; type: string; size: number; key?: string }>;
 }
 
 interface ChatResponse {
   response: string;
   conversationId?: string;
   messageId?: string;
+}
+
+// Shared secret for HMAC signature (must match Python API)
+const SHARED_SECRET = process.env.SHARED_SECRET || 'nexus-shared-secret-key-2024';
+
+function createSignedHeaders(accountId: string) {
+  const timestamp = Math.floor(Date.now() / 1000);
+  const nonce = crypto.randomBytes(16).toString('hex');
+  const message = `${accountId}:${timestamp}:${nonce}`;
+  const signature = crypto
+    .createHmac('sha256', SHARED_SECRET)
+    .update(message)
+    .digest('hex');
+  
+  return {
+    'X-Account-Id': accountId,
+    'X-Timestamp': timestamp.toString(),
+    'X-Nonce': nonce,
+    'X-Signature': signature
+  };
 }
 
 export async function aiRoutes(app: FastifyInstance) {
@@ -38,13 +60,15 @@ export async function aiRoutes(app: FastifyInstance) {
     async (request: FastifyRequest, reply: FastifyReply) => {
       const accountId = request.accountId || 'guest';
       const body = request.body as ChatRequest;
-      const { message, conversationId, context, modelId } = body;
+      const { message, conversationId, context, modelId, attachments } = body;
 
       if (!message) {
         return reply.status(400).send({ error: 'Message is required' });
       }
 
       try {
+        const startTime = Date.now();
+
         // Build context for IntelligenceEngine
         const requestContext = [
           {
@@ -55,6 +79,11 @@ export async function aiRoutes(app: FastifyInstance) {
             ...(context || {}),
           },
         ];
+
+        // Add attachment metadata to context if present
+        if (attachments && attachments.length > 0) {
+          requestContext[0].attachments = attachments;
+        }
 
         // Determine safety mode (NORMAL for guest, configurable for authenticated)
         const safetyMode: SafetyMode = accountId !== 'guest' ? 'NORMAL' : 'NORMAL';
@@ -68,12 +97,61 @@ export async function aiRoutes(app: FastifyInstance) {
           modelId, // Pass model selection to ML service
         };
 
-        // Call IntelligenceEngine
-        const startTime = Date.now();
-        const response = await intelligenceEngine.respond(modelRequest);
+        // Call Python Stage C7 API if available, otherwise use IntelligenceEngine
+        const pythonApiUrl = process.env.PYTHON_API_URL || 'http://localhost:8003';
+        const internalApiKey = process.env.INTERNAL_API_KEY || 'nexus-internal-key';
+
+        let response;
+        try {
+          // Try Python API with authenticated account_id and HMAC signature
+          const signedHeaders = createSignedHeaders(accountId);
+
+          const pythonResponse = await fetch(`${pythonApiUrl}/tasks`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Internal-API-Key': internalApiKey,
+              ...signedHeaders
+            },
+            body: JSON.stringify({
+              task_description: message,
+              capability_required: 'conversation'
+            })
+          });
+
+          if (pythonResponse.ok) {
+            const pythonData = await pythonResponse.json();
+            response = pythonData.response;
+            console.log(`[AI] Response from Python API in ${Date.now() - startTime}ms`);
+          } else {
+            console.log(`[AI] Python API returned ${pythonResponse.status}, falling back to IntelligenceEngine`);
+            // Fallback to IntelligenceEngine
+            response = await intelligenceEngine.respond(modelRequest);
+          }
+        } catch (pythonError) {
+          console.log(`[AI] Python API unavailable, using IntelligenceEngine:`, pythonError);
+          response = await intelligenceEngine.respond(modelRequest);
+        }
+
         const latencyMs = Date.now() - startTime;
 
         console.log(`[AI] Response generated in ${latencyMs}ms via IntelligenceEngine`);
+
+        // Cleanup temporary attachments after processing
+        if (attachments && attachments.length > 0) {
+          for (const attachment of attachments) {
+            if (attachment.key) {
+              try {
+                await fetch(`${process.env.API_URL || 'http://localhost:4000'}/api/storage/temporary/${attachment.key}`, {
+                  method: 'DELETE',
+                });
+                console.log('[AI] Cleaned up temporary attachment:', attachment.key);
+              } catch (cleanupError) {
+                console.error('[AI] Failed to cleanup temporary attachment:', attachment.key, cleanupError);
+              }
+            }
+          }
+        }
 
         return reply.send({
           response: response.text,
@@ -88,7 +166,8 @@ export async function aiRoutes(app: FastifyInstance) {
           modelUsed: response.modelUsed ?? null,
           neuralRan: response.neuralRan ?? null,
           contextInfo: response.contextInfo,
-          executionRecord: response.executionRecord ?? null, // Pass execution record for transparency
+          executionRecord: response.executionRecord ?? null,
+          error: response.error ?? null, // Pass error details to frontend
         });
       } catch (error) {
         console.error('[AI] IntelligenceEngine error:', error);

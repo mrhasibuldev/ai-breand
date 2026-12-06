@@ -1,0 +1,439 @@
+{
+  "Core-02": {
+    "total_records": 2386,
+    "total_responses": 2386,
+    "unique_responses": 250,
+    "duplicate_pairs": 2136,
+    "duplicate_rate": 0.8952221290863369,
+    "numeric_rate": 0.0,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.08382229673093043,
+    "avg_response_length": 31.73973176865046,
+    "most_common_30": [
+      [
+        "Yes, {a} studies.",
+        200
+      ],
+      [
+        "By the stated rule yes, though in reality penguins cannot fly.",
+        200
+      ],
+      [
+        "1. Boil water. 2. Add tea leaves. 3. Pour hot water. 4. Wait and strain.",
+        150
+      ],
+      [
+        "No, that is a contradiction.",
+        100
+      ],
+      [
+        "Not necessarily — we only know {a} is taller than {b}.",
+        86
+      ],
+      [
+        "হ্যাঁ, নাদিয়া পড়াশোনা করে।",
+        48
+      ],
+      [
+        "হ্যাঁ, সালমা পড়াশোনা করে।",
+        43
+      ],
+      [
+        "হ্যাঁ, আরিফ পড়াশোনা করে।",
+        42
+      ],
+      [
+        "আরিফ প্রথম শেষ করেছে।",
+        41
+      ],
+      [
+        "হ্যাঁ, করিম পড়াশোনা করে।",
+        40
+      ],
+      [
+        "হ্যাঁ, রহিম পড়াশোনা করে।",
+        39
+      ],
+      [
+        "করিম প্রথম শেষ করেছে।",
+        38
+      ],
+      [
+        "হ্যাঁ, লিনা পড়াশোনা করে।",
+        38
+      ],
+      [
+        "Arif finished last.",
+        37
+      ],
+      [
+        "Salma finished last.",
+        36
+      ],
+      [
+        "নাদিয়া প্রথম শেষ করেছে।",
+        36
+      ],
+      [
+        "রহিম প্রথম শেষ করেছে।",
+        35
+      ],
+      [
+        "Arif finished first.",
+        35
+      ],
+      [
+        "সালমা প্রথম শেষ করেছে।",
+        35
+      ],
+      [
+        "Karim finished first.",
+        34
+      ],
+      [
+        "লিনা প্রথম শেষ করেছে।",
+        32
+      ],
+      [
+        "Jamal finished first.",
+        29
+      ],
+      [
+        "A apple costs less.",
+        28
+      ],
+      [
+        "Rina finished first.",
+        28
+      ],
+      [
+        "A box costs less.",
+        28
+      ],
+      [
+        "Rahim finished last.",
+        27
+      ],
+      [
+        "Karim finished last.",
+        25
+      ],
+      [
+        "Mita finished last.",
+        25
+      ],
+      [
+        "Lima finished last.",
+        25
+      ],
+      [
+        "Tanvir finished first.",
+        24
+      ]
+    ],
+    "language_distribution": {
+      "en": 1667,
+      "bn": 467,
+      "banglish": 252
+    },
+    "category_distribution": {
+      "uncertainty": 86,
+      "constraint": 117,
+      "ordering": 863,
+      "multistep": 129,
+      "comparison": 171,
+      "deduction": 770,
+      "contradiction": 100,
+      "planning": 150
+    }
+  },
+  "Core-03": {
+    "total_records": 1576,
+    "total_responses": 1576,
+    "unique_responses": 462,
+    "duplicate_pairs": 1114,
+    "duplicate_rate": 0.7068527918781726,
+    "numeric_rate": 0.6472081218274112,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.025380710659898477,
+    "avg_response_length": 3.423223350253807,
+    "most_common_30": [
+      [
+        "12.",
+        40
+      ],
+      [
+        "6.",
+        31
+      ],
+      [
+        "8.",
+        31
+      ],
+      [
+        "11.",
+        31
+      ],
+      [
+        "9.",
+        29
+      ],
+      [
+        "5.",
+        28
+      ],
+      [
+        "3.",
+        28
+      ],
+      [
+        "10.",
+        27
+      ],
+      [
+        "7.",
+        23
+      ],
+      [
+        "2.",
+        22
+      ],
+      [
+        "4.",
+        18
+      ],
+      [
+        "x = 4.",
+        17
+      ],
+      [
+        "2/5.",
+        17
+      ],
+      [
+        "x = 15.",
+        16
+      ],
+      [
+        "14.",
+        14
+      ],
+      [
+        "2/3.",
+        13
+      ],
+      [
+        "21.",
+        12
+      ],
+      [
+        "25.",
+        12
+      ],
+      [
+        "2/8.",
+        12
+      ],
+      [
+        "13.",
+        11
+      ],
+      [
+        "16.",
+        11
+      ],
+      [
+        "37.",
+        11
+      ],
+      [
+        "36.",
+        11
+      ],
+      [
+        "2/4.",
+        11
+      ],
+      [
+        "2/1.",
+        11
+      ],
+      [
+        "x = 7.",
+        10
+      ],
+      [
+        "24.",
+        10
+      ],
+      [
+        "17.",
+        10
+      ],
+      [
+        "x = 3.",
+        10
+      ],
+      [
+        "19.",
+        10
+      ]
+    ],
+    "language_distribution": {
+      "en": 1123,
+      "bn": 270,
+      "banglish": 183
+    },
+    "category_distribution": {
+      "algebra": 135,
+      "arith": 990,
+      "wordprob": 176,
+      "percent": 175,
+      "fraction": 100
+    }
+  },
+  "Core-04": {
+    "total_records": 256,
+    "total_responses": 256,
+    "unique_responses": 70,
+    "duplicate_pairs": 186,
+    "duplicate_rate": 0.7265625,
+    "numeric_rate": 0.0,
+    "empty_rate": 0.0,
+    "dominance_rate": 0.01953125,
+    "avg_response_length": 78.72265625,
+    "most_common_30": [
+      [
+        "A river is a natural stream of water that flows toward a sea, lake or another river.",
+        5
+      ],
+      [
+        "Gravity is the force that attracts objects toward each other; Earth's gravity pulls objects downward.",
+        5
+      ],
+      [
+        "A volcano is an opening in Earth's crust through which lava, ash and gases erupt.",
+        5
+      ],
+      [
+        "A farm is land used for growing crops or raising animals for food.",
+        5
+      ],
+      [
+        "Democracy is a system of government where people choose their leaders through free elections.",
+        5
+      ],
+      [
+        "A bridge is a structure built to span a physical obstacle such as water or a valley.",
+        5
+      ],
+      [
+        "The ocean covers most of Earth's surface and regulates the global climate.",
+        5
+      ],
+      [
+        "A desert is a dry region that receives very little rainfall each year.",
+        5
+      ],
+      [
+        "A battery stores chemical energy and converts it to electrical energy when used.",
+        5
+      ],
+      [
+        "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+        5
+      ],
+      [
+        "A school is an institution where students learn academic subjects and skills.",
+        5
+      ],
+      [
+        "The solar system consists of the Sun and the planets, moons, asteroids and comets orbiting it.",
+        5
+      ],
+      [
+        "A train is a connected series of vehicles that runs on rails to transport passengers or goods.",
+        5
+      ],
+      [
+        "A compass is a navigation tool that points toward Earth's magnetic north.",
+        5
+      ],
+      [
+        "Renewable energy comes from sources that naturally replenish, like solar, wind and hydro power.",
+        5
+      ],
+      [
+        "A forest is a large area covered densely with trees and other vegetation.",
+        5
+      ],
+      [
+        "A mountain is a large natural elevation of land, usually formed by tectonic activity.",
+        5
+      ],
+      [
+        "An earthquake is the shaking of Earth's surface caused by movement beneath the crust.",
+        5
+      ],
+      [
+        "Leaves contain chlorophyll which captures sunlight to power photosynthesis.",
+        5
+      ],
+      [
+        "A computer is an electronic machine that stores data and follows instructions to process information.",
+        5
+      ],
+      [
+        "The water cycle describes evaporation, condensation and precipitation moving water through Earth's systems.",
+        5
+      ],
+      [
+        "Photosynthesis is the process by which plants use sunlight, water and carbon dioxide to make food and release oxygen.",
+        5
+      ],
+      [
+        "A satellite is an object that orbits a planet or star under gravitational pull.",
+        5
+      ],
+      [
+        "An ecosystem is a community of organisms interacting with their physical environment.",
+        5
+      ],
+      [
+        "The internet is a global network connecting computers worldwide to share information.",
+        5
+      ],
+      [
+        "DNA is the molecule that carries genetic instructions in living organisms.",
+        5
+      ],
+      [
+        "Chlorophyll is the green pigment in plants that captures sunlight for photosynthesis.",
+        5
+      ],
+      [
+        "সেতু হলো এমন একটি কাঠামো যা পানি বা উপত্যকার মতো বাধা পার হওয়ার জন্য নির্মিত হয়।",
+        4
+      ],
+      [
+        "জলচক্র বর্ণনা করে বাষ্পীভবন, ঘনীভবন ও বৃষ্টিপাতের মাধ্যমে পানি কীভাবে চলাচল করে।",
+        4
+      ],
+      [
+        "মহাসাগর পৃথিবীর বেশিরভাগ পৃষ্ঠ ঢাকা এবং global climate নিয়ন্ত্রণ করে।",
+        4
+      ]
+    ],
+    "language_distribution": {
+      "bn": 111,
+      "en": 145
+    },
+    "category_distribution": {
+      "explain": 81,
+      "qa": 159,
+      "summarize": 4,
+      "uncertainty": 2,
+      "classify": 10
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What is a transformer?",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-04",
+    "route": "neural:nexus-core-04"
+  },
+  {
+    "question": "Explain machine learning",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-04",
+    "route": "neural:nexus-core-04"
+  },
+  {
+    "question": "What is the capital of France?",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-04",
+    "route": "neural:nexus-core-04"
+  },
+  {
+    "question": "How does photosynthesis work?",
+    "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার এখন পর্যাপ্ত সক্ষমতা নেই।",
+    "source": "FALLBACK",
+    "neural_ran": true,
+    "model_used": "nexus-core-01",
+    "route": "neural:nexus-core-01"
+  },
+  {
+    "question": "What is 2+2?",
+    "response": "4 (deterministic calculator)",
+    "source": "TOOL",
+    "neural_ran": false,
+    "model_used": "none(tool)",
+    "route": "tool:deterministic_math"
+  }
+]

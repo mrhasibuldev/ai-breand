@@ -83,7 +83,8 @@ export async function listConversations(): Promise<Conversation[]> {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to list conversations');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to list conversations';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -106,7 +107,8 @@ export async function getConversation(
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to get conversation');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to get conversation';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -127,7 +129,8 @@ export async function createConversation(input: CreateConversationInput): Promis
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to create conversation');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to create conversation';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -154,7 +157,8 @@ export async function createMessage(
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to create message');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to create message';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -175,7 +179,8 @@ export async function deleteConversation(id: string): Promise<boolean> {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to delete conversation');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to delete conversation';
+    throw new Error(errorMessage);
   }
 
   return response.status === 204;
@@ -196,7 +201,8 @@ export async function setPinStatus(id: string, isPinned: boolean): Promise<Conve
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to update pin status');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to update pin status';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -213,7 +219,8 @@ export async function listPinnedConversations(): Promise<Conversation[]> {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to list pinned conversations');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to list pinned conversations';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -234,7 +241,8 @@ export async function updateConversationTitle(id: string, title: string): Promis
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to update conversation title');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to update conversation title';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -262,7 +270,8 @@ export async function createShareToken(
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to create share token');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to create share token';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -293,7 +302,8 @@ export async function listShareTokens(
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to list share tokens');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to list share tokens';
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -313,6 +323,7 @@ export async function revokeShareToken(conversationId: string, tokenId: string):
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Failed to revoke share token');
+    const errorMessage = typeof error === 'object' && error.message ? error.message : error.error || 'Failed to revoke share token';
+    throw new Error(errorMessage);
   }
 }

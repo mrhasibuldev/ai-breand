@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-11-29T11:58:35.325345",
+  "checkpoint_path": "C:\\Users\\Nusaiba\\Desktop\\Ai Breand\\packages\\ai-core\\models/checkpoints_core01_run3/checkpoint_final.pt",
+  "checkpoint_sha256": "ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830",
+  "config": {
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 8,
+    "d_ff": 1024,
+    "vocab_size": 8000,
+    "max_len": 512,
+    "parameters": 8842560
+  },
+  "weight_integrity": true,
+  "forward_pass_results": [
+    {
+      "lang": "bengali",
+      "text": "তোমার নাম কী?",
+      "status": "PASS",
+      "latency_ms": 28.209924697875977
+    },
+    {
+      "lang": "english",
+      "text": "What is artificial intelligence?",
+      "status": "PASS",
+      "latency_ms": 18.959522247314453
+    },
+    {
+      "lang": "banglish",
+      "text": "Tumi ki Bangla bujhte paro?",
+      "status": "PASS",
+      "latency_ms": 20.943641662597656
+    },
+    {
+      "lang": "mixed",
+      "text": "আমি NexusAI তৈরি করছি. What is a neural network?",
+      "status": "PASS",
+      "latency_ms": 23.905038833618164
+    }
+  ],
+  "generation_results": [
+    {
+      "lang": "bengali",
+      "prompt": "তোমার নাম কী?",
+      "status": "SUCCESS",
+      "output": "তোমার নাম কী? The first person is a team that is a team that is a team that is a team that is a team. The team is a team that is a",
+      "tokens": 32,
+      "latency_ms": 1101.6621589660645
+    },
+    {
+      "lang": "bengali",
+      "prompt": "বাংলাদেশের রাজধানীর নাম কী?",
+      "status": "SUCCESS",
+      "output": "বাংলাদেশের রাজধানীর নাম কী? The first person is a number of times as the number of people who are in the second game. If the second game is the first game, the second",
+      "tokens": 32,
+      "latency_ms": 1146.4807987213135
+    },
+    {
+      "lang": "english",
+      "prompt": "What is your name?",
+      "status": "SUCCESS",
+      "output": "What is your name? The difference between the following are the following as either a car, and a car, and a carb, and a carb, and a carb",
+      "tokens": 32,
+      "latency_ms": 819.0817832946777
+    },
+    {
+      "lang": "banglish",
+      "prompt": "Tumi ki korte paro?",
+      "status": "SUCCESS",
+      "output": "Tumi ki korte paro? The following are the following as either a barm, or a brands, and a benseque. The ben is a",
+      "tokens": 32,
+      "latency_ms": 3369.9915409088135
+    },
+    {
+      "lang": "mixed",
+      "prompt": "আমি NexusAI তৈরি করছি. What is a neural network?",
+      "status": "SUCCESS",
+      "output": "আমি NexusAI তৈরি করছি. What is a neural network? The difference between the following are the following as a model, which is a model that is a model that is a model that is a",
+      "tokens": 32,
+      "latency_ms": 2671.1342334747314
+    }
+  ],
+  "forward_pass_summary": {
+    "passed": 4,
+    "total": 4
+  },
+  "generation_summary": {
+    "successful": 5,
+    "total": 5
+  }
+}

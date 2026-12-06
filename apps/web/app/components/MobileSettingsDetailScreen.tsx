@@ -28,6 +28,7 @@ export default function MobileSettingsDetailScreen({
     account: 'Account & Profile',
     appearance: 'Appearance',
     ai: 'AI & Chat Preferences',
+    'model-testing': 'Model Testing Center',
     privacy: 'Privacy & Security',
     notifications: 'Notifications',
     about: 'About & Support',

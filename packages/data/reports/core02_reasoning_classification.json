@@ -1,0 +1,22 @@
+{
+  "total_records": 5291,
+  "category_distribution": {
+    "reasoning": 2009,
+    "general_instruction": 914,
+    "deduction": 1972,
+    "factual_qa": 138,
+    "comparison": 258
+  },
+  "genuine_reasoning_count": 4239,
+  "genuine_reasoning_percentage": 80.11718011718013,
+  "ordinary_qa_count": 1052,
+  "ordinary_qa_percentage": 19.882819882819874,
+  "classification": {
+    "planning": 0,
+    "deduction": 1972,
+    "comparison": 258,
+    "reasoning": 2009,
+    "factual_qa": 138,
+    "general_instruction": 914
+  }
+}

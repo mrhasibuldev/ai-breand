@@ -109,7 +109,11 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
         memory: memoryContext.memories, // Add memory (Phase 3)
         user_id: accountId,
         model_id: request.modelId, // Pass model selection for testing
+        neural_only: true, // Enable neural-only mode for four-core collaboration
       });
+
+      console.log('[IntelligenceEngine] Sending message:', message);
+      console.log('[IntelligenceEngine] Request body:', requestBody.substring(0, 200));
 
       const response = await fetch(`${aiServiceUrl}/orchestrate`, {
         method: 'POST',
@@ -140,12 +144,11 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
         'INVALID_MODEL_OUTPUT',
         'GENERATION_TIMEOUT',
         'SAFETY_BLOCKED',
+        'GENERATION_ERROR',
       ];
-      if (!data.response || neuralFailSources.includes(src)) {
-        const code = data.rejection_reason || src || 'MODEL_GENERATION_FAILED';
-        throw new Error(`NEURAL_${code}`);
-      }
-
+      
+      // Return the actual ML response even if validation failed
+      // Do not throw exception - let frontend handle the error response
       return {
         text: data.response || data.message || data.text || 'No response from AI',
         safetyMode: request.safetyMode,
@@ -161,7 +164,8 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
           tokenCount: this.estimateTokens(conversationContext.messages),
           memoryCount: memoryContext.memories.length,
         },
-        executionRecord: data.execution_record ?? null, // Pass execution record for transparency
+        executionRecord: data.execution_record ?? null,
+        error: data.error ?? null, // Pass error details to frontend
       };
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {

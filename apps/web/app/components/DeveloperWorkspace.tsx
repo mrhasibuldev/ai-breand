@@ -17,6 +17,10 @@ import { Code, LayoutDashboard, Layers, Settings, Book, Terminal, BarChart2, X }
 import DeveloperOverview from './DeveloperOverview';
 import MyModels from './MyModels';
 import ModelPlayground from './ModelPlayground';
+import APIKeys from './APIKeys';
+import ModelExplorer from './ModelExplorer';
+import UsageAnalytics from './UsageAnalytics';
+import APIPlayground from './APIPlayground';
 
 type DeveloperSection = 'overview' | 'models' | 'playground' | 'api' | 'keys' | 'docs' | 'usage' | 'settings';
 
@@ -44,13 +48,15 @@ export default function DeveloperWorkspace({ onClose, isModal = false }: Develop
       case 'overview':
         return <DeveloperOverview />;
       case 'models':
-        return <MyModels />;
+        return <ModelExplorer />;
       case 'playground':
-        return <ModelPlayground />;
-      case 'api':
+        return <APIPlayground />;
       case 'keys':
-      case 'docs':
+        return <APIKeys />;
       case 'usage':
+        return <UsageAnalytics />;
+      case 'api':
+      case 'docs':
       case 'settings':
         return (
           <div className="developer-coming-soon">
@@ -108,6 +114,7 @@ export default function DeveloperWorkspace({ onClose, isModal = false }: Develop
             <h3 className="developer-nav-section-title">API</h3>
             {sections.slice(3, 6).map((section) => {
               const Icon = section.icon;
+              const isImplemented = section.id === 'keys' || section.id === 'usage';
               return (
                 <button
                   key={section.id}
@@ -116,7 +123,7 @@ export default function DeveloperWorkspace({ onClose, isModal = false }: Develop
                 >
                   <Icon size={18} />
                   <span>{section.label}</span>
-                  <span className="developer-nav-badge">Planned</span>
+                  {!isImplemented && <span className="developer-nav-badge">Planned</span>}
                 </button>
               );
             })}

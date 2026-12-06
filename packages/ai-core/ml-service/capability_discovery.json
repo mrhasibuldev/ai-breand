@@ -1,0 +1,542 @@
+{
+  "nexus-core-04": {
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "সেতু হলো এমন একটি জায়গা যা বই ও নির্মিত হয়।",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "সেতু হলো এমন একটি বড় এলাকা যা গাছপালা দিয়ে ঘনভাবে পুনর জন্য পশুপালন করা হয়।",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে বলো।",
+        "response": "DNA হলো এমন একটি বড় এলাকা যা গাছপালা দিয়ে ঘনভাবে পুনর জন্য পশুপালন ও দক্ষতা শেখ করে।",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      }
+    ],
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "Hello! I'm NexusAI. How can I help you today?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "Explain artificial intelligence.",
+        "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      },
+      {
+        "question": "What is a Transformer?",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "Hey! Ami NexusAI. Ki bhabe help korte pari?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "নবায়নযোগ্য শক্তি এমন উৎস থেকে আসে যা স্বাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      }
+    ],
+    "math": [
+      {
+        "question": "What is 2+2?",
+        "response": "4 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      },
+      {
+        "question": "What is 25 multiplied by 4?",
+        "response": "100 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      }
+    ],
+    "multi_turn": [
+      {
+        "question": "My name is Rahim.",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      },
+      {
+        "question": "What is my name?",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-04",
+        "route": "neural:nexus-core-04",
+        "neural_ran": true
+      }
+    ]
+  },
+  "nexus-core-01": {
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "দুঃখিত, এই প্রশ্নের সঠিক উত্তর দিতে আমার presently পর্যাপ্ত সক্ষমতা নেই। আমি শিখছি — অনুগ্রহ করে অন্যভাবে জিজ্ঞাসা করুন।",
+        "source": "FALLBACK",
+        "model_used": null,
+        "route": "fallback",
+        "neural_ran": true
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে বলো।",
+        "response": ", and the duice is called a massach.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      }
+    ],
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "Hello! I'm NexusAI. How can I help you today?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "Explain artificial intelligence.",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      },
+      {
+        "question": "What is a Transformer?",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "Hey! Ami NexusAI. Ki bhabe help korte pari?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "The tt is a diner of anset-stronicox and reflected in the United States. APIFO that are used for the most circuitude, and is usually used to develop their own machines. Paluumbia is also known as a ho",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      }
+    ],
+    "math": [
+      {
+        "question": "What is 2+2?",
+        "response": "4 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      },
+      {
+        "question": "What is 25 multiplied by 4?",
+        "response": "100 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      }
+    ],
+    "multi_turn": [
+      {
+        "question": "My name is Rahim.",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      },
+      {
+        "question": "What is my name?",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-01",
+        "route": "neural:nexus-core-01",
+        "neural_ran": true
+      }
+    ]
+  },
+  "nexus-core-02": {
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে বলো।",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      }
+    ],
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "Hello! I'm NexusAI. How can I help you today?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "Explain artificial intelligence.",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      },
+      {
+        "question": "What is a Transformer?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "Hey! Ami NexusAI. Ki bhabe help korte pari?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      }
+    ],
+    "math": [
+      {
+        "question": "What is 2+2?",
+        "response": "4 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      },
+      {
+        "question": "What is 25 multiplied by 4?",
+        "response": "100 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      }
+    ],
+    "multi_turn": [
+      {
+        "question": "My name is Rahim.",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      },
+      {
+        "question": "What is my name?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-core-02",
+        "route": "neural:nexus-core-02",
+        "neural_ran": true
+      }
+    ]
+  },
+  "nexus-core-03": {
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে বলো।",
+        "response": "দুঃখিত, এই প্রশ্নের জন্য আমি এখন সঠিক উত্তর দিতে পারছি না। অন্যভাবে চেষ্টা করুন।",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      }
+    ],
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "Hello! I'm NexusAI. How can I help you today?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "Explain artificial intelligence.",
+        "response": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      },
+      {
+        "question": "What is a Transformer?",
+        "response": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "Hey! Ami NexusAI. Ki bhabe help korte pari?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      }
+    ],
+    "math": [
+      {
+        "question": "What is 2+2?",
+        "response": "4 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      },
+      {
+        "question": "What is 25 multiplied by 4?",
+        "response": "100 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      }
+    ],
+    "multi_turn": [
+      {
+        "question": "My name is Rahim.",
+        "response": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      },
+      {
+        "question": "What is my name?",
+        "response": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+        "source": "FALLBACK",
+        "model_used": "nexus-core-03",
+        "route": "neural:nexus-core-03",
+        "neural_ran": true
+      }
+    ]
+  },
+  "nexus-medium": {
+    "bengali": [
+      {
+        "question": "তুমি কেমন আছো?",
+        "response": "আমার প্রিয় ছিলেনের গুরুত্বপূর্ণ? আমি অনলাইন কোর্স এবংure এবং ই fl bags এবং রাত এবং ব্রিটিশ ই পছন্দ করি।",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-medium",
+        "route": "neural:nexus-medium",
+        "neural_ran": true
+      },
+      {
+        "question": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "হ্যাঁ, যা টা করতে পছন্দ করো? হ্যাঁ, আমি final নিয়ে কাজ করতে পছন্দ করো?",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-medium",
+        "route": "neural:nexus-medium",
+        "neural_ran": true
+      },
+      {
+        "question": "বাংলাদেশ সম্পর্কে বলো।",
+        "response": "তুমি? আমি শক্তিশালী যারা+70 অন্তর্ভুক্তি করতে পছন্দ করি। তুমি?",
+        "source": "NEURAL_MODEL",
+        "model_used": "nexus-medium",
+        "route": "neural:nexus-medium",
+        "neural_ran": true
+      }
+    ],
+    "english": [
+      {
+        "question": "Hello, how are you?",
+        "response": "Hello! I'm NexusAI. How can I help you today?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "Explain artificial intelligence.",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": null,
+        "route": "fallback",
+        "neural_ran": true
+      },
+      {
+        "question": "What is a Transformer?",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": null,
+        "route": "fallback",
+        "neural_ran": true
+      }
+    ],
+    "banglish": [
+      {
+        "question": "Tumi kemon acho?",
+        "response": "Hey! Ami NexusAI. Ki bhabe help korte pari?",
+        "source": "DETERMINISTIC_HANDLER",
+        "model_used": null,
+        "route": "deterministic:greeting",
+        "neural_ran": false
+      },
+      {
+        "question": "AI kivabe kaj kore?",
+        "response": "Sorry vai, ei proshner thik uttor dite ami ekhon paryapto noy — ami ekhono shikhchi. Onno bhabe jiggesh koro.",
+        "source": "FALLBACK",
+        "model_used": null,
+        "route": "fallback",
+        "neural_ran": true
+      }
+    ],
+    "math": [
+      {
+        "question": "What is 2+2?",
+        "response": "4 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      },
+      {
+        "question": "What is 25 multiplied by 4?",
+        "response": "100 (deterministic calculator)",
+        "source": "TOOL",
+        "model_used": "none(tool)",
+        "route": "tool:deterministic_math",
+        "neural_ran": false
+      }
+    ],
+    "multi_turn": [
+      {
+        "question": "My name is Rahim.",
+        "response": "Sorry, I don't have enough capability to answer this question correctly right now.",
+        "source": "FALLBACK",
+        "model_used": null,
+        "route": "fallback",
+        "neural_ran": true
+      },
+      {
+        "question": "What is my name?",
+        "response": "Sorry, I cannot provide a correct answer to this question right now. Please try another approach.",
+        "source": "FALLBACK",
+        "model_used": "nexus-medium",
+        "route": "neural:nexus-medium",
+        "neural_ran": true
+      }
+    ]
+  }
+}

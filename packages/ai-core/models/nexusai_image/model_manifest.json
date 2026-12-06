@@ -1,0 +1,55 @@
+{
+  "model_id": "nexusai-image",
+  "name": "NexusAI Image Generation",
+  "version": "1.0.0",
+  "status": "ARCHITECTURE_PREPARED",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Text-to-image",
+    "Image-to-image",
+    "Image editing",
+    "Creative image generation",
+    "Composition control",
+    "High-resolution generation"
+  ],
+  "architecture_type": "latent_diffusion",
+  "capacity_profiles": {
+    "development": {
+      "d_model": 320,
+      "n_layers": 20,
+      "attention_heads": 10,
+      "image_size": 256,
+      "latent_channels": 4,
+      "params_estimated": 120000000
+    },
+    "production": {
+      "d_model": 640,
+      "n_layers": 28,
+      "attention_heads": 16,
+      "image_size": 512,
+      "latent_channels": 4,
+      "params_estimated": 860000000
+    },
+    "future_expansion": {
+      "d_model": 960,
+      "n_layers": 40,
+      "attention_heads": 20,
+      "image_size": 768,
+      "latent_channels": 4,
+      "params_estimated": 2400000000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 4000,
+    "ram_mb_prod": 8000,
+    "ram_mb_future": 16000,
+    "gpu_required": true,
+    "parallel_compatible": false
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": "image_tokenizer",
+  "evaluation_status": "NOT_EVALUATED",
+  "production_status": "NOT_READY"
+}

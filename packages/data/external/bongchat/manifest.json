@@ -1,0 +1,12 @@
+{
+  "dataset": "BongChat-v1-253k",
+  "source": "lumatic-ai/BongChat-v1-253k",
+  "license": "MIT",
+  "download_date": "2026-11-30",
+  "splits": {
+    "train": 252622
+  },
+  "checksums": {
+    "train": "d824c728f79a1b860dce73de383549b323d206ae4a4199f6822de2c6caff731b"
+  }
+}

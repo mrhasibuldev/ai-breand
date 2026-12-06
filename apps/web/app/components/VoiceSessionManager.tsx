@@ -154,6 +154,11 @@ export function VoiceSessionManager({
       setStateWithCallback('REQUESTING_PERMISSION');
       setErrorMessage('');
 
+      // Check if mediaDevices API is available (requires secure context in modern browsers)
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Microphone access requires HTTPS or localhost secure context');
+      }
+
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaStreamRef.current = stream;
 

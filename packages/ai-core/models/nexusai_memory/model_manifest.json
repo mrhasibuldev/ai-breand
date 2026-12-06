@@ -1,0 +1,50 @@
+{
+  "model_id": "nexusai-memory",
+  "name": "NexusAI Memory Intelligence",
+  "version": "1.0.0",
+  "status": "SOFTWARE_SUBSYSTEM",
+  "type": "memory_system",
+  "primary_language": "english",
+  "secondary_languages": ["bengali"],
+  "responsibilities": [
+    "Context organization",
+    "Conversation memory",
+    "Knowledge retrieval",
+    "Memory summarization",
+    "Relevant information retrieval",
+    "User-controlled memory"
+  ],
+  "architecture_type": "vector_database",
+  "capacity_profiles": {
+    "development": {
+      "max_conversations": 100,
+      "max_messages_per_conversation": 50,
+      "vector_dimension": 768,
+      "storage_mb": 100
+    },
+    "production": {
+      "max_conversations": 10000,
+      "max_messages_per_conversation": 200,
+      "vector_dimension": 1536,
+      "storage_mb": 10000
+    },
+    "future_expansion": {
+      "max_conversations": 100000,
+      "max_messages_per_conversation": 1000,
+      "vector_dimension": 3072,
+      "storage_mb": 100000
+    }
+  },
+  "hardware_requirements": {
+    "ram_mb_dev": 100,
+    "ram_mb_prod": 1000,
+    "ram_mb_future": 10000,
+    "gpu_required": false,
+    "parallel_compatible": true
+  },
+  "checkpoint_location": null,
+  "checkpoint_sha256": null,
+  "tokenizer_id": null,
+  "evaluation_status": "SOFTWARE_ONLY",
+  "production_status": "ARCHITECTURE_PREPARED"
+}

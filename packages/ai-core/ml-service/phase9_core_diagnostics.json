@@ -1,0 +1,386 @@
+{
+  "nexus-core-01": {
+    "english": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "low_relevance",
+        "raw_output": "The Ton was founded in the Flex. It was a \"I\" is an American singer of Gukienard"
+      },
+      {
+        "prompt": "What is artificial intelligence?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "low_relevance",
+        "raw_output": "Africa is a computer scale networking for a froom. It was the massination of ele"
+      },
+      {
+        "prompt": "Explain how a Transformer works.",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "low_relevance",
+        "raw_output": "He also known as the following as either an obes, and mountains with histure or "
+      }
+    ],
+    "bengali": [
+      {
+        "prompt": "তুমি কেমন আছো?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "calc_markup_leak",
+        "raw_output": "There are three times as many birds. If there were 60% of the total number of st"
+      },
+      {
+        "prompt": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Tumi kemon acho?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "calc_markup_leak",
+        "raw_output": "The number of red balloons is 2 x 4 = <<2*2=18>>18 pieces. There are 20 - 6 = <<"
+      },
+      {
+        "prompt": "AI kivabe kaj kore?",
+        "response": "The erreymis is a private of the composure and released. Information, the worldwater has become more",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "The erreymis is a private of the composure and released. Information, the worldw"
+      }
+    ]
+  },
+  "nexus-core-01-34m": {
+    "english": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "calc_markup_leak",
+        "raw_output": "Answer: Let's say that the age of beach is x = 0.65. So his favorite is 46 - 64 "
+      },
+      {
+        "prompt": "What is artificial intelligence?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "low_relevance",
+        "raw_output": "Response: The most commonly known as the last two of the world, and the first st"
+      },
+      {
+        "prompt": "Explain how a Transformer works.",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "low_relevance",
+        "raw_output": "It is also known for the conception in this paragraph, which is most important t"
+      }
+    ],
+    "bengali": [
+      {
+        "prompt": "তুমি কেমন আছো?",
+        "response": "Assistant: আমার কাছে কী করবেন?",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "Assistant: আমার কাছে কী করবেন?"
+      },
+      {
+        "prompt": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Tumi kemon acho?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      },
+      {
+        "prompt": "AI kivabe kaj kore?",
+        "response": "Assistant: AI সিস্টেমকে আরও দ্রুতভাবে আলাদাভাবে দেখানো হলে, ঠিকানাগুলি আপনাকে একটি সঠিক স্ট্রাকচার ত",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "Assistant: AI সিস্টেমকে আরও দ্রুতভাবে আলাদাভাবে দেখানো হলে, ঠিকানাগুলি আপনাকে এক"
+      }
+    ]
+  },
+  "nexus-core-02": {
+    "english": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water. 2. Add tea leaves."
+      },
+      {
+        "prompt": "What is artificial intelligence?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water."
+      },
+      {
+        "prompt": "Explain how a Transformer works.",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water."
+      }
+    ],
+    "bengali": [
+      {
+        "prompt": "তুমি কেমন আছো?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water."
+      },
+      {
+        "prompt": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water."
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Tumi kemon acho?",
+        "response": "1. Boil water.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water."
+      },
+      {
+        "prompt": "AI kivabe kaj kore?",
+        "response": "1. Boil water. 2. Add tea leaves.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "1. Boil water. 2. Add tea leaves."
+      }
+    ]
+  },
+  "nexus-core-03": {
+    "english": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "29."
+      },
+      {
+        "prompt": "What is artificial intelligence?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "15."
+      },
+      {
+        "prompt": "Explain how a Transformer works.",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "78."
+      }
+    ],
+    "bengali": [
+      {
+        "prompt": "তুমি কেমন আছো?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "83."
+      },
+      {
+        "prompt": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "29."
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Tumi kemon acho?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "2/8."
+      },
+      {
+        "prompt": "AI kivabe kaj kore?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "no_linguistic_content",
+        "raw_output": "63."
+      }
+    ]
+  },
+  "nexus-core-04": {
+    "english": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "language_mismatch",
+        "raw_output": "আগ্নেয়গিরি হলো এমন একটি খোত যা বই ও গড় আবহাওয়া।"
+      },
+      {
+        "prompt": "What is artificial intelligence?",
+        "response": "Artificial intelligence is the simulation of human intelligence by machines, especially computers.",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "Artificial intelligence is the simulation of human intelligence by machines, esp"
+      },
+      {
+        "prompt": "Explain how a Transformer works.",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "low_relevance",
+        "raw_output": "dog is a coloration of land, a region over many years."
+      }
+    ],
+    "bengali": [
+      {
+        "prompt": "তুমি কেমন আছো?",
+        "response": "সেতু হলো এমন একটি জায়গা যা বই ও নির্মিত হয়।",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "সেতু হলো এমন একটি জায়গা যা বই ও নির্মিত হয়।"
+      },
+      {
+        "prompt": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "সেতু হলো এমন একটি বড় এলাকা যা গাছপালা দিয়ে ঘনভাবে পুনর জন্য পশুপালন করা হয়।",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "সেতু হলো এমন একটি বড় এলাকা যা গাছপালা দিয়ে ঘনভাবে পুনর জন্য পশুপালন করা হয়।"
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Tumi kemon acho?",
+        "response": "সেতু হলো এমন একটি জায়গাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "সেতু হলো এমন একটি জায়গাভাবিকভাবে পুনরায় উৎপন্ন হয়।"
+      },
+      {
+        "prompt": "AI kivabe kaj kore?",
+        "response": "নবায়নযোগ্য শক্তি এমন উৎস থেকে আসে যা স্বাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "নবায়নযোগ্য শক্তি এমন উৎস থেকে আসে যা স্বাভাবিকভাবে পুনরায় উৎপন্ন হয়।"
+      }
+    ]
+  },
+  "nexus-medium": {
+    "english": [
+      {
+        "prompt": "Hello, how are you?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      },
+      {
+        "prompt": "What is artificial intelligence?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      },
+      {
+        "prompt": "Explain how a Transformer works.",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      }
+    ],
+    "bengali": [
+      {
+        "prompt": "তুমি কেমন আছো?",
+        "response": "আমি getsের বেশ যিনি ৫। তুমি?",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "আমি getsের বেশ যিনি ৫। তুমি?"
+      },
+      {
+        "prompt": "কৃত্রিম বুদ্ধিমত্তা কী?",
+        "response": "আমার প্রিয় কী? আমি পেইন্টিং ব্যবহার এবং নতুন Har।",
+        "source": "NEURAL_MODEL",
+        "error_code": null,
+        "rejection_reason": null,
+        "raw_output": "আমার প্রিয় কী? আমি পেইন্টিং ব্যবহার এবং নতুন Har।"
+      }
+    ],
+    "banglish": [
+      {
+        "prompt": "Tumi kemon acho?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      },
+      {
+        "prompt": "AI kivabe kaj kore?",
+        "response": "",
+        "source": "GENERATION_ERROR",
+        "error_code": "GENERATION_ERROR",
+        "rejection_reason": "empty",
+        "raw_output": "N/A"
+      }
+    ]
+  }
+}

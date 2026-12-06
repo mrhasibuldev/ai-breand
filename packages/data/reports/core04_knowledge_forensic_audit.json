@@ -1,0 +1,54 @@
+{
+  "dataset": "core04_knowledge",
+  "train_count": 8000,
+  "val_count": 1000,
+  "test_count": 1000,
+  "total_count": 10000,
+  "train_checksum": "265327abcda4b767330d8617248fc500111c4c990e8b8a97f457d9710b9617ff",
+  "val_checksum": "dbbc5acb0dab30d544010e719a0a834e158c4f5b9eecfb0ff8adaa6d9040cf78",
+  "test_checksum": "9a71b47169a99f566aed6a50f31922ca85e89bbf9d47a95cf7027ff6f4e6a83e",
+  "unique_qa_pairs": 10000,
+  "duplicate_qa_pairs": 0,
+  "unique_questions": 9976,
+  "duplicate_questions": 24,
+  "unique_responses": 9819,
+  "duplicate_responses": 181,
+  "response_length_min": 1,
+  "response_length_max": 5519,
+  "response_length_avg": 281.4197,
+  "language_distribution": {
+    "bn": 10000
+  },
+  "category_distribution": {
+    "qa": 5103,
+    "chat": 4548,
+    "generation": 161,
+    "explain": 188
+  },
+  "source_distribution": {
+    "lumatic-ai/BongChat-v1-253k": 10000
+  },
+  "provenance_completeness": 1.0,
+  "top_responses": [
+    [
+      "পজিটিভ",
+      5
+    ],
+    [
+      "ভাষার মডেল হিসেবে আমি অলিভ নামে পরিচিত এবং ওড়িয়া জেন এআই-এর গবেষকদের কাছ থেকে প্রশিক্ষণ নিয়েছি।",
+      5
+    ],
+    [
+      "মতামত",
+      5
+    ],
+    [
+      "আমি অলিভ নামের একটি ভাষার মডেল এবং ওড়িয়া জেনারেল এআই গবেষকদের দ্বারা প্রশিক্ষিত হয়েছি।",
+      4
+    ],
+    [
+      "নেতিবাচক",
+      4
+    ]
+  ]
+}
