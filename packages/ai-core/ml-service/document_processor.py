@@ -92,8 +92,7 @@ class DocumentProcessor:
             with open(file_path, 'rb') as f:
                 reader = PyPDF2.PdfReader(f)
                 for page in reader.pages:
-                    text += page.extract_text() + '
-'
+                    text += page.extract_text() + '\n'
             return {
                 'success': True,
                 'text': text,
@@ -108,8 +107,7 @@ class DocumentProcessor:
         try:
             import docx
             doc = docx.Document(file_path)
-            text = '
-'.join([p.text for p in doc.paragraphs])
+            text = '\n'.join([p.text for p in doc.paragraphs])
             return {
                 'success': True,
                 'text': text,
@@ -126,12 +124,9 @@ class DocumentProcessor:
             wb = openpyxl.load_workbook(file_path, read_only=True)
             text = ''
             for sheet in wb.worksheets:
-                text += f'
-Sheet: {sheet.title}
-'
+                text += f'\nSheet: {sheet.title}\n'
                 for row in sheet.iter_rows(values_only=True):
-                    text += '	'.join([str(cell) if cell is not None else '' for cell in row]) + '
-'
+                    text += '	'.join([str(cell) if cell is not None else '' for cell in row]) + '\n'
             return {
                 'success': True,
                 'text': text,
