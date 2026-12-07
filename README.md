@@ -154,6 +154,13 @@ one is a legacy fallback, and one is a pretraining-only research candidate.
 Core-01, Core-02, Core-03 and Core-04 share the 8,000-token SentencePiece BPE tokenizer at
 `packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`.
 
+**Model asset note.** The four core checkpoints (`nexus-core-01` through `nexus-core-04`) are
+stored in Git LFS and are fetched with `git lfs pull`. `nexus-medium` is a regular tracked
+29.5 MB file. The `nexus-core-01-34m` checkpoint is 415 MB, which exceeds GitHub's 100 MB
+per-file limit; it is intentionally excluded from the public repository by the `*.pt` ignore
+rule and exists only in the owner's local workspace. Its expected SHA-256 is recorded in the
+model registry and verification reports.
+
 ```mermaid
 flowchart LR
     Q["User message"] --> CLS{"Language and intent<br/>classifier"}
@@ -458,7 +465,7 @@ Prerequisites:
 - pnpm 11.19.0
 - Python 3.11–3.14
 - PyTorch 2.x CPU build
-- Git LFS (checkpoints are LFS-tracked)
+- Git LFS (the four core-01–04 checkpoints are LFS-tracked)
 - PostgreSQL for authenticated features (optional for guest chat)
 
 ```bash
@@ -657,6 +664,7 @@ conversational assistants. They are not, yet.
 | Core-01-34M is pretraining-only | Not suitable for chat |
 | Retrieval index is small | Few grounding hits; current-events questions can return none |
 | Partial memory and agent systems | No long-horizon autonomy |
+| Core-01-34M checkpoint is 415 MB | Exceeds GitHub's 100 MB file limit; kept local-only, not downloadable from the repository |
 
 ---
 
