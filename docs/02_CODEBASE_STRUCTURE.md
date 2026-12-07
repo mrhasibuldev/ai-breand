@@ -148,7 +148,6 @@ apps/web/
 │       ├── AuthContext.tsx         # Authentication context
 │       ├── AuthModal.tsx            # Auth modal component
 │       ├── ChatInterface.tsx        # Chat interface
-│       ├── ChatList.tsx             # Conversation list
 │       ├── HistoryPage.tsx          # History page
 │       ├── MainContent.tsx         # Main content area
 │       ├── ProfileEdit.tsx          # Profile edit modal

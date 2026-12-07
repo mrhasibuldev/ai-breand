@@ -161,6 +161,15 @@ per-file limit; it is intentionally excluded from the public repository by the `
 rule and exists only in the owner's local workspace. Its expected SHA-256 is recorded in the
 model registry and verification reports.
 
+**Local-only training assets.** These paths are deliberately not published because they
+exceed GitHub limits or are generated/local data: the Run4 corpus
+`packages/ai-core/data/phase2/run4_corpus/corpus_train.jsonl` (385 MB), the raw and cleaned
+Bangla collections under `packages/ai-core/data/raw_bangla/` and
+`packages/ai-core/data/cleaned_bangla/`, the multilingual core-01 checkpoints, `backups/`,
+and `test-results/`. They remain on the owner's disk and are listed in `.gitignore`; a fresh
+clone can run guest chat with the four LFS core checkpoints but cannot reproduce training
+without restoring these files locally.
+
 ```mermaid
 flowchart LR
     Q["User message"] --> CLS{"Language and intent<br/>classifier"}
