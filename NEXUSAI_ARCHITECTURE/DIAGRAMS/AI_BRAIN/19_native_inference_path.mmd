@@ -1,0 +1,50 @@
+%% NexusAI — Native Answer Generation Pipeline
+%% Canonical source. Traced from ChatInterface → Fastify → Stage C7 / ML service → local checkpoints.
+%% Render target: DIAGRAMS/RENDERED/SVG/19_native_inference_path.svg
+flowchart TB
+    U["User message"]:::actor
+    WEB["Web chat UI<br/>ChatInterface.tsx"]:::impl
+    API["Fastify API<br/>POST /api/v1/ai/chat"]:::impl
+
+    subgraph C7PATH["PRIMARY RUNTIME · Stage C7 :8003"]
+        direction TB
+        C7["/tasks handler<br/>stage_c7_api.py"]:::impl
+        CB["CentralBrain.execute_plan"]:::impl
+        NLOAD["native_model_loader<br/>hardcoded nexus-core-01"]:::impl
+        C01["Core-01 · 8.97M<br/>64 new tokens · local .pt"]:::partial
+        FAIL["Explicit failure<br/>NATIVE_GENERATION_FAILED<br/>no canned text"]:::warn
+    end
+
+    subgraph MLPATH["FALLBACK RUNTIME · ML service :8000"]
+        direction TB
+        IE["IntelligenceEngine.respond"]:::impl
+        ML["POST /orchestrate<br/>neural_only:true"]:::impl
+        NB["NexusBrain<br/>4-core collaborative"]:::impl
+        GEN["Registry generate<br/>core-01 … core-04"]:::impl
+        BEST["Best-response select<br/>+ output sanity gate"]:::impl
+        EMPTY["Empty response<br/>GENERATION_ERROR"]:::warn
+    end
+
+    BAN["PROHIBITED · external inference APIs"]:::banned
+    OUT["Answer + provenance"]:::impl
+    DB[("inference_provenance<br/>messages")]:::store
+
+    U --> WEB --> API
+    API -->|"signed request"| C7
+    C7 --> CB --> NLOAD --> C01
+    C01 -->|"success"| OUT
+    C01 -->|"failure / empty"| FAIL
+    FAIL -.->|"success:false · no text"| IE
+    API -->|"non-OK · exception · guest 400"| IE
+    IE --> ML --> NB --> GEN --> BEST
+    BEST -->|"passes"| OUT
+    BEST -->|"fails validation"| EMPTY
+    OUT --> DB
+    API -.->|"ADR-002 denies"| BAN
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef warn fill:#FFEDD5,stroke:#EA580C,stroke-width:2px,color:#7C2D12
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    classDef banned fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D

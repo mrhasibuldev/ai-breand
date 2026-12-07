@@ -1,4 +1,7 @@
 @echo off
-set DATABASE_URL=postgresql://postgres:%5BNancy1000M%40%23%241%5D@db.qzfynpuvbybqgqmbaccu.supabase.co:5432/postgres
-cd /d "C:\Users\Nusaiba\Desktop\Ai Breand"
+if not defined DATABASE_URL (
+  echo ERROR: DATABASE_URL is not set. Configure it in your environment or .env file.
+  exit /b 1
+)
+cd /d "%~dp0"
 pnpm dev

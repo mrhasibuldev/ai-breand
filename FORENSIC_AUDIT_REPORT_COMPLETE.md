@@ -390,7 +390,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 ### Database Configuration
 
 **Provider:** Neon PostgreSQL  
-**Connection String:** postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full  
+**Connection String:** postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full  
 **Schema:** nexus  
 **Connection Pool:** 20 connections  
 **SSL Mode:** verify-full
@@ -919,7 +919,7 @@ a72d1af - Initial commit: NexusAI Phase 13 Part 2 - Goals Implementation
 **Location:** .env file  
 **Component:** Environment configuration  
 **Problem:** DATABASE_URL contains hardcoded credentials  
-**Evidence:** `postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb`  
+**Evidence:** `postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb`  
 **Expected Behavior:** Credentials should use environment variable injection  
 **Actual Behavior:** Password exposed in .env file  
 **Root Cause:** Development convenience  

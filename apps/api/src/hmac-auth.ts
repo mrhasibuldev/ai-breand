@@ -88,8 +88,9 @@ const nonceCleanupInterval = setInterval(() => {
   const now = Date.now();
   for (const nonce of nonceStore) {
     const parts = nonce.split(':');
-    if (parts.length >= 2) {
-      const timestamp = parseInt(parts[1], 10);
+    const rawTimestamp = parts[1];
+    if (rawTimestamp) {
+      const timestamp = parseInt(rawTimestamp, 10);
       if (now - timestamp * 1000 > TIMESTAMP_TOLERANCE_MS) {
         nonceStore.delete(nonce);
       }

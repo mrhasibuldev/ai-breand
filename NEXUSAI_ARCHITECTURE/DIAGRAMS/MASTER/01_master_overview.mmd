@@ -1,0 +1,88 @@
+%% NexusAI — Master System Overview (functional layers, left to right)
+%% Canonical source. Supersedes the unversioned layout of the same name.
+%% Runtime deployment is view 11; security is view 10.
+%% Render target: DIAGRAMS/RENDERED/SVG/01_master_overview.svg
+flowchart LR
+    subgraph L1["1 · PRESENTATION"]
+        direction TB
+        WEB["Web App<br/>Next.js 15"]:::impl
+        MOBILE["Mobile UI<br/>responsive"]:::impl
+        DEVUI["Developer Portal<br/>keys · playground"]:::impl
+        VOICE["Orbit Voice<br/>speech UI"]:::prepared
+    end
+
+    subgraph L2["2 · APPLICATION"]
+        direction TB
+        API["Fastify API<br/>/api/v1"]:::impl
+        AUTH["Auth & Session"]:::impl
+        VAL["Validation"]:::impl
+        WORKER["Worker<br/>foundation"]:::partial
+    end
+
+    subgraph L3["3 · ORCHESTRATION"]
+        direction TB
+        CB["Central Brain"]:::partial
+        LA["Layer A · Control<br/>A-01 … A-05"]:::partial
+        LB["Layer B · Cognitive<br/>B-01 … B-12"]:::planned
+        ROUTER["Model Router"]:::partial
+        AGENT["Agent & Skill<br/>Orchestrator"]:::partial
+    end
+
+    subgraph L4["4 · INTELLIGENCE"]
+        direction TB
+        REG["Model Registry"]:::partial
+        C01["Core-01<br/>general"]:::partial
+        MT["MediumTransformer"]:::partial
+        C02["Core-02<br/>language"]:::prepared
+        C03["Core-03<br/>reasoning"]:::prepared
+        C04["Core-04<br/>knowledge"]:::prepared
+    end
+
+    subgraph L5["5 · MEMORY & KNOWLEDGE"]
+        direction TB
+        MEM["Memory Service<br/>4 of 10 types live"]:::partial
+        KNOW["Knowledge<br/>Repository"]:::partial
+        KG["Knowledge<br/>Graph"]:::prepared
+    end
+
+    subgraph L6["6 · DATA"]
+        direction TB
+        PG[("PostgreSQL<br/>Neon · nexus")]:::store
+        FS[("Object<br/>Storage")]:::store
+        REDIS[("Redis<br/>prepared")]:::prepared
+    end
+
+    WEB --> API
+    MOBILE --> API
+    DEVUI --> API
+    VOICE -.-> API
+    API --> AUTH
+    API --> VAL
+    API --> CB
+    API --> WORKER
+    CB --> LA
+    CB --> LB
+    CB --> ROUTER
+    CB --> AGENT
+    ROUTER --> REG
+    REG --> C01
+    REG --> MT
+    REG -.-> C02
+    REG -.-> C03
+    REG -.-> C04
+    LA --> MEM
+    LB -.-> KNOW
+    LB -.-> KG
+    AGENT -.-> MEM
+    MEM --> PG
+    KNOW --> PG
+    KG -.-> PG
+    WORKER --> PG
+    API --> PG
+    C01 -.-> FS
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E

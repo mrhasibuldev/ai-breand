@@ -1,28 +1,22 @@
-"""
-Parse DATABASE_URL manually (brackets cause URL parsing issues)
-"""
+"""Inspect DATABASE_URL containing special characters (password redacted)."""
 
-database_url = "postgresql://postgres:[Nancy1000M@#$1]@db.qzfynpuvbybqgqmbaccu.supabase.co:5432/postgres"
-
-print("DATABASE_URL Analysis:")
-print(f"  Protocol: postgresql")
-print(f"  Username: postgres")
-print(f"  Hostname: db.qzfynpuvbybqgmbaccu.supabase.co")
-print(f"  Port: 5432")
-print(f"  Database: postgres")
-print(f"  Password: REDACTED (contains special characters: [ ], @, #, $)")
-
-# Password contains: [Nancy1000M@#$1]
-# Special chars: [ ] @ # $
-# These need URL encoding
-
+import os
 import urllib.parse
 
-password = "[Nancy1000M@#$1]"
+database_url = os.environ.get("DATABASE_URL", "")
+if not database_url:
+    raise SystemExit("DATABASE_URL is not set")
+
+parsed = urllib.parse.urlsplit(database_url)
+password = parsed.password or ""
+
+print("DATABASE_URL Analysis:")
+print(f"  Protocol: {parsed.scheme}")
+print(f"  Username: {parsed.username}")
+print(f"  Hostname: {parsed.hostname}")
+print(f"  Port: {parsed.port}")
+print(f"  Database: {parsed.path.lstrip('/')}")
+print("  Password: REDACTED")
+
 encoded_password = urllib.parse.quote(password, safe='')
-
-print(f"\nURL-encoded password: {encoded_password}")
-
-safe_url = f"postgresql://postgres:{encoded_password}@db.qzfynpuvbybqgmbaccu.supabase.co:5432/postgres"
-print(f"\nSafe DATABASE_URL:")
-print(f"  {safe_url}")
+print(f"\nURL-encoded password length: {len(encoded_password)}")

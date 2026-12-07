@@ -75,10 +75,39 @@ class NativeModelLoader:
                     print(f"[NativeModelLoader] Core-01 loading failed: {e}")
                     return False
             
+            # SFT cores load through the shared ML registry so C7 uses the
+            # same weights and chat serialization as the live ML service.
+            if model_def.get("loader") in ("nexus_sft", "medium"):
+                try:
+                    from model_registry import registry
+
+                    class _RegistryGenerator:
+                        def __init__(self, model_id):
+                            self.model_id = model_id
+
+                        def generate(self, prompt, max_new_tokens=64, **kw):
+                            txt, prov = registry.generate(
+                                self.model_id, prompt, max_new_tokens=max_new_tokens
+                            )
+                            return {"generated_text": txt, "provenance": prov}
+
+                    self.engines[model_id] = {
+                        "engine": _RegistryGenerator(model_id),
+                        "name": model_def.get("name"),
+                        "checkpoint": checkpoint_path,
+                        "status": "loaded",
+                        "provenance": "NATIVE_NEURAL",
+                        "device": device,
+                    }
+                    print(f"[NativeModelLoader] Loaded {model_id} via ML registry")
+                    return True
+                except Exception as e:
+                    print(f"[NativeModelLoader] Registry loading failed for {model_id}: {e}")
+                    return False
+
             # For other model types, would need their respective loaders
             print(f"[NativeModelLoader] Model loader '{model_def.get('loader')}' not yet implemented")
-            return False
-            
+            return False            
         except Exception as e:
             print(f"[NativeModelLoader] Error loading model {model_id}: {e}")
             return False

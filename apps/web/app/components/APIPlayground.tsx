@@ -15,7 +15,7 @@
  */
 
 import { useState } from 'react';
-import { Send, Play, Copy, CheckCircle, AlertCircle, Clock, Cpu, Code } from 'lucide-react';
+import { Send, Copy, CheckCircle, AlertCircle, Clock, Cpu, Code } from 'lucide-react';
 
 interface Model {
   id: string;
@@ -254,7 +254,7 @@ export default function APIPlayground() {
               </div>
             )}
             <div className="metadata-item">
-              <span>Finish: {response.choices[0].finish_reason}</span>
+              <span>Finish: {response.choices[0]?.finish_reason}</span>
             </div>
           </div>
 
@@ -266,7 +266,7 @@ export default function APIPlayground() {
             </div>
             <div className="message assistant">
               <span className="message-label">Assistant:</span>
-              <p>{response.choices[0].message.content}</p>
+              <p>{response.choices[0]?.message?.content}</p>
             </div>
           </div>
 

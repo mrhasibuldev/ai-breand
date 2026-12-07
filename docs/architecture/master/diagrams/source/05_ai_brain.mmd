@@ -1,0 +1,81 @@
+graph TB
+    subgraph CENTRAL_BRAIN[Central Brain]
+        subgraph LAYER_A[Layer A: Control & Orchestration]
+            A1[Task Understanding]
+            A2[Capability Selection]
+            A3[Model Routing]
+            A4[Coordination]
+            A5[Aggregation]
+        end
+        
+        subgraph LAYER_B[Layer B: Cognitive Intelligence]
+            B1[Perception Intelligence]
+            B2[Conversational Intelligence]
+            B3[Language Intelligence]
+            B4[Reasoning Intelligence]
+            B5[Decision Intelligence]
+            B6[Planning Intelligence]
+            B7[Memory Intelligence]
+            B8[Knowledge Intelligence]
+            B9[Learning Intelligence]
+            B10[Creative Intelligence]
+            B11[Social & Contextual Intelligence]
+            B12[Self-Evaluation Intelligence]
+        end
+    end
+    
+    subgraph MODEL_LAYER[Model Layer]
+        MR[Model Registry]
+        M1[Core-01<br/>General Intelligence]
+        M2[Core-02<br/>Language & Conversational]
+        M3[Core-03<br/>Reasoning/Math]
+        M4[Core-04<br/>Knowledge]
+        M5[MediumTransformer<br/>Lightweight]
+        M6[Core-01-34M<br/>Candidate]
+    end
+    
+    subgraph MEMORY_LAYER[Memory & Knowledge Layer]
+        subgraph MEMORY[Memory System]
+            MEM1[Working Memory]
+            MEM2[Short-Term Memory]
+            MEM3[Long-Term Memory]
+            MEM4[Episodic Memory]
+            MEM5[Semantic Memory]
+            MEM6[Procedural Memory]
+            MEM7[Task Memory]
+            MEM8[Multimodal Memory]
+            MEM9[User-Specific Memory]
+        end
+        
+        subgraph KNOWLEDGE[Knowledge System]
+            KR[Knowledge Repository]
+            KG[Knowledge Graph]
+        end
+    end
+    
+    LAYER_A --> LAYER_B
+    LAYER_B --> LAYER_A
+    
+    CENTRAL_BRAIN --> MODEL_LAYER
+    CENTRAL_BRAIN --> MEMORY_LAYER
+    
+    MODEL_LAYER --> MR
+    MR --> M1
+    MR --> M2
+    MR --> M3
+    MR --> M4
+    MR --> M5
+    MR --> M6
+    
+    MEMORY_LAYER --> KR
+    MEMORY_LAYER --> KG
+    
+    classDef partial fill:#FFD700,stroke:#B8860B
+    classDef future fill:#FFB6C1,stroke:#8B0000
+    classDef control fill:#87CEEB,stroke:#4682B4
+    classDef cognitive fill:#DDA0DD,stroke:#8B008B
+    
+    class A3,M1,M5,MEM2,MEM3,MEM9,KR partial
+    class A1,A2,A4,A5,B1,B2,B3,B4,B5,B6,B7,B8,B9,B10,B11,B12,MEM1,MEM4,MEM5,MEM6,MEM7,MEM8,KG,M2,M3,M4,M6 future
+    class A1,A2,A3,A4,A5 control
+    class B1,B2,B3,B4,B5,B6,B7,B8,B9,B10,B11,B12 cognitive

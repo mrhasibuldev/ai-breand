@@ -164,7 +164,8 @@ class ModelRegistry:
             m["last_error"]=None
 
     def list_models(self):
-        return [{k:v for k,v in m.items() if k not in ("engine",)} for m in self._models.values()]
+        return [{"id":mid, **{k:v for k,v in m.items() if k not in ("engine",)}}
+                for mid,m in self._models.items()]
 
     def get(self, model_id):
         return self._models.get(model_id)

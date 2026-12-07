@@ -1,0 +1,52 @@
+%% NexusAI — External Dependency Boundary
+%% Canonical source. Every inference/answer path is local; external services are non-inference only.
+%% Render target: DIAGRAMS/RENDERED/SVG/20_external_dependency_boundary.svg
+flowchart LR
+    subgraph INSIDE["NEXUSAI BOUNDARY · local inference"]
+        direction TB
+        WEB["Web app"]:::impl
+        API["Fastify API"]:::impl
+        C7["Stage C7 :8003<br/>CentralBrain"]:::impl
+        ML["ML service :8000<br/>NexusBrain"]:::impl
+        REG["model_registry.py<br/>6 local models"]:::impl
+        PT[("Local PyTorch<br/>checkpoints · .pt")]:::store
+        PG[("Neon PostgreSQL<br/>46 tables")]:::store
+        S3[("S3-compatible<br/>object storage")]:::store
+    end
+
+    subgraph ALLOWED["PERMITTED EXTERNAL · non-inference"]
+        direction TB
+        SPEECH["Browser Web Speech<br/>voice input/output only"]:::ext
+        HF["HuggingFace datasets<br/>offline training download"]:::ext
+        CLOUD["Colab / Kaggle<br/>training hardware · export .pt"]:::ext
+    end
+
+    subgraph DENIED["DENIED · inference & answer generation"]
+        direction TB
+        OAI["OpenAI"]:::banned
+        GEM["Google Gemini"]:::banned
+        ANT["Anthropic Claude"]:::banned
+        HFI["Hosted HF inference"]:::banned
+        OTHER["Replicate · Cohere · Groq<br/>Mistral · Together · Bedrock"]:::banned
+    end
+
+    DEAD["AI_PROVIDER_* env vars<br/>read by no source file"]:::warn
+
+    WEB --> API
+    API --> C7
+    API --> ML
+    C7 --> PT
+    ML --> REG --> PT
+    API --> PG
+    API --> S3
+    WEB -.->|"voice only"| SPEECH
+    HF -.->|"training corpora"| CLOUD
+    CLOUD -.->|"checkpoint export"| PT
+    DEAD -.->|"vestigial config"| DENIED
+    ML -.->|"denied by ADR-002"| DENIED
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef ext fill:#F1F5F9,stroke:#64748B,stroke-width:1.5px,color:#334155
+    classDef warn fill:#FFEDD5,stroke:#EA580C,stroke-width:2px,color:#7C2D12
+    classDef banned fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D

@@ -84,7 +84,8 @@ export async function authRoutes(app: FastifyInstance) {
         [accountId, sessionTokenHash, expiresAt],
       );
 
-      console.log('[Auth] Session created:', sessionResult.rows[0].id);
+      const created = sessionResult.rows[0] as { id?: string } | undefined;
+      console.log('[Auth] Session created:', created?.id);
 
       // Set HTTP-only cookie with session token
       reply.setCookie('nexus_session', sessionToken, {

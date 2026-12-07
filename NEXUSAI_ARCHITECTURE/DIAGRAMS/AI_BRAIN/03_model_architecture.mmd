@@ -1,0 +1,73 @@
+%% NexusAI — Multi-Core Model Architecture
+%% Canonical source. Parameter counts measured from checkpoint tensors (2026-12-07 audit).
+%% Render target: DIAGRAMS/RENDERED/SVG/03_model_architecture.svg
+flowchart TB
+    subgraph REQ["Request Path"]
+        direction LR
+        USERREQ["Chat request"]:::actor
+        ROUTER["Model Router<br/>Stage C7 + ml-service"]:::partial
+        POLICY["Capability & safety gate<br/>safety-core · policy"]:::impl
+    end
+
+    subgraph REGISTRY["Model Registry — nexus.model_registry"]
+        direction LR
+        REG["Registry entry<br/>id · version · status"]:::partial
+        VER[("model_versions")]:::store
+        CAP[("model_capabilities")]:::store
+        PROV[("inference_provenance")]:::store
+    end
+
+    subgraph CORES["Internal Core Models — PyTorch · CPU inference"]
+        direction LR
+        C04["Core-04 · 33.68M<br/>primary · knowledge"]:::partial
+        C01["Core-01 · 8.97M<br/>fallback · general"]:::partial
+        C02["Core-02 · 20.54M<br/>reasoning"]:::partial
+        C03["Core-03 · 8.97M<br/>math"]:::partial
+        M34["Core-01-34M · 34.74M<br/>candidate · not routed"]:::partial
+        MT["MediumTransformer · 2.47M<br/>emergency fallback"]:::partial
+    end
+
+    subgraph RUNTIME["Inference Runtime — packages/ai-core"]
+        direction LR
+        LOADER["native_model_loader<br/>C7 · hardcoded core-01"]:::impl
+        ML["ml-service FastAPI<br/>/inference · /orchestrate"]:::impl
+        FOUR["4-core collaborative mode<br/>sequential generate · best select"]:::partial
+    end
+
+    subgraph LIFECYCLE["Training & Model Lifecycle"]
+        direction LR
+        DATA["Dataset pipeline<br/>collection · normalization"]:::partial
+        TOK["Tokenizer<br/>SP BPE 8k · round-trip"]:::partial
+        TRAIN["Training runs<br/>GPU · offline"]:::partial
+        EVAL["Evaluation harness<br/>benchmarks · gates"]:::partial
+        REGISTER["Checkpoint registration"]:::partial
+    end
+
+    USERREQ --> ROUTER
+    ROUTER --> POLICY
+    POLICY --> ML
+    ROUTER --> LOADER
+    ML --> FOUR
+    FOUR -.-> C02
+    FOUR -.-> C03
+    FOUR --> C04
+    FOUR --> C01
+    FOUR --> MT
+    FOUR -.-> M34
+    LOADER --> C01
+    LOADER --> REG
+    ML --> REG
+    REG --> VER
+    REG --> CAP
+    ML --> PROV
+    DATA --> TOK --> TRAIN --> EVAL --> REGISTER --> REG
+    EVAL -.->|"no promotion without gates"| REG
+
+    BAN["PROHIBITED · external inference APIs"]:::banned
+    ROUTER -.->|"denied by policy"| BAN
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    classDef banned fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D

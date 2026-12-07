@@ -1,0 +1,61 @@
+%% NexusAI — Module Dependency Architecture (workspace packages)
+%% Canonical source. Every solid edge exists in the referenced package.json.
+%% Render target: DIAGRAMS/RENDERED/SVG/14_module_dependencies.svg
+flowchart LR
+    subgraph APPS["APPLICATION PACKAGES"]
+        WEB["@nexusai/web"]:::impl
+        API["@nexusai/api"]:::impl
+        WORKER["@nexusai/worker"]:::partial
+    end
+
+    subgraph FEATURE["FEATURE & DATA ACCESS"]
+        APPCORE["@nexusai/app-core"]:::impl
+        AUTH["@nexusai/auth-core"]:::impl
+        SAFETY["@nexusai/safety-core"]:::impl
+        REPOS["@nexusai/repositories"]:::impl
+        STORAGE["@nexusai/storage-core"]:::impl
+        MEMORY["@nexusai/memory-core"]:::partial
+        WCORE["@nexusai/worker-core"]:::partial
+    end
+
+    subgraph FOUND["FOUNDATION"]
+        CONTRACT["@nexusai/contracts"]:::impl
+        DOMAIN["@nexusai/domain"]:::impl
+        CONFIG["@nexusai/config"]:::impl
+        OBS["@nexusai/observability"]:::impl
+        POLICY["@nexusai/policy"]:::impl
+        DBCORE["@nexusai/database-core"]:::impl
+    end
+
+    subgraph SERVICES["SERVICES & DATA"]
+        AICORE["@nexusai/ai-core<br/>brain · skills · agents"]:::partial
+        MLS["ml-service<br/>FastAPI"]:::impl
+        PG[("PostgreSQL")]:::store
+        S3[("Object Storage")]:::store
+    end
+
+    WEB --> AICORE
+    API --> APPCORE
+    API --> AUTH
+    API --> CONTRACT
+    API --> CONFIG
+    API --> DBCORE
+    API --> REPOS
+    API --> STORAGE
+    WORKER --> POLICY
+    WORKER --> WCORE
+    APPCORE --> AUTH
+    APPCORE --> SAFETY
+    SAFETY --> POLICY
+    REPOS --> DBCORE
+    AICORE --> POLICY
+    AICORE --> SAFETY
+    API -.->|"HTTP /orchestrate"| AICORE
+    AICORE -.->|"hosts"| MLS
+    MLS --> PG
+    DBCORE --> PG
+    STORAGE --> S3
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E

@@ -1,0 +1,56 @@
+%% NexusAI — End-to-End Chat Data Flow
+%% Canonical source. Traced 2026-12-07: Stage C7 (:8003) is tried first; ML service (:8000) is the fallback.
+%% Render target: DIAGRAMS/RENDERED/SVG/17_data_flow.svg
+sequenceDiagram
+    autonumber
+    actor User
+    participant Web as Web UI<br/>(Next.js)
+    participant API as API Gateway<br/>(Fastify)
+    participant C7 as Stage C7<br/>(:8003)
+    participant CB as Central Brain
+    participant NL as Native loader
+    participant IE as IntelligenceEngine
+    participant Mem as Memory Service
+    participant ML as ML Service<br/>(:8000)
+    participant NB as NexusBrain<br/>4-core router
+    participant DB as PostgreSQL
+
+    User->>Web: Send chat message
+    Web->>API: POST /api/v1/ai/chat
+    API->>DB: Validate session · load accountId
+    DB-->>API: Session valid
+    API->>API: Rate limit · schema validation
+    API->>C7: POST /tasks (signed)
+    alt native path succeeds
+        C7->>CB: execute_plan(conversation)
+        CB->>NL: nexus-core-01 · 64 tokens
+        NL->>NL: torch.load local .pt
+        NL-->>CB: Generated text
+        CB-->>C7: response
+        C7-->>API: response
+    else C7 fails, is down, or guest request
+        C7-->>API: error / unavailable
+        API->>IE: respond(request)
+        IE->>Mem: Assemble context
+        Mem->>DB: History + memory
+        Mem-->>IE: ConversationContext
+        IE->>ML: POST /orchestrate · neural_only
+        ML->>ML: Search local index + _format_retrieval_context
+        ML->>NB: prompt (+ retrieval context) · model_id
+        NB->>NB: Generate eligible cores · select best
+        alt output passes validation
+            NB-->>ML: Answer + provenance
+        else output rejected or empty
+            NB-->>ML: Empty + GENERATION_ERROR
+        end
+        ML->>DB: Record inference_provenance
+        ML-->>IE: ModelResponse
+        IE-->>API: Response text + metadata
+    end
+    Note over C7,NL: If C7 native inference fails, it returns NATIVE_GENERATION_FAILED with no text — no canned echo exists.
+
+    API->>Mem: Persist turn
+    Mem->>DB: INSERT messages
+    API-->>Web: Streaming / JSON response
+    Web-->>User: Render answer
+    Note over ML,NB: No external AI inference API (ADR-002)

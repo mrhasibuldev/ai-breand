@@ -110,6 +110,7 @@ class AgentInfo(BaseModel):
 class TaskRequest(BaseModel):
     task_description: str
     capability_required: Optional[str]
+    model_id: Optional[str] = None
     account_id: Optional[str] = None  # Will be validated from header
 
 class ApprovalRequest(BaseModel):
@@ -124,6 +125,11 @@ class ApprovalDecision(BaseModel):
     account_id: Optional[str] = None  # Will be validated from header
 
 # Endpoints
+@app.get("/health")
+async def health():
+    """Unauthenticated liveness check for the internal C7 service."""
+    return {"status": "ok", "service": "nexusai-stage-c7"}
+
 @app.get("/skills", response_model=List[SkillInfo])
 async def list_skills(_: str = Depends(verify_internal_key)):
     """List all available skills (internal service only)"""
@@ -220,7 +226,7 @@ async def create_task(request: TaskRequest, _: str = Depends(verify_internal_key
                     "step_id": 1,
                     "description": request.task_description,
                     "capability_required": request.capability_required or "conversation",
-                    "model_id": None
+                    "model_id": request.model_id
                 }
             ],
             execution_strategy="sequential"

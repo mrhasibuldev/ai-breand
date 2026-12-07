@@ -18,7 +18,7 @@ The official Neon infrastructure configuration has been securely placed in the N
 
 ### Connection Information Received
 
-**Connection String**: `postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
+**Connection String**: `postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
 
 ### Configuration Placement
 
@@ -37,7 +37,7 @@ The official Neon infrastructure configuration has been securely placed in the N
 
 ### Existing Configuration Verification
 
-**Original .env DATABASE_URL**: `postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full`
+**Original .env DATABASE_URL**: `postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full`
 
 **Action Taken**: Kept existing DATABASE_URL unchanged
 **Reason**: Existing connection string is identical to provided connection string except for SSL mode. Both `require` and `verify-full` are acceptable for Neon. No change needed.

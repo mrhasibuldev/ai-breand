@@ -1,0 +1,75 @@
+%% NexusAI — Database Architecture (schema map of the nexus PostgreSQL schema)
+%% Canonical source. Columns and relationships validated against packages/database-core/migrations.
+%% Solid edges = declared foreign keys. Dotted edges = logical reference (varchar id, no FK).
+%% Mermaid erDiagram cannot lay out ~45 tables legibly, so this is a grouped schema map.
+%% Render target: DIAGRAMS/RENDERED/SVG/12_database_erd.svg
+flowchart LR
+    subgraph IDENT["IDENTITY & CONVERSATION"]
+        ACCOUNTS["accounts<br/>id · email · password_hash · status"]:::table
+        SESSIONS["auth_sessions<br/>account_id · token_hash · expires_at"]:::table
+        PROFILES["user_profiles<br/>account_id · display_name · preferences"]:::table
+        CONSENT["consent_records<br/>account_id · consent_type · granted"]:::table
+        KEYS["api_keys<br/>account_id · key_hash · scopes"]:::table
+        CONVS["conversations<br/>account_id · title · model_used · is_pinned"]:::table
+        MSGS["messages<br/>conversation_id · role · content"]:::table
+        SHARE["conversation_share_tokens<br/>conversation_id · token_hash"]:::table
+    end
+
+    subgraph MEMKNOW["MEMORY & KNOWLEDGE"]
+        MEMREC["memory_records<br/>account_id · category · content"]:::table
+        WORKMEM["working_memory<br/>account_id · session_id · ttl_seconds"]:::prepared
+        EPIMEM["episodic_memory<br/>account_id · event_type · importance"]:::prepared
+        SEMMEM["semantic_memory<br/>account_id · concept · relationships"]:::prepared
+        LIB["library_items<br/>account_id · title · category"]:::table
+        MEDIA["g_media<br/>account_id · storage_path · mime_type"]:::table
+        KSRC["knowledge_sources<br/>source_type · source_name · status"]:::table
+        DOCS["documents<br/>source_id · title · status"]:::table
+        CHUNKS["document_chunks<br/>document_id · chunk_index · token_count"]:::table
+    end
+
+    subgraph AIPLAT["AI PLATFORM & TRAINING"]
+        MREG["model_registry<br/>model_id · model_name · parameter_count"]:::table
+        MVER["model_versions<br/>model_id · version · checkpoint_path"]:::table
+        MCAP["model_capabilities<br/>model_id · capability_type · proficiency"]:::prepared
+        PROV["inference_provenance<br/>request_id · model_id · latency_ms"]:::prepared
+        DREG["dataset_registry<br/>dataset_name · category · version"]:::table
+        DVER["dataset_versions<br/>dataset_id · version · storage_key"]:::table
+        EVAL["evaluation_results<br/>benchmark_id · model_id · overall_score"]:::table
+        TRAIN["training_runs<br/>dataset_id · status"]:::table
+    end
+
+    subgraph GOV["AGENTS · GOVERNANCE · OPS"]
+        AREG["agent_registry<br/>agent_id · agent_name · status"]:::table
+        ATASK["agent_tasks<br/>agent_execution_id · step_number · status"]:::table
+        AEXEC["agent_executions<br/>agent_id · account_id · status"]:::table
+        SREG["skill_registry<br/>skill_id · skill_name · status"]:::table
+        TOOLP["tool_permissions<br/>tool_id · risk_level · approval_required"]:::prepared
+        AUDIT["audit_logs<br/>account_id · action_type · created_at"]:::table
+        USAGE["api_usage<br/>api_key_id · endpoint · created_at"]:::table
+    end
+
+    ACCOUNTS -->|"1 : *"| SESSIONS
+    ACCOUNTS -->|"1 : *"| PROFILES
+    ACCOUNTS -->|"1 : *"| CONSENT
+    ACCOUNTS -->|"1 : *"| KEYS
+    ACCOUNTS -->|"1 : *"| CONVS
+    ACCOUNTS -->|"1 : *"| MEMREC
+    ACCOUNTS -->|"1 : *"| LIB
+    ACCOUNTS -->|"1 : *"| MEDIA
+    CONVS -->|"1 : *"| MSGS
+    CONVS -->|"1 : *"| SHARE
+    KSRC -->|"1 : *"| DOCS
+    DOCS -->|"1 : *"| CHUNKS
+    MREG -->|"1 : *"| MVER
+    MREG -->|"1 : *"| MCAP
+    MREG -.-> PROV
+    MREG -.-> EVAL
+    DREG -->|"1 : *"| DVER
+    DREG -->|"1 : *"| TRAIN
+    AEXEC -->|"1 : *"| ATASK
+    AREG -.-> AEXEC
+    ACCOUNTS -.-> AUDIT
+    ACCOUNTS -.-> USAGE
+
+    classDef table fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A

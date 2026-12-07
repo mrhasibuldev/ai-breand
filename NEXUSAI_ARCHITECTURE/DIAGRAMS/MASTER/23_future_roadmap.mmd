@@ -1,0 +1,24 @@
+%% NexusAI — Future Development Roadmap
+%% Canonical source. Gate-based; no calendar dates assigned. Durations require owner planning.
+%% Render target: DIAGRAMS/RENDERED/SVG/23_future_roadmap.svg
+flowchart LR
+    G0["GATE 0 · BASELINE INTEGRITY<br/>fix production pointer + routing<br/>wire evaluation gate<br/>remove canned echo<br/>document model truth"]:::partial
+    G1["GATE 1 · RUN4 SFT<br/>re-train Core-01 with clean bn/en/banglish<br/>improve Core-02/03 specialists<br/>publish eval thresholds"]:::prepared
+    G2["GATE 2 · SCALE 100–150M<br/>32k tokenizer · instruction data<br/>24–32GB GPU training (est.)<br/>memory/retrieval in context"]:::planned
+    G3["GATE 3 · 300–500M<br/>64k tokenizer · reasoning/coding data<br/>40–80GB GPU (est.)<br/>multi-core collaboration"]:::planned
+    G4["GATE 4 · 1B–3B+<br/>multi-GPU training (est.)<br/>multimodal adapters<br/>continual learning lifecycle"]:::planned
+
+    G0 --> G1 --> G2 --> G3 --> G4
+
+    EXIT["EXIT CRITERIA<br/>each gate needs measured<br/>language match · exact match<br/>safety · latency"]:::eval
+
+    G0 -.-> EXIT
+    G1 -.-> EXIT
+    G2 -.-> EXIT
+    G3 -.-> EXIT
+    G4 -.-> EXIT
+
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef eval fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E

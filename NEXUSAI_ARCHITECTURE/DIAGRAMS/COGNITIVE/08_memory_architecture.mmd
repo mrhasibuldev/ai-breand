@@ -1,0 +1,73 @@
+%% NexusAI — Memory Architecture (10 types + knowledge)
+%% Canonical source. Render target: DIAGRAMS/RENDERED/SVG/08_memory_architecture.svg
+flowchart TB
+    subgraph WRITE["MEMORY WRITE PATH"]
+        direction LR
+        TURN["Conversation turn"]:::actor
+        EXTRACT["Memory candidate extraction<br/>consent check"]:::partial
+        GATE["Consent gate<br/>nexus.consent_records"]:::impl
+    end
+
+    subgraph TYPES["MEMORY TYPES — target 10"]
+        direction LR
+        subgraph LIVE["Live / partial"]
+            direction TB
+            M_ST["Short-Term<br/>conversations · messages"]:::partial
+            M_LT["Long-Term<br/>memory_records"]:::partial
+            M_US["User-Specific<br/>user_profiles"]:::partial
+        end
+        subgraph SCHEMA["Schema prepared · runtime not wired"]
+            direction TB
+            M_WK["Working<br/>working_memory"]:::prepared
+            M_EP["Episodic<br/>episodic_memory"]:::prepared
+            M_SEM["Semantic<br/>semantic_memory"]:::prepared
+            M_MM["Multimodal<br/>multimodal_assets"]:::prepared
+            M_TASK["Task<br/>agent_tasks context"]:::prepared
+        end
+        subgraph DESIGN["Design only"]
+            direction TB
+            M_PROC["Procedural<br/>skills · procedures"]:::planned
+            M_LEARN["Learning records<br/>feedback loops"]:::planned
+        end
+    end
+
+    subgraph KNOW["KNOWLEDGE MEMORY"]
+        direction LR
+        KR["Knowledge Repository<br/>library_items · documents"]:::partial
+        KG["Knowledge Graph<br/>entity relations"]:::prepared
+    end
+
+    subgraph READ["RETRIEVAL PATH"]
+        direction LR
+        CTX["Context Builder<br/>token budget"]:::impl
+        RANK["Relevance ranking<br/>vector search"]:::planned
+        PROMPT["Grounded prompt assembly"]:::partial
+    end
+
+    TURN --> EXTRACT --> GATE
+    GATE --> M_ST
+    GATE -.-> M_LT
+    GATE --> M_US
+    GATE -.-> M_WK
+    GATE -.-> M_EP
+    GATE -.-> M_SEM
+    GATE -.-> M_MM
+    GATE -.-> M_TASK
+    GATE -.-> M_PROC
+    M_ST --> CTX
+    M_LT --> CTX
+    M_US --> CTX
+    M_EP -.-> CTX
+    M_SEM -.-> CTX
+    M_MM -.-> CTX
+    KR --> CTX
+    KG -.-> CTX
+    CTX --> RANK
+    RANK --> PROMPT
+    M_LEARN -.-> KR
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A

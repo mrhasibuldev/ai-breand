@@ -7,12 +7,10 @@ Creator: Hasibul Only
 import os
 import sys
 import psycopg2
-from urllib.parse import quote_plus
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 NEW_ROLE = "nexus_app_role"
-NEW_PASSWORD = "o7`!xP5^csA`wq&B@5drx[u*[#G?GJHk"
 
 def get_app_connection():
     """Get application connection using nexus_app_role"""

@@ -1,0 +1,63 @@
+%% NexusAI — Application Architecture (frontend · backend · packages)
+%% Canonical source. Columns: frontend → backend → libraries/runtime → persistence.
+%% Render target: DIAGRAMS/RENDERED/SVG/06_application_architecture.svg
+flowchart LR
+    subgraph FE["FRONTEND · apps/web (Next.js)"]
+        PAGES["Routes<br/>/ · /model-lab"]:::impl
+        CHATUI["Chat surface<br/>ChatInterface · Sidebar"]:::impl
+        DEVUI["Developer workspace<br/>keys · playground"]:::impl
+        VOICEUI["Orbit voice<br/>VoiceSession"]:::partial
+        STATE["Client state<br/>AuthContext · ConversationContext"]:::impl
+    end
+
+    subgraph BE["BACKEND · apps/api (Fastify)"]
+        ROUTES["15 route modules<br/>auth · conversations · ai · memory<br/>knowledge · storage · profile · keys<br/>developer · public-api · training<br/>dataset · collection · ingestion"]:::impl
+        MW["Middleware<br/>CORS · cookies · multipart<br/>rate limit · validation"]:::impl
+        SVC["Services<br/>intelligence-engine<br/>context-builder · memory-service<br/>collection-engine"]:::impl
+        WORKER["apps/worker<br/>job runtime · no handlers"]:::partial
+    end
+
+    subgraph SHARED["SHARED PACKAGES"]
+        CONTRACT["contracts"]:::impl
+        DOMAIN["domain"]:::impl
+        APPCORE["app-core"]:::impl
+        REPOS["repositories"]:::impl
+        DBCORE["database-core"]:::impl
+        GUARD["safety-core · policy<br/>auth-core · memory-core"]:::impl
+        INFRA["storage-core<br/>observability · config"]:::impl
+    end
+
+    subgraph AI["INTELLIGENCE · packages/ai-core"]
+        ML["ml-service<br/>FastAPI"]:::impl
+        BRAIN["central_brain<br/>skills · agents"]:::partial
+    end
+
+    subgraph DATA["PERSISTENCE"]
+        PG[("PostgreSQL · nexus")]:::store
+        OBJ[("Object Storage")]:::store
+    end
+
+    PAGES --> CHATUI
+    PAGES --> DEVUI
+    CHATUI --> STATE
+    DEVUI --> STATE
+    VOICEUI -.-> STATE
+    STATE -->|"/api/v1"| ROUTES
+    ROUTES --> MW
+    MW --> SVC
+    SVC -->|"HTTP /orchestrate"| ML
+    ML --> BRAIN
+    ROUTES --> CONTRACT
+    ROUTES --> APPCORE
+    ROUTES --> GUARD
+    SVC --> REPOS
+    WORKER --> GUARD
+    REPOS --> DBCORE
+    DBCORE --> PG
+    INFRA --> OBJ
+    SVC --> PG
+    APPCORE --> DOMAIN
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E

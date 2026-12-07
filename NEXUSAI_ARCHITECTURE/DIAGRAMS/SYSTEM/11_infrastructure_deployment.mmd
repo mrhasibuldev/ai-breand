@@ -1,0 +1,61 @@
+%% NexusAI — Infrastructure & Deployment Architecture
+%% Canonical source. Columns: local runtime → cloud → artifacts → future production.
+%% Render target: DIAGRAMS/RENDERED/SVG/11_infrastructure_deployment.svg
+flowchart LR
+    subgraph LOCAL["CURRENT · LOCAL DEVELOPMENT"]
+        PNPM["pnpm dev<br/>parallel workspace"]:::impl
+        WEBS["web :3000<br/>Next.js"]:::impl
+        APIS["api :4000<br/>Fastify"]:::impl
+        WK["worker<br/>node entry"]:::partial
+        MLS["ml-service :8000<br/>python main.py"]:::impl
+        ENV[".env · @nexusai/config"]:::impl
+    end
+
+    subgraph CLOUD["CURRENT · MANAGED CLOUD"]
+        NEON[("Neon PostgreSQL<br/>pooled connection")]:::ext
+        OBJ[("Object Storage<br/>S3 API")]:::ext
+        GH["GitHub Actions<br/>CI workflows"]:::ext
+    end
+
+    subgraph ART["MODEL ARTIFACTS"]
+        GPU["Colab / Kaggle<br/>GPU training · offline"]:::ext
+        EXPORTS[("exports/<br/>portable packages")]:::store
+        CKPT[("models/checkpoints<br/>local files")]:::store
+    end
+
+    subgraph FUT["FUTURE · HARDENED PRODUCTION"]
+        LB["Load balancer<br/>TLS"]:::prepared
+        CONTAINERS["Containerized services<br/>web · api · ml"]:::prepared
+        REDIS[("Redis cache")]:::prepared
+        MONITOR["Monitoring<br/>metrics · logs · traces"]:::prepared
+        BACKUP["Backup & recovery"]:::planned
+        CONSUMERS["Job consumers<br/>queue workers"]:::planned
+    end
+
+    PNPM --> WEBS
+    PNPM --> APIS
+    PNPM --> WK
+    WEBS --> APIS
+    APIS --> NEON
+    APIS --> OBJ
+    WK --> NEON
+    MLS --> NEON
+    MLS --> CKPT
+    ENV --> APIS
+    ENV --> MLS
+    GH -.->|"build · test"| PNPM
+    GPU -.->|"approved export"| EXPORTS
+    EXPORTS -.-> CKPT
+    PNPM -.->|"production build"| CONTAINERS
+    CONTAINERS -.-> LB
+    CONTAINERS -.-> REDIS
+    CONTAINERS -.-> MONITOR
+    NEON -.-> BACKUP
+    WK -.-> CONSUMERS
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef ext fill:#F1F5F9,stroke:#64748B,stroke-width:1.5px,stroke-dasharray:4 4,color:#334155

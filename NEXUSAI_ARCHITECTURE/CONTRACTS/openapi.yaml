@@ -1,0 +1,135 @@
+openapi: 3.0.0
+info:
+  title: NexusAI API
+  version: 1.0.0
+  description: NexusAI REST API
+  contact:
+    name: HASIBUL ONLY
+
+servers:
+  - url: http://localhost:4000
+    description: Development server
+
+paths:
+  /api/v1/auth/register:
+    post:
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+      responses:
+        '201':
+          description: User created
+        '400':
+          description: Invalid input
+
+  /api/v1/auth/login:
+    post:
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful
+        '401':
+          description: Invalid credentials
+
+  /api/v1/auth/logout:
+    post:
+      summary: Logout user
+      responses:
+        '200':
+          description: Logout successful
+
+  /api/v1/chat:
+    post:
+      summary: Send chat message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                conversation_id:
+                  type: string
+                model:
+                  type: string
+                  enum: [auto, core-01, core-02, core-03, core-04, medium]
+      responses:
+        '200':
+          description: Response generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: string
+                  model_used:
+                    type: string
+                  conversation_id:
+                    type: string
+        '401':
+          description: Unauthorized
+
+  /api/v1/conversations:
+    get:
+      summary: List conversations
+      responses:
+        '200':
+          description: List of conversations
+        '401':
+          description: Unauthorized
+
+  /api/v1/conversations/{id}:
+    get:
+      summary: Get conversation details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Conversation details
+        '404':
+          description: Not found
+
+  /api/v1/memory:
+    get:
+      summary: Get user memory
+      responses:
+        '200':
+          description: User memory data
+        '401':
+          description: Unauthorized
+
+  /api/v1/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy

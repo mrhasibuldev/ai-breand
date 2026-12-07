@@ -70,20 +70,20 @@ export async function aiRoutes(app: FastifyInstance) {
         const startTime = Date.now();
 
         // Build context for IntelligenceEngine
-        const requestContext = [
-          {
-            message,
-            conversation_id: conversationId || crypto.randomUUID(),
-            user_id: accountId,
-            history: context || [], // Pass conversation history for context awareness
-            ...(context || {}),
-          },
-        ];
+        const contextEntry: Record<string, unknown> = {
+          message,
+          conversation_id: conversationId || crypto.randomUUID(),
+          user_id: accountId,
+          history: context || [], // Pass conversation history for context awareness
+          ...(context || {}),
+        };
 
         // Add attachment metadata to context if present
         if (attachments && attachments.length > 0) {
-          requestContext[0].attachments = attachments;
+          contextEntry.attachments = attachments;
         }
+
+        const requestContext = [contextEntry];
 
         // Determine safety mode (NORMAL for guest, configurable for authenticated)
         const safetyMode: SafetyMode = accountId !== 'guest' ? 'NORMAL' : 'NORMAL';
@@ -102,35 +102,55 @@ export async function aiRoutes(app: FastifyInstance) {
         const internalApiKey = process.env.INTERNAL_API_KEY || 'nexus-internal-key';
 
         let response;
-        try {
-          // Try Python API with authenticated account_id and HMAC signature
-          const signedHeaders = createSignedHeaders(accountId);
+        if (modelId || accountId === 'guest') {
+          // Stage C7 accepts no model id and requires a real account UUID, so
+          // explicit selections and guest chats go straight to the native ML
+          // brain. Auto mode for authenticated users still tries C7 first.
+          console.log(
+            modelId
+              ? `[AI] Explicit model selection "${modelId}" — routing directly to IntelligenceEngine`
+              : '[AI] Guest chat — routing directly to IntelligenceEngine'
+          );
+          response = await intelligenceEngine.respond(modelRequest);
+        } else {
+          try {
+            // Try Python API with authenticated account_id and HMAC signature
+            const signedHeaders = createSignedHeaders(accountId);
 
-          const pythonResponse = await fetch(`${pythonApiUrl}/tasks`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Internal-API-Key': internalApiKey,
-              ...signedHeaders
-            },
-            body: JSON.stringify({
-              task_description: message,
-              capability_required: 'conversation'
-            })
-          });
+            const pythonResponse = await fetch(`${pythonApiUrl}/tasks`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Internal-API-Key': internalApiKey,
+                ...signedHeaders
+              },
+              body: JSON.stringify({
+                task_description: message,
+                capability_required: 'conversation'
+              })
+            });
 
-          if (pythonResponse.ok) {
-            const pythonData = await pythonResponse.json();
-            response = pythonData.response;
-            console.log(`[AI] Response from Python API in ${Date.now() - startTime}ms`);
-          } else {
-            console.log(`[AI] Python API returned ${pythonResponse.status}, falling back to IntelligenceEngine`);
-            // Fallback to IntelligenceEngine
+            if (pythonResponse.ok) {
+              const pythonData = await pythonResponse.json();
+              const c7Text = typeof pythonData.response === 'string' ? pythonData.response.trim() : '';
+              if (pythonData.success === false || !c7Text) {
+                // Stage C7 failed or produced no model text. Do not surface an
+                // empty/canned reply; route to the native ML brain explicitly.
+                console.log('[AI] Stage C7 produced no model answer, using IntelligenceEngine');
+                response = await intelligenceEngine.respond(modelRequest);
+              } else {
+                response = pythonData.response;
+                console.log(`[AI] Response from Python API in ${Date.now() - startTime}ms`);
+              }
+            } else {
+              console.log(`[AI] Python API returned ${pythonResponse.status}, falling back to IntelligenceEngine`);
+              // Fallback to IntelligenceEngine
+              response = await intelligenceEngine.respond(modelRequest);
+            }
+          } catch (pythonError) {
+            console.log(`[AI] Python API unavailable, using IntelligenceEngine:`, pythonError);
             response = await intelligenceEngine.respond(modelRequest);
           }
-        } catch (pythonError) {
-          console.log(`[AI] Python API unavailable, using IntelligenceEngine:`, pythonError);
-          response = await intelligenceEngine.respond(modelRequest);
         }
 
         const latencyMs = Date.now() - startTime;

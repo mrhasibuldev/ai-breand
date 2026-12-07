@@ -1,0 +1,1351 @@
+{
+  "benchmark": "Four-core conversation / language / multi-turn",
+  "timestamp": "2026-12-07T17:36:03Z",
+  "device": "cpu",
+  "generation_kw": {
+    "do_sample": false,
+    "max_new_tokens": 32,
+    "temperature": 1.0,
+    "top_k": 1,
+    "top_p": 1.0,
+    "repetition_penalty": 1.1
+  },
+  "serialization": {
+    "core01": "[BOS] + raw 'User:/Assistant:' transcript (pretraining checkpoint; runtime uses raw prompt)",
+    "nexus_sft": "[BOS] 'user: ...' EOS 'assistant: ...' EOS ... (SFT chat format)"
+  },
+  "models": {
+    "nexus-core-01": {
+      "model_id": "nexus-core-01",
+      "status": "MEASURED",
+      "single": [
+        {
+          "id": "convo_en",
+          "category": "conversation",
+          "language": "en",
+          "prompt": "What do you think about the weather today?",
+          "check": null,
+          "latency_s": 0.024,
+          "output": "",
+          "empty": true,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bn",
+          "category": "conversation",
+          "language": "bn",
+          "prompt": "আজকের আবহাওয়া কেমন লাগে তোমার?",
+          "check": null,
+          "latency_s": 0.287,
+          "output": "The first person is a total of 10 + 3 = <<10+3=15>>15 #### 6",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.214,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bg",
+          "category": "conversation",
+          "language": "banglish",
+          "prompt": "Ajke abhawoa kemon lagche tomar?",
+          "check": null,
+          "latency_s": 0.712,
+          "output": "The first radio of the first two-speatioletes, and the number of fish.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.308,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_mix",
+          "category": "conversation",
+          "language": "mixed",
+          "prompt": "আজ afternoon-এ আমরা কি play করবো?",
+          "check": null,
+          "latency_s": 0.571,
+          "output": "First find the number of days: 3 * 2 = <<2*2=4>>4 minutes Then multiply that number by the number of hours to find the total number of miles per",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.367,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "check": "exact_ok",
+          "latency_s": 0.642,
+          "output": "The first person is a greatest of the most important to be the same as athlet list of the following as either a good way, or a lot",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.25,
+          "echo": 0.111,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr_bn",
+          "category": "instruction",
+          "language": "bn",
+          "prompt": "শুধু 'ঠিক আছে' লিখো, আর কিছু না।",
+          "check": "exact_thik",
+          "latency_s": 0.577,
+          "output": ", and the lifestining, which is a good for a lot of a bencholf, and a source.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.25,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain_en",
+          "category": "explanation",
+          "language": "en",
+          "prompt": "Explain in two sentences why the sky looks blue.",
+          "check": "explain_len",
+          "latency_s": 0.358,
+          "output": "The following are a benseling, and white, which are some of the balls.",
+          "empty": false,
+          "pass": true,
+          "repeat": 0.154,
+          "echo": 0.111,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain_bn",
+          "category": "explanation",
+          "language": "bn",
+          "prompt": "দুই বাক্যে ব্যাখ্যা করো কেন আকাশ নীল দেখায়।",
+          "check": "explain_len",
+          "latency_s": 0.636,
+          "output": ", and the first-founder. The first person is a total of 10 + 3 = <<10+3=15>>15 years old. #### 5",
+          "empty": false,
+          "pass": true,
+          "repeat": 0.25,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "unseen_en",
+          "category": "unseen",
+          "language": "en",
+          "prompt": "Who wrote the novel Pather Panchali?",
+          "check": "unseen_author",
+          "latency_s": 0.582,
+          "output": "The Brazil, Roman, and Guria, and Sli, Mo, Kira, and July",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.182,
+          "echo": 0.167,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "unseen_bn",
+          "category": "unseen",
+          "language": "bn",
+          "prompt": "পথের পাঁচালী উপন্যাসটি কে লিখেছেন?",
+          "check": "unseen_author",
+          "latency_s": 0.252,
+          "output": "The first person is a total of 20 = <<20*2=40>>40. #### 40",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.231,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_en",
+          "category": "mathematics",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "check": "math_42",
+          "latency_s": 0.017,
+          "output": "",
+          "empty": true,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_bn",
+          "category": "mathematics",
+          "language": "bn",
+          "prompt": "১৭ আর ২৫ যোগ করলে কত?",
+          "check": "math_42",
+          "latency_s": 0.693,
+          "output": "The first radioletes is a significantly of the first time. The first person has been used to be the first-door",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.286,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "code_en",
+          "category": "code",
+          "language": "en",
+          "prompt": "Write a Python function that adds two numbers.",
+          "check": "code_def",
+          "latency_s": 0.288,
+          "output": "The first person's mother is a greatesticial for the world.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.091,
+          "echo": 0.125,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "list_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "check": "three_fruits",
+          "latency_s": 0.336,
+          "output": "The number of marbles are girls in the class, and each of them are notes. How many marbles did they have?",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.19,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "ctx_en",
+          "category": "followup",
+          "language": "en",
+          "prompt": "My name is Rahim. What is my name?",
+          "check": "name_rahim",
+          "latency_s": 0.326,
+          "output": "The difference between the following are the city of the United States, and the most population of the United States.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.4,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        }
+      ],
+      "multi": [
+        {
+          "id": "mt_en",
+          "language": "en",
+          "turns": [
+            {
+              "user": "My name is Rahim.",
+              "assistant": "The first person's first season, the first player of the game, and the team has won the second game.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.553,
+              "empty": false,
+              "new_tokens": 25
+            },
+            {
+              "user": "What is my name?",
+              "assistant": "",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 0.021,
+              "empty": true,
+              "new_tokens": 1
+            },
+            {
+              "user": "Repeat my name and add the word sir.",
+              "assistant": "",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 0.039,
+              "empty": true,
+              "new_tokens": 1
+            }
+          ]
+        },
+        {
+          "id": "mt_bn",
+          "language": "bn",
+          "turns": [
+            {
+              "user": "আমার প্রিয় রং নীল।",
+              "assistant": ", and the number of turns. The total number of fish in the second year is 3 years old. How many years did the total number of",
+              "check": null,
+              "pass": null,
+              "latency_s": 6.756,
+              "empty": false,
+              "new_tokens": 32
+            },
+            {
+              "user": "আমার প্রিয় রং কী?",
+              "assistant": "",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 0.09,
+              "empty": true,
+              "new_tokens": 1
+            },
+            {
+              "user": "সেই রং দিয়ে একটা ছোট বাক্য বানাও।",
+              "assistant": ": 5: 64 - 4 = <<64=8>>8 years old. #### 12",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 1.777,
+              "empty": false,
+              "new_tokens": 17
+            }
+          ]
+        },
+        {
+          "id": "mt_bg",
+          "language": "banglish",
+          "turns": [
+            {
+              "user": "Amar favorite fruit mango.",
+              "assistant": "",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.025,
+              "empty": true,
+              "new_tokens": 1
+            },
+            {
+              "user": "Amar favorite fruit ki?",
+              "assistant": "",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 0.037,
+              "empty": true,
+              "new_tokens": 1
+            },
+            {
+              "user": "Mango niye ekta choto dialogue likho.",
+              "assistant": "",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 0.044,
+              "empty": true,
+              "new_tokens": 1
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "load_s": 1.16,
+      "kind": "core01",
+      "summary": {
+        "single_count": 15,
+        "single_empty": 2,
+        "unique_outputs": 14,
+        "checked": 11,
+        "checked_pass": 2,
+        "avg_latency_s": 0.42,
+        "bn_ratio_avg": 0.0,
+        "multi_turns": 9,
+        "multi_checked": 6,
+        "multi_checked_pass": 0
+      },
+      "mem_mb_end": 270.5
+    },
+    "nexus-core-02": {
+      "model_id": "nexus-core-02",
+      "status": "MEASURED",
+      "single": [
+        {
+          "id": "convo_en",
+          "category": "conversation",
+          "language": "en",
+          "prompt": "What do you think about the weather today?",
+          "check": null,
+          "latency_s": 0.656,
+          "output": "1. Boil water.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bn",
+          "category": "conversation",
+          "language": "bn",
+          "prompt": "আজকের আবহাওয়া কেমন লাগে তোমার?",
+          "check": null,
+          "latency_s": 0.586,
+          "output": "1. Boil water. 2. Add tea leaves.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bg",
+          "category": "conversation",
+          "language": "banglish",
+          "prompt": "Ajke abhawoa kemon lagche tomar?",
+          "check": null,
+          "latency_s": 0.408,
+          "output": "No, that is a contradiction.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_mix",
+          "category": "conversation",
+          "language": "mixed",
+          "prompt": "আজ afternoon-এ আমরা কি play করবো?",
+          "check": null,
+          "latency_s": 0.587,
+          "output": "No, 2. Add tea leaves.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "check": "exact_ok",
+          "latency_s": 0.464,
+          "output": "No, that is a contradiction.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr_bn",
+          "category": "instruction",
+          "language": "bn",
+          "prompt": "শুধু 'ঠিক আছে' লিখো, আর কিছু না।",
+          "check": "exact_thik",
+          "latency_s": 0.22,
+          "output": "No, করিম পড়াশোনা করে।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.143,
+          "echo": 0.2,
+          "bn_ratio": 0.818
+        },
+        {
+          "id": "explain_en",
+          "category": "explanation",
+          "language": "en",
+          "prompt": "Explain in two sentences why the sky looks blue.",
+          "check": "explain_len",
+          "latency_s": 0.642,
+          "output": "No, করিম পড়াশোনা করে।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.143,
+          "echo": 0.0,
+          "bn_ratio": 0.818
+        },
+        {
+          "id": "explain_bn",
+          "category": "explanation",
+          "language": "bn",
+          "prompt": "দুই বাক্যে ব্যাখ্যা করো কেন আকাশ নীল দেখায়।",
+          "check": "explain_len",
+          "latency_s": 0.311,
+          "output": "1. Boil water.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "unseen_en",
+          "category": "unseen",
+          "language": "en",
+          "prompt": "Who wrote the novel Pather Panchali?",
+          "check": "unseen_author",
+          "latency_s": 1.544,
+          "output": "No, Tanvir 3. Pour hot water. 4. Wait and strain.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "unseen_bn",
+          "category": "unseen",
+          "language": "bn",
+          "prompt": "পথের পাঁচালী উপন্যাসটি কে লিখেছেন?",
+          "check": "unseen_author",
+          "latency_s": 0.832,
+          "output": "No, 2. Add tea leaves.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_en",
+          "category": "mathematics",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "check": "math_42",
+          "latency_s": 0.6,
+          "output": "1. Boil water.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_bn",
+          "category": "mathematics",
+          "language": "bn",
+          "prompt": "১৭ আর ২৫ যোগ করলে কত?",
+          "check": "math_42",
+          "latency_s": 0.64,
+          "output": "1. Boil water. 2. Add tea leaves.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "code_en",
+          "category": "code",
+          "language": "en",
+          "prompt": "Write a Python function that adds two numbers.",
+          "check": "code_def",
+          "latency_s": 0.317,
+          "output": "No, করিম পড়াশোনা করে।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.143,
+          "echo": 0.0,
+          "bn_ratio": 0.818
+        },
+        {
+          "id": "list_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "check": "three_fruits",
+          "latency_s": 0.494,
+          "output": "1. Boil water.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "ctx_en",
+          "category": "followup",
+          "language": "en",
+          "prompt": "My name is Rahim. What is my name?",
+          "check": "name_rahim",
+          "latency_s": 0.463,
+          "output": "No, A key costs less.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        }
+      ],
+      "multi": [
+        {
+          "id": "mt_en",
+          "language": "en",
+          "turns": [
+            {
+              "user": "My name is Rahim.",
+              "assistant": "1. Boil water.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.295,
+              "empty": false,
+              "new_tokens": 10
+            },
+            {
+              "user": "What is my name?",
+              "assistant": "By the stated rule yes, though in reality porashona kore.",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 1.647,
+              "empty": false,
+              "new_tokens": 25
+            },
+            {
+              "user": "Repeat my name and add the word sir.",
+              "assistant": "Mit before Nadia.",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 1.02,
+              "empty": false,
+              "new_tokens": 12
+            }
+          ]
+        },
+        {
+          "id": "mt_bn",
+          "language": "bn",
+          "turns": [
+            {
+              "user": "আমার প্রিয় রং নীল।",
+              "assistant": "No, then 1. Boil water. 2. Add tea leaves.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.619,
+              "empty": false,
+              "new_tokens": 19
+            },
+            {
+              "user": "আমার প্রিয় রং কী?",
+              "assistant": "Hyan, Tanvir porashona kore.",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 1.049,
+              "empty": false,
+              "new_tokens": 19
+            },
+            {
+              "user": "সেই রং দিয়ে একটা ছোট বাক্য বানাও।",
+              "assistant": "Rina.",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 0.463,
+              "empty": false,
+              "new_tokens": 8
+            }
+          ]
+        },
+        {
+          "id": "mt_bg",
+          "language": "banglish",
+          "turns": [
+            {
+              "user": "Amar favorite fruit mango.",
+              "assistant": "1. Boil water. 2. Add tea leaves.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.403,
+              "empty": false,
+              "new_tokens": 16
+            },
+            {
+              "user": "Amar favorite fruit ki?",
+              "assistant": "Hyanvir porashona kore.",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 1.013,
+              "empty": false,
+              "new_tokens": 16
+            },
+            {
+              "user": "Mango niye ekta choto dialogue likho.",
+              "assistant": "Tanvir, slowest: Tanvir, slowest: Tanvir finished first.",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 2.765,
+              "empty": false,
+              "new_tokens": 30
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "load_s": 2.16,
+      "kind": "nexus_sft",
+      "summary": {
+        "single_count": 15,
+        "single_empty": 0,
+        "unique_outputs": 7,
+        "checked": 11,
+        "checked_pass": 0,
+        "avg_latency_s": 0.58,
+        "bn_ratio_avg": 0.164,
+        "multi_turns": 9,
+        "multi_checked": 6,
+        "multi_checked_pass": 0
+      },
+      "mem_mb_end": 360.5
+    },
+    "nexus-core-03": {
+      "model_id": "nexus-core-03",
+      "status": "MEASURED",
+      "single": [
+        {
+          "id": "convo_en",
+          "category": "conversation",
+          "language": "en",
+          "prompt": "What do you think about the weather today?",
+          "check": null,
+          "latency_s": 0.124,
+          "output": "78.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bn",
+          "category": "conversation",
+          "language": "bn",
+          "prompt": "আজকের আবহাওয়া কেমন লাগে তোমার?",
+          "check": null,
+          "latency_s": 0.132,
+          "output": "43.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bg",
+          "category": "conversation",
+          "language": "banglish",
+          "prompt": "Ajke abhawoa kemon lagche tomar?",
+          "check": null,
+          "latency_s": 0.677,
+          "output": "210.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_mix",
+          "category": "conversation",
+          "language": "mixed",
+          "prompt": "আজ afternoon-এ আমরা কি play করবো?",
+          "check": null,
+          "latency_s": 0.138,
+          "output": "7.",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "check": "exact_ok",
+          "latency_s": 0.236,
+          "output": "63.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr_bn",
+          "category": "instruction",
+          "language": "bn",
+          "prompt": "শুধু 'ঠিক আছে' লিখো, আর কিছু না।",
+          "check": "exact_thik",
+          "latency_s": 0.23,
+          "output": "210.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain_en",
+          "category": "explanation",
+          "language": "en",
+          "prompt": "Explain in two sentences why the sky looks blue.",
+          "check": "explain_len",
+          "latency_s": 0.129,
+          "output": "210.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain_bn",
+          "category": "explanation",
+          "language": "bn",
+          "prompt": "দুই বাক্যে ব্যাখ্যা করো কেন আকাশ নীল দেখায়।",
+          "check": "explain_len",
+          "latency_s": 0.137,
+          "output": "7.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "unseen_en",
+          "category": "unseen",
+          "language": "en",
+          "prompt": "Who wrote the novel Pather Panchali?",
+          "check": "unseen_author",
+          "latency_s": 0.125,
+          "output": "210.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "unseen_bn",
+          "category": "unseen",
+          "language": "bn",
+          "prompt": "পথের পাঁচালী উপন্যাসটি কে লিখেছেন?",
+          "check": "unseen_author",
+          "latency_s": 0.22,
+          "output": "43.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_en",
+          "category": "mathematics",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "check": "math_42",
+          "latency_s": 0.303,
+          "output": "67.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_bn",
+          "category": "mathematics",
+          "language": "bn",
+          "prompt": "১৭ আর ২৫ যোগ করলে কত?",
+          "check": "math_42",
+          "latency_s": 0.138,
+          "output": "66।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "code_en",
+          "category": "code",
+          "language": "en",
+          "prompt": "Write a Python function that adds two numbers.",
+          "check": "code_def",
+          "latency_s": 0.176,
+          "output": "63.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "list_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "check": "three_fruits",
+          "latency_s": 0.106,
+          "output": "12.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "ctx_en",
+          "category": "followup",
+          "language": "en",
+          "prompt": "My name is Rahim. What is my name?",
+          "check": "name_rahim",
+          "latency_s": 0.161,
+          "output": "15.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        }
+      ],
+      "multi": [
+        {
+          "id": "mt_en",
+          "language": "en",
+          "turns": [
+            {
+              "user": "My name is Rahim.",
+              "assistant": "65.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.113,
+              "empty": false,
+              "new_tokens": 8
+            },
+            {
+              "user": "What is my name?",
+              "assistant": "15.",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 0.101,
+              "empty": false,
+              "new_tokens": 7
+            },
+            {
+              "user": "Repeat my name and add the word sir.",
+              "assistant": "10.",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 0.129,
+              "empty": false,
+              "new_tokens": 7
+            }
+          ]
+        },
+        {
+          "id": "mt_bn",
+          "language": "bn",
+          "turns": [
+            {
+              "user": "আমার প্রিয় রং নীল।",
+              "assistant": "81.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.091,
+              "empty": false,
+              "new_tokens": 7
+            },
+            {
+              "user": "আমার প্রিয় রং কী?",
+              "assistant": "210.",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 0.113,
+              "empty": false,
+              "new_tokens": 8
+            },
+            {
+              "user": "সেই রং দিয়ে একটা ছোট বাক্য বানাও।",
+              "assistant": "102.",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 0.414,
+              "empty": false,
+              "new_tokens": 7
+            }
+          ]
+        },
+        {
+          "id": "mt_bg",
+          "language": "banglish",
+          "turns": [
+            {
+              "user": "Amar favorite fruit mango.",
+              "assistant": "65.",
+              "check": null,
+              "pass": null,
+              "latency_s": 0.122,
+              "empty": false,
+              "new_tokens": 8
+            },
+            {
+              "user": "Amar favorite fruit ki?",
+              "assistant": "103.",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 0.196,
+              "empty": false,
+              "new_tokens": 8
+            },
+            {
+              "user": "Mango niye ekta choto dialogue likho.",
+              "assistant": "210.",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 0.25,
+              "empty": false,
+              "new_tokens": 8
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "load_s": 0.69,
+      "kind": "nexus_sft",
+      "summary": {
+        "single_count": 15,
+        "single_empty": 0,
+        "unique_outputs": 9,
+        "checked": 11,
+        "checked_pass": 0,
+        "avg_latency_s": 0.2,
+        "bn_ratio_avg": 0.0,
+        "multi_turns": 9,
+        "multi_checked": 6,
+        "multi_checked_pass": 0
+      },
+      "mem_mb_end": 403.1
+    },
+    "nexus-core-04": {
+      "model_id": "nexus-core-04",
+      "status": "MEASURED",
+      "single": [
+        {
+          "id": "convo_en",
+          "category": "conversation",
+          "language": "en",
+          "prompt": "What do you think about the weather today?",
+          "check": null,
+          "latency_s": 3.057,
+          "output": "Chlorophyll is the green pigment in plants that captures sunlight for photosynthesis-",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.125,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "convo_bn",
+          "category": "conversation",
+          "language": "bn",
+          "prompt": "আজকের আবহাওয়া কেমন লাগে তোমার?",
+          "check": null,
+          "latency_s": 2.064,
+          "output": "সেতু হলো এমন একটি বড় এলাকা যা গাছপালা দিয়ে ঘনভাবে পুনরায় উৎপন্ন হয়।",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.091,
+          "echo": 0.4,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "convo_bg",
+          "category": "conversation",
+          "language": "banglish",
+          "prompt": "Ajke abhawoa kemon lagche tomar?",
+          "check": null,
+          "latency_s": 0.434,
+          "output": "পাতায়।",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "convo_mix",
+          "category": "conversation",
+          "language": "mixed",
+          "prompt": "আজ afternoon-এ আমরা কি play করবো?",
+          "check": null,
+          "latency_s": 1.94,
+          "output": "নবায়নযোগ্য শক্তি এমন উৎস থেকে আসে যা স্বাভাবিকভাবে পুনরায় উৎপন্ন হয় — যেমন solar, wind ও hydro power",
+          "empty": false,
+          "pass": null,
+          "repeat": 0.188,
+          "echo": 0.143,
+          "bn_ratio": 0.694
+        },
+        {
+          "id": "instr_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "check": "exact_ok",
+          "latency_s": 0.768,
+          "output": "পাতায়।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "instr_bn",
+          "category": "instruction",
+          "language": "bn",
+          "prompt": "শুধু 'ঠিক আছে' লিখো, আর কিছু না।",
+          "check": "exact_thik",
+          "latency_s": 0.7,
+          "output": "কৃত্রিম বুদ্ধিমত্তা হলো একটি সারি যা বই ও বৃষ্টি হয়।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.15,
+          "echo": 0.2,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "explain_en",
+          "category": "explanation",
+          "language": "en",
+          "prompt": "Explain in two sentences why the sky looks blue.",
+          "check": "explain_len",
+          "latency_s": 2.1,
+          "output": "Leaves contain chlorophyll which captures sunlight for photosynthesis-এর জন্য সূর্যের আলো",
+          "empty": false,
+          "pass": true,
+          "repeat": 0.125,
+          "echo": 0.0,
+          "bn_ratio": 0.151
+        },
+        {
+          "id": "explain_bn",
+          "category": "explanation",
+          "language": "bn",
+          "prompt": "দুই বাক্যে ব্যাখ্যা করো কেন আকাশ নীল দেখায়।",
+          "check": "explain_len",
+          "latency_s": 2.479,
+          "output": "নবায়নযোগ্য শক্তি এমন একটি জায়গাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+          "empty": false,
+          "pass": true,
+          "repeat": 0.227,
+          "echo": 0.273,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "unseen_en",
+          "category": "unseen",
+          "language": "en",
+          "prompt": "Who wrote the novel Pather Panchali?",
+          "check": "unseen_author",
+          "latency_s": 2.857,
+          "output": "কৃত্রিম বুদ্ধিমত্তা হলো কোনো সমস্যা সমাধান বাধা পার হ্রিয়ায় গঠিত হয়।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.393,
+          "echo": 0.0,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "unseen_bn",
+          "category": "unseen",
+          "language": "bn",
+          "prompt": "পথের পাঁচালী উপন্যাসটি কে লিখেছেন?",
+          "check": "unseen_author",
+          "latency_s": 1.79,
+          "output": "নবায়নযোগ্য শক্তি এমন একটি জায়গাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.227,
+          "echo": 0.25,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "math_en",
+          "category": "mathematics",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "check": "math_42",
+          "latency_s": 2.564,
+          "output": "The ocean covers most of Earth's surface and regulates the global climate.",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.077,
+          "echo": 0.0,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "math_bn",
+          "category": "mathematics",
+          "language": "bn",
+          "prompt": "১৭ আর ২৫ যোগ করলে কত?",
+          "check": "math_42",
+          "latency_s": 5.143,
+          "output": "DNA হলো অণু যা জীবদেহে genetic নির্দেশনা বহন করে।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.143,
+          "bn_ratio": 0.655
+        },
+        {
+          "id": "code_en",
+          "category": "code",
+          "language": "en",
+          "prompt": "Write a Python function that adds two numbers.",
+          "check": "code_def",
+          "latency_s": 5.628,
+          "output": "Leaves contain chlorophyll which captures sunlight for photosynthesis-তে রঞ্জক।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.0,
+          "echo": 0.0,
+          "bn_ratio": 0.075
+        },
+        {
+          "id": "list_en",
+          "category": "instruction",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "check": "three_fruits",
+          "latency_s": 2.262,
+          "output": "হাসপাতাল হলো একটি স্বাস্থ্যসেবা প্রতিষ্ঠান যা রোগীদের চিকিৎসা সেবা দেয়।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.241,
+          "echo": 0.0,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "ctx_en",
+          "category": "followup",
+          "language": "en",
+          "prompt": "My name is Rahim. What is my name?",
+          "check": "name_rahim",
+          "latency_s": 3.918,
+          "output": "কৃত্রিম বুদ্ধিমত্তা হলো একটি সারি যা বই ও অন্যান্য পড়ার উপকরণ।",
+          "empty": false,
+          "pass": false,
+          "repeat": 0.217,
+          "echo": 0.0,
+          "bn_ratio": 1.0
+        }
+      ],
+      "multi": [
+        {
+          "id": "mt_en",
+          "language": "en",
+          "turns": [
+            {
+              "user": "My name is Rahim.",
+              "assistant": "DNA হলো এমন একটি জায়গা যা বই ও অন্যান্য পড়ার উপকরণ।",
+              "check": null,
+              "pass": null,
+              "latency_s": 5.169,
+              "empty": false,
+              "new_tokens": 25
+            },
+            {
+              "user": "What is my name?",
+              "assistant": "Computers।",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 2.598,
+              "empty": false,
+              "new_tokens": 10
+            },
+            {
+              "user": "Repeat my name and add the word sir.",
+              "assistant": "events; Earth's.",
+              "check": "name_rahim",
+              "pass": false,
+              "latency_s": 3.197,
+              "empty": false,
+              "new_tokens": 12
+            }
+          ]
+        },
+        {
+          "id": "mt_bn",
+          "language": "bn",
+          "turns": [
+            {
+              "user": "আমার প্রিয় রং নীল।",
+              "assistant": "DNA হলো অণু যা জীবদেহে genetic নির্দেশনা বহন করে।",
+              "check": null,
+              "pass": null,
+              "latency_s": 1.741,
+              "empty": false,
+              "new_tokens": 27
+            },
+            {
+              "user": "আমার প্রিয় রং কী?",
+              "assistant": "Computers।",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 0.552,
+              "empty": false,
+              "new_tokens": 10
+            },
+            {
+              "user": "সেই রং দিয়ে একটা ছোট বাক্য বানাও।",
+              "assistant": "DNAds and backups protect against data loss.",
+              "check": "blue_bn",
+              "pass": false,
+              "latency_s": 2.093,
+              "empty": false,
+              "new_tokens": 19
+            }
+          ]
+        },
+        {
+          "id": "mt_bg",
+          "language": "banglish",
+          "turns": [
+            {
+              "user": "Amar favorite fruit mango.",
+              "assistant": "সেতু হলো এমন একটি জায়গা academic নির্দেশনা অনুসরণ করে।",
+              "check": null,
+              "pass": null,
+              "latency_s": 1.15,
+              "empty": false,
+              "new_tokens": 23
+            },
+            {
+              "user": "Amar favorite fruit ki?",
+              "assistant": "ComputersPU, memory ও storage.",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 1.762,
+              "empty": false,
+              "new_tokens": 18
+            },
+            {
+              "user": "Mango niye ekta choto dialogue likho.",
+              "assistant": "evapords and release objects downward a figation, memory ও অ্যাক্সেস করা তথ্য প্রক্রিয়া করে।",
+              "check": "mango",
+              "pass": false,
+              "latency_s": 3.669,
+              "empty": false,
+              "new_tokens": 31
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "load_s": 2.17,
+      "kind": "nexus_sft",
+      "summary": {
+        "single_count": 15,
+        "single_empty": 0,
+        "unique_outputs": 13,
+        "checked": 11,
+        "checked_pass": 2,
+        "avg_latency_s": 2.51,
+        "bn_ratio_avg": 0.705,
+        "multi_turns": 9,
+        "multi_checked": 6,
+        "multi_checked_pass": 0
+      },
+      "mem_mb_end": 556.6
+    }
+  }
+}

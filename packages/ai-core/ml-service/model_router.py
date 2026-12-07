@@ -192,7 +192,7 @@ class NexusBrain:
                                        temperature=0.7,do_sample=True)
             # PURE NEURAL ENFORCEMENT: Return raw generation even if degenerate
             # Validation happens in main.py safety guard
-            if txt and len(txt.strip())>=3:
+            if txt and len(txt.strip())>=3 and not self._is_template_leak(txt):
                 return txt,prov
         except Exception as e:
             print(f"[Brain] model {mid} failed: {e}")
@@ -218,7 +218,7 @@ class NexusBrain:
                                        temperature=0.3,do_sample=False)
             # PURE NEURAL ENFORCEMENT: Return raw generation even if degenerate
             # Validation happens in main.py safety guard
-            if txt and len(txt.strip())>=3:
+            if txt and len(txt.strip())>=3 and not self._is_template_leak(txt):
                 return txt,prov,mid
         except Exception as e:
             print(f"[Brain] specialist {mid} failed: {e}")
@@ -234,6 +234,17 @@ class NexusBrain:
         if len(words)>=8 and len(set(words))/len(words)<0.3: return True  # heavy repetition
         if "<unk>" in t or "<0x" in t: return True
         return False
+
+    # Reproducible training-template leakage (Core-02 verification found this).
+    # Rejecting the output keeps the router aligned with the verifier without
+    # disabling the model or fabricating a replacement answer.
+    _TEMPLATE_LEAK_RE = re.compile(
+        r"(\d+\.\s*Boil water|\d+\.\s*Add tea|\d+\.\s*Add sugar|"
+        r"\d+\.\s*Stir well|\d+\.\s*Serve hot)", re.I)
+
+    @classmethod
+    def _is_template_leak(cls, txt):
+        return bool(cls._TEMPLATE_LEAK_RE.search(txt or ""))
 
     @staticmethod
     def _evaluate_response_quality(text: str, input_question: str, input_lang: str) -> dict:

@@ -1,0 +1,165 @@
+{
+ "package": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE",
+ "version": "1.0.0",
+ "built": "2026-11-16T17:20:45.569972+00:00",
+ "source_commit": "a8cc48be5a67ee495d5d412919af804520d32fd3",
+ "file_count": 26,
+ "files": [
+  {
+   "src": "packages/ai-core/core01/__init__.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/__init__.py",
+   "size": 1326,
+   "sha256": "a560c988413378cc51545072fd17e91f1257f7531dbd74941cc32b8d95538cd8"
+  },
+  {
+   "src": "packages/ai-core/core01/transformer.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/transformer.py",
+   "size": 18136,
+   "sha256": "c8b25687ace8cc6f1bb51589a16c2a5d9f14ff9ab6fffafadec9147a5b1e85bc"
+  },
+  {
+   "src": "packages/ai-core/core01/tokenizer_interface.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/tokenizer_interface.py",
+   "size": 7477,
+   "sha256": "47ff3e0b061bc5a9c538faced5317f27a5625a5a91a20404ca2aa9fa3a869592"
+  },
+  {
+   "src": "packages/ai-core/core01/dataset.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/dataset.py",
+   "size": 19752,
+   "sha256": "25d6b2f2affc02f3964766a2731743b1a9682e5ac5fe424a67916dd7aae063a9"
+  },
+  {
+   "src": "packages/ai-core/core01/training.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/training.py",
+   "size": 29863,
+   "sha256": "1bca6e60e7a8204c64a13c051c78ff53134dc8830645d97e2d511b110c49582a"
+  },
+  {
+   "src": "packages/ai-core/core01/inference.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/inference.py",
+   "size": 6452,
+   "sha256": "89f5e917082eda925d652e0496262ec4248c52e4d211f15b721660d61a77e001"
+  },
+  {
+   "src": "packages/ai-core/core01/evaluation.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/evaluation.py",
+   "size": 12975,
+   "sha256": "3e06875ceebdc5a2ef2c614fde2d9df6fe0bf6df667725618b8015e0eb8def08"
+  },
+  {
+   "src": "packages/ai-core/core01/pretraining_driver.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/core01/pretraining_driver.py",
+   "size": 17102,
+   "sha256": "1045f25b7c0a8725f380137a9cf03e67eaa8a56c1283d6ce346d7e7ee4b3812b"
+  },
+  {
+   "src": "packages/ai-core/cloud/__init__.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/__init__.py",
+   "size": 80,
+   "sha256": "f0f7140ba9021a20e19cafdf09fcdac560e0952f0ee18a8075b415f8468c5c3c"
+  },
+  {
+   "src": "packages/ai-core/cloud/env_manager.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/env_manager.py",
+   "size": 2003,
+   "sha256": "19219115e1ca6c96358436576da3672acfdd94b599cf666f4dc913dc05460414"
+  },
+  {
+   "src": "packages/ai-core/cloud/hardware.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/hardware.py",
+   "size": 2363,
+   "sha256": "98be43cc0f76378b703814fd575d48b992fa777079f62dad2f9c9fb8adda5d71"
+  },
+  {
+   "src": "packages/ai-core/cloud/storage.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/storage.py",
+   "size": 1602,
+   "sha256": "cb57ac39788ae86d6c9bb7e1c40dae8b0fa04612dab81e6be5c0b0c181fa2590"
+  },
+  {
+   "src": "packages/ai-core/cloud/adapters.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/adapters.py",
+   "size": 2140,
+   "sha256": "ce34b728bf959b75cbdcecb12d30a9b3faad5eb596b17054a20da248c8122a49"
+  },
+  {
+   "src": "packages/ai-core/cloud/model_loader.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/model_loader.py",
+   "size": 2835,
+   "sha256": "487db20e77a3df21ffcfefaed64fc67bc8bd8a22339b1469232ef13f1fbfb0ad"
+  },
+  {
+   "src": "packages/ai-core/cloud/dataset_manager.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/dataset_manager.py",
+   "size": 1711,
+   "sha256": "05d405c74f54c46068e478f72ccb2df6fb3a7275e549a293366540624279995c"
+  },
+  {
+   "src": "packages/ai-core/cloud/preflight.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/cloud/preflight.py",
+   "size": 3484,
+   "sha256": "a40ad8d0f73cc2421363781f4b29faecb6d48465e3fe336479cf244a0eb7613d"
+  },
+  {
+   "src": "packages/ai-core/models/nexusai_core_01/__init__.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/models/nexusai_core_01/__init__.py",
+   "size": 203,
+   "sha256": "1634aa63f2439320c50f9e504c3f2292e43509a18e5dc9e2b25d5634a1256118"
+  },
+  {
+   "src": "packages/ai-core/models/nexusai_core_01/config/__init__.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/models/nexusai_core_01/config/__init__.py",
+   "size": 203,
+   "sha256": "3df359ef83c91a6015abdf0c91ded6558eafe4249f63df519912bfe9a62211d1"
+  },
+  {
+   "src": "packages/ai-core/models/nexusai_core_01/config/model_config.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/models/nexusai_core_01/config/model_config.py",
+   "size": 9435,
+   "sha256": "156cf111b9af3fe5b327f25801b548401545b62de865a90471387a68acd28318"
+  },
+  {
+   "src": "docs/notebooks/UNIVERSAL_CLOUD_PREFLIGHT_CELL.py",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/docs/notebooks/UNIVERSAL_CLOUD_PREFLIGHT_CELL.py",
+   "size": 2056,
+   "sha256": "90db6e5c551a607c32a78ff3f6f969ebdb152ce663f71a7aa15a3aa3d2f8c5ed"
+  },
+  {
+   "src": "packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/tokenizer/sp_bpe_8k.model",
+   "size": 387195,
+   "sha256": "2fcc6a87c9ded27d1f8ad6c2dc0ff747ca4dc52db68ffde9a6e229b2cd3d8052"
+  },
+  {
+   "src": "packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.vocab",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/nexusai/tokenizer/sp_bpe_8k.vocab",
+   "size": 137745,
+   "sha256": "8e499079703b5f749769e529d6a2a2835cea58b5f56c72332ab6f1e765c65c15"
+  },
+  {
+   "src": "packages/ai-core/models/checkpoints_core01_run3/checkpoint_final.pt",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/checkpoints/verified/core01_run3_checkpoint_final.pt",
+   "size": 106777501,
+   "sha256": "ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830"
+  },
+  {
+   "src": "packages/ai-core/models/checkpoints_core01_run3/CHECKPOINT_MANIFEST.json",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/checkpoints/metadata/core01_run3_manifest.json",
+   "size": 1140,
+   "sha256": "b3be4ce3fd8a6a9818a0ee6770f7df1cf6c966fc2af175af1bf5575600e9dde6"
+  },
+  {
+   "src": "packages/ai-core/data/phase2/run4_corpus/corpus_train.jsonl",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/datasets/verified_data/corpus_train.jsonl",
+   "size": 385217021,
+   "sha256": "5f8572edd816ac875a7f52915bc6326635d7a483e0ca3f33b70fffdda7e28376"
+  },
+  {
+   "src": "packages/ai-core/data/phase2/run4_corpus/corpus_manifest.json",
+   "arc": "NEXUSAI_UNIVERSAL_TRAINING_PACKAGE/datasets/manifests/corpus_manifest.json",
+   "size": 571,
+   "sha256": "f06ca741f99261c24b211ab6cb2f1e90e15feec9bdbc6d8cf7750de079c40c31"
+  }
+ ]
+}

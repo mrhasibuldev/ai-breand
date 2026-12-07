@@ -1,0 +1,50 @@
+%% NexusAI — C4 Level 1: System Context
+%% Canonical source. Render target: DIAGRAMS/RENDERED/SVG/00_system_context.svg
+flowchart LR
+    USER(["User<br/>Browser · Mobile"]):::actor
+    DEV(["Developer<br/>API consumer"]):::actor
+    ADMIN(["Administrator<br/>Operations"]):::actor
+
+    subgraph SYS["NEXUSAI PLATFORM — System Boundary"]
+        direction TB
+        WEB["Web Application<br/>Next.js 15 · React 19"]:::impl
+        API["API Platform<br/>Fastify 5 · /api/v1"]:::impl
+        BRAIN["Native AI Brain<br/>Central Brain · Layer A/B"]:::partial
+        RUNTIME["Internal Model Runtime<br/>PyTorch · local checkpoints"]:::impl
+        DATA["Data & Memory Platform<br/>PostgreSQL · object storage"]:::impl
+        WORKER["Background Worker<br/>job foundation"]:::partial
+    end
+
+    subgraph EXT["EXTERNAL DEPENDENCIES — non-AI only"]
+        direction TB
+        NEON[("Neon PostgreSQL<br/>managed database")]:::ext
+        OBJ[("Neon Object Storage<br/>S3-compatible")]:::ext
+        GH["GitHub<br/>source · CI workflows"]:::ext
+        GPU["GPU Training Compute<br/>Colab / Kaggle · offline"]:::ext
+    end
+
+    BAN["PROHIBITED — external AI inference APIs<br/>OpenAI · Anthropic · Gemini · Claude"]:::banned
+
+    USER -->|"HTTPS"| WEB
+    DEV -->|"REST · HMAC keys"| API
+    ADMIN -->|"console"| API
+    WEB -->|"REST /api/v1"| API
+    API -->|"orchestrate request"| BRAIN
+    BRAIN -->|"native inference"| RUNTIME
+    API -->|"read / write"| DATA
+    RUNTIME -->|"checkpoints · provenance"| DATA
+    WORKER -->|"async jobs"| DATA
+    DATA --> NEON
+    DATA --> OBJ
+    GH -.->|"build · deploy"| WEB
+    GPU -.->|"approved checkpoint export"| RUNTIME
+    BRAIN -.->|"blocked by ADR-002"| BAN
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    classDef ext fill:#F1F5F9,stroke:#64748B,stroke-width:1.5px,stroke-dasharray:4 4,color:#334155
+    classDef banned fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D

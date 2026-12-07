@@ -1,15 +1,15 @@
 {
-  "model_name": "Core-01-34M",
-  "model_version": "1.0.0-pretrained",
+  "model_name": "Core-01",
+  "model_version": "run3",
   "tokenizer_name": "SentencePiece BPE",
   "tokenizer_version": "1.0.0",
   "tokenizer_path": "data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model",
   "vocab_size": 8000,
-  "checkpoint_path": "checkpoints_core01_sft_run2/test_checkpoint_v2.pt_final.pt",
-  "trained_at": "2026-11-26",
-  "dataset": "train_corpus (60K documents)",
-  "dataset_samples": 60000,
-  "parameters": 34543424,
-  "perplexity": 23.81,
-  "note": "34.54M pretrained model (5000 steps); requires SFT for conversational capabilities"
+  "checkpoint_path": "checkpoints_core01_run3/checkpoint_final.pt",
+  "trained_at": "2026-11-16",
+  "dataset": "english_first SFT (core01_run3, 7.43M tokens, 3 epochs, step 1341)",
+  "dataset_samples": null,
+  "parameters": 8973632,
+  "perplexity": null,
+  "note": "Corrected 2026-12-07: this pointer previously labeled an 8.97M SFT run2 artifact as 'Core-01-34M / 34,543,424'. The 34.74M candidate is registered separately as nexus-core-01-34m and is pretraining-only."
 }

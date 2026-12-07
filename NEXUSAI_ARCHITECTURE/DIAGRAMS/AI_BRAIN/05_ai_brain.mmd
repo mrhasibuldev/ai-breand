@@ -1,0 +1,70 @@
+%% NexusAI — Native AI Brain Architecture (Central Brain)
+%% Canonical source. Supersedes the previous 05_ai_brain layout.
+%% Render target: DIAGRAMS/RENDERED/SVG/05_ai_brain.svg
+flowchart LR
+    INPUT(["Input · conversation context<br/>language · intent · account"]):::actor
+
+    subgraph LAYERA["LAYER A · control (A-01 … A-05)"]
+        A1["A-01<br/>Task Understanding"]:::partial
+        A2["A-02<br/>Capability Selection"]:::partial
+        A3["A-03<br/>Model Routing"]:::partial
+        A4["A-04<br/>Coordination · Planning"]:::partial
+        A5["A-05<br/>Aggregation · Synthesis"]:::impl
+    end
+
+    subgraph LB1["LAYER B · cognitive (B-01 … B-06) — designed"]
+        B1["B-01 Perception"]:::planned
+        B2["B-02 Conversational"]:::planned
+        B3["B-03 Language"]:::planned
+        B4["B-04 Reasoning"]:::planned
+        B5["B-05 Decision"]:::planned
+        B6["B-06 Planning"]:::planned
+    end
+
+    subgraph LB2["LAYER B · cognitive (B-07 … B-12) — designed"]
+        B7["B-07 Memory"]:::planned
+        B8["B-08 Knowledge"]:::planned
+        B9["B-09 Learning"]:::planned
+        B10["B-10 Creative"]:::planned
+        B11["B-11 Social / Context"]:::planned
+        B12["B-12 Self-Evaluation"]:::planned
+    end
+
+    subgraph SKILLS["SKILL LAYER · 25 registered skills"]
+        S1["conversation"]:::partial
+        S2["reasoning · math"]:::partial
+        S3["translation · writing"]:::partial
+        S4["code · file · document"]:::partial
+        S5["knowledge retrieval"]:::partial
+    end
+
+    subgraph RES["INTELLIGENCE RESOURCES"]
+        MR["Model Router<br/>→ internal cores"]:::partial
+        MEMSVC["Memory Service"]:::partial
+        KNSVC["Knowledge Service"]:::partial
+        PERM["Permission Registry"]:::partial
+        AGENTREG["Agent Registry"]:::partial
+    end
+
+    INPUT --> A1
+    A1 --> A2
+    A2 --> A3
+    A3 --> A4
+    A4 --> A5
+    A4 -.-> LB1
+    A4 -.-> LB2
+    A4 -.-> SKILLS
+    A2 --> KNSVC
+    A3 --> MR
+    A1 --> MEMSVC
+    A4 --> PERM
+    A4 --> AGENTREG
+    MEMSVC -.-> A1
+    KNSVC -.-> A5
+    MR -.-> A5
+    SKILLS -.-> A5
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A

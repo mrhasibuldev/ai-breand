@@ -22,7 +22,7 @@
   - Port: 5432
   - Database: postgres
   - Username: postgres
-  - Password: URL-encoded (special characters: [Nancy1000M@#$1])
+  - Password: URL-encoded (special characters: <redacted>)
 
 - ✅ **NEXT_PUBLIC_SUPABASE_URL**: SET (40 chars)
   - Value: `https://qzfynpuvbybqgqmbaccu.supabase.co`

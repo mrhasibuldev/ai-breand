@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexusAI — Visual Master Architecture</title>
+<style>
+  :root{
+    --bg:#F6F8FB; --panel:#FFFFFF; --ink:#0F172A; --muted:#5B6B84; --line:#E1E7F0;
+    --navy:#0B1526; --navy2:#111F36; --accent:#2563EB; --accent-soft:#EAF1FF;
+    --green:#059669; --green-soft:#D1FAE5; --amber:#D97706; --amber-soft:#FEF3C7;
+    --blue:#2563EB; --blue-soft:#DBEAFE; --purple:#7C3AED; --purple-soft:#EDE9FE;
+    --red:#DC2626; --red-soft:#FEE2E2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.55;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12px;
+    background:#F1F5F9;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#334155}
+
+  /* layout */
+  .shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--navy);color:#C7D2E4;
+    border-right:1px solid #1E2D47;display:flex;flex-direction:column}
+  .brand{padding:24px 22px 18px;border-bottom:1px solid #1E2D47}
+  .brand .logo{display:flex;align-items:center;gap:10px}
+  .brand .mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3B82F6,#7C3AED);
+    display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+  .brand h1{font-size:16px;margin:0;color:#fff;letter-spacing:.4px}
+  .brand p{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#8FA3C0}
+  .brand .owner{margin-top:8px;font-size:11px;color:#6C86AB}
+  nav{padding:14px 12px;flex:1}
+  nav .grp{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#5F7899;padding:14px 10px 6px}
+  nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;color:#B9C8DE;font-size:13px}
+  nav a:hover{background:#152441;text-decoration:none;color:#fff}
+  nav a.active{background:#1B2E52;color:#fff;box-shadow:inset 2px 0 0 #3B82F6}
+  nav a .n{width:22px;font-size:10.5px;color:#5F7899;font-variant-numeric:tabular-nums}
+  nav a.active .n{color:#93B4E8}
+  .side-foot{padding:14px 20px 18px;border-top:1px solid #1E2D47;font-size:11px;color:#6C86AB}
+  .side-foot a{color:#9BB6DC}
+
+  main{padding:34px 44px 90px;max-width:1280px}
+  .hero{background:linear-gradient(135deg,#0B1526,#16294A 60%,#1E2A5A);color:#fff;border-radius:16px;
+    padding:34px 38px;box-shadow:0 10px 30px rgba(11,21,38,.18)}
+  .hero .tag{display:inline-block;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;
+    color:#9DB8E8;border:1px solid #2F4470;border-radius:99px;padding:4px 12px;margin-bottom:14px}
+  .hero h2{margin:0;font-size:30px;letter-spacing:.2px;line-height:1.2}
+  .hero .sub{margin:10px 0 0;color:#B7C7E2;max-width:760px;font-size:14px}
+  .stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px;padding-top:18px;border-top:1px solid #24365C}
+  .stat b{display:block;font-size:20px;color:#fff}
+  .stat span{font-size:11px;color:#8FA6C9;letter-spacing:.5px;text-transform:uppercase}
+
+  .legend{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0 8px;
+    display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+  .legend .ttl{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:4px}
+  .lg{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#334155}
+  .sw{width:14px;height:14px;border-radius:3px;border:1.5px solid}
+  .sw.impl{background:var(--green-soft);border-color:var(--green)}
+  .sw.part{background:var(--amber-soft);border-color:var(--amber)}
+  .sw.prep{background:var(--blue-soft);border-color:var(--blue);border-style:dashed}
+  .sw.plan{background:var(--purple-soft);border-color:var(--purple);border-style:dashed}
+  .sw.ban{background:var(--red-soft);border-color:var(--red)}
+  .sw.store{background:#E0F2FE;border-color:#0284C7;border-radius:7px}
+
+  section.view{margin-top:46px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+    padding-bottom:12px;border-bottom:2px solid var(--line);margin-bottom:8px}
+  .sec-head .kicker{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .sec-head h2{margin:4px 0 0;font-size:23px;letter-spacing:.2px}
+  .sec-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px;max-width:820px}
+  .sec-count{font-size:11px;color:var(--muted);white-space:nowrap;background:#EEF2F8;border:1px solid var(--line);
+    border-radius:99px;padding:4px 12px}
+
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:20px 0;
+    box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden;scroll-margin-top:18px}
+  .diagram > header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+    padding:16px 20px;border-bottom:1px solid var(--line);background:#FBFCFE}
+  .d-title{display:flex;gap:13px;align-items:flex-start}
+  .d-num{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);
+    font-weight:700;font-size:13px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+  .d-title h3{margin:0;font-size:15.5px;letter-spacing:.1px}
+  .d-title p{margin:3px 0 0;font-size:12.5px;color:var(--muted);max-width:720px}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-radius:99px;padding:4px 10px;border:1px solid}
+  .badge.current{background:var(--green-soft);color:#065F46;border-color:#A7F3D0}
+  .badge.future{background:var(--purple-soft);color:#4C1D95;border-color:#DDD6FE}
+  .badge.mixed{background:var(--amber-soft);color:#92400E;border-color:#FDE68A}
+  .badge.ref{background:#E0F2FE;color:#075985;border-color:#BAE6FD}
+
+  .frame{background:#fff;max-height:840px;overflow:auto;padding:14px;border-bottom:1px solid var(--line)}
+  .frame img{display:block;width:100%;height:auto;min-width:760px}
+  .diagram > footer{display:flex;flex-wrap:wrap;gap:8px 34px;padding:12px 20px;font-size:11.5px;color:var(--muted);
+    align-items:center;background:#FBFCFE}
+  .meta{display:flex;align-items:center;gap:7px}
+  .meta .k{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:#8494AC;font-weight:700}
+  .meta code{font-size:11px;background:#F1F5F9}
+  .links{margin-left:auto;display:flex;gap:12px;font-size:11.5px;font-weight:600}
+  .links a::after{content:" ↗";font-weight:400;color:#94A3B8}
+
+  .note{border-left:3px solid var(--purple);background:var(--purple-soft);color:#3B1E79;
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:12.5px;margin:16px 0}
+  .note b{color:#2E1065}
+  .callout{border-left:3px solid var(--green);background:var(--green-soft);color:#064E3B;
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:12.5px;margin:16px 0}
+
+  .end{margin-top:52px;padding:22px 24px;background:#fff;border:1px dashed #C9D5E6;border-radius:12px;
+    font-size:12.5px;color:var(--muted)}
+  .end h3{margin:0 0 8px;font-size:14px;color:var(--ink)}
+  .end ul{margin:8px 0 0;padding-left:18px}
+  .end li{margin:3px 0}
+
+  .rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:18px 0}
+  .rep-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:12.5px}
+  .rep-card .tag2{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .rep-card b{display:block;font-size:13px;color:var(--ink);line-height:1.35}
+  .rep-card a{display:inline-block;margin-top:8px;font-weight:600;font-size:12px}
+  .status-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px}
+  .status-list li{display:flex;gap:10px;align-items:baseline}
+  .status-list .st{flex:0 0 118px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+  .st.ok{color:#047857}.st.open{color:#B91C1C}.st.part{color:#B45309}
+
+  @media (max-width:1000px){
+    .shell{grid-template-columns:minmax(0,1fr)}
+    aside{position:relative;height:auto}
+    nav{display:flex;flex-wrap:wrap;gap:4px}
+    nav .grp{width:100%}
+    main{padding:22px;min-width:0}
+    .hero h2{font-size:23px}
+  }
+  @media print{
+    aside{display:none}.shell{display:block}.frame{max-height:none;overflow:visible}
+    .diagram{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside>
+  <div class="brand">
+    <div class="logo"><div class="mark">N</div><h1>NEXUSAI</h1></div>
+    <p>Visual Master Architecture<br>Independent Native AI Brain</p>
+    <div class="owner">Owner: HASIBUL ONLY · v1.0</div>
+  </div>
+  <nav>
+    <div class="grp">Architecture Views</div>
+    <a href="#overview"><span class="n">01</span>Master System Overview</a>
+    <a href="#brain"><span class="n">02</span>AI Brain</a>
+    <a href="#model"><span class="n">03</span>Core Model</a>
+    <a href="#agent"><span class="n">04</span>Agent Orchestration</a>
+    <a href="#application"><span class="n">05</span>Application</a>
+    <a href="#data"><span class="n">06</span>Data &amp; Memory</a>
+    <a href="#api"><span class="n">07</span>API &amp; Backend</a>
+    <a href="#security"><span class="n">08</span>Security</a>
+    <a href="#infra"><span class="n">09</span>Infrastructure</a>
+    <a href="#flow"><span class="n">10</span>Complete Flow</a>
+    <a href="#intel"><span class="n">11</span>Intelligence Audit</a>
+    <a href="#evolution"><span class="n">12</span>Evolution &amp; Blockers</a>
+    <a href="#mission"><span class="n">13</span>Native AI Mission</a>
+    <div class="grp">Reference</div>
+    <a href="#legend"><span class="n">—</span>Status Legend</a>
+    <a href="../ARCHITECTURE_INDEX.md"><span class="n">—</span>Architecture Index</a>
+    <a href="../MASTER/UNIFIED_MASTER_ARCHITECTURE.md"><span class="n">—</span>Authoritative Master Doc</a>
+    <a href="../CONTRACTS/openapi.yaml"><span class="n">—</span>OpenAPI Contract</a>
+  </nav>
+  <div class="side-foot">
+    ADR-002: native inference only.<br>External AI inference APIs are prohibited.
+  </div>
+</aside>
+
+<main>
+
+  <div class="hero">
+    <span class="tag">Master Architecture · Consolidated · Evidence-Backed</span>
+    <h2>NexusAI Visual Master Architecture</h2>
+    <p class="sub">One authoritative visual architecture for the independent native AI platform. Every view below is a rendered, inspected Mermaid source with a preserved editable file and a recorded output. Implemented, partial, prepared and planned states are shown explicitly — never flattened into a single "done" picture.</p>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>Layers</span></div>
+      <div class="stat"><b>87</b><span>Modules</span></div>
+      <div class="stat"><b>22</b><span>Rendered Views</span></div>
+      <div class="stat"><b>36.8%</b><span>Implemented</span></div>
+      <div class="stat"><b>26.4%</b><span>Partial</span></div>
+      <div class="stat"><b>23.0%</b><span>Prepared</span></div>
+      <div class="stat"><b>13.8%</b><span>Planned</span></div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend">
+    <span class="ttl">Status notation</span>
+    <span class="lg"><span class="sw impl"></span>Implemented · verified</span>
+    <span class="lg"><span class="sw part"></span>Partially implemented</span>
+    <span class="lg"><span class="sw prep"></span>Architecturally prepared</span>
+    <span class="lg"><span class="sw plan"></span>Planned / future</span>
+    <span class="lg"><span class="sw store"></span>Datastore</span>
+    <span class="lg"><span class="sw ban"></span>Prohibited (ADR-002)</span>
+  </div>
+
+  <!-- ================= 01 MASTER OVERVIEW ================= -->
+  <section class="view" id="overview">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 01</span>
+        <h2>Master System Overview</h2>
+        <p>System boundary, the seven-layer decomposition, and the authoritative current-versus-future status board. Start here.</p>
+      </div>
+      <span class="sec-count">3 views</span>
+    </div>
+
+    <article class="diagram" id="d00">
+      <header>
+        <div class="d-title"><div class="d-num">00</div>
+          <div><h3>C4 Level 1 — System Context &amp; External Boundaries</h3>
+          <p>Actors, the platform boundary, permitted external services (non-inference), and the prohibited external-AI path.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span><span class="badge future">Future Boundary</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/00_system_context.svg" alt="NexusAI C4 system context diagram"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/MASTER/00_system_context.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/00_system_context.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/00_system_context.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/00_system_context.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/MASTER/00_system_context.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d01">
+      <header>
+        <div class="d-title"><div class="d-num">01</div>
+          <div><h3>Overall System — Seven-Layer Overview</h3>
+          <p>Presentation → Application → Orchestration → Intelligence → Memory &amp; Knowledge → Data → Infrastructure, with per-layer status. Runtime and security detail are delegated to views 11 and 10.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Future</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/01_master_overview.svg" alt="NexusAI seven-layer master overview"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/MASTER/01_master_overview.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/01_master_overview.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/01_master_overview.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/01_master_overview.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/MASTER/01_master_overview.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d02">
+      <header>
+        <div class="d-title"><div class="d-num">02</div>
+          <div><h3>Current vs Future — Status Board</h3>
+          <p>Every major capability placed in exactly one of four states so planned work can never be misread as shipped.</p></div>
+        </div>
+        <div class="badges"><span class="badge ref">Reference Board</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/02_current_vs_future.svg" alt="NexusAI current versus future capability board"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/MASTER/02_current_vs_future.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/02_current_vs_future.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/02_current_vs_future.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/02_current_vs_future.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/MASTER/02_current_vs_future.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ================= 02 AI BRAIN ================= -->
+  <section class="view" id="brain">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 02</span>
+        <h2>AI Brain</h2>
+        <p>The Central Brain control pipeline, the designed cognitive layers, the skill layer and the intelligence resource registries.</p>
+      </div>
+      <span class="sec-count">1 view</span>
+    </div>
+
+    <article class="diagram" id="d05">
+      <header>
+        <div class="d-title"><div class="d-num">05</div>
+          <div><h3>Central Brain — Control, Cognitive &amp; Skill Layers</h3>
+          <p>Layer A control chain A-01 … A-05, Layer B cognitive modules B-01 … B-12 (designed), 25 registered skills (15 handler implementations), and the resource services they depend on.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Designed</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/05_ai_brain.svg" alt="NexusAI central brain architecture"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/05_ai_brain.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/05_ai_brain.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/05_ai_brain.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/05_ai_brain.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/05_ai_brain.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+    <div class="note"><b>Reading note:</b> Layer A is present in code (A-05 implemented, A-01–A-04 partial). Layer B is architecture, not shipped behavior. Skills are registered and callable but are not yet driven by the live web chat path.</div>
+  </section>
+
+  <!-- ================= 03 CORE MODEL ================= -->
+  <section class="view" id="model">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 03</span>
+        <h2>Core Model</h2>
+        <p>Model registry, routing, native cores, the multi-core runtime and the offline training/export lifecycle.</p>
+      </div>
+      <span class="sec-count">1 view</span>
+    </div>
+
+    <article class="diagram" id="d03">
+      <header>
+        <div class="d-title"><div class="d-num">03</div>
+          <div><h3>Model Architecture &amp; Multi-Core Routing</h3>
+          <p>Router → registry (model_registry, model_versions, model_capabilities, inference_provenance) → six measured cores: Core-04 33.68M (primary), Core-01 8.97M (fallback), Core-02 20.54M, Core-03 8.97M, Core-01-34M 34.74M (candidate), MediumTransformer 2.47M (emergency). Offline GPU training is export-only.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Prepared</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/03_model_architecture.svg" alt="NexusAI model architecture and routing"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/03_model_architecture.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/03_model_architecture.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/03_model_architecture.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/03_model_architecture.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/03_model_architecture.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+    <div class="callout">Runtime path: Stage C7 on port 8003 is tried first; on failure the Fastify API falls back to the internal ML service on port 8000. Both load only local PyTorch checkpoints. No request is routed to OpenAI, Anthropic, Gemini, Claude or any third-party inference endpoint.</div>
+  </section>
+
+  <!-- ================= 04 AGENT ================= -->
+  <section class="view" id="agent">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 04</span>
+        <h2>Agent Orchestration</h2>
+        <p>Request intake, planning, permissioning, executions across the agent registry and skill registry, and execution-state persistence.</p>
+      </div>
+      <span class="sec-count">1 view</span>
+    </div>
+
+    <article class="diagram" id="d09">
+      <header>
+        <div class="d-title"><div class="d-num">09</div>
+          <div><h3>Agent &amp; Skill Orchestration</h3>
+          <p>Task Planner → Agent Orchestrator (sequential / parallel / conditional) → Permission Registry + Human Approval → 8 agents → 25 registered skills → execution state tables.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Prepared</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/09_agent_orchestration.svg" alt="NexusAI agent orchestration"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/09_agent_orchestration.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/09_agent_orchestration.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/09_agent_orchestration.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/09_agent_orchestration.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/09_agent_orchestration.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+    <div class="note"><b>Reading note:</b> orchestrator and registries exist; human approval and the tool-permission gate are prepared/planned. Agents are not yet invoked by the live web chat path.</div>
+  </section>
+
+  <!-- ================= 05 APPLICATION ================= -->
+  <section class="view" id="application">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 05</span>
+        <h2>Application</h2>
+        <p>Frontend routes and client state, backend route modules and services, the worker, and the package dependency graph that binds them.</p>
+      </div>
+      <span class="sec-count">2 views</span>
+    </div>
+
+    <article class="diagram" id="d06">
+      <header>
+        <div class="d-title"><div class="d-num">06</div>
+          <div><h3>Application Architecture — Frontend &amp; Backend</h3>
+          <p>Next.js web app → Fastify API (15 route modules, middleware, intelligence engine) → shared packages, ML service and persistence. Orbit voice session is partial.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/06_application_architecture.svg" alt="NexusAI application architecture"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/06_application_architecture.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/06_application_architecture.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/06_application_architecture.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/06_application_architecture.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/06_application_architecture.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d14">
+      <header>
+        <div class="d-title"><div class="d-num">14</div>
+          <div><h3>Module &amp; Package Dependencies</h3>
+          <p>Package-level graph: apps → feature/data-access packages → foundation packages → external services. Dashed edges mark prepared or cross-cutting links.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/14_module_dependencies.svg" alt="NexusAI module dependency graph"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/14_module_dependencies.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/14_module_dependencies.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/14_module_dependencies.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/14_module_dependencies.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/14_module_dependencies.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ================= 06 DATA & MEMORY ================= -->
+  <section class="view" id="data">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 06</span>
+        <h2>Data &amp; Memory</h2>
+        <p>Memory types and retrieval, the ingestion/knowledge pipeline, and the PostgreSQL schema map with table relationships.</p>
+      </div>
+      <span class="sec-count">3 views</span>
+    </div>
+
+    <article class="diagram" id="d08">
+      <header>
+        <div class="d-title"><div class="d-num">08</div>
+          <div><h3>Memory Architecture</h3>
+          <p>Write path, ten memory types grouped by maturity, knowledge memory, and the retrieval path into synthesis.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Prepared</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/08_memory_architecture.svg" alt="NexusAI memory architecture"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/COGNITIVE/08_memory_architecture.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/08_memory_architecture.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/08_memory_architecture.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/08_memory_architecture.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/COGNITIVE/08_memory_architecture.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d13">
+      <header>
+        <div class="d-title"><div class="d-num">13</div>
+          <div><h3>Data &amp; Knowledge Pipeline</h3>
+          <p>Sources → ingestion → dataset platform → knowledge store → memory → consumption, with provenance and governance records.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Planned</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/13_data_knowledge_architecture.svg" alt="NexusAI data and knowledge pipeline"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/DATA/13_data_knowledge_architecture.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/13_data_knowledge_architecture.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/13_data_knowledge_architecture.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/13_data_knowledge_architecture.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/DATA/13_data_knowledge_architecture.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d12">
+      <header>
+        <div class="d-title"><div class="d-num">12</div>
+          <div><h3>Database Schema Map — PostgreSQL / schema <code style="background:transparent;border:0;padding:0">nexus</code></h3>
+          <p>46 tables in four clusters with key columns and 1 : * relationships. A grouped schema map replaces the legible-impossible single-row erDiagram (limitation documented in the source header).</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Prepared</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/12_database_erd.svg" alt="NexusAI database schema map"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/DATA/12_database_erd.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/12_database_erd.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/12_database_erd.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/12_database_erd.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/DATA/12_database_erd.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ================= 07 API & BACKEND ================= -->
+  <section class="view" id="api">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 07</span>
+        <h2>API &amp; Backend</h2>
+        <p>Request surface, edge controls, endpoint domains, and the container-level composition behind the API.</p>
+      </div>
+      <span class="sec-count">2 views</span>
+    </div>
+
+    <article class="diagram" id="d07">
+      <header>
+        <div class="d-title"><div class="d-num">07</div>
+          <div><h3>API Communication</h3>
+          <p>Consumers → edge controls (CORS, rate limits, idempotency, authn, validation) → /api/v1 domains → backend core, internal APIs and ML :8000.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/07_api_communication.svg" alt="NexusAI API communication"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/07_api_communication.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/07_api_communication.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/07_api_communication.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/07_api_communication.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/07_api_communication.mmd" target="_blank" rel="noopener">Source</a> <a href="../CONTRACTS/openapi.yaml" target="_blank" rel="noopener">Contract</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d04">
+      <header>
+        <div class="d-title"><div class="d-num">04</div>
+          <div><h3>C4 Level 2 — Container Architecture</h3>
+          <p>Clients → Node apps (web, api, worker) → shared libraries and intelligence services → data tier. Shows which containers are live versus prepared.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/04_component_architecture.svg" alt="NexusAI C4 container diagram"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/04_component_architecture.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/04_component_architecture.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/04_component_architecture.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/04_component_architecture.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/04_component_architecture.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ================= 08 SECURITY ================= -->
+  <section class="view" id="security">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 08</span>
+        <h2>Security</h2>
+        <p>Perimeter, identity, authorization and data/audit controls — plus the policy guardrails that enforce native-only inference.</p>
+      </div>
+      <span class="sec-count">1 view</span>
+    </div>
+
+    <article class="diagram" id="d10">
+      <header>
+        <div class="d-title"><div class="d-num">10</div>
+          <div><h3>Security Architecture</h3>
+          <p>Four control columns (Perimeter, Identity, Authorization, Data &amp; Audit) plus Policy &amp; Safety: safety-core, policy package, secret/architecture guardrails and the ADR-002 prohibition.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Current + Prepared</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/10_security_architecture.svg" alt="NexusAI security architecture"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/10_security_architecture.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/10_security_architecture.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/10_security_architecture.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/10_security_architecture.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/10_security_architecture.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ================= 09 INFRASTRUCTURE ================= -->
+  <section class="view" id="infra">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 09</span>
+        <h2>Infrastructure &amp; Deployment</h2>
+        <p>Local development topology, current managed cloud services, model artifact flow, and the future hardened production target.</p>
+      </div>
+      <span class="sec-count">1 view</span>
+    </div>
+
+    <article class="diagram" id="d11">
+      <header>
+        <div class="d-title"><div class="d-num">11</div>
+          <div><h3>Deployment Topology</h3>
+          <p>Local dev (web :3000, api :4000, ml :8000, worker) → managed cloud (Neon PG, S3-compatible storage, GitHub Actions) → future production (containers, LB/TLS, Redis, monitoring, backup).</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span><span class="badge future">Future</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/11_infrastructure_deployment.svg" alt="NexusAI infrastructure and deployment"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/11_infrastructure_deployment.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/11_infrastructure_deployment.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/11_infrastructure_deployment.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/11_infrastructure_deployment.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/11_infrastructure_deployment.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ================= 10 COMPLETE FLOW ================= -->
+  <section class="view" id="flow">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 10</span>
+        <h2>Complete Flow</h2>
+        <p>The live end-to-end request path through every layer, with provenance capture and the native-inference guarantee.</p>
+      </div>
+      <span class="sec-count">1 view</span>
+    </div>
+
+    <article class="diagram" id="d17">
+      <header>
+        <div class="d-title"><div class="d-num">17</div>
+          <div><h3>End-to-End Data Flow — Live Chat Path</h3>
+          <p>User → Web → API /ai/chat → signed Stage C7 /tasks → Central Brain native loader → Core-01; on failure or guest request → intelligence engine → ML /orchestrate → 4-core router → best response → provenance → persist.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Current</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/17_data_flow.svg" alt="NexusAI end-to-end data flow"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/17_data_flow.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/17_data_flow.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/17_data_flow.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/17_data_flow.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/17_data_flow.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <div class="callout">Traced and repaired 2026-12-07: Stage C7 (:8003) is attempted first; the ML service (:8000) is the fallback. A C7 native-inference failure now returns an explicit <code>NATIVE_GENERATION_FAILED</code> with no text, which the API routes to the ML branch. The previous canned <code>Received: …</code> echo (B4) is removed.</div>
+  </section>
+
+  <!-- ================= 11 INTELLIGENCE AUDIT ================= -->
+  <section class="view" id="intel">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 11</span>
+        <h2>Intelligence Audit</h2>
+        <p>What models actually exist, how a chat message reaches local token generation, and the exact boundary between permitted non-inference services and prohibited external AI.</p>
+      </div>
+      <span class="sec-count">3 views</span>
+    </div>
+
+    <article class="diagram" id="d18">
+      <header>
+        <div class="d-title"><div class="d-num">18</div>
+          <div><h3>Verified Native Model Inventory</h3>
+          <p>Six registered models with measured parameter counts (8.97M–34.74M), one shared 8k SentencePiece tokenizer, unregistered artifacts, and 18 role manifests with no weights.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">Measured</span><span class="badge ref">Registry + Artifacts</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/18_model_inventory.svg" alt="NexusAI verified native model inventory"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/18_model_inventory.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/18_model_inventory.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/18_model_inventory.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/18_model_inventory.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/18_model_inventory.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d19">
+      <header>
+        <div class="d-title"><div class="d-num">19</div>
+          <div><h3>Native Answer Generation Pipeline</h3>
+          <p>Stage C7 (:8003) native path with explicit failure state, and the ML-service (:8000) four-core path with output validation. No canned text and no external provider in either branch.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Native</span><span class="badge mixed">Partial Quality</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/19_native_inference_path.svg" alt="NexusAI native answer generation pipeline"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/19_native_inference_path.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/19_native_inference_path.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/19_native_inference_path.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/19_native_inference_path.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/19_native_inference_path.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d20">
+      <header>
+        <div class="d-title"><div class="d-num">20</div>
+          <div><h3>External Dependency Boundary</h3>
+          <p>Local inference and storage inside the boundary; browser speech, dataset downloads and training hardware outside it; all hosted inference providers denied by ADR-002.</p></div>
+        </div>
+        <div class="badges"><span class="badge current">Audited</span><span class="badge future">Policy Boundary</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/20_external_dependency_boundary.svg" alt="NexusAI external dependency boundary"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/SYSTEM/20_external_dependency_boundary.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/20_external_dependency_boundary.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/20_external_dependency_boundary.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/20_external_dependency_boundary.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/SYSTEM/20_external_dependency_boundary.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <div class="note"><b>Evidence status:</b> model counts are measured from checkpoint tensors; runtime behavior is from existing tests/evaluation artifacts. Answer-quality claims are limited to those measurements. Full evidence: <a href="../FINAL_REPORT/NATIVE_AI_AUDIT_REPORT.md">Native AI Audit</a> · <a href="../FINAL_REPORT/EXTERNAL_AI_DEPENDENCY_AUDIT.md">External Dependency Audit</a>.</div>
+  </section>
+
+  <!-- ================= 12 EVOLUTION & BLOCKERS ================= -->
+  <section class="view" id="evolution">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 12</span>
+        <h2>Evolution &amp; Blockers</h2>
+        <p>The evidence-based scaling envelope, the current engineering blocker register, and the gate-based roadmap. All three are future/design views except where a node is marked current.</p>
+      </div>
+      <span class="sec-count">3 views</span>
+    </div>
+
+    <article class="diagram" id="d21">
+      <header>
+        <div class="d-title"><div class="d-num">21</div>
+          <div><h3>Model Scaling &amp; Evolution Blueprint</h3>
+          <p>S0 verified baseline through S4 1B–3B+, with the data, tokenizer, evaluation, memory/agent and hardware enablers. Parameter bands and GPU sizes are planning estimates, not commitments.</p></div>
+        </div>
+        <div class="badges"><span class="badge future">Future Design</span><span class="badge ref">Estimate</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/21_model_scaling_evolution.svg" alt="NexusAI model scaling and evolution blueprint"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/21_model_scaling_evolution.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/21_model_scaling_evolution.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/21_model_scaling_evolution.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/21_model_scaling_evolution.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/21_model_scaling_evolution.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d22">
+      <header>
+        <div class="d-title"><div class="d-num">22</div>
+          <div><h3>Engineering Blocker Map</h3>
+          <p>P0 open: answer quality (B1). Resolved 2026-12-07: production pointer (B2), model-selection bypass (B3), canned C7 echo (B4). Implemented 2026-12-08: retrieval context injection (B8, unit verified) and six-probe quality gate (B9, all four cores currently fail). P1 open: template leakage, weak math, empty medium. P2: drift and dead scaffolding.</p></div>
+        </div>
+        <div class="badges"><span class="badge mixed">B1 Open</span><span class="badge ref">B2–B4 Fixed</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/22_engineering_blockers.svg" alt="NexusAI engineering blocker map"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/AI_BRAIN/22_engineering_blockers.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/22_engineering_blockers.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/22_engineering_blockers.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/22_engineering_blockers.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/AI_BRAIN/22_engineering_blockers.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <article class="diagram" id="d23">
+      <header>
+        <div class="d-title"><div class="d-num">23</div>
+          <div><h3>Future Development Roadmap</h3>
+          <p>Five gates: baseline integrity, Run4 SFT, 100–150M, 300–500M, 1B–3B+. No calendar dates are asserted; every gate requires measured exit criteria.</p></div>
+        </div>
+        <div class="badges"><span class="badge future">Future Design</span><span class="badge ref">Gate-Based</span></div>
+      </header>
+      <div class="frame"><img loading="lazy" src="../DIAGRAMS/RENDERED/SVG/23_future_roadmap.svg" alt="NexusAI future development roadmap"></div>
+      <footer>
+        <span class="meta"><span class="k">Source</span><code>DIAGRAMS/MASTER/23_future_roadmap.mmd</code></span>
+        <span class="meta"><span class="k">Render</span><code>RENDERED/SVG/23_future_roadmap.svg</code></span>
+        <span class="links"><a href="../DIAGRAMS/RENDERED/SVG/23_future_roadmap.svg" target="_blank" rel="noopener">SVG</a><a href="../DIAGRAMS/RENDERED/PNG/23_future_roadmap.png" target="_blank" rel="noopener">PNG</a><a href="../DIAGRAMS/MASTER/23_future_roadmap.mmd" target="_blank" rel="noopener">Source</a></span>
+      </footer>
+    </article>
+
+    <div class="note"><b>Scope:</b> these views are architecture and planning only. No training, checkpoint, tokenizer, runtime or database change was made. Full analysis: <a href="../FINAL_REPORT/NEXUSAI_ENGINEERING_BLOCKER_REGISTER.md">Blocker Register</a> · <a href="../FINAL_REPORT/FUTURE_INTELLIGENCE_BLUEPRINT.md">Future Intelligence Blueprint</a>.</div>
+  </section>
+
+  <!-- ================= 13 NATIVE AI MISSION ================= -->
+  <section class="view" id="mission">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Section 13</span>
+        <h2>Native AI Mission — 2026-12-07</h2>
+        <p>Four-core native intelligence strengthening: identity and checkpoint verification, native generation proof, removal of canned/hidden substitution, blocker repair, conversation/language/multi-turn measurement, retrieval context injection, evaluation gate, unified architecture reconciliation and developer documentation. Read-only on checkpoints, tokenizer and database; no training in this phase.</p>
+      </div>
+      <span class="sec-count">12 reports</span>
+    </div>
+
+    <div class="callout">
+      <b>Bottom line:</b> the four cores are real, hash-matched, strictly loadable local PyTorch models and they do generate tokens without any external AI call. Production pointer, model-selection bypass and the canned C7 echo are fixed and regression-tested; retrieval is now injected into the prompt and traced. Answer quality is <b>not</b> established: on the 15-prompt conversation benchmark every core fails (0/4 accepted), multi-turn retention is 0/6 for all four, and the new quality gate fails all four cores. The system is therefore <b>NOT ACCEPTED as a trustworthy conversational AI</b> until training (B1) and gate enforcement (B9) are addressed.
+    </div>
+
+    <ul class="status-list">
+      <li><span class="st ok">Verified</span><span>Core-01..04 identity, SHA-256, parameter counts, shared 8k tokenizer, strict load, native token generation.</span></li>
+      <li><span class="st ok">Fixed</span><span>B2 production pointer (run3 · 8,973,632), B3 manual model selection honored at router and HTTP, B4 canned C7 echo replaced by explicit <code>NATIVE_GENERATION_FAILED</code>.</span></li>
+      <li><span class="st part">Implemented</span><span>B8 retrieval context prepended to the native prompt and traced (unit verified); B9 six-probe quality gate implemented — all four cores currently FAIL it.</span></li>
+      <li><span class="st part">Mitigated</span><span>B5 Core-02 template leakage rejected at runtime; dataset root cause measured (944 unique prompts, 250 unique answers, literal <code>{a}</code> placeholders).</span></li>
+      <li><span class="st open">Open</span><span>B1 answer quality, B6 Core-03 math, B7 Medium empty generation, B15 Core-04 language claim. Multi-turn retention 0/6 on every core.</span></li>
+      <li><span class="st open">Not verified</span><span>Live end-to-end through :4000 / :8003 / :8000 (services not running during the audit) and guest-versus-logged-in parity.</span></li>
+    </ul>
+
+    <div class="rep-grid">
+      <div class="rep-card"><span class="tag2">1 · Current State</span><b>Four-Core Intelligence Report</b><a href="../FINAL_REPORT/NEXUSAI_FOUR_CORE_INTELLIGENCE_REPORT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">2 · Inference</span><b>Native Generation Integrity</b><a href="../FINAL_REPORT/NEXUSAI_NATIVE_GENERATION_INTEGRITY.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">3 · Conversation</span><b>Conversation Quality Report</b><a href="../FINAL_REPORT/NEXUSAI_CONVERSATION_QUALITY_REPORT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">4 · Language</span><b>Language Capability Report</b><a href="../FINAL_REPORT/NEXUSAI_LANGUAGE_CAPABILITY_REPORT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">5 · Patterns</span><b>Pattern &amp; Template Audit</b><a href="../FINAL_REPORT/NEXUSAI_PATTERN_AND_TEMPLATE_AUDIT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">6 · Performance</span><b>Inference Optimization Report</b><a href="../FINAL_REPORT/NEXUSAI_INFERENCE_OPTIMIZATION_REPORT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">7 · Scaling</span><b>Model Scaling Blueprint</b><a href="../FINAL_REPORT/NEXUSAI_MODEL_SCALING_BLUEPRINT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">8 · Architecture</span><b>Unified Master Architecture Map</b><a href="../FINAL_REPORT/NEXUSAI_UNIFIED_MASTER_ARCHITECTURE.md">Open map</a></div>
+      <div class="rep-card"><span class="tag2">9 · Developers</span><b>Developer Architecture Guide</b><a href="../FINAL_REPORT/NEXUSAI_DEVELOPER_ARCHITECTURE_GUIDE.md">Open guide</a></div>
+      <div class="rep-card"><span class="tag2">10 · Blockers</span><b>Engineering Blocker Register</b><a href="../FINAL_REPORT/NEXUSAI_ENGINEERING_BLOCKER_REGISTER.md">Open register</a></div>
+      <div class="rep-card"><span class="tag2">11 · Acceptance</span><b>Native AI Acceptance Report</b><a href="../FINAL_REPORT/NEXUSAI_NATIVE_AI_ACCEPTANCE_REPORT.md">Open report</a></div>
+      <div class="rep-card"><span class="tag2">12 · Tracker</span><b>Master Progress Tracker</b><a href="../FINAL_REPORT/NEXUSAI_MASTER_PROGRESS_TRACKER.md">Open tracker</a></div>
+      <div class="rep-card"><span class="tag2">13 · Runtime</span><b>Runtime Recovery &amp; Live Test</b><a href="../FINAL_REPORT/NEXUSAI_RUNTIME_RECOVERY_AND_LIVE_TEST_REPORT.md">Open report</a></div>
+    </div>
+
+    <div class="note"><b>Evidence artifacts:</b> <a href="../../packages/ai-core/eval_reports/four_core_conversation_benchmark_20261207.json">conversation / language / multi-turn benchmark</a> · <a href="../../packages/ai-core/eval_reports/quality_gate_20261207.json">quality gate result (all four FAIL)</a> · <a href="../../packages/ai-core/eval_reports/four_core_acceptance_20261207.json">24-prompt acceptance matrix</a> · <a href="../../packages/ai-core/eval_reports/four_core_pattern_probe_20261207.json">pattern / echo / paraphrase probe</a> · regression suite <code>packages/ai-core/tests/four_core/test_native_independence.py</code> (6/6 pass). Deterministic decoding means identical repeat outputs are expected and are not treated as proof of canned responses.</div>
+  </section>
+
+  <div class="end">
+    <h3>How this workspace relates to the rest of the architecture</h3>
+    <p>These pages are a navigable presentation of the <em>single</em> authoritative architecture. The written architecture of record remains the Unified Master Architecture; duplicate legacy diagram sets are marked historical in the Architecture Index and were not deleted or moved.</p>
+    <ul>
+      <li><a href="../ARCHITECTURE_INDEX.md">Architecture Index</a> — reconciliation matrix, supersession register, render verification log</li>
+      <li><a href="../MASTER/UNIFIED_MASTER_ARCHITECTURE.md">Unified Master Architecture</a> — module statuses and ADR-001…004</li>
+      <li><a href="../DIAGRAMS/README.md">Diagram directory README</a> — source and render locations</li>
+      <li><a href="../FINAL_REPORT/LEGACY_ARCHITECTURE_RECONCILIATION.md">Legacy reconciliation</a> — 26-asset A–F classification and retention decision</li>
+      <li><a href="../FINAL_REPORT/FINAL_ACCEPTANCE_REPORT.md">Final acceptance report</a> — deliverable statuses and scope compliance</li>
+    </ul>
+    <p style="margin-top:12px">NexusAI is an independent native AI system. External AI inference APIs are prohibited by ADR-002 and are shown as blocked in views 00, 03, 10, 19 and 20.</p>
+  </div>
+
+</main>
+</div>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var targets = Array.prototype.slice.call(document.querySelectorAll('section.view, #legend'));
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function(a){ a.classList.remove('active'); });
+          map[e.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+    targets.forEach(function(t){ io.observe(t); });
+  })();
+</script>
+</body>
+</html>

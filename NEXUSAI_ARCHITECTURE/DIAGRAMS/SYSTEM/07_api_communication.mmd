@@ -1,0 +1,70 @@
+%% NexusAI — API Communication Architecture
+%% Canonical source. Render target: DIAGRAMS/RENDERED/SVG/07_api_communication.svg
+flowchart LR
+    subgraph CONSUMERS["API CONSUMERS"]
+        direction TB
+        SPA["First-party web client<br/>session cookie"]:::actor
+        SDK["Developer client<br/>API key · HMAC"]:::actor
+        OPS["Operator<br/>internal console"]:::actor
+    end
+
+    subgraph EDGE["EDGE CONTROLS — Fastify hooks"]
+        direction TB
+        CORS["CORS allow-list"]:::impl
+        LIMIT["Rate limits<br/>global · auth · public"]:::impl
+        IDEM["Idempotency keys"]:::impl
+        AUTHN["Authentication<br/>session · API key · HMAC"]:::impl
+        VALID["Schema validation"]:::impl
+    end
+
+    subgraph SURFACE["PUBLIC API SURFACE — /api/v1"]
+        direction LR
+        AUTHAPI["auth<br/>register · login · logout · session"]:::impl
+        CONV["conversations<br/>history · pin · share"]:::impl
+        AIAPI["ai · models<br/>chat · health · status"]:::impl
+        MEMAPI["memory · profile"]:::impl
+        KNOW["knowledge · knowledge-sources"]:::impl
+        STOR["storage · media"]:::impl
+        KEYS["keys · developer<br/>API keys · analytics"]:::impl
+        PUBAPI["public-api<br/>chat/completions"]:::impl
+        DATAAPI["training · dataset-registry<br/>collection · ingestion"]:::impl
+    end
+
+    subgraph INTERNAL["INTERNAL / SERVICE APIs"]
+        direction TB
+        INTPREFIX["internal prefix<br/>service-to-service"]:::impl
+        C7API["Stage C7 :8003<br/>/tasks · CentralBrain · core-01"]:::partial
+        MLAPI["ML service :8000<br/>/inference · /orchestrate · /model/*<br/>/eval/* · /pipeline/* · /health · /metrics"]:::impl
+    end
+
+    subgraph BACKEND["BACKEND CORE"]
+        direction TB
+        ENGINE["intelligence-engine"]:::impl
+        CTX["context-builder · memory-service"]:::impl
+        REPO["repositories · database-core"]:::impl
+        PG[("PostgreSQL")]:::store
+    end
+
+    SPA --> EDGE
+    SDK --> EDGE
+    OPS --> EDGE
+    CORS --> LIMIT
+    LIMIT --> IDEM
+    IDEM --> AUTHN
+    AUTHN --> VALID
+    VALID --> SURFACE
+    AIAPI --> C7API
+    AIAPI --> ENGINE
+    C7API -.->|"on failure"| ENGINE
+    ENGINE --> MLAPI
+    SURFACE --> ENGINE
+    SURFACE --> CTX
+    SURFACE --> REPO
+    REPO --> PG
+    CTX --> PG
+    SURFACE --> INTPREFIX
+    INTPREFIX --> MLAPI
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A

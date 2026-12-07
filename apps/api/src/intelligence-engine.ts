@@ -36,6 +36,7 @@ export type ModelResponse = {
     memoryCount: number;
   };
   readonly executionRecord?: any | null; // Execution record for transparency
+  readonly error?: { code?: string; message?: string } | null;
 };
 
 export interface IntelligenceEngine {
@@ -146,11 +147,11 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
         'SAFETY_BLOCKED',
         'GENERATION_ERROR',
       ];
-      
-      // Return the actual ML response even if validation failed
-      // Do not throw exception - let frontend handle the error response
+      const failureSource = neuralFailSources.includes(src) ? src : null;
+      // Never invent a conversational sentence when the model produced no
+      // text: return the empty output and let the failure code surface.
       return {
-        text: data.response || data.message || data.text || 'No response from AI',
+        text: data.response || data.message || data.text || '',
         safetyMode: request.safetyMode,
         providerAlias: 'nexusai-python-ml',
         responseSource: data.response_source ?? null,
@@ -165,7 +166,11 @@ export class NexusAIIntelligenceEngine implements IntelligenceEngine {
           memoryCount: memoryContext.memories.length,
         },
         executionRecord: data.execution_record ?? null,
-        error: data.error ?? null, // Pass error details to frontend
+        error:
+          data.error ??
+          (failureSource
+            ? { code: failureSource, message: 'Native model did not produce a response' }
+            : null),
       };
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {

@@ -1,0 +1,74 @@
+%% NexusAI — Security Architecture
+%% Canonical source. Defense-in-depth flow from perimeter to data and audit.
+%% Render target: DIAGRAMS/RENDERED/SVG/10_security_architecture.svg
+flowchart LR
+    subgraph PERIM["PERIMETER"]
+        UNTRUSTED(["Untrusted<br/>browser · API client"]):::actor
+        TLS["TLS termination"]:::impl
+        CORS["CORS allow-list"]:::impl
+        RATE["Rate limiting<br/>auth · global · public"]:::impl
+        APIKEY["API keys<br/>scoped · expiring · hashed"]:::impl
+        HMAC["HMAC signatures<br/>nonce · replay defense"]:::impl
+    end
+
+    subgraph IDENT["IDENTITY"]
+        REG["Registration<br/>bcrypt hash"]:::impl
+        SESS["Sessions<br/>hashed token · httpOnly<br/>expiry · revocation"]:::impl
+        OWN["Account ownership<br/>cross-user denial"]:::impl
+        CONSENT["Consent records<br/>memory · notifications"]:::impl
+    end
+
+    subgraph AUTHZ["AUTHORIZATION"]
+        RLS["PostgreSQL RLS<br/>force-RLS migrations"]:::impl
+        TOOLPERM["Tool permissions<br/>fine-grained"]:::prepared
+        APPROVAL["Human approval<br/>sensitive actions"]:::planned
+    end
+
+    subgraph DATA["DATA & AUDIT"]
+        PG[("PostgreSQL")]:::store
+        STORE[("Object storage")]:::store
+        AUDIT[("audit_logs")]:::partial
+        USAGE[("api_usage")]:::impl
+        PROV[("inference_provenance")]:::partial
+        OBSV["Observability<br/>telemetry"]:::partial
+    end
+
+    subgraph POLICY["POLICY & SAFETY"]
+        SAFETY["safety-core<br/>safety modes"]:::impl
+        POL["policy package"]:::impl
+        SEC["check-secrets guardrail"]:::impl
+        ARCH["check-architecture guardrail"]:::impl
+        NOAI["ADR-002 · no external<br/>AI inference APIs"]:::banned
+    end
+
+    UNTRUSTED --> TLS
+    TLS --> CORS
+    CORS --> RATE
+    RATE --> APIKEY
+    APIKEY --> HMAC
+    HMAC --> REG
+    REG --> SESS
+    SESS --> OWN
+    OWN --> CONSENT
+    CONSENT --> RLS
+    RLS --> PG
+    RLS --> STORE
+    TOOLPERM -.-> APPROVAL
+    TOOLPERM -.-> RLS
+    SAFETY --> RLS
+    POL --> SAFETY
+    SEC -.-> OBSV
+    ARCH -.-> OBSV
+    SAFETY -.->|"blocks"| NOAI
+    PG --> AUDIT
+    PG --> USAGE
+    PG --> PROV
+    AUDIT --> OBSV
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    classDef banned fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D

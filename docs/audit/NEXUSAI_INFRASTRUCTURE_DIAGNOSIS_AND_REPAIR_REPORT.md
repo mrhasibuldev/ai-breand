@@ -115,13 +115,13 @@
 **Before**:
 
 ```
-DATABASE_URL=postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full
+DATABASE_URL=postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full
 ```
 
 **After**:
 
 ```
-DATABASE_URL=postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require
+DATABASE_URL=postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require
 ```
 
 **Rationale**: `require` maintains encryption while being more lenient on certificate verification, which is standard for cloud PostgreSQL services.
@@ -589,8 +589,8 @@ index 1234567..abcdefg 100644
 --- a/.env
 +++ b/.env
 @@ -1 +1 @@
--DATABASE_URL=postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full
-+DATABASE_URL=postgresql://neondb_owner:npg_bTiBPfOK86Jc@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require
+-DATABASE_URL=postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=verify-full
++DATABASE_URL=postgresql://neondb_owner:<redacted>@ep-mute-breeze-b4ofzikc.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require
 
 diff --git a/package.json b/package.json
 index 1234567..abcdefg 100644

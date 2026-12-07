@@ -1,0 +1,69 @@
+%% NexusAI — Agent Orchestration Architecture
+%% Canonical source. Bands: planning → agent registry → skill registry → execution state.
+%% Render target: DIAGRAMS/RENDERED/SVG/09_agent_orchestration.svg
+flowchart TB
+    subgraph PLAN["PLANNING · orchestration control"]
+        direction LR
+        REQ(["Task request<br/>from Central Brain A-04"]):::actor
+        PLANNER["Task Planner<br/>TaskPlan · TaskStep"]:::partial
+        ORCHESTR["Agent Orchestrator<br/>sequential · parallel · conditional"]:::partial
+        PERM["Permission Registry<br/>tool_permissions"]:::prepared
+        APPROVE["Human Approval<br/>tool_approvals"]:::planned
+        SYNTH["Result Synthesis"]:::partial
+        REQ --> PLANNER
+        PLANNER --> ORCHESTR
+        ORCHESTR --> PERM
+        PERM -.-> APPROVE
+        ORCHESTR --> SYNTH
+    end
+
+    subgraph AGENTS["AGENT REGISTRY · 8 agents"]
+        AR["agent_registry"]:::partial
+        AG1["research"]:::partial
+        AG2["programming"]:::partial
+        AG3["reasoning"]:::partial
+        AG4["mathematics"]:::partial
+        AG5["planning"]:::partial
+        AG6["knowledge"]:::partial
+        AG7["document"]:::partial
+        AG8["system operations"]:::partial
+        AR --> AG1
+        AR --> AG2
+        AR --> AG3
+        AR --> AG4
+        AR --> AG5
+        AR --> AG6
+        AR --> AG7
+        AR --> AG8
+    end
+
+    subgraph SKILLS["SKILL REGISTRY · 25 registered skills"]
+        SR["skill_registry"]:::partial
+        SK1["conversation · language"]:::partial
+        SK2["reasoning · math · planning"]:::partial
+        SK3["code · file search · inspection"]:::partial
+        SK4["knowledge retrieval · summary"]:::partial
+        SK5["translation · writing · documents"]:::partial
+        SR --> SK1
+        SR --> SK2
+        SR --> SK3
+        SR --> SK4
+        SR --> SK5
+    end
+
+    subgraph STATE["EXECUTION STATE · PostgreSQL"]
+        STORE[("agent_executions · agent_tasks<br/>skill_executions · tool_approvals · tool_permissions")]:::store
+    end
+
+    ORCHESTR --> AR
+    AR -.->|"available skills"| SR
+    ORCHESTR -.-> STORE
+    PERM -.-> STORE
+    SR -.-> STORE
+    SYNTH -.-> STORE
+
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A

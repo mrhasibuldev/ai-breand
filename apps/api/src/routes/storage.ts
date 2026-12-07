@@ -254,7 +254,7 @@ export async function storageRoutes(fastify: FastifyInstance) {
           originalName: data.filename,
           uploadedBy: userId,
           uploadedAt: new Date().toISOString(),
-          fileSize: buffer.length,
+          fileSize: String(buffer.length),
         },
       });
 
@@ -319,7 +319,7 @@ export async function storageRoutes(fastify: FastifyInstance) {
         metadata: {
           originalName: data.filename,
           uploadedAt: new Date().toISOString(),
-          fileSize: buffer.length,
+          fileSize: String(buffer.length),
           expiresAt,
           isTemporary: 'true',
         },

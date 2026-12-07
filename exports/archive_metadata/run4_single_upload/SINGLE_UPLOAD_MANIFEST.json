@@ -1,0 +1,70 @@
+{
+ "package": "NEXUSAI_CORE01_RUN4_SINGLE_UPLOAD_BUNDLE",
+ "version": "2.3.0",
+ "created_utc": "2026-11-14T12:42:23.292985+00:00",
+ "files": [
+  {
+   "path": "README_RUN4.md",
+   "source": "exports/README_RUN4.md",
+   "size": 2113,
+   "sha256": "7c7b9f6a42227f408e9b851b98006f1dbd68b648559ab3d888660d9d8154046a",
+   "type": "markdown",
+   "required": false,
+   "purpose": "markdown"
+  },
+  {
+   "path": "cells/COLAB_RUN4_SINGLE_UPLOAD_CELL.py",
+   "source": "docs/notebooks/COLAB_RUN4_SINGLE_UPLOAD_CELL.py",
+   "size": 19018,
+   "sha256": "ad3124f16946d6553e9cb42f894fc7ddd31076b4ee593295f02d965f82bf6a0d",
+   "type": "python",
+   "required": false,
+   "purpose": "python"
+  },
+  {
+   "path": "preflight/COLAB_RUN4_PREFLIGHT_CELL.py",
+   "source": "docs/notebooks/COLAB_RUN4_PREFLIGHT_CELL.py",
+   "size": 30708,
+   "sha256": "62fec3a7265bcf843d262d0241b92c95b623faf721fb7c2f1b981c75b2ea08ef",
+   "type": "python",
+   "required": true,
+   "purpose": "python"
+  },
+  {
+   "path": "training/NEXUSAI_CORE01_RUN4_BUNDLE.zip",
+   "source": "exports/NEXUSAI_CORE01_RUN4_BUNDLE_v4.zip",
+   "size": 300734,
+   "sha256": "778ded61720651951e1dc24ce02e3c36aa520c187498e9657d826af3a050110e",
+   "type": "zip",
+   "required": true,
+   "purpose": "zip"
+  },
+  {
+   "path": "dataset/corpus_train.jsonl",
+   "source": "packages/ai-core/data/phase2/run4_corpus/corpus_train.jsonl",
+   "size": 385217021,
+   "sha256": "5f8572edd816ac875a7f52915bc6326635d7a483e0ca3f33b70fffdda7e28376",
+   "type": "jsonl",
+   "required": true,
+   "purpose": "jsonl"
+  },
+  {
+   "path": "evidence/nexusai_run4_resume_smoke_evidence.json",
+   "source": "eval_reports/nexusai_run4_resume_smoke_evidence.json",
+   "size": 2932,
+   "sha256": "0cb7588d7f2e7afe2e5250dd9381f3c37e1940428cb060477929bb1338523f32",
+   "type": "json",
+   "required": true,
+   "purpose": "json"
+  },
+  {
+   "path": "checkpoint/checkpoint_final.pt",
+   "source": "packages/ai-core/models/checkpoints_core01_run3/checkpoint_final.pt",
+   "size": 106777501,
+   "sha256": "ad515cadea433d1782e9f1d5f8806d850ee519b86b42b4b9db11c3b3f4bb7830",
+   "type": "checkpoint",
+   "required": true,
+   "purpose": "checkpoint"
+  }
+ ]
+}

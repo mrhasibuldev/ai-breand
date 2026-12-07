@@ -9,26 +9,17 @@ import sys
 import uuid
 import psycopg2
 from datetime import datetime, timezone
-from urllib.parse import quote_plus
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 NEW_ROLE = "nexus_app_role"
-NEW_PASSWORD = "o7`!xP5^csA`wq&B@5drx[u*[#G?GJHk"
 
 def get_db_connection():
-    """Get database connection from environment"""
-    env_path = os.path.join(REPO_ROOT, '.env')
-    if os.path.exists(env_path):
-        with open(env_path, 'r') as f:
-            for line in f:
-                if line.startswith('DATABASE_URL='):
-                    db_url = line.strip().split('=', 1)[1]
-                    # Replace role and password with URL-encoded password
-                    encoded_password = quote_plus(NEW_PASSWORD, safe='')
-                    db_url = db_url.replace('neondb_owner:npg_bTiBPfOK86Jc', f'{NEW_ROLE}:{encoded_password}')
-                    return psycopg2.connect(db_url)
-    raise Exception("DATABASE_URL not found in .env")
+    """Get a connection for the application role from NEW_DATABASE_URL."""
+    db_url = os.environ.get('NEW_DATABASE_URL')
+    if not db_url:
+        raise Exception(f"NEW_DATABASE_URL is not set (expected role {NEW_ROLE})")
+    return psycopg2.connect(db_url)
 
 def get_admin_connection():
     """Get admin database connection (using original role)"""

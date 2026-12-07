@@ -1,0 +1,47 @@
+sequenceDiagram
+    participant User
+    participant WebUI as Web Interface
+    participant API as Fastify API
+    participant Auth as Auth Service
+    participant CentralBrain as Central Brain
+    participant ModelRouter as Model Router
+    participant Model as Internal Model
+    participant Memory as Memory Service
+    participant DB as PostgreSQL
+    
+    User->>WebUI: Send message
+    WebUI->>API: POST /api/v1/chat
+    API->>Auth: Validate session
+    Auth->>DB: Check session token
+    DB-->>Auth: Session valid
+    Auth-->>API: User authenticated
+    
+    API->>CentralBrain: Orchestrate request
+    CentralBrain->>CentralBrain: A-01 Task Understanding
+    CentralBrain->>CentralBrain: A-02 Capability Selection
+    CentralBrain->>ModelRouter: Select model
+    ModelRouter->>ModelRouter: Check task requirements
+    ModelRouter-->>CentralBrain: Model selected
+    
+    CentralBrain->>Memory: Retrieve context
+    Memory->>DB: Query conversation history
+    DB-->>Memory: History data
+    Memory->>DB: Query user-specific memory
+    DB-->>Memory: Memory data
+    Memory-->>CentralBrain: Context assembled
+    
+    CentralBrain->>Model: Generate response
+    Model->>Model: Load checkpoint
+    Model->>Model: Tokenize input
+    Model->>Model: Internal inference
+    Model-->>CentralBrain: Generated response
+    
+    CentralBrain->>CentralBrain: A-05 Aggregation
+    CentralBrain->>Memory: Store interaction
+    Memory->>DB: Insert message
+    DB-->>Memory: Success
+    Memory-->>CentralBrain: Stored
+    
+    CentralBrain-->>API: Final response
+    API-->>WebUI: Response
+    WebUI-->>User: Display response

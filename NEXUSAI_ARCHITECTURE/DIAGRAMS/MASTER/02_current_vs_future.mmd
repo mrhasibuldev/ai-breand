@@ -1,0 +1,46 @@
+%% NexusAI — Current vs Future Architecture (status matrix)
+%% Canonical source. No flow is implied between status columns.
+%% Render target: DIAGRAMS/RENDERED/SVG/02_current_vs_future.svg
+flowchart LR
+    subgraph IMPL["CURRENT · implemented & runtime-verified"]
+        direction TB
+        I1["Next.js web application"]:::impl
+        I2["Fastify API · 15 route modules"]:::impl
+        I3["Auth · sessions · RLS"]:::impl
+        I4["PostgreSQL · nexus schema"]:::impl
+        I5["Python services · Stage C7 :8003 + ML :8000"]:::impl
+        I6["API keys · HMAC public API"]:::impl
+    end
+
+    subgraph PART["CURRENT · partially implemented"]
+        direction TB
+        P1["Central Brain · live in Stage C7"]:::partial
+        P2["Model Router · 4-core collaboration; model_id bypassed"]:::partial
+        P3["Core-02 / Core-03 / Core-04 · load & generate; quality limited"]:::partial
+        P4["Memory · 4 of 10 types live"]:::partial
+        P5["Knowledge repo · ingestion incomplete; retrieval not wired"]:::partial
+        P6["Agents & skills · registry present; not in live chat path"]:::partial
+        P7["Worker · foundation, no consumers"]:::partial
+    end
+
+    subgraph PREP["FUTURE · architecturally prepared"]
+        direction TB
+        R1["Domain model manifests · 18 roles, no weights"]:::prepared
+        R2["Knowledge Graph"]:::prepared
+        R3["Redis · monitoring"]:::prepared
+        R4["Orbit voice interface"]:::prepared
+    end
+
+    subgraph PLAN["FUTURE · planned"]
+        direction TB
+        F1["Layer B · B-01 … B-12"]:::planned
+        F2["Agents in the live chat path"]:::planned
+        F3["Multimodal intelligence"]:::planned
+        F4["Human approval workflow"]:::planned
+        F5["Self-evaluation · advanced reasoning"]:::planned
+    end
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95

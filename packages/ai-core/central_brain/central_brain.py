@@ -545,7 +545,16 @@ class CentralBrain:
                     # For conversation, try native model first
                     if skill_id == "conversation" and self.native_model_loader:
                         print(f"[CentralBrain] Attempting native model inference for conversation")
-                        native_result = self.execute_native_inference("nexus-core-01", plan.user_message, max_new_tokens=64)
+                        _step = plan.steps[0] if plan.steps else None
+                        _selected_model = (
+                            _step.get("model_id") if isinstance(_step, dict)
+                            else getattr(_step, "model_id", None)
+                        )
+                        native_result = self.execute_native_inference(
+                            _selected_model or "nexus-core-01",
+                            plan.user_message,
+                            max_new_tokens=64,
+                        )
                         if native_result.get("status") == "success" and native_result.get("output"):
                             print(f"[CentralBrain] Native inference successful: {native_result.get('output')[:50]}...")
                             if self.audit_logger:
@@ -572,7 +581,33 @@ class CentralBrain:
                             )
                         else:
                             print(f"[CentralBrain] Native inference failed: {native_result.get('error', 'unknown')}")
-                            # Fall through to deterministic skill
+                            # NO CANNED FALLBACK: a failed native generation is
+                            # reported as failure. Returning skill text here would
+                            # substitute non-model prose for a model answer.
+                            return ExecutionResult(
+                                success=False,
+                                response="",
+                                trace=ExecutionTrace(
+                                    trace_id=str(uuid.uuid4()),
+                                    request_id=plan.plan_id,
+                                    model_id=native_result.get("model_id") or "none",
+                                    checkpoint_sha256="",
+                                    tokenizer_id="",
+                                    execution_type=ExecutionType.NEURAL,
+                                    start_time=0,
+                                    end_time=0,
+                                    latency_ms=0,
+                                    input_tokens=0,
+                                    output_tokens=0,
+                                    raw_output="",
+                                    validation_result="failed",
+                                    final_output=""
+                                ),
+                                error={
+                                    "code": "NATIVE_GENERATION_FAILED",
+                                    "detail": native_result.get("error") or "native model produced no output"
+                                }
+                            )
 
                     result = self.skill_registry.execute_skill(skill_id, account_id, {input_field: plan.user_message}, {})
                     if self.audit_logger:

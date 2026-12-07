@@ -10,6 +10,15 @@
 import { useState, useEffect } from 'react';
 import { Send, Cpu, Activity, Zap, Loader2 } from 'lucide-react';
 
+interface RegistryModel {
+  id?: string;
+  name?: string;
+  expected_params?: number;
+  architecture?: string;
+  checkpoint?: string;
+  config?: { d_model?: number; n_layers?: number; n_heads?: number };
+}
+
 interface ModelInfo {
   id: string;
   name: string;
@@ -46,11 +55,11 @@ export default function ModelLab() {
           console.log('[Model Lab] Models loaded:', data);
           
           // Transform registry data to ModelInfo format
-          const modelList: ModelInfo[] = data.models.map((m: any) => ({
-            id: m.name?.toLowerCase().replace(/\s+/g, '-') || m.name,
-            name: m.name,
+          const modelList: ModelInfo[] = (data.models as RegistryModel[]).map((m) => ({
+            id: m.id || m.name?.toLowerCase().replace(/\s+/g, '-') || m.name || 'unknown-model',
+            name: m.name || 'unknown-model',
             params: m.expected_params || 0,
-            status: data.status[m.name]?.runtime_status || 'unknown',
+            status: String(data.status?.[m.name || '']?.runtime_status || 'unknown'),
             architecture: `${m.architecture || 'Transformer'} (${m.config?.d_model || '?'}/${m.config?.n_layers || '?'}/${m.config?.n_heads || '?'})`,
             checkpoint: m.checkpoint || 'unknown'
           }));

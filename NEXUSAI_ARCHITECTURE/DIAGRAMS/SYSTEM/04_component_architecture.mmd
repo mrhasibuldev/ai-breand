@@ -1,0 +1,67 @@
+%% NexusAI — C4 Level 2: Container Architecture
+%% Canonical source. Columns: clients → application → libraries/runtime → data.
+%% Render target: DIAGRAMS/RENDERED/SVG/04_component_architecture.svg
+flowchart LR
+    subgraph CLIENT["CLIENT TIER"]
+        BROWSER(["Browser<br/>desktop · mobile"]):::actor
+        APICONSUMER(["API Consumer<br/>HMAC service client"]):::actor
+    end
+
+    subgraph APP["APPLICATION TIER · Node.js 22"]
+        WEBC["@nexusai/web<br/>Next.js :3000"]:::impl
+        APIC["@nexusai/api<br/>Fastify :4000"]:::impl
+        WORKERC["@nexusai/worker<br/>job foundation"]:::partial
+    end
+
+    subgraph LIBS["SHARED LIBRARIES · TypeScript"]
+        CONTRACT["contracts"]:::impl
+        APPCORE["app-core"]:::impl
+        AUTH["auth-core"]:::impl
+        SAFETY["safety-core · policy"]:::impl
+        REPOS["repositories"]:::impl
+        DBC["database-core"]:::impl
+        STORC["storage-core"]:::impl
+        MEMC["memory-core"]:::partial
+        OBSC["observability · config"]:::impl
+    end
+
+    subgraph MLTIER["INTELLIGENCE · Python"]
+        MLS["ml-service<br/>FastAPI :8000"]:::impl
+        CBRAIN["central_brain"]:::partial
+        AGSK["agents · skills"]:::partial
+        CKPT[("checkpoints")]:::store
+    end
+
+    subgraph DATA["DATA TIER"]
+        PG[("Neon PostgreSQL<br/>schema nexus · RLS")]:::store
+        OBJ[("Object Storage<br/>S3-compatible")]:::store
+        REDIS[("Redis<br/>prepared")]:::prepared
+    end
+
+    BROWSER -->|"HTTPS"| WEBC
+    APICONSUMER -->|"REST + HMAC"| APIC
+    WEBC -->|"fetch /api/v1"| APIC
+    APIC --> CONTRACT
+    APIC --> APPCORE
+    APIC --> AUTH
+    APIC --> SAFETY
+    APIC --> REPOS
+    APIC --> STORC
+    WORKERC --> SAFETY
+    REPOS --> DBC
+    DBC --> PG
+    STORC --> OBJ
+    APIC -->|"/orchestrate"| MLS
+    MLS --> CBRAIN
+    CBRAIN --> AGSK
+    MLS --> CKPT
+    MLS -->|"provenance"| PG
+    APIC -->|"SQL"| PG
+    OBSC -.-> APIC
+    DBC -.-> REDIS
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef actor fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A

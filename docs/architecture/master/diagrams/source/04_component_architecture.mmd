@@ -1,0 +1,99 @@
+graph LR
+    subgraph PRESENTATION[Layer 1: Presentation]
+        WEB[Web Interface]
+        MOBILE[Mobile Interface]
+        VOICE[Voice Interface]
+        APICLIENT[API Client]
+    end
+    
+    subgraph APPLICATION[Layer 2: Application]
+        API[API Gateway]
+        AUTH[Authentication]
+        SESSION[Session Management]
+        VALIDATION[Request Validation]
+    end
+    
+    subgraph ORCHESTRATION[Layer 3: Orchestration]
+        CB[Central Brain]
+        LA[Layer A]
+        LB[Layer B]
+        MR[Model Router]
+        AO[Agent Orchestrator]
+    end
+    
+    subgraph INTELLIGENCE[Layer 4: Intelligence]
+        MREG[Model Registry]
+        C1[Core-01]
+        C2[Core-02]
+        C3[Core-03]
+        C4[Core-04]
+        MT[MediumTransformer]
+    end
+    
+    subgraph MEMORY[Layer 5: Memory]
+        STM[Short-Term Memory]
+        LTM[Long-Term Memory]
+        USM[User-Specific Memory]
+        KR[Knowledge Repository]
+    end
+    
+    subgraph DATA[Layer 6: Data]
+        PG[(PostgreSQL)]
+        FS[File Storage]
+    end
+    
+    subgraph INFRASTRUCTURE[Layer 7: Infrastructure]
+        WEB_SVC[Web Server]
+        API_SVC[API Server]
+        ML_SVC[ML Service]
+        WORKER[Worker]
+    end
+    
+    WEB --> APICLIENT
+    MOBILE --> APICLIENT
+    VOICE --> APICLIENT
+    APICLIENT --> API
+    
+    API --> AUTH
+    API --> SESSION
+    API --> VALIDATION
+    VALIDATION --> CB
+    
+    CB --> LA
+    CB --> LB
+    CB --> MR
+    CB --> AO
+    
+    MR --> MREG
+    MREG --> C1
+    MREG --> C2
+    MREG --> C3
+    MREG --> C4
+    MREG --> MT
+    
+    CB --> STM
+    CB --> LTM
+    CB --> USM
+    CB --> KR
+    
+    STM --> PG
+    LTM --> PG
+    USM --> PG
+    KR --> PG
+    AUTH --> PG
+    SESSION --> PG
+    
+    C1 --> ML_SVC
+    C2 --> ML_SVC
+    C3 --> ML_SVC
+    C4 --> ML_SVC
+    MT --> ML_SVC
+    
+    WEB --> WEB_SVC
+    API --> API_SVC
+    WORKER --> PG
+    
+    WEB_SVC --> API_SVC
+    API_SVC --> ML_SVC
+    API_SVC --> PG
+    ML_SVC --> FS

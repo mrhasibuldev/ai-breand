@@ -5,7 +5,12 @@
  * Provides safe object naming, validation, and metadata management for datasets.
  */
 
-import { StorageProvider, ObjectMetadata, StorageException } from './storage-provider.js';
+import {
+  StorageProvider,
+  ObjectMetadata,
+  StorageException,
+  UploadOptions,
+} from './storage-provider.js';
 
 export interface DatasetMetadata {
   id: string;
@@ -68,6 +73,36 @@ export interface AvatarUploadOptions {
 
 export class DatasetStorageService {
   constructor(private storage: StorageProvider) {}
+
+  /**
+   * Upload an arbitrary object (documents, temporary attachments).
+   */
+  async upload(
+    key: string,
+    data: Buffer | Uint8Array | string,
+    options: { contentType?: string } & UploadOptions = {},
+  ): Promise<{ key: string; url: string | undefined; metadata: ObjectMetadata }> {
+    const uploadOptions: UploadOptions = {};
+    if (options.metadata) {
+      uploadOptions.metadata = options.metadata;
+    }
+
+    const result = await this.storage.upload(
+      key,
+      data,
+      options.contentType ?? 'application/octet-stream',
+      uploadOptions,
+    );
+
+    return { key: result.key, url: result.url, metadata: result.metadata };
+  }
+
+  /**
+   * Delete an arbitrary object by key.
+   */
+  async delete(key: string): Promise<void> {
+    await this.storage.delete(key);
+  }
 
   /**
    * Upload a dataset file

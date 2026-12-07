@@ -1,0 +1,40 @@
+%% NexusAI — Engineering Blocker Map (status 2026-12-07)
+%% Canonical source. Evidence: FINAL_REPORT/NEXUSAI_ENGINEERING_BLOCKER_REGISTER.md
+%% No inter-cluster edges by design; status/severity is the grouping.
+%% Render target: DIAGRAMS/RENDERED/SVG/22_engineering_blockers.svg
+flowchart TB
+    subgraph P0["P0 · CRITICAL — open"]
+        direction LR
+        B1["B1 · Answer quality not established<br/>conversation 0/4 · multi-turn 0/6<br/>requires training"]:::p0
+    end
+
+    subgraph FIXED["RESOLVED · 2026-12-07 · regression-tested"]
+        direction LR
+        B2["B2 ✔ Production pointer corrected<br/>run3 · 8,973,632 params"]:::fixed
+        B3["B3 ✔ Model selection honored<br/>no resource/production substitution"]:::fixed
+        B4["B4 ✔ Canned C7 echo removed<br/>explicit NATIVE_GENERATION_FAILED"]:::fixed
+    end
+
+    subgraph P1["P1 · HIGH — open / mitigated / implemented"]
+        direction LR
+        B5["B5 ◐ Core-02 template leakage<br/>runtime rejects leak · model still weak"]:::p1
+        B6["B6 · Core-03 math weak<br/>exact_match 0.092"]:::p1
+        B7["B7 · Medium empty generation<br/>20/24 empty · not a core"]:::p1
+        B8["B8 ◐ Retrieval wired into prompt<br/>live end-to-end unverified"]:::p1
+        B9["B9 ◐ Quality gate built<br/>all four cores fail · not enforced"]:::p1
+    end
+
+    subgraph P2["P2 · MEDIUM — drift and dead scaffolding"]
+        direction LR
+        B10["B10 · Docs drift<br/>supersession notes added"]:::p2
+        B11["B11 · Unregistered checkpoints<br/>run2 · multilingual · quick"]:::p2
+        B12["B12 · 18 domain manifests<br/>zero weights"]:::p2
+        B13["B13 · Worker registers<br/>no job handlers"]:::p2
+        B14["B14 · AI_PROVIDER_* dead config<br/>read by no source file"]:::p2
+        B15["B15 · Core-04 language claim conflict<br/>bn-only data · en/bn registry"]:::p2
+    end
+
+    classDef p0 fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D
+    classDef fixed fill:#D1FAE5,stroke:#059669,stroke-width:2px,color:#064E3B
+    classDef p1 fill:#FFEDD5,stroke:#EA580C,stroke-width:2px,color:#7C2D12
+    classDef p2 fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F

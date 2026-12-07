@@ -1,0 +1,85 @@
+%% NexusAI — Data & Knowledge Architecture
+%% Canonical source. Render target: DIAGRAMS/RENDERED/SVG/13_data_knowledge_architecture.svg
+flowchart TB
+    subgraph SOURCES["KNOWLEDGE SOURCES"]
+        direction LR
+        WEB["Public corpora<br/>Bengali · English · Banglish"]:::ext
+        CURATED["Curated libraries"]:::ext
+        UPLOAD["User documents<br/>library_items · g_media"]:::impl
+    end
+
+    subgraph INGEST["INGESTION PIPELINE"]
+        direction LR
+        COLLECT["collection-engine<br/>source registry"]:::partial
+        JOBS[("collection_jobs")]:::store
+        NORMALIZE["Normalization<br/>language ID · dedupe"]:::partial
+        QUALITY["Quality & license gates"]:::partial
+        INGESTRUN[("ingestion_runs")]:::store
+    end
+
+    subgraph DATASET["DATASET PLATFORM"]
+        direction LR
+        REG[("dataset_registry<br/>dataset_versions")]:::store
+        APPROVE["Approval history<br/>human review"]:::partial
+        STAGE["Staging area<br/>data/staging"]:::impl
+        TRAINSET["Training-ready datasets"]:::partial
+    end
+
+    subgraph KNOWLEDGE["KNOWLEDGE STORE"]
+        direction LR
+        KSRC[("knowledge_sources")]:::store
+        DOCS[("documents · document_chunks")]:::store
+        KREPO["Knowledge Repository<br/>retrieval service"]:::partial
+        KG["Knowledge Graph<br/>entity relations"]:::prepared
+        GAPS[("knowledge_gaps")]:::store
+    end
+
+    subgraph MEMORY["MEMORY STORE"]
+        direction LR
+        MEM[("memory_records<br/>working · episodic · semantic")]:::partial
+        CONV[("conversations · messages")]:::store
+    end
+
+    subgraph CONSUME["CONSUMPTION"]
+        direction LR
+        CTX["Context assembly"]:::impl
+        BRAIN["Central Brain grounding"]:::partial
+        TRAIN["Model training"]:::partial
+    end
+
+    subgraph PROVGOV["PROVENANCE & GOVERNANCE"]
+        direction LR
+        LICENSE["License registry"]:::partial
+        PROVREC["inference_provenance"]:::partial
+        AUDIT[("audit_logs")]:::partial
+    end
+
+    WEB --> COLLECT
+    CURATED --> COLLECT
+    UPLOAD --> DOCS
+    COLLECT --> JOBS --> NORMALIZE --> QUALITY
+    QUALITY --> INGESTRUN
+    QUALITY --> REG
+    REG --> APPROVE
+    REG --> STAGE --> TRAINSET
+    TRAINSET --> TRAIN
+    QUALITY --> KSRC
+    KSRC --> DOCS
+    DOCS --> KREPO
+    KREPO --> CTX
+    KG -.-> CTX
+    KREPO -.-> GAPS
+    CONV --> MEM
+    MEM --> CTX
+    CTX --> BRAIN
+    TRAIN --> PROVREC
+    BRAIN --> PROVREC
+    REG --> LICENSE
+    APPROVE --> AUDIT
+    LICENSE --> AUDIT
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef store fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef ext fill:#F1F5F9,stroke:#64748B,stroke-width:1.5px,stroke-dasharray:4 4,color:#334155

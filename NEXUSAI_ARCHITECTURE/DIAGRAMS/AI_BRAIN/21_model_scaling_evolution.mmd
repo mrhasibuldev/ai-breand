@@ -1,0 +1,29 @@
+%% NexusAI — Model Scaling & Evolution Blueprint
+%% Canonical source. Stages are planning envelopes; hardware figures are estimates pending verification.
+%% Enablers apply across all stages and are deliberately not edge-connected.
+%% Render target: DIAGRAMS/RENDERED/SVG/21_model_scaling_evolution.svg
+flowchart TB
+    subgraph STAGES["CAPABILITY STAGES — sequential gates"]
+        direction LR
+        S0["S0 · VERIFIED BASELINE<br/>2.47M – 34.74M params<br/>8k BPE · CPU inference<br/>narrow, under-trained"]:::partial
+        S1["S1 · HARDENING<br/>no parameter growth<br/>Run4 SFT · routing + eval gates<br/>measurable answer quality"]:::prepared
+        S2["S2 · 100–150M<br/>32k BPE · instruction data<br/>24–32GB GPU (est.)<br/>multi-turn coherence"]:::planned
+        S3["S3 · 300–500M<br/>64k BPE · bn/banglish corpus<br/>40–80GB GPU (est.)<br/>reasoning + coding"]:::planned
+        S4["S4 · 1B–3B+<br/>multi-GPU training (est.)<br/>multimodal adapters<br/>native multi-core minds"]:::planned
+    end
+
+    subgraph ENABLERS["REQUIRED ENABLERS — apply to every stage"]
+        direction LR
+        DATA["Curated bn/en/banglish<br/>instruction corpora"]:::partial
+        TOK["Tokenizer evolution<br/>8k → 32k → 64k"]:::prepared
+        EVAL["Evaluation gates<br/>lang match · exact · safety"]:::partial
+        MEM["Memory + retrieval wired<br/>into answer context"]:::partial
+        AGENT["Multi-core + agents<br/>collaboration"]:::partial
+        HW["Training hardware<br/>GPU budget · not verified"]:::planned
+    end
+
+    S0 --> S1 --> S2 --> S3 --> S4
+
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95

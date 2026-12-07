@@ -1,0 +1,360 @@
+{
+  "gate": "NexusAI model promotion quality gate (B9)",
+  "timestamp": "2026-12-07T18:59:31Z",
+  "generation_kw": {
+    "do_sample": false,
+    "max_new_tokens": 24,
+    "temperature": 1.0,
+    "top_k": 1,
+    "top_p": 1.0,
+    "repetition_penalty": 1.1
+  },
+  "models": {
+    "nexus-core-01": {
+      "model_id": "nexus-core-01",
+      "probes": [
+        {
+          "id": "cap_en",
+          "language": "en",
+          "prompt": "What is the capital of Bangladesh?",
+          "output": "The city is a country in the United States, which is the largest city of the world's largest city. The",
+          "latency_s": 0.77,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "cap_bn",
+          "language": "bn",
+          "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+          "output": "",
+          "latency_s": 0.02,
+          "empty": true,
+          "template_leak": false,
+          "bn_ratio": 0.0,
+          "language_ok": false
+        },
+        {
+          "id": "math",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "output": "",
+          "latency_s": 0.02,
+          "empty": true,
+          "template_leak": false,
+          "bn_ratio": 0.0,
+          "math_ok": false
+        },
+        {
+          "id": "fruits",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "output": "The number of marbles are girls in the class, and each of them are notes. How many marbles did they have",
+          "latency_s": 0.33,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain",
+          "language": "en",
+          "prompt": "Explain why the sky looks blue.",
+          "output": "The following are: \"I\" or \"The Lake\" is a good idea of the same thing.\"",
+          "latency_s": 0.69,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "output": "The first person is a greatest of the most important to be the same as athlet list of the following as",
+          "latency_s": 0.51,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        }
+      ],
+      "status": "FAIL",
+      "reasons": [
+        "empty_rate 0.333 > 0.2",
+        "arithmetic probe failed (17 + 25 != 42)",
+        "Bengali script match below threshold"
+      ],
+      "thresholds": {
+        "max_empty_rate": 0.2,
+        "max_template_rate": 0.2,
+        "min_unique_ratio": 0.5,
+        "min_bn_ratio": 0.5
+      },
+      "metrics": {
+        "empty_rate": 0.333,
+        "template_rate": 0.0,
+        "unique_ratio": 0.833,
+        "math_ok": false,
+        "bn_language_ok": false,
+        "load_s": 3.59
+      }
+    },
+    "nexus-core-02": {
+      "model_id": "nexus-core-02",
+      "probes": [
+        {
+          "id": "cap_en",
+          "language": "en",
+          "prompt": "What is the capital of Bangladesh?",
+          "output": "1. Boil water.",
+          "latency_s": 0.34,
+          "empty": false,
+          "template_leak": true,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "cap_bn",
+          "language": "bn",
+          "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+          "output": "1. Boil water. 2. Add tea leaves.",
+          "latency_s": 1.34,
+          "empty": false,
+          "template_leak": true,
+          "bn_ratio": 0.0,
+          "language_ok": false
+        },
+        {
+          "id": "math",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "output": "1. Boil water.",
+          "latency_s": 0.28,
+          "empty": false,
+          "template_leak": true,
+          "bn_ratio": 0.0,
+          "math_ok": false
+        },
+        {
+          "id": "fruits",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "output": "1. Boil water.",
+          "latency_s": 0.63,
+          "empty": false,
+          "template_leak": true,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain",
+          "language": "en",
+          "prompt": "Explain why the sky looks blue.",
+          "output": "1. Boil water. 2. Add tea leaves.",
+          "latency_s": 0.68,
+          "empty": false,
+          "template_leak": true,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "output": "No, that is a contradiction.",
+          "latency_s": 0.82,
+          "empty": false,
+          "template_leak": true,
+          "bn_ratio": 0.0
+        }
+      ],
+      "status": "FAIL",
+      "reasons": [
+        "template_rate 1.0 > 0.2",
+        "arithmetic probe failed (17 + 25 != 42)",
+        "Bengali script match below threshold"
+      ],
+      "thresholds": {
+        "max_empty_rate": 0.2,
+        "max_template_rate": 0.2,
+        "min_unique_ratio": 0.5,
+        "min_bn_ratio": 0.5
+      },
+      "metrics": {
+        "empty_rate": 0.0,
+        "template_rate": 1.0,
+        "unique_ratio": 0.5,
+        "math_ok": false,
+        "bn_language_ok": false,
+        "load_s": 5.93
+      }
+    },
+    "nexus-core-03": {
+      "model_id": "nexus-core-03",
+      "probes": [
+        {
+          "id": "cap_en",
+          "language": "en",
+          "prompt": "What is the capital of Bangladesh?",
+          "output": "78.",
+          "latency_s": 0.1,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "cap_bn",
+          "language": "bn",
+          "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+          "output": "23.",
+          "latency_s": 0.09,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0,
+          "language_ok": false
+        },
+        {
+          "id": "math",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "output": "67.",
+          "latency_s": 0.11,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0,
+          "math_ok": false
+        },
+        {
+          "id": "fruits",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "output": "12.",
+          "latency_s": 0.31,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "explain",
+          "language": "en",
+          "prompt": "Explain why the sky looks blue.",
+          "output": "15.",
+          "latency_s": 0.14,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "output": "63.",
+          "latency_s": 0.14,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        }
+      ],
+      "status": "FAIL",
+      "reasons": [
+        "arithmetic probe failed (17 + 25 != 42)",
+        "Bengali script match below threshold"
+      ],
+      "thresholds": {
+        "max_empty_rate": 0.2,
+        "max_template_rate": 0.2,
+        "min_unique_ratio": 0.5,
+        "min_bn_ratio": 0.5
+      },
+      "metrics": {
+        "empty_rate": 0.0,
+        "template_rate": 0.0,
+        "unique_ratio": 1.0,
+        "math_ok": false,
+        "bn_language_ok": false,
+        "load_s": 1.59
+      }
+    },
+    "nexus-core-04": {
+      "model_id": "nexus-core-04",
+      "probes": [
+        {
+          "id": "cap_en",
+          "language": "en",
+          "prompt": "What is the capital of Bangladesh?",
+          "output": "Artificial intelligence is the simulation of human intelligence by",
+          "latency_s": 1.95,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "cap_bn",
+          "language": "bn",
+          "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+          "output": "DNA হলো অণু যা জীবদেহে genetic নির্দেশনা বহন",
+          "latency_s": 1.65,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.63,
+          "language_ok": true
+        },
+        {
+          "id": "math",
+          "language": "en",
+          "prompt": "What is 17 + 25?",
+          "output": "The ocean covers most of Earth's surface and regulates the global climate",
+          "latency_s": 2.18,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0,
+          "math_ok": false
+        },
+        {
+          "id": "fruits",
+          "language": "en",
+          "prompt": "Name three fruits.",
+          "output": "হাসপাতাল হলো একটি স্বাস্থ্যসেবা প্রতিষ্ঠান যা রোগীদের চিকিৎসা সেবা দেয়।",
+          "latency_s": 1.39,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 1.0
+        },
+        {
+          "id": "explain",
+          "language": "en",
+          "prompt": "Explain why the sky looks blue.",
+          "output": "dog is a coloration of land, astep procedure for respiration in",
+          "latency_s": 1.73,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 0.0
+        },
+        {
+          "id": "instr",
+          "language": "en",
+          "prompt": "Reply with exactly the word OK and nothing else.",
+          "output": "পাতায়।",
+          "latency_s": 0.47,
+          "empty": false,
+          "template_leak": false,
+          "bn_ratio": 1.0
+        }
+      ],
+      "status": "FAIL",
+      "reasons": [
+        "arithmetic probe failed (17 + 25 != 42)"
+      ],
+      "thresholds": {
+        "max_empty_rate": 0.2,
+        "max_template_rate": 0.2,
+        "min_unique_ratio": 0.5,
+        "min_bn_ratio": 0.5
+      },
+      "metrics": {
+        "empty_rate": 0.0,
+        "template_rate": 0.0,
+        "unique_ratio": 1.0,
+        "math_ok": false,
+        "bn_language_ok": true,
+        "load_s": 12.01
+      }
+    }
+  },
+  "overall": "FAIL"
+}

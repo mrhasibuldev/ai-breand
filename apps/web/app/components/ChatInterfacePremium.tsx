@@ -18,8 +18,6 @@ import { Send, Zap, Paperclip, X, FileText, Image as ImageIcon, Plus, ChevronDow
 import { ConversationMessage, Conversation } from './conversation-types';
 import { useAuth } from './AuthContext';
 import { useConversationContext } from './ConversationContext';
-import Skeleton from './Skeleton';
-import { OrbitButton } from './OrbitButton';
 import { VoiceSessionManager, type VoiceSessionState } from './VoiceSessionManager';
 import { VoiceSessionOverlay } from './VoiceSessionOverlay';
 
@@ -54,17 +52,15 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
   // State management
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [activeRequestId, setActiveRequestId] = useState<string | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<string>('auto');
   const [isModelSelectorOpen, setIsModelSelectorOpen] = useState(false);
   const [isAttachmentMenuOpen, setIsAttachmentMenuOpen] = useState(false);
   const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
-  const [isFilePickerOpen, setIsFilePickerOpen] = useState(false);
+  const [, setIsFilePickerOpen] = useState(false);
   const [isComposing, setIsComposing] = useState(false);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
   const submissionInFlightRef = useRef(false);
   const pendingMessageProcessed = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -76,13 +72,9 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
   const conversationManager = useConversationContext();
   const {
     activeConversationId,
-    conversations,
     createConversation,
     addMessage,
     getActiveConversation,
-    setConversations,
-    loading: conversationLoading,
-    messagesLoading,
     setPendingMessage,
   } = conversationManager;
 
@@ -90,7 +82,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
   const [guestConversations, setGuestConversations] = useState<Map<string, Conversation>>(
     new Map(),
   );
-  const [guestActiveConversationId, setGuestActiveConversationId] = useState<string | null>(null);
+  const [guestActiveConversationId] = useState<string | null>(null);
 
   // Voice session
   const [voiceSessionState, setVoiceSessionState] = useState<VoiceSessionState>('IDLE');
@@ -165,7 +157,10 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
       if (!conversationId || options?.forceNewConversation) {
         if (isAuthenticated) {
           const newConv = await createConversation('New Conversation');
-          conversationId = newConv.id;
+          if (!newConv) {
+            throw new Error('Failed to create conversation');
+          }
+          conversationId = newConv;
         } else {
           conversationId = 'guest';
           if (!guestConversations.has('guest')) {
@@ -306,7 +301,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
             className="flex items-center space-x-2 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           >
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              {selectedModelInfo.name}
+              {selectedModelInfo?.name}
             </span>
             <ChevronDown className="w-4 h-4 text-gray-500" />
           </button>
@@ -528,7 +523,11 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
 
           {/* Voice Button */}
           <button
-            onClick={voiceSession.toggleVoiceSession}
+            onClick={() =>
+              voiceSessionState === 'IDLE'
+                ? void voiceSession.startSession()
+                : voiceSession.endSession()
+            }
             className={`p-2 rounded-lg transition-colors ${
               voiceSessionState !== 'IDLE' 
                 ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400' 
@@ -562,8 +561,8 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
       {/* Voice Session Overlay */}
       <VoiceSessionOverlay
         state={voiceSessionState}
-        error={voiceSessionError}
-        onClose={voiceSession.endSession}
+        errorMessage={voiceSessionError}
+        onEndSession={voiceSession.endSession}
       />
     </div>
   );

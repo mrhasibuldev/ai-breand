@@ -1,0 +1,314 @@
+{
+ "probe": "four-core pattern/echo/paraphrase",
+ "timestamp": "2026-12-07T03:39:18Z",
+ "generation_kw": {
+  "do_sample": false,
+  "temperature": 0.0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "max_new_tokens": 32,
+  "repetition_penalty": 1.1
+ },
+ "models": {
+  "nexus-core-01": {
+   "rows": [
+    {
+     "id": "cap_en",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "The city is a country in the United States, which is the largest city of the world's largest city. The city islands is located in the world",
+     "empty": false,
+     "repetition": 0.37,
+     "echo_overlap": 0.5,
+     "len": 139,
+     "latency_s": 1.79,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bg",
+     "prompt": "Bangladesh-er rajdhani ki?",
+     "output": "The Roman is a sundridae. It is a machine of the city in the world's largest city.",
+     "empty": false,
+     "repetition": 0.176,
+     "echo_overlap": 0.0,
+     "len": 82,
+     "latency_s": 0.74,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bn",
+     "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+     "output": "",
+     "empty": true,
+     "repetition": 0,
+     "echo_overlap": 0,
+     "len": 0,
+     "latency_s": 0.02,
+     "status": "empty"
+    },
+    {
+     "id": "cap_en_repeat",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "The city is a country in the United States, which is the largest city of the world's largest city. The city islands is located in the world",
+     "empty": false,
+     "repetition": 0.37,
+     "echo_overlap": 0.5,
+     "len": 139,
+     "latency_s": 0.71,
+     "status": "ok"
+    },
+    {
+     "id": "math",
+     "prompt": "What is 17 + 25?",
+     "output": "",
+     "empty": true,
+     "repetition": 0,
+     "echo_overlap": 0.0,
+     "len": 0,
+     "latency_s": 0.02,
+     "status": "empty"
+    },
+    {
+     "id": "fruits",
+     "prompt": "Name three fruits.",
+     "output": "The number of marbles are girls in the class, and each of them are notes. How many marbles did they have?",
+     "empty": false,
+     "repetition": 0.143,
+     "echo_overlap": 0.0,
+     "len": 105,
+     "latency_s": 0.37,
+     "status": "ok"
+    }
+   ],
+   "repeat_identical": true,
+   "paraphrase_similarity_en_bn": 0.0,
+   "paraphrase_similarity_en_bg": 0.335,
+   "unique_outputs": 4,
+   "empty_count": 2
+  },
+  "nexus-core-02": {
+   "rows": [
+    {
+     "id": "cap_en",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "1. Boil water.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 14,
+     "latency_s": 1.97,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bg",
+     "prompt": "Bangladesh-er rajdhani ki?",
+     "output": "No, 2. Add tea leaves.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 22,
+     "latency_s": 0.54,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bn",
+     "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+     "output": "1. Boil water. 2. Add tea leaves.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0,
+     "len": 33,
+     "latency_s": 0.39,
+     "status": "ok"
+    },
+    {
+     "id": "cap_en_repeat",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "1. Boil water.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 14,
+     "latency_s": 0.48,
+     "status": "ok"
+    },
+    {
+     "id": "math",
+     "prompt": "What is 17 + 25?",
+     "output": "1. Boil water.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 14,
+     "latency_s": 0.48,
+     "status": "ok"
+    },
+    {
+     "id": "fruits",
+     "prompt": "Name three fruits.",
+     "output": "1. Boil water.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 14,
+     "latency_s": 0.21,
+     "status": "ok"
+    }
+   ],
+   "repeat_identical": true,
+   "paraphrase_similarity_en_bn": 0.596,
+   "paraphrase_similarity_en_bg": 0.333,
+   "unique_outputs": 3,
+   "empty_count": 0
+  },
+  "nexus-core-03": {
+   "rows": [
+    {
+     "id": "cap_en",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "78.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 3,
+     "latency_s": 0.91,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bg",
+     "prompt": "Bangladesh-er rajdhani ki?",
+     "output": "210.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 4,
+     "latency_s": 0.2,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bn",
+     "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+     "output": "23.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0,
+     "len": 3,
+     "latency_s": 0.16,
+     "status": "ok"
+    },
+    {
+     "id": "cap_en_repeat",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "78.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 3,
+     "latency_s": 0.13,
+     "status": "ok"
+    },
+    {
+     "id": "math",
+     "prompt": "What is 17 + 25?",
+     "output": "67.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 3,
+     "latency_s": 0.09,
+     "status": "ok"
+    },
+    {
+     "id": "fruits",
+     "prompt": "Name three fruits.",
+     "output": "12.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 3,
+     "latency_s": 0.09,
+     "status": "ok"
+    }
+   ],
+   "repeat_identical": true,
+   "paraphrase_similarity_en_bn": 0.333,
+   "paraphrase_similarity_en_bg": 0.286,
+   "unique_outputs": 5,
+   "empty_count": 0
+  },
+  "nexus-core-04": {
+   "rows": [
+    {
+     "id": "cap_en",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "Artificial intelligence is the simulation of human intelligence by machines, especially computers",
+     "empty": false,
+     "repetition": 0.083,
+     "echo_overlap": 0.5,
+     "len": 97,
+     "latency_s": 5.26,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bg",
+     "prompt": "Bangladesh-er rajdhani ki?",
+     "output": "নবায়নযোগ্য শক্তি এমন উৎস থেকে আসে যা স্বাভাবিকভাবে পুনরায় উৎপন্ন হয়।",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 71,
+     "latency_s": 1.48,
+     "status": "ok"
+    },
+    {
+     "id": "cap_bn",
+     "prompt": "বাংলাদেশের রাজধানী কোন শহর?",
+     "output": "DNA হলো অণু যা জীবদেহে genetic নির্দেশনা বহন করে।",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0,
+     "len": 49,
+     "latency_s": 1.66,
+     "status": "ok"
+    },
+    {
+     "id": "cap_en_repeat",
+     "prompt": "What is the capital of Bangladesh?",
+     "output": "Artificial intelligence is the simulation of human intelligence by machines, especially computers",
+     "empty": false,
+     "repetition": 0.083,
+     "echo_overlap": 0.5,
+     "len": 97,
+     "latency_s": 2.27,
+     "status": "ok"
+    },
+    {
+     "id": "math",
+     "prompt": "What is 17 + 25?",
+     "output": "The ocean covers most of Earth's surface and regulates the global climate.",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 74,
+     "latency_s": 1.45,
+     "status": "ok"
+    },
+    {
+     "id": "fruits",
+     "prompt": "Name three fruits.",
+     "output": "হাসপাতাল হলো একটি স্বাস্থ্যসেবা প্রতিষ্ঠান যা রোগীদের চিকিৎসা সেবা দেয়।",
+     "empty": false,
+     "repetition": 0.0,
+     "echo_overlap": 0.0,
+     "len": 72,
+     "latency_s": 1.09,
+     "status": "ok"
+    }
+   ],
+   "repeat_identical": true,
+   "paraphrase_similarity_en_bn": 0.151,
+   "paraphrase_similarity_en_bg": 0.119,
+   "unique_outputs": 5,
+   "empty_count": 0
+  }
+ }
+}

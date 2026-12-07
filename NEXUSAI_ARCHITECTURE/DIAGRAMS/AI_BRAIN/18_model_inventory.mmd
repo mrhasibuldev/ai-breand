@@ -1,0 +1,47 @@
+%% NexusAI — Verified Native Model Inventory
+%% Canonical source. Parameter counts measured from checkpoint state_dict tensors (CPU, meta load).
+%% Registry of record: packages/ai-core/ml-service/model_registry.py
+%% Render target: DIAGRAMS/RENDERED/SVG/18_model_inventory.svg
+flowchart TB
+    subgraph ROUTED["REGISTERED MODELS · loadable · SHA-256 verified"]
+        direction LR
+        C04["Core-04<br/>33.68M measured<br/>primary · knowledge · SFT"]:::partial
+        C01["Core-01<br/>8.97M measured<br/>fallback · pretrained"]:::partial
+        C02["Core-02<br/>20.54M measured<br/>reasoning specialist · SFT"]:::partial
+        C03["Core-03<br/>8.97M measured<br/>math specialist · SFT"]:::partial
+        M34["Core-01-34M<br/>34.74M measured<br/>candidate · pretrained"]:::partial
+        MT["MediumTransformer<br/>2.47M measured<br/>emergency fallback"]:::partial
+    end
+
+    subgraph ART["ARTIFACTS · present but not registered"]
+        direction LR
+        RUN2["Core-01 SFT run2<br/>8.97M · 2 files"]:::warn
+        MULTI["Core-01 SFT multilingual<br/>10 checkpoint files"]:::prepared
+        QUICK["Core-01 SFT quick<br/>1 checkpoint"]:::prepared
+        EPOCHS["Medium epoch 1–5<br/>optimizer states"]:::prepared
+    end
+
+    subgraph ROLES["ROLE-ONLY · no model weights"]
+        direction LR
+        DOM["18 nexusai_* domain manifests<br/>ARCHITECTURE_PREPARED"]:::prepared
+        TS["TS model-router / adapter<br/>interface scaffolding only"]:::prepared
+        MED2["core_01_medium config<br/>~41M estimate · no checkpoint"]:::planned
+    end
+
+    subgraph TOK["SHARED TOKENIZER"]
+        SP["SentencePiece BPE · 8,000 pieces<br/>bn · en · banglish · pad0 unk1 bos2 eos3"]:::impl
+    end
+
+    PROD["production/current.json<br/>labels Core-01-34M · 34.54M<br/>points at 8.97M SFT run2"]:::warn
+
+    ROUTED -.->|"all six load"| SP
+    ART -.->|"tokenizer-compatible"| SP
+    PROD -.-> RUN2
+    PROD -.->|"label mismatch"| M34
+    ROUTED -.->|"routed by"| NB["NexusBrain router<br/>core-04 primary"]:::impl
+
+    classDef impl fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef partial fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef prepared fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,stroke-dasharray:6 4,color:#1E3A8A
+    classDef planned fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,stroke-dasharray:2 4,color:#4C1D95
+    classDef warn fill:#FFEDD5,stroke:#EA580C,stroke-width:2px,color:#7C2D12

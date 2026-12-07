@@ -57,6 +57,45 @@ function provenanceLabel(source: string, modelUsed?: string | null, verification
   return parts.join(' · ');
 }
 
+const NATIVE_FAILURE_SOURCES = new Set([
+  'GENERATION_ERROR',
+  'MODEL_GENERATION_FAILED',
+  'MODEL_UNAVAILABLE',
+  'MODEL_LOAD_FAILED',
+  'INVALID_MODEL_OUTPUT',
+  'GENERATION_TIMEOUT',
+  'SAFETY_BLOCKED',
+]);
+
+/**
+ * A native failure must never be shown as a normal answer. Detect the explicit
+ * failure codes and empty text from the ML service.
+ */
+type NativeFailurePayload = {
+  response?: unknown;
+  responseSource?: string;
+  response_source?: string;
+  error?: { code?: string } | null;
+  modelUsed?: string;
+  model_used?: string;
+};
+
+type RegistryModel = {
+  id?: string;
+  name?: string;
+  expected_params?: number;
+};
+
+function nativeFailureText(data: NativeFailurePayload, requestedModel?: string): string | null {
+  const source = data.responseSource ?? data.response_source ?? '';
+  const text = typeof data.response === 'string' ? data.response.trim() : '';
+  const failed = Boolean(data.error) || NATIVE_FAILURE_SOURCES.has(source) || !text;
+  if (!failed) return null;
+  const model = data.modelUsed ?? data.model_used ?? requestedModel ?? '';
+  const code = data.error?.code ?? source ?? 'GENERATION_ERROR';
+  return `নেটিভ মডেল উত্তর তৈরি করতে পারেনি${model ? ` (${model})` : ''} — ${code}`;
+}
+
 /**
  * Chat Interface Component
  */
@@ -96,9 +135,9 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
         const response = await fetch('http://localhost:8000/model/list');
         if (response.ok) {
           const data = await response.json();
-          const modelList = data.models.map((m: any) => ({
-            id: m.name?.toLowerCase().replace(/\s+/g, '-') || m.name,
-            name: m.name,
+          const modelList = (data.models as RegistryModel[]).map((m) => ({
+            id: m.id || m.name?.toLowerCase().replace(/\s+/g, '-') || m.name || 'unknown-model',
+            name: m.name || 'unknown-model',
             params: m.expected_params || 0
           }));
           setAvailableModels(modelList);
@@ -317,11 +356,13 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
       const data = await response.json();
       console.log(`[ChatInterface] Guest request ${requestId} completed`);
 
+      const failureText = nativeFailureText(data, selectedModel !== 'auto' ? selectedModel : undefined);
       const aiMessage: ConversationMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
-        content: data.response,
+        content: failureText ?? data.response,
         timestamp: new Date(),
+        isError: failureText !== null,
         responseSource: data.responseSource ?? data.response_source ?? null,
         modelUsed: data.modelUsed ?? data.model_used ?? null,
         verificationStatus: data.executionRecord?.verification_status ?? null,
@@ -497,20 +538,35 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps = {
       );
 
       // Add assistant message to conversation
+      const failureText = nativeFailureText(data, selectedModel !== 'auto' ? selectedModel : undefined);
       const aiMessage: ConversationMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
-        content: data.response,
+        content: failureText ?? data.response,
         timestamp: new Date(),
+        isError: failureText !== null,
         responseSource: data.responseSource ?? data.response_source ?? null,
         modelUsed: data.modelUsed ?? data.model_used ?? null,
         verificationStatus: data.executionRecord?.verification_status ?? null,
         searchUsed: data.executionRecord?.search_used ?? false,
       };
 
-      await addMessage(conversationId, aiMessage);
+      if (failureText !== null) {
+        // Failure is shown locally, never persisted as a conversation answer.
+        setConversations((prev) => {
+          const conv = prev.get(conversationId);
+          if (!conv) return prev;
+          return new Map(prev).set(conversationId, {
+            ...conv,
+            messages: [...conv.messages, aiMessage],
+            updatedAt: new Date(),
+          });
+        });
+      } else {
+        await addMessage(conversationId, aiMessage);
+      }
       if (voiceSessionState !== 'IDLE' && voiceSessionState !== 'SESSION_ENDED') {
-        voiceSession.speak(data.response);
+        voiceSession.speak(aiMessage.content);
       }
     } catch (error) {
       // Intentional user cancellation is not an error — no error bubble.

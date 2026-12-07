@@ -1,0 +1,119 @@
+erDiagram
+    accounts ||--o{ auth_sessions : "has"
+    accounts ||--o{ user_profiles : "has"
+    accounts ||--o{ conversations : "has"
+    accounts ||--o{ memory_records : "has"
+    accounts ||--o{ consent_records : "has"
+    accounts ||--o{ notification_preferences : "has"
+    accounts ||--o{ api_keys : "has"
+    
+    accounts {
+        uuid id PK
+        varchar auth_issuer
+        varchar auth_subject
+        varchar email_normalized
+        text status
+        timestamptz email_verified_at
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz deleted_at
+    }
+    
+    auth_sessions {
+        uuid id PK
+        uuid account_id FK
+        varchar session_token_hash
+        timestamptz created_at
+        timestamptz expires_at
+        timestamptz last_seen_at
+        timestamptz revoked_at
+        text status
+    }
+    
+    user_profiles {
+        uuid id PK
+        uuid account_id FK
+        varchar full_name
+        varchar display_name
+        varchar avatar_storage_path
+        text preferences
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    
+    conversations {
+        uuid id PK
+        uuid account_id FK
+        varchar title
+        text model_used
+        text status
+        timestamptz created_at
+        timestamptz updated_at
+        varchar share_token
+        boolean is_pinned
+    }
+    
+    messages {
+        uuid id PK
+        uuid conversation_id FK
+        text role
+        text content
+        timestamptz created_at
+    }
+    
+    memory_records {
+        uuid id PK
+        uuid account_id FK
+        text category
+        text content
+        text source
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    
+    consent_records {
+        uuid id PK
+        uuid account_id FK
+        text consent_type
+        boolean granted
+        timestamptz granted_at
+        timestamptz revoked_at
+    }
+    
+    notification_preferences {
+        uuid id PK
+        uuid account_id FK
+        boolean email_enabled
+        boolean push_enabled
+        timestamptz updated_at
+    }
+    
+    library_items {
+        uuid id PK
+        uuid account_id FK
+        varchar title
+        text content
+        varchar category
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    
+    g_media {
+        uuid id PK
+        uuid account_id FK
+        varchar storage_path
+        varchar mime_type
+        bigint size_bytes
+        timestamptz created_at
+    }
+    
+    api_keys {
+        uuid id PK
+        uuid account_id FK
+        varchar key_hash
+        text name
+        text scopes
+        timestamptz created_at
+        timestamptz expires_at
+        boolean is_active
+    }

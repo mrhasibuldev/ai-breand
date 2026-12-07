@@ -1,17 +1,14 @@
 <div align="center">
 
-# 🧠 NexusAI
+# NexusAI
 
-### An Independently Developed AI Brain
+### An independent, locally executed AI system
 
-_Own weights. Own code. Own data. No external AI APIs._
+_Own weights. Own code. Own data. No external AI inference APIs._
 
-**Creator:** Hasibul Only  
-**Status:** Architecture Complete | Foundation Stable | Implementation In Progress
-
-[![Models](https://img.shields.io/badge/models-6%20verified-blue)](https://github.com/mrhasibuldev/ai-breand)
-[![Tests](https://img.shields.io/badge/tests-297%2F297%20passing-brightgreen)](https://github.com/mrhasibuldev/ai-breand)
-[![License](https://img.shields.io/badge/status-experimental-orange)](https://github.com/mrhasibuldev/ai-breand)
+**Creator:** HASIBUL ONLY
+**Repository:** https://github.com/mrhasibuldev/ai-breand
+**Status:** Runtime verified locally; conversational quality remains limited
 
 </div>
 
@@ -19,201 +16,450 @@ _Own weights. Own code. Own data. No external AI APIs._
 
 ## Table of Contents
 
+- [Introduction](#introduction)
 - [Project Identity](#project-identity)
-- [Current Status](#current-status)
-- [Architecture Overview](#architecture-overview)
-- [Model Catalog](#model-catalog)
-- [Implementation vs Design](#implementation-vs-design)
-- [Developer Onboarding](#developer-onboarding)
-- [AI Agent Onboarding](#ai-agent-onboarding)
-- [Documentation Navigation](#documentation-navigation)
+- [System Architecture](#system-architecture)
+- [Four-Core Model System](#four-core-model-system)
+- [Model Responsibilities](#model-responsibilities)
+- [Frontend](#frontend)
+- [Backend API](#backend-api)
+- [ML Service](#ml-service)
+- [Stage C7](#stage-c7)
+- [Memory and Context](#memory-and-context)
+- [Retrieval and Grounding](#retrieval-and-grounding)
+- [Agents and Skills](#agents-and-skills)
+- [Request and Data Flow](#request-and-data-flow)
+- [Native Inference Lifecycle](#native-inference-lifecycle)
+- [Directory Structure](#directory-structure)
+- [Installation](#installation)
+- [Environment Configuration](#environment-configuration)
+- [Startup](#startup)
+- [Development](#development)
+- [Testing](#testing)
+- [Security](#security)
+- [Implementation Status](#implementation-status)
 - [Known Limitations](#known-limitations)
 - [Roadmap](#roadmap)
+- [Documentation](#documentation)
+- [License and Attribution](#license-and-attribution)
+
+---
+
+## Introduction
+
+NexusAI is a full-stack monorepo for a locally executed AI system. It contains its own
+decoder-only Transformer implementations, model registry, tokenizer, checkpoints, training
+and evaluation code, a FastAPI inference service, a Fastify API, a Next.js web client, a
+Stage C7 orchestration service, and supporting packages for memory, retrieval, skills,
+agents, auth, storage and database access.
+
+The project does not call OpenAI, Anthropic, Google or any other external inference API in
+its answer path. Generated text comes from local PyTorch checkpoints loaded from this
+repository. When a model produces no usable text, the runtime reports a generation failure
+instead of fabricating an answer.
+
+Conversational quality is currently limited: the four cores are small CPU models trained on
+small corpora. The architecture and runtime are functional; the models are not yet
+general-purpose assistants.
 
 ---
 
 ## Project Identity
 
-**NexusAI** is a full-stack application designed to become a genuinely independent artificial intelligence — an "AI Brain" owned end-to-end by the project: model architectures, weights, tokenizer, datasets, training pipeline, inference engine, and application.
+- **Independent execution:** all neural generation uses NexusAI checkpoints and NexusAI code.
+- **Honest provenance:** responses carry model id, checkpoint hash and generation metadata.
+- **Explicit failure:** empty or failed generation is surfaced as an error, never replaced by
+  a canned assistant message.
+- **Explicit model selection:** a requested `model_id` is honored and routed directly to that
+  model instead of being overridden by automatic routing.
+- **Preservation:** checkpoints, tokenizers and historical architecture documents are treated
+  as immutable engineering evidence.
 
-### Core Principles
-
-- **NexusAI is NOT a chatbot.** NexusAI is an independent Artificial Intelligence system designed to develop its own neural intelligence, understand information, communicate naturally, reason, make decisions, learn from experience and perform tasks autonomously.
-- **No external AI inference.** No OpenAI, Anthropic, Gemini, or any third-party model API anywhere in the response path. Every neural token is produced by NexusAI's own weights running NexusAI's own code.
-- **Honest labeling.** Deterministic handlers are explicitly labeled as such in routing traces — never disguised as neural output.
-- **Evidence over claims.** Every capability claim links to a reproducible test, checkpoint hash, or benchmark report.
-- **Ownership.** All checkpoints carry SHA-256 provenance; weights are distributed through controlled channels.
-
-### Permanent Identity
-
-NexusAI must remain an independent native AI Brain. See [NEXUSAI_PERMANENT_IDENTITY.md](docs/NEXUSAI_PERMANENT_IDENTITY.md) for complete architectural requirements.
-
----
-
-## Current Status
-
-### ✅ Verified Working
-
-- **297/297 tests passing** (Vitest, foundation, keyboard, Python tests)
-- **6 models with verified checkpoints** (Core-01, Core-02, Core-03, Core-04, MediumTransformer, Core-01-34M)
-- **Model registry with SHA-256 validation**
-- **Language→intent model routing**
-- **CPU inference for all models**
-- **Web app (Next.js) running on port 3000**
-- **API (Fastify) running on port 4000**
-- **ML Service (FastAPI) running on port 8000**
-- **Database (Neon PostgreSQL) with 46 tables**
-- **Authentication (JWT-based)**
-- **46 database tables designed and migrated**
-
-### ⚠️ Partially Implemented
-
-- **Central Brain:** 1/17 modules (5.9%) - Model Routing only
-- **Memory System:** 4/10 categories (40%) - Short-Term, Long-Term, User-Specific, Knowledge Repository
-- **Intelligence Systems:** 2/17 (11.8%) - Language, Cognitive Reasoning
-- **Conversational Quality:** No core qualifies as a working conversational model
-
-### ❌ Not Implemented
-
-- **Vision, Audio, Speech, Video, Spatial Intelligence** (Future design only)
-- **Agent System** (Future design only)
-- **Multimodal capabilities** (Future design only)
-- **KV-cache decoding** (Planned)
-- **Multi-turn context** (Single-turn only)
-
-### Overall Implementation
-
-**~37% of components verified** (Central Brain 5.9%, Memory 40%, Intelligence 11.8%)
+See the architecture index at
+[NEXUSAI_ARCHITECTURE/ARCHITECTURE_INDEX.md](NEXUSAI_ARCHITECTURE/ARCHITECTURE_INDEX.md) and the
+long-term identity requirements recorded in [NEXUSAI_ARCHITECTURE/](NEXUSAI_ARCHITECTURE/).
 
 ---
 
-## Architecture Overview
+## System Architecture
 
-### Master System Architecture
+```mermaid
+flowchart TB
+    subgraph Client
+        W["Next.js Web<br/>port 3000"]
+    end
 
-![Master Architecture](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg)
+    subgraph Node["Node.js runtime"]
+        A["Fastify API<br/>port 4000"]
+        WK["Worker<br/>background jobs"]
+    end
 
-### Current Architecture Flow
+    subgraph Python["Python runtime"]
+        ML["ML Service (FastAPI)<br/>port 8000"]
+        C7["Stage C7 API (FastAPI)<br/>port 8003"]
+    end
+
+    subgraph Assets["Local native assets"]
+        REG["Model registry<br/>SHA-256 validation"]
+        CKPT[("Checkpoints<br/>PyTorch .pt")]
+        TOK["SentencePiece BPE 8K"]
+        DATA[("Training and evaluation data")]
+    end
+
+    subgraph Infra["Infrastructure"]
+        DB[("PostgreSQL<br/>schema and migrations")]
+        FS[("Object storage<br/>optional")]
+    end
+
+    W -->|"HTTP /api/v1"| A
+    A -->|"authenticated Auto"| C7
+    A -->|"guest or explicit model"| ML
+    A --> DB
+    A --> FS
+    WK --> DB
+    ML --> REG
+    C7 --> REG
+    REG --> CKPT
+    REG --> TOK
+    ML --> TOK
+    C7 --> TOK
+    ML --> DATA
+```
+
+The API intentionally has two native paths:
+
+- **Guest requests and explicit `model_id` selections** go directly to the ML service on
+  port 8000, which performs language/intent routing unless a model was explicitly selected.
+- **Authenticated automatic requests** first try Stage C7 on port 8003 (Central Brain
+  orchestration); if C7 is unavailable, the API falls back to the ML service.
+
+Both paths terminate in local PyTorch checkpoints. No external model API is involved.
+
+---
+
+## Four-Core Model System
+
+The repository registers six models. Four are the primary cores used for conversation,
+one is a legacy fallback, and one is a pretraining-only research candidate.
+
+| Registry id | Display name | Role | Declared parameters | Checkpoint |
+|---|---|---|---|---|
+| `nexus-core-01` | Core-01 | General/base SFT | ~8.84M | `checkpoints_core01_run3/checkpoint_final.pt` |
+| `nexus-core-02` | Core-02 | Reasoning SFT | ~20.35M | `checkpoints_core02_sft_v2/checkpoint_final.pt` |
+| `nexus-core-03` | Core-03 | Mathematics SFT | ~8.84M | `checkpoints_core03_sft_v2/checkpoint_final.pt` |
+| `nexus-core-04` | Core-04 | Knowledge SFT | ~33.42M | `checkpoints_core04_sft_v3/checkpoint_final.pt` |
+| `nexus-medium` | MediumTransformer | Legacy fallback | ~2.45M | `checkpoints_medium/final_model.pt` |
+| `nexus-core-01-34m` | Core-01-34M | Pretraining candidate | ~34.54M | `checkpoints_core01_34m/checkpoint_maxsteps_34M.pt` |
+
+Core-01, Core-02, Core-03 and Core-04 share the 8,000-token SentencePiece BPE tokenizer at
+`packages/ai-core/data/experimental/phase9_2/tokenizers/bpe_8k/sp_bpe_8k.model`.
+
+```mermaid
+flowchart LR
+    Q["User message"] --> CLS{"Language and intent<br/>classifier"}
+    CLS -->|"MATH"| C3["Core-03<br/>mathematics"]
+    CLS -->|"KNOWLEDGE"| C4["Core-04<br/>knowledge"]
+    CLS -->|"REASONING"| C2["Core-02<br/>reasoning"]
+    CLS -->|"default"| C1["Core-01<br/>general"]
+    CLS -->|"fallback"| MD["Medium<br/>legacy"]
+
+    C1 --> T["Shared transformer runtime"]
+    C2 --> T
+    C3 --> T
+    C4 --> T
+    MD --> T
+
+    T --> TK["Shared BPE 8K tokenizer"]
+    T --> REG["Registry validation<br/>size + SHA-256"]
+    REG --> OUT["Generated text + provenance"]
+
+    SEL["Explicit model_id"] -.->|"bypasses classifier"| C1
+    SEL -.-> C2
+    SEL -.-> C3
+    SEL -.-> C4
+```
+
+Explicit selection is a hard routing decision. The API checks `model_id` first and sends the
+request to the ML service without attempting C7 or automatic intent routing.
+
+---
+
+## Model Responsibilities
+
+| Model | Intended responsibility | Current quality |
+|---|---|---|
+| Core-01 | General conversation and default responses | Very small SFT model; often short or weak outputs |
+| Core-02 | Reasoning prompts | Template collapse observed on repeated prompts |
+| Core-03 | Arithmetic and numeric answers | Emits short numeric strings; limited accuracy |
+| Core-04 | Knowledge-oriented prompts | More fluent, but narrow knowledge and weak prompt sensitivity |
+| MediumTransformer | Legacy emergency fallback | Unreliable; kept for compatibility |
+| Core-01-34M | Research candidate | Pretraining-only; not a chat model |
+
+These limitations are measured and documented, not hidden. Benchmark and quality evidence
+lives under [eval_reports/](eval_reports/), [packages/ai-core/eval_reports/](packages/ai-core/eval_reports/)
+and [NEXUSAI_ARCHITECTURE/FINAL_REPORT/](NEXUSAI_ARCHITECTURE/FINAL_REPORT/).
+
+---
+
+## Frontend
+
+The web client is a Next.js 15 App Router application in [apps/web](apps/web).
+
+- Chat interface with conversation sidebar and message history
+- Model selector populated from the ML registry (`GET /model/list`)
+- Guest mode plus authenticated mode
+- Upload and collection surfaces
+- Model Lab page for inspection
+- Explicit native-failure state: a generation error is rendered as an error, not as an AI answer
+
+Frontend requests go to the Fastify API, not directly to Python services.
+
+---
+
+## Backend API
+
+The API is a Fastify 5 application in [apps/api](apps/api). Default port: **4000**.
+
+Representative endpoints:
+
+| Area | Endpoint |
+|---|---|
+| Chat | `POST /api/v1/ai/chat` |
+| AI health | `GET /api/v1/ai/health` |
+| Auth | `POST /api/v1/auth/register`, `/login`, `/logout`, `GET /session` |
+| Conversations | `GET/POST/DELETE /api/v1/conversations...` |
+| Profile and goals | `GET/POST /api/v1/me/...` |
+| API keys | `GET/POST/DELETE /api/v1/keys...` |
+| Collections and uploads | `/api/v1/collection...` |
+| Health | `GET /health/live`, `GET /health/ready` |
+
+Relevant behavior in the chat route:
+
+- CSRF-style origin checks reject state-changing requests without a trusted
+  `Origin`/`Referer`, with a localhost development exception.
+- Guest requests bypass Stage C7 and use the ML service.
+- Explicit `model_id` requests bypass C7 and use the selected core.
+- Authenticated automatic requests can use C7 and fall back to ML.
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant W as Next.js Web (3000)
+    participant A as Fastify API (4000)
+    participant C as Stage C7 (8003)
+    participant M as ML Service (8000)
+    participant R as Model Registry
+    participant P as PyTorch Checkpoint
+
+    U->>W: Submit message
+    W->>A: POST /api/v1/ai/chat
+    A->>A: Validate origin, session, model_id
+    alt Explicit model or guest
+        A->>M: POST /orchestrate
+    else Authenticated Auto
+        A->>C: POST /tasks (HMAC signed)
+        alt C7 unavailable or rejects
+            A->>M: POST /orchestrate
+        end
+    end
+    M->>R: Resolve model and verify asset
+    R->>P: Strict load + SHA-256 check
+    P-->>M: Logits
+    M-->>A: Text, model id, provenance
+    A-->>W: JSON response
+    W-->>U: Render answer or explicit failure
+```
+
+---
+
+## ML Service
+
+The ML service is a FastAPI application in
+[packages/ai-core/ml-service](packages/ai-core/ml-service). Default port: **8000**.
+
+Key endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Service and model-registry health |
+| `GET /model/list` | Registry models including `id` |
+| `GET /model/status` | Load status and provenance |
+| `POST /inference` | Direct single-model inference |
+| `POST /orchestrate` | Routing, retrieval, memory context and generation |
+| `GET /metrics` | Inference counters |
+| `POST /eval/run`, `GET /eval/reports` | Evaluation hooks |
+| `GET /pipeline/status`, `POST /pipeline/run` | Data pipeline status |
+
+The service loads the shared retrieval index lazily when a request is classified as needing
+search. If retrieval finds nothing, the model still answers without retrieved context, and
+the trace records zero retrieval hits.
+
+---
+
+## Stage C7
+
+Stage C7 is a FastAPI service in
+[packages/ai-core/api/stage_c7_api.py](packages/ai-core/api/stage_c7_api.py). Default port:
+**8003**.
+
+- Signed-request authentication using HMAC shared secret and UUID account ids
+- Task planning and native inference through `CentralBrain`
+- Skills and agents metadata endpoints
+- Approval endpoints
+- Health endpoint at `GET /health`
+
+The Node API only calls C7 for authenticated automatic chat. Guest ids are not UUIDs, so
+they intentionally do not enter the C7 path.
+
+---
+
+## Memory and Context
+
+Memory exists at several layers and is partially implemented:
+
+- **API conversation storage:** authenticated conversations and messages are persisted
+  through the database packages.
+- **ML session context:** the ML service keeps a bounded in-memory conversation store keyed by
+  session, used to build the next prompt.
+- **Request memory:** the orchestration request accepts a `memory` list used as prompt context.
+- **Memory package:** [packages/memory-core](packages/memory-core) and
+  [packages/ai-core/memory](packages/ai-core/memory) define service interfaces and stores.
+
+```mermaid
+flowchart LR
+    MSG["New user message"] --> SESS["Session lookup"]
+    SESS --> STORE[("Bounded in-memory<br/>conversation store")]
+    STORE --> CTX["Recent context assembly"]
+    MSG --> MEM["Request memory list"]
+    MEM --> CTX
+    CTX --> PROMPT["Prompt construction"]
+    PROMPT --> MODEL["Native model"]
+    MODEL --> RESP["Response"]
+    RESP --> STORE
+    AUTH["Authenticated user"] --> DB[("PostgreSQL<br/>conversations and messages")]
+    DB --> CTX
+```
+
+The long-term ten-category memory taxonomy is a design target, not a completed subsystem.
+
+---
+
+## Retrieval and Grounding
+
+The current grounding path uses the simple retrieval system in
+[packages/ai-core/knowledge/store/simple_retrieval.py](packages/ai-core/knowledge/store/simple_retrieval.py).
 
 ```mermaid
 flowchart TD
-    U([User]) --> W["🌐 Web App<br/>Next.js · port 3000"]
-    W --> A["⚡ API<br/>Fastify · port 4000"]
-    A --> M["🧠 ML Service<br/>FastAPI · port 8000"]
-    M --> R{"Model Router<br/>language → intent"}
-    R -->|"MATH"| C3["Core-03<br/>8.8M · math"]
-    R -->|"KNOWLEDGE"| C4["Core-04<br/>33.4M · knowledge"]
-    R -->|"REASONING"| C2["Core-02<br/>20.3M · reasoning"]
-    R -->|"default"| C1["Core-01<br/>8.8M · base"]
-    R -->|"fallback"| MD["Medium<br/>2.5M · legacy"]
-    C1 & C2 & C3 & C4 & MD --> T["Shared Transformer"]
-    T --> TK["Tokenizer<br/>BPE 8K"]
-    T --> CK[("Checkpoints<br/>SHA-256 verified")]
+    Q["User question"] --> AN{"requires_search?"}
+    AN -->|"no"| GEN["Native model generation"]
+    AN -->|"yes"| LOAD["Lazy-load search index"]
+    LOAD --> SEARCH["Local retrieval"]
+    SEARCH --> HITS{"Any hits?"}
+    HITS -->|"yes"| FMT["Format up to 3 hits<br/>300 chars each"]
+    HITS -->|"no"| GEN
+    FMT --> PROMPT["Prepend context to prompt"]
+    PROMPT --> GEN
+    GEN --> OUT["Native answer + trace<br/>retrieval_used, result count"]
 ```
 
-### Future Architecture (Designed)
-
-See [NEXUSAI_VISUAL_ARCHITECTURE/](NEXUSAI_VISUAL_ARCHITECTURE/) for complete visual architecture package including:
-
-- **Central Brain:** 17 modules in 2 layers (Layer A: Control, Layer B: Cognitive Intelligence)
-- **Memory:** 10 categories (Working, Short-Term, Long-Term, Episodic, Semantic, Procedural, Task, Knowledge Repository, Multimodal, User-Specific)
-- **Models:** 6 current + future expansion (Vision, Audio, Video, Spatial)
-- **Intelligence:** 17 systems (Language, Reasoning, Decision, Planning, Learning, Creative, Social, etc.)
-- **Agents:** 8 agent types (Research, Coding, Data Analysis, Planning, Documentation, Testing, System Admin, Multimodal)
-- **Multimodal:** 5 modalities (Vision, Audio, Speech, Video, Spatial)
+Retrieved text is context for the native model, not a substitute answer. The model still
+generates every returned sentence.
 
 ---
 
-## Model Catalog
+## Agents and Skills
 
-### Current Models (6 Verified)
+The repository contains registries and implementations for skills and agents:
 
-| Model | Params | Role | Status | Quality |
-|-------|--------|------|--------|---------|
-| Core-01 | 8.8M | General/Base | fallback | ⚠️ Partial |
-| Core-02 | 20.3M | Reasoning | specialist | ⚠️ Partial |
-| Core-03 | 8.8M | Mathematics | specialist | ⚠️ Partial |
-| Core-04 | 33.4M | Knowledge | specialist | ⚠️ Partial |
-| MediumTransformer | 2.5M | Legacy fallback | fallback | ❌ Weak |
-| Core-01-34M | 34.5M | Research candidate | candidate | 🔬 Experimental |
+- [packages/ai-core/skills](packages/ai-core/skills): conversation, mathematics, reasoning,
+  planning, summarization, code, file, document and knowledge-retrieval skills.
+- [packages/ai-core/agents](packages/ai-core/agents): research, reasoning, planning,
+  mathematics, programming, knowledge, document and system-operations agents.
 
-**Total Parameters:** 108.4M (aggregate)  
-**Tokenizer:** Shared SentencePiece BPE 8K  
-**Verification:** All 6 models strict-load verified with SHA-256
-
-### Model Quality Assessment
-
-- **Core-01:** Undertrained, English-biased, immediate-EOS on many prompts
-- **Core-02:** Template collapse (~5 memorized responses), 60% train-set duplication
-- **Core-03:** Emits bare numbers, 9.2% held-out numeric accuracy
-- **Core-04:** Fluent but prompt-insensitive, narrow KB (318 records)
-- **MediumTransformer:** Gibberish-prone, emergency fallback only
-- **Core-01-34M:** Pretraining-only, requires SFT for conversational capabilities
-
-**Important:** No core currently qualifies as a working conversational model.
-
-### Detailed Model Catalog
-
-See [NEXUSAI_MODEL_CATALOG.md](NEXUSAI_MODEL_CATALOG.md) for complete model specifications, checkpoint locations, SHA-256 hashes, and verification evidence.
+C7 exposes skill and agent metadata and task endpoints. A fully autonomous multi-agent
+execution loop is not implemented; the current system is orchestration plus local model
+inference.
 
 ---
 
-## Implementation vs Design
+## Request and Data Flow
 
-### Component-by-Component Matrix
-
-| Component | Current Implementation | Future Design | Gap | Next Phase |
-|-----------|---------------------|---------------|-----|------------|
-| Models | 6 models verified | 6 + future expansion | Minor | Phase 2 |
-| Central Brain | Model routing only (1/17) | 17 modules in 2 layers | Major | Phase 5 |
-| Memory | 4/10 categories | 10 categories | Major | Phase 3 |
-| Intelligence | 2/17 systems | 17 systems | Major | Phase 6 |
-| Multimodal | None | 5 modalities | Complete | Phase 8 |
-| Agents | None | 8 agent types | Complete | Phase 4 |
-| UI/UX | Basic web app | Complete mockups | Major | Phase 7 |
-
-### Implementation Status Summary
-
-- **Fully Implemented:** Web app, API, ML service, Database, Authentication, Model Registry, Model Router
-- **Partially Implemented:** Central Brain (5.9%), Memory (40%), Intelligence (11.8%)
-- **Designed Only:** Future Central Brain modules, Future Memory categories, Multimodal, Agents
-- **Not Implemented:** Vision, Audio, Speech, Video, Spatial Intelligence, Agent System
-
-See [NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md](NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md) for complete component inventory.
+1. The browser posts a message to the Fastify API.
+2. The API validates origin, session and optional `model_id`.
+3. Guest or explicit-model requests go to ML `/orchestrate`; authenticated automatic
+   requests try C7 `/tasks` first.
+4. The ML service analyzes language and intent, optionally retrieves local context, and
+   selects a model (unless a model was explicitly requested).
+5. The registry validates the checkpoint path and expected size, then performs a strict
+   load and records the checkpoint hash.
+6. The tokenizer encodes the prompt; the Transformer decodes tokens until EOS or the token
+   limit.
+7. The service returns text, model id, routing trace and provenance.
+8. The API stores the exchange for authenticated users and returns the response.
+9. The web client renders the text, or an explicit native-generation failure.
 
 ---
 
-## Developer Onboarding
+## Native Inference Lifecycle
 
-### Repository Structure
-
-```
-ai-breand/
-├── apps/
-│   ├── web/          # Next.js web app (port 3000)
-│   ├── api/          # Fastify API (port 4000)
-│   └── worker/       # Background worker
-├── packages/
-│   ├── ai-core/      # Models, ML service, evaluation
-│   ├── app-core/     # Shared app logic
-│   ├── auth-core/    # Authentication
-│   ├── database-core/# Database client
-│   └── ...           # 16 packages total
-├── database/         # Schema and migrations
-├── docs/             # Architecture documentation
-├── NEXUSAI_VISUAL_ARCHITECTURE/  # Visual design assets
-└── tests/            # Test suites
+```mermaid
+stateDiagram-v2
+    [*] --> Requested
+    Requested --> Validated: registry lookup
+    Validated --> Loaded: strict load + SHA-256
+    Loaded --> Encoded: tokenizer
+    Encoded --> Generating: CPU forward pass
+    Generating --> Generating: next token
+    Generating --> Completed: EOS or token limit
+    Generating --> Failed: empty output or error
+    Completed --> [*]
+    Failed --> [*]
+    Validated --> Failed: missing or corrupt checkpoint
 ```
 
-### Prerequisites
+Deterministic decoding (`do_sample=false`) is used for the SFT chat path, so identical
+prompts produce identical outputs unless context changes. CPU inference is the supported
+runtime; KV-cache decoding is not implemented.
 
-- Node.js 22–24
-- pnpm 11.x
+---
+
+## Directory Structure
+
+```mermaid
+flowchart TB
+    ROOT["ai-breand/"]
+    ROOT --> APPS["apps/"]
+    APPS --> WEB["web/ — Next.js client :3000"]
+    APPS --> API["api/ — Fastify API :4000"]
+    APPS --> WORKER["worker/ — background jobs"]
+    ROOT --> PACKAGES["packages/"]
+    PACKAGES --> AICORE["ai-core/ — models, ML service, C7, training, evaluation"]
+    PACKAGES --> MEM["memory-core/"]
+    PACKAGES --> AUTH["auth-core/"]
+    PACKAGES --> DB["database-core/ and repositories/"]
+    PACKAGES --> MORE["app-core, config, contracts, domain,<br/>observability, policy, safety-core,<br/>storage-core, worker-core"]
+    ROOT --> DATA["database/ — schema and migrations"]
+    ROOT --> DOCS["docs/ — architecture, product, security, training"]
+    ROOT --> ARCH["NEXUSAI_ARCHITECTURE/ — current architecture package"]
+    ROOT --> TESTS["tests/ — Vitest and Playwright suites"]
+    ROOT --> SCRIPTS["scripts/ — guardrails, database and validation scripts"]
+    ROOT --> EXPORTS["exports/ — Colab/Kaggle packages and preserved metadata"]
+    ROOT --> TRAINING["training/ and evaluation/"]
+```
+
+---
+
+## Installation
+
+Prerequisites:
+
+- Node.js 22–24 (repository engine range: `>=22 <25`)
+- pnpm 11.19.0
 - Python 3.11–3.14
-- PyTorch 2.x (CPU for inference)
-- ~8 GB RAM
-
-### Quick Start
+- PyTorch 2.x CPU build
+- Git LFS (checkpoints are LFS-tracked)
+- PostgreSQL for authenticated features (optional for guest chat)
 
 ```bash
 git clone https://github.com/mrhasibuldev/ai-breand.git
@@ -221,252 +467,238 @@ cd ai-breand
 git lfs install
 git lfs pull
 pnpm install
-cd packages/ai-core/ml-service
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-pip install -r requirements.txt
-cp .env.example .env
-# Edit .env with your values
-pnpm dev      # web (3000) + api (4000) + worker
-pnpm dev:ml   # ML service (8000)
 ```
 
-### Testing
+Python environment for the ML service:
 
 ```bash
-pnpm test                    # Vitest (203/203 passing)
-pnpm test:foundation         # Foundation tests (44/44 passing)
-pnpm test:keyboard           # Playwright tests
-python packages/ai-core/evaluation/verify_four_core_generation.py
+cd packages/ai-core/ml-service
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux/macOS
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-### Key Files
+---
 
-- **Model Registry:** `packages/ai-core/ml-service/model_registry.py`
-- **Model Router:** `packages/ai-core/ml-service/model_router.py`
-- **Database Schema:** `database/`
-- **Architecture Docs:** `docs/`
-- **Visual Architecture:** `NEXUSAI_VISUAL_ARCHITECTURE/`
+## Environment Configuration
 
-### Development Rules
+Copy the template and fill in local values:
 
-- No external AI APIs in core intelligence path
-- Preserve all historical documents
-- No checkpoint overwrites
-- Run tests before committing
-- No secrets in commits
+```bash
+cp .env.example .env
+```
+
+Important variables:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `WEB_PORT` / `API_PORT` | Web and API ports (default 3000 / 4000) |
+| `API_ORIGIN` / `WEB_ORIGIN` | Origin allow-list and CSRF checks |
+| `AI_SERVICE_URL` | ML service URL (default `http://127.0.0.1:8000`) |
+| `PYTHON_API_URL` | Stage C7 URL (default `http://localhost:8003`) |
+| `NEURAL_ONLY_CHAT` | Keeps chat on native neural generation |
+| `INTERNAL_API_KEY` / `SHARED_SECRET` | Internal service authentication |
+
+`.env` and `.env.local` are ignored by Git. They must never be committed. Use strong,
+unique values outside local development.
 
 ---
 
-## AI Agent Onboarding
+## Startup
 
-### What NexusAI Is
+Terminal 1 — web, API and worker:
 
-NexusAI is an independent native AI Brain, not a chatbot or external AI API wrapper. Core reasoning, planning, decisions, orchestration, and final response generation must originate from NexusAI's own native models.
+```bash
+pnpm dev
+```
 
-### What Already Exists
+Terminal 2 — ML service:
 
-- 6 verified models with checkpoints
-- Model registry with SHA-256 validation
-- Language→intent routing
-- Web app, API, ML service
-- Database with 46 tables
-- 297/297 tests passing
+```bash
+pnpm dev:ml
+```
 
-### What the Target Architecture Requires
+Terminal 3 — Stage C7:
 
-- 17 Central Brain modules (currently 1/17)
-- 10 Memory categories (currently 4/10)
-- 17 Intelligence systems (currently 2/17)
-- 8 Agent types (currently 0/8)
-- 5 Multimodal modalities (currently 0/5)
+```bash
+cd packages/ai-core
+python api/stage_c7_api.py
+```
 
-### Source-of-Truth Files
+Health checks:
 
-- **Model Registry:** `packages/ai-core/ml-service/model_registry.py`
-- **Architecture:** `NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md`
-- **Memory:** `NEXUSAI_FINAL_MEMORY_TAXONOMY.md`
-- **Central Brain:** `NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md`
+```bash
+curl http://localhost:4000/health/live
+curl http://localhost:8000/health
+curl http://localhost:8003/health
+```
 
-### What Must Never Be Modified Without Permission
+Open http://localhost:3000.
 
-- Model checkpoints
-- Tokenizer files
-- Database migrations (without review)
-- Historical architecture documents
-- Git LFS objects
-
-### How to Inspect Before Making Changes
-
-1. Read the relevant architecture document
-2. Check the current implementation status
-3. Verify dependencies
-4. Run existing tests
-5. Document the change
-
-### How to Test and Report Changes
-
-1. Run test suite (297/297 must pass)
-2. Update relevant documentation
-3. Create a clear commit message
-4. Describe verification evidence
-
-### How to Distinguish Implementation from Design
-
-- **Implemented:** Has source code, tests pass, runtime verified
-- **Designed:** Exists in architecture documents only
-- **Future:** In roadmap, not yet designed
+The ML and C7 services load checkpoints on demand. The first request for a model can take
+longer while the checkpoint is read and verified.
 
 ---
 
-## Documentation Navigation
+## Development
 
-### Core Architecture
+```bash
+pnpm dev          # web + api + worker
+pnpm dev:ml       # ML service
+pnpm build        # build all workspace packages
+pnpm typecheck    # TypeScript project builds and checks
+pnpm lint         # ESLint
+pnpm format:check # Prettier check
+pnpm guardrails   # secret and architecture checks
+```
 
-- [NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md](NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md) - Complete master architecture
-- [NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md](NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md) - 17-module layered architecture
-- [NEXUSAI_FINAL_MEMORY_TAXONOMY.md](NEXUSAI_FINAL_MEMORY_TAXONOMY.md) - 10-category memory system
+Notes:
 
-### Status & Audits
+- The ML service must be started from `packages/ai-core/ml-service` for its relative imports.
+- C7 must be started from `packages/ai-core` for its package imports.
+- Do not modify checkpoints, tokenizer files or dataset splits without an explicit mission.
 
-- [NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md](NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md) - Current implementation status
-- [NEXUSAI_MODEL_CATALOG.md](NEXUSAI_MODEL_CATALOG.md) - Complete model catalog
-- [NEXUSAI_CANONICAL_ARCHITECTURE_FINAL_AUDIT_REPORT.md](NEXUSAI_CANONICAL_ARCHITECTURE_FINAL_AUDIT_REPORT.md) - Architecture audit
+---
 
-### Visual Architecture
+## Testing
 
-- [NEXUSAI_VISUAL_ARCHITECTURE/](NEXUSAI_VISUAL_ARCHITECTURE/) - Complete visual architecture package
-  - [EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg) - Master architecture
-  - [EXPORTS/DATABASE_ERD.svg](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/DATABASE_ERD.svg) - Database ERD
-  - [EXPORTS/UI_MOCKUPS/](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/UI_MOCKUPS/) - UI mockups
+```bash
+pnpm test                    # Vitest unit/integration suites
+pnpm test:foundation         # foundation tests
+pnpm test:keyboard           # Playwright keyboard/accessibility tests
+pnpm guardrails              # secret scan and architecture guard
+```
 
-### Historical
+Model-level verification scripts:
 
-- [NEXUSAI_ORIGINAL_VISION_MASTER.md](NEXUSAI_ORIGINAL_VISION_MASTER.md) - Original vision
-- [NEXUSAI_COMPLETE_HISTORICAL_ARCHITECTURE.md](NEXUSAI_COMPLETE_HISTORICAL_ARCHITECTURE.md) - Historical architecture
+```bash
+python packages/ai-core/evaluation/verify_four_core_generation.py
+python packages/ai-core/evaluation/four_core_test_suite.py
+```
+
+Test and benchmark output is stored under `eval_reports/` and
+`packages/ai-core/eval_reports/`. Results depend on the local checkpoint set and Python
+environment; this README does not claim a fixed global pass count.
+
+---
+
+## Security
+
+- No real `.env` file, database password, API key or private key is tracked.
+- `.env`, `.env.*` (except `.env.example`), logs, local databases and large checkpoints are
+  ignored.
+- Internal service calls use API keys and, for C7, HMAC-signed requests with UUID account ids.
+- State-changing API requests require a trusted origin.
+- The API enforces session-based authentication for user data endpoints.
+- Secret scanning is available through `pnpm guardrails` (`scripts/check-secrets.mjs`).
+
+Important historical note: older commits in this repository contained database credentials
+in reports and diagnostic scripts. The current working tree has been scrubbed, but Git
+history cannot be rewritten under this project's release rules. **Rotate any credential that
+ever appeared in this repository or its history.** The values themselves are not reproduced
+in this README.
+
+---
+
+## Implementation Status
+
+### Implemented and locally verified
+
+- Monorepo install, build and startup scripts
+- Four-core model registry with strict checkpoint loading and SHA-256 checks
+- ML inference and orchestration endpoints
+- Fastify chat API with guest, authenticated and explicit-model routing
+- Next.js chat UI with model selection and explicit failure handling
+- Stage C7 HMAC-authenticated task API and health endpoint
+- Simple local retrieval wired into orchestration
+- Checkpoint integrity and evaluation scripts
+
+### Partially implemented
+
+- Central Brain orchestration (planning plus native inference; not the full 17-module design)
+- Memory (session context, request memory and package interfaces; not the full taxonomy)
+- Agents and skills (registries and implementations exist; no autonomous multi-agent loop)
+- Database-backed features (require a configured PostgreSQL instance)
+
+### Planned or design-only
+
+- Larger and better-trained conversational cores
+- Multi-turn context and KV-cache decoding
+- Quantized CPU inference
+- Multimodal inputs (vision, audio, speech, video, spatial)
+- Full Central Brain Layer A/B module set
+- Autonomous agent workflows
+
+### Unverified in this repository state
+
+- Fresh-clone Git LFS download on another machine
+- Live PostgreSQL migrations against a new database
+- Production deployment, scaling and long-running stability
+
+No section of this README should be read as a claim that the models are high-quality
+conversational assistants. They are not, yet.
 
 ---
 
 ## Known Limitations
 
-| Limitation | Evidence |
-|------------|----------|
-| No working conversational model | Core-01 38/56 non-empty, English word-salad |
-| Core-02 template collapse | Identical outputs across all 24 prompts |
-| Core-03 unreliable math | 9.2% held-out numeric accuracy |
-| Core-04 narrow memorization | 318-record KB only |
-| CPU-only, no KV cache | ~0.1–1.2 s/gen |
-| Single-turn inference | No multi-turn state |
-| Dataset defects | Core-02 60%, Core-03 18% duplicates |
-| Central Brain partial | 1/17 modules |
-| Memory partial | 4/10 categories |
+| Limitation | Impact |
+|---|---|
+| Very small models (2.5M–34.5M parameters) | Short, weak or repetitive answers |
+| Small training corpora | Narrow knowledge and prompt sensitivity |
+| CPU-only inference, no KV cache | Slow generation; no production throughput |
+| Limited multi-turn state | Earlier context can be lost or truncated |
+| Core-02 template collapse | Repeated identical answers on similar prompts |
+| Core-03 weak arithmetic accuracy | Numeric answers often unreliable |
+| Core-01-34M is pretraining-only | Not suitable for chat |
+| Retrieval index is small | Few grounding hits; current-events questions can return none |
+| Partial memory and agent systems | No long-horizon autonomy |
 
 ---
 
 ## Roadmap
 
-### Completed ✅
-
-- Four-core registry, router, strict loading
-- Stage-1/2 forensic audit + defect repairs
-- Reproducible verification suites
-- Full-stack stabilization (297/297 tests passing)
-- Git LFS delivery of all cores
-- Complete visual architecture package
-
-### In Progress 🔄
-
-- Dataset V5 construction (next authorized mission)
-- Core-01 Run4/Run5 SFT for chat-capable generation
-
-### Planned 📋
-
-- Core-02/03/04 retraining on deduplicated data
-- KV-cache decoding + quantized CPU inference
-- Core-05 implementation + staged training
-- Central Brain Layer A completion (5 modules)
-- Central Brain Layer B implementation (12 modules)
-- Memory system completion (6 remaining categories)
-- Intelligence system implementation (15 remaining systems)
-- Agent System (8 agent types)
-- Multimodal Intelligence (5 modalities)
-
-### Blocked 🚫
-
-- ASR/TTS models (requires 32GB RAM + RTX 3080 GPU)
-- Live voice integration (requires hardware upgrade)
-- Multi-turn context (requires Central Brain completion)
+1. Improve conversational quality of Core-01 with additional SFT data and evaluation.
+2. Add reliable multi-turn context handling and KV-cache decoding.
+3. Expand and evaluate the local retrieval index.
+4. Complete Central Brain planning and tool-use modules.
+5. Implement the full memory taxonomy and persistence.
+6. Harden agent workflows with explicit approval gates.
+7. Retrain or replace weak specialist cores on deduplicated data.
+8. Add quantized CPU inference and performance benchmarks.
+9. Add multimodal and voice capabilities only after text quality is acceptable.
 
 ---
 
-## License & Credits
+## Documentation
 
-**Creator:** Hasibul Only  
-**Project:** NexusAI - Independent Native AI Brain  
-**License:** See LICENSE file
-
----
-
-**Last Updated:** 2026-12-06  
-**Documentation Version:** 1.0  
-**Status:** Architecture Complete | Foundation Stable | Implementation In Progress
-
----
-
-## License
-
-**License:** Apache License 2.0  
-**Original Creator:** HASIBUL ONLY  
-**Original Project:** NexusAI  
-**Repository:** https://github.com/mrhasibuldev/ai-breand
-
-### Attribution Requirement
-
-Any derivative work that includes NexusAI-originated material must preserve original attribution.
-
-**Suggested attribution:**
-"Based on NexusAI — Original Creator: HASIBUL ONLY."
-
-See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for attribution details.
-
-See [NEXUSAI_LICENSE_AND_ATTRIBUTION.md](NEXUSAI_LICENSE_AND_ATTRIBUTION.md) for complete license and attribution guide.
+- [NEXUSAI_ARCHITECTURE/](NEXUSAI_ARCHITECTURE/) — architecture index, diagrams, audits and
+  final reports
+- [NEXUSAI_ARCHITECTURE/FINAL_REPORT/NEXUSAI_DEVELOPER_ARCHITECTURE_GUIDE.md](NEXUSAI_ARCHITECTURE/FINAL_REPORT/NEXUSAI_DEVELOPER_ARCHITECTURE_GUIDE.md)
+- [docs/](docs/) — product, API, database, security, training and historical documentation
+- [docs/architecture/master/](docs/architecture/master/) — master architecture documents
+- [NEXUSAI_ARCHITECTURE/DIAGRAMS/](NEXUSAI_ARCHITECTURE/DIAGRAMS/) — Mermaid source diagrams
+- [CONTRIBUTING.md](CONTRIBUTING.md) — contribution guidelines
+- [LICENSE](LICENSE) and [NOTICE](NOTICE) — licensing and attribution
 
 ---
 
-## Contributing
+## License and Attribution
 
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
----
+Original creator: **HASIBUL ONLY**. Any derivative work that includes NexusAI-originated
+material must preserve attribution.
 
-## Documentation Index
+Suggested attribution:
 
-### Core Documentation
-- [NEXUSAI_COMPLETE_SOURCE_CODE_AUDIT.md](NEXUSAI_COMPLETE_SOURCE_CODE_AUDIT.md) - Complete source code audit
-- [NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md](NEXUSAI_CURRENT_PROJECT_STATUS_AUDIT.md) - Current project status
-- [NEXUSAI_MODEL_CATALOG.md](NEXUSAI_MODEL_CATALOG.md) - Complete model catalog
-- [NEXUSAI_IMPLEMENTATION_VS_DESIGN_RECONCILIATION.md](NEXUSAI_IMPLEMENTATION_VS_DESIGN_RECONCILIATION.md) - Implementation vs design
-
-### Handoff Documentation
-- [NEXUSAI_DEVELOPER_HANDBOOK.md](NEXUSAI_DEVELOPER_HANDBOOK.md) - Developer onboarding guide
-- [NEXUSAI_AI_AGENT_HANDBOOK.md](NEXUSAI_AI_AGENT_HANDBOOK.md) - AI agent guide
-- [NEXUSAI_LICENSE_AND_ATTRIBUTION.md](NEXUSAI_LICENSE_AND_ATTRIBUTION.md) - License and attribution
-
-### Visual Architecture
-- [NEXUSAI_VISUAL_ARCHITECTURE/](NEXUSAI_VISUAL_ARCHITECTURE/) - Complete visual architecture package
-  - [EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/NEXUSAI_COMPLETE_MASTER_ARCHITECTURE.svg) - Master architecture
-  - [EXPORTS/DATABASE_ERD.svg](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/DATABASE_ERD.svg) - Database ERD
-  - [EXPORTS/UI_MOCKUPS/](NEXUSAI_VISUAL_ARCHITECTURE/EXPORTS/UI_MOCKUPS/) - UI mockups
-
-### Historical Documentation
-- [docs/](docs/) - Complete historical documentation
-- [NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md](NEXUSAI_CANONICAL_MASTER_ARCHITECTURE.md) - Canonical architecture
-- [NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md](NEXUSAI_CENTRAL_BRAIN_LAYERED_ARCHITECTURE.md) - Central Brain
-- [NEXUSAI_FINAL_MEMORY_TAXONOMY.md](NEXUSAI_FINAL_MEMORY_TAXONOMY.md) - Memory taxonomy
+> Based on NexusAI — Original Creator: HASIBUL ONLY.
 
 ---
 
-**Last Updated:** 2026-12-06  
-**Documentation Version:** 2.0  
-**Status:** Open-Source Ready | Developer Handoff Complete
-
+**Last updated:** 2026-12-08
+**Runtime status:** Local stack verified on this machine; model quality remains a work in progress.
