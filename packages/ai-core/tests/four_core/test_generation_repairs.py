@@ -234,6 +234,17 @@ def test_f2_temperature_zero_sampling_no_nan():
     assert torch.isfinite(out).all()
 
 
+def test_medium_prompt_over_max_len_does_not_crash():
+    """Prompt+generated tokens beyond max_len=128 must truncate, not raise."""
+    import model_registry as mr
+    long_prompt = "word " * 300
+    txt, prov = mr.registry.generate("nexus-medium", long_prompt,
+                                     max_new_tokens=32, temperature=0.8,
+                                     do_sample=False)
+    assert isinstance(txt, str), f"expected str, got {type(txt)}"
+    assert prov["engine"] == "medium"
+
+
 if __name__ == "__main__":
     for name, fn in [
         ("F2 explicit temperature=0.0/repetition_penalty=1.0 accepted",
@@ -262,6 +273,8 @@ if __name__ == "__main__":
          test_f3_partial_finish_rows_independent),
         ("F2 temperature=0.0 sampling produces no NaN",
          test_f2_temperature_zero_sampling_no_nan),
+        ("Medium prompt over max_len truncates instead of crashing",
+         test_medium_prompt_over_max_len_does_not_crash),
     ]:
         t(name, fn)
     n_fail = sum(1 for _, s, _ in RESULTS if s == "FAIL")

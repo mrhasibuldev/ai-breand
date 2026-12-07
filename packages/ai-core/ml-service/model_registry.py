@@ -267,8 +267,17 @@ class ModelRegistry:
             def generate(s,prompt,max_new_tokens=100,temperature=0.8,top_k=50,top_p=0.9,do_sample=True,repetition_penalty=1.2):
                 import torch
                 ids=s.tokenizer.encode(prompt,add_special_tokens=True)
+                # Medium was trained at max_len=128 with a fixed sinusoidal
+                # table. Longer prompts must be trimmed to the most recent
+                # tokens, otherwise the positional add raises a shape error.
+                max_len=getattr(s.model,"max_len",512)
+                if len(ids)>max_len:
+                    ids=ids[-max_len:]
                 x=torch.tensor([ids],dtype=torch.long)
+                generated=[]
                 for _ in range(max_new_tokens):
+                    if x.size(1)>max_len:
+                        x=x[:,-max_len:]
                     with torch.no_grad(): logits=s.model(x)
                     nxt=logits[0,-1]
                     if do_sample:
@@ -277,10 +286,10 @@ class ModelRegistry:
                         nt=torch.multinomial(probs,1)
                     else:
                         nt=torch.argmax(nxt).unsqueeze(0)
+                    generated.append(int(nt))
                     x=torch.cat([x,nt.unsqueeze(0)],dim=1)
                     if nt.item() in (s.tokenizer.eos_id,s.tokenizer.pad_id): break
-                gen=x[0,ids.__len__():].tolist()
-                return s.tokenizer.decode(gen)
+                return s.tokenizer.decode(generated)
         return {"kind":"medium","model":model,"generator":_Gen(model,_TokWrap(sp))}
 
     def generate(self, model_id, prompt, **kw):
